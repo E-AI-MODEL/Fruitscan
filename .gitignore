@@ -5,3 +5,4 @@ __pycache__/
 .env*
 data/raw/
 data/datasets/fruits-360-meta/annotations.json
+public/model/

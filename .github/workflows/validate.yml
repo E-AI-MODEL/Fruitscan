@@ -1,0 +1,38 @@
+name: Validate Fruitscan
+on:
+  pull_request:
+  push:
+    branches: [main, 'feat/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y -qq ffmpeg
+      - name: Real model on real fruit photographs and a simulated camera stream
+        env:
+          FRUITSCAN_SCREENSHOTS: verification
+        run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fruitscan-${{ github.sha }}
+          path: |
+            dist/
+            verification/
+          if-no-files-found: error
+          retention-days: 7

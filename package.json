@@ -1,0 +1,22 @@
+{
+  "name": "eai-fruitscan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs && python scripts/build_data.py",
+    "prebuild": "python3 scripts/fetch_model.py",
+    "predev": "python3 scripts/fetch_model.py",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@tensorflow-models/coco-ssd": "2.2.3",
+    "@tensorflow/tfjs": "4.22.0"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "vite": "6.4.1"
+  }
+}
