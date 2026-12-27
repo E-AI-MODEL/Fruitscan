@@ -1,0 +1,310 @@
+{
+  "createdAt": "2026-12-27T22:11:59.911854+00:00",
+  "records": [
+    {
+      "key": "water",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/water-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/962/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "5ed4d5959f74a4cc8b0f9228a02a98b03d15a0fdb50ad9c3a346f08eca09c24f",
+      "bytes": 239,
+      "acquiredAt": "2026-12-27T22:01:34.411593+00:00"
+    },
+    {
+      "key": "water",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/water-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/962/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "dbf27360f038ab06716c1681ee2496c94fdfb7ee3237c14955221fca3f6e881d",
+      "bytes": 6992,
+      "acquiredAt": "2026-12-27T22:01:36.791488+00:00"
+    },
+    {
+      "key": "glucose",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/glucose-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5793/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "aef081794990e00767ea41f9d00b163667d36c282031751a7adbfc49e8825f61",
+      "bytes": 248,
+      "acquiredAt": "2026-12-27T22:01:39.095472+00:00"
+    },
+    {
+      "key": "glucose",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/glucose-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5793/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "3556bd5a1277ab8306719f1f7330b6a2c9f600603870addad87f742be6169a33",
+      "bytes": 13340,
+      "acquiredAt": "2026-12-27T22:01:40.681103+00:00"
+    },
+    {
+      "key": "fructose",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/fructose-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5984/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "5d534afac9fcd7b2c703ce985d513c96eb5f1450eda0b1a34160c0ad73aba06c",
+      "bytes": 253,
+      "acquiredAt": "2026-12-27T22:01:43.075558+00:00"
+    },
+    {
+      "key": "fructose",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/fructose-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5984/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "e15565ed806798cb252e3dc538c6e3bcfd56441b8f8ef18a7de5e6dbd1ac841f",
+      "bytes": 15396,
+      "acquiredAt": "2026-12-27T22:01:46.026199+00:00"
+    },
+    {
+      "key": "sucrose",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/sucrose-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5988/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "04cbb1f59a60c602af37691773d5575cb4c8f61620f00fbe5cb316bb097ecd09",
+      "bytes": 248,
+      "acquiredAt": "2026-12-27T22:01:49.255611+00:00"
+    },
+    {
+      "key": "sucrose",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/sucrose-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5988/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "d89a5307c4c7916bda69ddc9bf077e71f3d69a3dd0d309cb84fefb85c5bf6fcf",
+      "bytes": 18463,
+      "acquiredAt": "2026-12-27T22:01:52.308897+00:00"
+    },
+    {
+      "key": "malic",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/malic-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/222656/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "48767bc928991e01db711fb2508ad31f3f745f5d450dcb318d7a2e90e05da68c",
+      "bytes": 252,
+      "acquiredAt": "2026-12-27T22:01:55.855513+00:00"
+    },
+    {
+      "key": "malic",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/malic-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/222656/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "7959ad83e4e2b77675f93e529b5bfce2ef4f6ce4981e6c581b9e83faa24444e5",
+      "bytes": 10262,
+      "acquiredAt": "2026-12-27T22:01:59.031702+00:00"
+    },
+    {
+      "key": "citric",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/citric-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/311/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "84d6cf4f7605d108085ee0fcd748724453d40ea40f956f9dc29cb19607acca33",
+      "bytes": 248,
+      "acquiredAt": "2026-12-27T22:02:02.455521+00:00"
+    },
+    {
+      "key": "citric",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/citric-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/311/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "ff2fb88dc1ae1f04ad7132c674e5e9f295b66b748670b0224bb208abc0695bc4",
+      "bytes": 12482,
+      "acquiredAt": "2026-12-27T22:02:05.361938+00:00"
+    },
+    {
+      "key": "ascorbic",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/ascorbic-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/54670067/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "4b4ca2acc8e876ec60bd242ef3834e82251886ae986b4bd53406c29bc37e9696",
+      "bytes": 257,
+      "acquiredAt": "2026-12-27T22:02:09.873420+00:00"
+    },
+    {
+      "key": "ascorbic",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/ascorbic-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/54670067/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "5645d165449d97a349c8bd7e67a6bc943c014c6d7294519a5bfdeb797396f6b6",
+      "bytes": 11699,
+      "acquiredAt": "2026-12-27T22:02:13.049647+00:00"
+    },
+    {
+      "key": "oxalic",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/oxalic-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/971/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "bfc679b59e68742c2177e86491ade19db1296a0f9cafe59234df48148e970c2a",
+      "bytes": 247,
+      "acquiredAt": "2026-12-27T22:02:15.999475+00:00"
+    },
+    {
+      "key": "oxalic",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/oxalic-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/971/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "f7dea4d15bfd9bf75d06334cbd6219a92c96d219e4000092411314e3dead17ce",
+      "bytes": 8355,
+      "acquiredAt": "2026-12-27T22:02:17.823808+00:00"
+    },
+    {
+      "key": "ethylene",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/ethylene-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6325/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "511117086d3f0e34195d8bf47cac1cdf9caf8ddb2e10f161a46401e253892fc3",
+      "bytes": 243,
+      "acquiredAt": "2026-12-27T22:02:19.520335+00:00"
+    },
+    {
+      "key": "ethylene",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/ethylene-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6325/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "e792141888af61091f740abaaccaf13cf80f1b8ba029f6d68fd1121bd887d014",
+      "bytes": 7582,
+      "acquiredAt": "2026-12-27T22:02:21.680599+00:00"
+    },
+    {
+      "key": "limonene",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/limonene-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/440917/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "e5e82198e15c7598a1c56ff7a98ae70483cdc4589bc42cebe6bdc10ea7339518",
+      "bytes": 252,
+      "acquiredAt": "2026-12-27T22:02:23.403384+00:00"
+    },
+    {
+      "key": "limonene",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/limonene-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/440917/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "e6f4d39378089bfbf4775fb8cb22aa505311060ec0f69cda69e7e2d5bc5d32cd",
+      "bytes": 12552,
+      "acquiredAt": "2026-12-27T22:02:25.289114+00:00"
+    },
+    {
+      "key": "isoamyl-acetate",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/isoamyl-acetate-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/31276/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "bed88222388f95902b140546d9a3df131a9087e3e54edfafdfb81beaed261285",
+      "bytes": 255,
+      "acquiredAt": "2026-12-27T22:02:27.786308+00:00"
+    },
+    {
+      "key": "isoamyl-acetate",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/isoamyl-acetate-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/31276/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "91218df2d06ebd57d8c3078d15a1ef54c0c4e36eafb38310f8ba6919bebf5fab",
+      "bytes": 11006,
+      "acquiredAt": "2026-12-27T22:02:29.371101+00:00"
+    },
+    {
+      "key": "ethyl-butanoate",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/ethyl-butanoate-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/7762/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "fbf9d45f7bc57fd3e5fd35ae29424712595f419f4db5fc3ddf6b9ea1ad959554",
+      "bytes": 253,
+      "acquiredAt": "2026-12-27T22:02:31.475722+00:00"
+    },
+    {
+      "key": "ethyl-butanoate",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/ethyl-butanoate-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/7762/record/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "b1277c019886e8f2136fc165e1d86edb5e54a5b6b503bd2a9f29ab14d4f9b92d",
+      "bytes": 10749,
+      "acquiredAt": "2026-12-27T22:02:33.457666+00:00"
+    },
+    {
+      "key": "apple",
+      "type": "usda-record",
+      "path": "data/raw/usda/apple.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/171688",
+      "parameters": {},
+      "sha256": "a220e8951c709f6929c2c9b993832747c37d5f7c8931fb29c21a223be26518be",
+      "bytes": 35582,
+      "acquiredAt": "2026-12-27T22:03:03.272443+00:00"
+    },
+    {
+      "key": "banana",
+      "type": "usda-record",
+      "path": "data/raw/usda/banana.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/1105314",
+      "parameters": {},
+      "sha256": "610bea6dfb064913a449abfe644575f29fcc6001f1c3edc79a3ea78c222a75de",
+      "bytes": 242121,
+      "acquiredAt": "2026-12-27T22:02:41.621560+00:00"
+    },
+    {
+      "key": "banana-overripe",
+      "type": "usda-record",
+      "path": "data/raw/usda/banana-overripe.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/1105073",
+      "parameters": {},
+      "sha256": "45fecb3f06cbc022698e27c1f9d8499cb1e28ec680477711f2c455810690735a",
+      "bytes": 113207,
+      "acquiredAt": "2026-12-27T22:02:44.788591+00:00"
+    },
+    {
+      "key": "orange",
+      "type": "usda-record",
+      "path": "data/raw/usda/orange.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/169097",
+      "parameters": {},
+      "sha256": "ccba54631b9e0d3a2f932b6421913ff3683e41f5e9833ab2365df40213f6decb",
+      "bytes": 22627,
+      "acquiredAt": "2026-12-27T22:02:49.860111+00:00"
+    }
+  ],
+  "errors": []
+}
