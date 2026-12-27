@@ -1,0 +1,1282 @@
+{
+  "source": "https://github.com/fruits-360/fruits-360-meta",
+  "revision": "33adb90fa9c738b90c468eac03f3639ffe9bea3a",
+  "license": "CC BY-SA 4.0",
+  "files": [
+    {
+      "path": "Meta/Almonds 1/info.txt",
+      "sha256": "a66bf7a3080d85b7a22cf072848d6885b8e67d0578c54f578c4e1cf780805f70",
+      "bytes": 255
+    },
+    {
+      "path": "Meta/Apple 10/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 11/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 12/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 13/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 14/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 17/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 18/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 19/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 20/info.txt",
+      "sha256": "e907fb6a30cad93bf9e600859c8656f0e7f33c64725ad2f4eeb014cfbe0ed074",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple 21/info.txt",
+      "sha256": "f89a2f94c008be5a12739b3cbb538b43b6d565fbcb09c285da915685a1226b6a",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 22/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 23/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 5/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 6/info.txt",
+      "sha256": "2fa8e8f4d2b3053c4f3b6527e481a3d125b83ac0a0ccf6dfa282e37958013f0b",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple 7/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 8/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple 9/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apple Braeburn 1/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Crimson Snow 1/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Golden 1/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Golden 2/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Golden 3/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Granny Smith 1/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Pink Lady 1/info.txt",
+      "sha256": "50585e094e076565c544c23c2d1ea4336ec547cd477ab54b9e310eb89588e119",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Red 1/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Red 2/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Red 3/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Red Delicious 1/info.txt",
+      "sha256": "af72b1b5449f3d3447acc9cca3a2e71fb8ba0bee0e133f555409d6ac8c247d5f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Red Yellow 1/info.txt",
+      "sha256": "2fa8e8f4d2b3053c4f3b6527e481a3d125b83ac0a0ccf6dfa282e37958013f0b",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Apple Red Yellow 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Apricot 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Avocado 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Avocado Black 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Avocado Black 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Avocado Green 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Avocado ripe 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Banana 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Banana 3/info.txt",
+      "sha256": "7d36e1c3c1b10066caa9a0ccd3a370a3287a3285ecba5d62bf2975418eec0a45",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Banana 4/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Banana Lady Finger 1/info.txt",
+      "sha256": "7d36e1c3c1b10066caa9a0ccd3a370a3287a3285ecba5d62bf2975418eec0a45",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Banana Red 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Bean pod 1/info.txt",
+      "sha256": "08521c1bf32bd8b5f2bb65bded9913a5dd532840c74a1532acc3086af733af37",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Beetroot 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Blackberry 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Blackberry 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Blackberry 3/info.txt",
+      "sha256": "af9391676159e86d067f808b6bf68473c2e86497de48eafb1751275af081a385",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Blackberry 4/info.txt",
+      "sha256": "6ef784646b32befbc85cd63d471bd9ebf585fa2e16d932d613949a955008a3e2",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Blackberry 5/info.txt",
+      "sha256": "6ef784646b32befbc85cd63d471bd9ebf585fa2e16d932d613949a955008a3e2",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Blueberry 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cabbage White 1/info.txt",
+      "sha256": "51ba6f24cb0c89d3f7cb57432d39ec9183b64c9d1d189d8fcd9396060f39991f",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Cabbage red 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cactus fruit 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cactus fruit green 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cactus fruit red 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Caju seed 1/info.txt",
+      "sha256": "08521c1bf32bd8b5f2bb65bded9913a5dd532840c74a1532acc3086af733af37",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cantaloupe 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cantaloupe 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cantaloupe 3/info.txt",
+      "sha256": "84f3e4f40e9dccd7b461c1b78d7b4c72dbd9134b4d36b277373aa3d9a016820c",
+      "bytes": 255
+    },
+    {
+      "path": "Meta/Carambula 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Carrot 1/info.txt",
+      "sha256": "79c6916846033554ae8764404cee5915dbb4c6b8d23432a337f3cc6c3ce4d8e7",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Cauliflower 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherimoya 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry 1/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry 3/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry 4/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry 5/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Rainier 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Rainier 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Rainier 3/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Sour 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Wax 1/info.txt",
+      "sha256": "6ef784646b32befbc85cd63d471bd9ebf585fa2e16d932d613949a955008a3e2",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Wax 2/info.txt",
+      "sha256": "6ef784646b32befbc85cd63d471bd9ebf585fa2e16d932d613949a955008a3e2",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Wax Black 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Wax Red 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Wax Red 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Wax Red 3/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cherry Wax Yellow 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Chestnut 1/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Clementine 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cocos 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Corn 1/info.txt",
+      "sha256": "a8cb3bd1d48ae519b4b728c9a1eb8e327606fb6901ffe088db9d6dc4bdef9383",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Corn Husk 1/info.txt",
+      "sha256": "a8cb3bd1d48ae519b4b728c9a1eb8e327606fb6901ffe088db9d6dc4bdef9383",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 1/info.txt",
+      "sha256": "4e8a7e5980925f118711794b61afa466a9374cb11d07b409c4c8ae84def67fb5",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Cucumber 10/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 11/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 12/info.txt",
+      "sha256": "e7f6ba9df666ea4b92050c470232fca52d39967245d58e100c35811f5381c8fe",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 13/info.txt",
+      "sha256": "e7f6ba9df666ea4b92050c470232fca52d39967245d58e100c35811f5381c8fe",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 3/info.txt",
+      "sha256": "4e8a7e5980925f118711794b61afa466a9374cb11d07b409c4c8ae84def67fb5",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Cucumber 4/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 5/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 6/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 7/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 8/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Cucumber 9/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Dates 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Eggplant 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Eggplant long 1/info.txt",
+      "sha256": "3bca5f2a5e59d1a89cbe452283572d8e29fbeb7df9496ed5ff136533995caa14",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Fig 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Ginger 2/info.txt",
+      "sha256": "a8cb3bd1d48ae519b4b728c9a1eb8e327606fb6901ffe088db9d6dc4bdef9383",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Ginger Root 1/info.txt",
+      "sha256": "a8cb3bd1d48ae519b4b728c9a1eb8e327606fb6901ffe088db9d6dc4bdef9383",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Gooseberry 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Granadilla 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grape 1/info.txt",
+      "sha256": "6ef784646b32befbc85cd63d471bd9ebf585fa2e16d932d613949a955008a3e2",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grape Blue 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grape Pink 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grape White 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grape White 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grape White 3/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grape White 4/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grapefruit Pink 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Grapefruit White 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Guava 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Hazelnut 1/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Huckleberry 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Kaki 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Kiwi 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Kohlrabi 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Kumquats 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Lemon 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Lemon Meyer 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Limes 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Lychee 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Mandarine 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Mango 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Mango Red 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Mangostan 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Maracuja 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Melon Piel de Sapo 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Mulberry 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nectarine 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nectarine Flat 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nectarine Flat 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nut 1/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nut 2/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nut 3/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nut 4/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nut 5/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nut Forest 1/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Nut Pecan 1/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Onion 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Onion Red 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Onion Red 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Onion Red 3/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Onion White 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Onion White 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Orange 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Orange 2/info.txt",
+      "sha256": "fac061bfc82ec5670aea6a48821aa0a24ebb27baf48f2745768fd32c021c949f",
+      "bytes": 255
+    },
+    {
+      "path": "Meta/Orange 3/info.txt",
+      "sha256": "fac061bfc82ec5670aea6a48821aa0a24ebb27baf48f2745768fd32c021c949f",
+      "bytes": 255
+    },
+    {
+      "path": "Meta/Papaya 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Papaya 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Passion Fruit 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peach 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peach 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peach 3/info.txt",
+      "sha256": "35824a34b6b26b46be02eec1b5d9ee30b399a006f259adbef9c81626d4baf522",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peach 4/info.txt",
+      "sha256": "afdcbf9d47e0eb8c352dcf51711db2a2e45ed0f6d7c3d1835e95fcf2b2b788e5",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peach 5/info.txt",
+      "sha256": "afdcbf9d47e0eb8c352dcf51711db2a2e45ed0f6d7c3d1835e95fcf2b2b788e5",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peach 6/info.txt",
+      "sha256": "afdcbf9d47e0eb8c352dcf51711db2a2e45ed0f6d7c3d1835e95fcf2b2b788e5",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peach Flat 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Peanut shell 1x 1/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 1/info.txt",
+      "sha256": "90131ded30aef5ea612eabd0fad0d1101b065ca47c3d53b534ee553c7ba033bb",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Pear 10/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 11/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 12/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 13/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 14/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 3/info.txt",
+      "sha256": "90131ded30aef5ea612eabd0fad0d1101b065ca47c3d53b534ee553c7ba033bb",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Pear 5/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 6/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 7/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 8/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear 9/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear Abate 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear Forelle 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear Kaiser 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear Monster 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear Red 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear Stone 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pear Williams 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepino 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper 1/info.txt",
+      "sha256": "1386a78f641e859e61ec89194088e9e72a7b26cb94bbe7f51ea585c6128d3b54",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Green 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Orange 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Orange 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Red 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Red 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Red 3/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Red 4/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Red 5/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pepper Yellow 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Physalis 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Physalis with Husk 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pineapple 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pineapple Mini 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pistachio 1/info.txt",
+      "sha256": "08521c1bf32bd8b5f2bb65bded9913a5dd532840c74a1532acc3086af733af37",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pitahaya Red 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Plum 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Plum 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Plum 3/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Plum 4/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Plum hole 1/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pomegranate 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Pomelo Sweetie 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Potato Red 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Potato Red 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Potato Sweet 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Potato White 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Quince 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Quince 2/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Quince 3/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Quince 4/info.txt",
+      "sha256": "767c79670f30307d78ee44ecd70a9bc45c15226ec4e49239b458673b4c67f83b",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Rambutan 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Raspberry 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Raspberry 2/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Raspberry 3/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Raspberry 4/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Raspberry 5/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Raspberry 6/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Redcurrant 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Salak 1/info.txt",
+      "sha256": "090142d3a4418122e8b4ccea2abf358f453f61802d073a65388fb0da65c856a1",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Strawberry 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Strawberry 2/info.txt",
+      "sha256": "84f3e4f40e9dccd7b461c1b78d7b4c72dbd9134b4d36b277373aa3d9a016820c",
+      "bytes": 255
+    },
+    {
+      "path": "Meta/Strawberry 3/info.txt",
+      "sha256": "84f3e4f40e9dccd7b461c1b78d7b4c72dbd9134b4d36b277373aa3d9a016820c",
+      "bytes": 255
+    },
+    {
+      "path": "Meta/Strawberry Wedge 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tamarillo 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tangelo 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 10/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 11/info.txt",
+      "sha256": "7d88462476c474caffeb4e2aaf8b04e36a1ea72fb26195fe6f21954f3c8f96ba",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 3/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 4/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 5/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 7/info.txt",
+      "sha256": "7d88462476c474caffeb4e2aaf8b04e36a1ea72fb26195fe6f21954f3c8f96ba",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 8/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato 9/info.txt",
+      "sha256": "48e557130e043ec8b0a688a23e694701de1518dccca79bcb0fbe45012f23121e",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Cherry Maroon 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Cherry Orange 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Cherry Red 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Cherry Red 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Cherry Yellow 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Heart 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Maroon 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Maroon 2/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Tomato Yellow 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Walnut 1/info.txt",
+      "sha256": "be79442f6166b02432f59be61c7d288c9a78a59252c0034ed376abb97d282222",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Watermelon 1/info.txt",
+      "sha256": "b9e3067c9ce98d7dca7377f80630165b068e0548dbf2900d369ea0d57b0d4661",
+      "bytes": 256
+    },
+    {
+      "path": "Meta/Zucchini 1/info.txt",
+      "sha256": "17f70330ac0e4007c8ebaa65afdc9c161347238906600439eb140928777e1788",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Zucchini Dark 1/info.txt",
+      "sha256": "17f70330ac0e4007c8ebaa65afdc9c161347238906600439eb140928777e1788",
+      "bytes": 257
+    },
+    {
+      "path": "Meta/Zucchini Green 1/info.txt",
+      "sha256": "bd60838bd6e6bce9d1b7733cf2de8a6eaf1148d97bbff545619458ec1a6fffa0",
+      "bytes": 256
+    },
+    {
+      "path": "README.md",
+      "sha256": "072bf7305c0310f6e5b69ad2181c2fffc23a29a0005d6b2645d4da3cb8bb4266",
+      "bytes": 1963
+    },
+    {
+      "path": "dictionary.txt",
+      "sha256": "5cc7414a06781dd29d3ba849f1ba2b9208d0e8a143d5b9f497d5db1325e32abd",
+      "bytes": 897
+    }
+  ]
+}

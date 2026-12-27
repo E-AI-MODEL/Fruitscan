@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env*
+data/raw/
+data/datasets/fruits-360-meta/annotations.json
+public/model/

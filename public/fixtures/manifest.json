@@ -1,0 +1,44 @@
+[
+  {
+    "path": "apple_banana.jpg",
+    "sourceUrl": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_banana.jpg",
+    "sourceBlob": "01c89b2e22e55673dc47224a6007b0f0a4c07916",
+    "sourceSha256": "87b00a5fdf12813eed85d09b89a8a23dc6243693b5816a91e5dbadde0564faee",
+    "sha256": "5669dd66dd7fc156fb372dd1f959babca33bdc9b34c820d294c0b6ffe163a184",
+    "size": [
+      576,
+      768
+    ],
+    "change": "EXIF orientation, resized and recompressed JPEG; metadata stripped; resized again to max 768 px and recompressed JPEG",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset, 2017\u2013"
+  },
+  {
+    "path": "apple_orange_1.jpg",
+    "sourceUrl": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_orange_1.jpg",
+    "sourceBlob": "0d7efb17dc0dc940ad85dd9bad8cd68b6039eae7",
+    "sourceSha256": "5a0466f0db64a42e8bba4de455f95f88176c83ef80b184078fd96198f651031b",
+    "sha256": "11d6cfc4513f6ea9cbffa371803aa276c5b0f2a5af3ada6f3cfc6c7e89c3a089",
+    "size": [
+      768,
+      576
+    ],
+    "change": "EXIF orientation, resized and recompressed JPEG; metadata stripped; resized again to max 768 px and recompressed JPEG",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset, 2017\u2013"
+  },
+  {
+    "path": "banana_orange.jpg",
+    "sourceUrl": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/banana_orange.jpg",
+    "sourceBlob": "1ae00c163a675b894c608bf1e09aad5170caff1c",
+    "sourceSha256": "f42e2fb4de120c9970c1acfe22743b02a5c2bda79610a2ceb8818d76108956a3",
+    "sha256": "1eff4d58dc0b1ce0a2f774365f265ae9fcaad214bedc756b5744c48e989d087b",
+    "size": [
+      576,
+      768
+    ],
+    "change": "EXIF orientation, resized and recompressed JPEG; metadata stripped; resized again to max 768 px and recompressed JPEG",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset, 2017\u2013"
+  }
+]
