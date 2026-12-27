@@ -5,3 +5,38 @@
 .status-stack{max-width:52%;display:grid;justify-items:end;gap:4px}#status{max-width:100%}#retry{pointer-events:auto;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:var(--green);font-size:12px;padding:8px 12px}
 
 #manual-pane{display:flex;gap:6px;margin-top:12px}#manual-pane button{flex:1;border:1px solid var(--line);border-radius:16px;background:#ffffff12;color:var(--ink);padding:10px 6px;font-size:13px}
+
+/* EAI camera shell: the same fixed viewfinder, small dock and logo control as
+   Anatomiespiegel. No landing copy, no separate start action cards. */
+:root{--ink:#f3f1ea;--muted:#a9b8ba;--glass:rgba(13,23,27,.73);--line:#ffffff2d;--green:#b9efc6;--lime:#efe5cf}
+html,body,#app,#stage{height:100%;height:100dvh;overscroll-behavior:none}
+#stage{background:radial-gradient(100% 80% at 50% 40%,#293b39 0,#172322 58%,#0b1417 95%);overflow:clip}
+#camera{width:1px;height:1px;opacity:0;pointer-events:none}
+#feed-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+header{left:16px;right:16px;top:max(14px,env(safe-area-inset-top));align-items:flex-start}
+.brand{border:0;background:transparent;backdrop-filter:none;padding:7px 0;font-size:15px;font-weight:650;letter-spacing:-.02em;color:#e5ebe8}
+#status{font-size:11px;font-weight:550;padding:7px 11px;background:#162725a0;max-width:100%}
+#welcome{width:min(70vw,410px);height:min(70vw,410px);top:46%;pointer-events:none}
+.viewfinder{position:relative;width:100%;height:100%;display:grid;place-items:center;color:#e5e9dd60}
+.viewfinder i{position:absolute;width:37px;height:37px;border:1.5px solid #d5e0dc70;border-radius:4px}
+.viewfinder i:nth-child(1){top:0;left:0;border-bottom:0;border-right:0}
+.viewfinder i:nth-child(2){top:0;right:0;border-bottom:0;border-left:0}
+.viewfinder i:nth-child(3){bottom:0;left:0;border-top:0;border-right:0}
+.viewfinder i:nth-child(4){bottom:0;right:0;border-top:0;border-left:0}
+.viewfinder span{font-size:30px;font-weight:200}
+#rail{position:absolute;z-index:10;left:50%;bottom:max(10px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 16px));height:64px;transform:translateX(-50%);display:block;padding:0;border:0;background:none;backdrop-filter:none;box-shadow:none}
+#dock-bar{height:100%;display:flex;gap:2px;align-items:stretch;padding:5px 62px 5px 5px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .18s,transform .22s,visibility .22s}
+#rail #dock-bar button{flex:1;min-width:0;padding:4px 1px;border:0;border-radius:17px;font-size:11px;line-height:1;font-weight:600;gap:3px;letter-spacing:-.01em;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#rail #dock-bar svg{width:22px;height:22px}
+#rail #dock-bar button[aria-pressed=true]{background:#efe5cf;color:#1d1a13}
+#rail #dock-bar #start{background:#efe5cf;color:#1d1a13}
+#rail #panel-toggle{position:absolute;right:5px;top:5px;width:54px;height:54px;padding:0;border:0;border-radius:17px;background:#ffffff14;display:grid;place-items:center;transition:background .2s,border-radius .2s}
+#panel-toggle img{width:32px;height:32px;display:block;pointer-events:none}
+[data-menu-hidden=true] #dock-bar{opacity:0;visibility:hidden;transform:translateX(18px);pointer-events:none}
+[data-menu-hidden=true] #rail #panel-toggle{border-radius:50%;background:var(--glass);box-shadow:0 0 0 1px var(--line)}
+#inspector{bottom:calc(80px + env(safe-area-inset-bottom));background:rgba(13,23,27,.74);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-color:#ffffff30;box-shadow:0 10px 32px #0004}
+#layer-tabs button[aria-pressed=true],#layers button[aria-pressed=true],#molecule-list button[aria-pressed=true]{background:#efe5cf;color:#1d1a13;border-color:#efe5cf}
+dialog{background:rgba(20,30,30,.94);border-radius:20px;box-shadow:0 14px 40px #0005}
+dialog .primary{background:#efe5cf;color:#1d1a13;border-radius:14px}
+@media(min-width:850px){#inspector{bottom:90px}}
+@media(max-height:520px){#inspector{top:60px;bottom:auto;height:auto}}
