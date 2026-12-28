@@ -40,7 +40,7 @@
       "url": "https://github.com/fruits-360/fruits-360-meta",
       "revision": "33adb90fa9c738b90c468eac03f3639ffe9bea3a",
       "state": "acquired",
-      "license": "CC BY-SA 4.0; Mihai Oltean 2017–",
+      "license": "CC BY-SA 4.0; Mihai Oltean 2017\u2013",
       "boundary": "Publisher annotations, not chemically measured values. Unknown '?' retained"
     },
     {
@@ -49,7 +49,7 @@
       "url": "https://github.com/fruits-360/fruits-360-multi",
       "revision": "0e643ac3c54da713c2bce0307d6e725f35e821e2",
       "state": "reviewed",
-      "license": "CC BY-SA 4.0; Mihai Oltean 2017–",
+      "license": "CC BY-SA 4.0; Mihai Oltean 2017\u2013",
       "boundary": "Large dataset; acquire selected labelled samples, independent of training"
     },
     {
@@ -192,6 +192,43 @@
       "state": "reviewed",
       "license": "CC BY 4.0",
       "boundary": "Chemical identities and roles, not proof of product presence or concentration."
+    },
+    {
+      "id": "bananaid-ripeness",
+      "role": "ripeness-benchmark",
+      "url": "https://data.mendeley.com/datasets/h6n5srjjyw/1",
+      "state": "acquired-and-audited",
+      "license": "CC BY 4.0",
+      "revision": "19c13248aca96e9000f7357ec64bc17a22815f9e",
+      "boundary": "Original 1960 images, four human-labelled ripeness categories; audit of existing colour rule on whole resized frames; no physical freshness or safety ground truth, no trained model shipped."
+    },
+    {
+      "id": "fresh-rotten-2022",
+      "role": "visible-fruit-quality-benchmark",
+      "url": "https://data.mendeley.com/datasets/bdd69gyhv8/1",
+      "state": "reviewed",
+      "license": "CC BY 4.0",
+      "boundary": "3200 originals and 12335 augmented images, expert-reviewed visual classes for eight fruits. Original images not acquired; prevent splits of augmented families."
+    },
+    {
+      "id": "pear-seed",
+      "role": "measured-exterior-reference-and-pose-benchmark",
+      "url": "https://huggingface.co/datasets/enci2/PEAR",
+      "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+      "state": "integrated",
+      "license": "CC BY 4.0",
+      "manifest": "pear-reference.json",
+      "boundary": "Eight exterior meshes, five connected to existing fruit classes; carrot, longpepper, pumpkin registered for later recognition. No interior, no exact specimen identity/pose inference."
+    },
+    {
+      "id": "kanzi84-slices",
+      "role": "photographed-apple-cross-sections",
+      "url": "https://doi.org/10.5281/zenodo.8167285",
+      "revision": "520faee5e61e18206815443a1e28eaa9bf27b81c",
+      "state": "integrated",
+      "license": "CC BY 4.0",
+      "manifest": "apple-slices.json",
+      "boundary": "19 photographed physical cuts with approximate foreground masks, separate exterior photo omitted. Not CT, no calibrated spacing or internal measurement of the scanned specimen."
     }
   ]
 }

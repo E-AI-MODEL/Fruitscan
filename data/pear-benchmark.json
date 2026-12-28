@@ -1,0 +1,818 @@
+{
+  "dataset": "enci2/PEAR@40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+  "license": "CC BY 4.0",
+  "sourcePoseCheck": {
+    "source_files": [
+      {
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/cam_K.txt",
+        "bytes": 90,
+        "sha256": "106f0983f467203acca213a0de5a9a42accab16c8945dd06bba6387478ffc4c6",
+        "file": "cam_K.txt"
+      },
+      {
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/poses/frame_00000.txt",
+        "bytes": 230,
+        "sha256": "d2dcd097738f0aaf3f0adcf29ccd8263ef637d0b6fa8935a7dfec8c3f26864a2",
+        "file": "poses_frame_00000.txt"
+      },
+      {
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/rgb/frame_00000.png",
+        "bytes": 886714,
+        "sha256": "3b05aaa55ccdf5ed71d00dee3a15bd2127ee623f4f9191af4397f1911ef4f3e9",
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/masks/frame_00000.png",
+        "bytes": 2305,
+        "sha256": "2aa6185ad33885fdc107a5881e356d22d90d18981e1133ad489d484ddeba6c14",
+        "file": "masks_frame_00000.png"
+      }
+    ],
+    "dataset_pose_projection": {
+      "mesh_vertices": 104297,
+      "in_frame": 104297,
+      "within_mask": 102979,
+      "fraction_of_in_frame": 0.9873630114001362,
+      "note": "Vertex projection using supplied exact pose and intrinsics; not evaluation of our live pose estimator or mask IoU."
+    }
+  },
+  "developmentBefore": {
+    "dataset": "enci2/PEAR@40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "heldOutInstance": "banana2",
+    "referenceInstance": "banana1",
+    "method": "Actual browser RGB upload only; source masks used afterward. Painted pixels include labels/graphics and other detected objects, not a pure mask; occluded annotations may describe hidden full shape. No pose inputs and no calibrated 6D claim.",
+    "rows": [
+      {
+        "condition": "isolated",
+        "frame": 0,
+        "detected": 1,
+        "registered": 0,
+        "truthPixels": 3538,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "isolated",
+        "frame": 30,
+        "detected": 1,
+        "registered": 0,
+        "truthPixels": 2524,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "isolated",
+        "frame": 60,
+        "detected": 0,
+        "registered": 0,
+        "truthPixels": 1837,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "cluttered",
+        "frame": 0,
+        "detected": 0,
+        "registered": 0,
+        "truthPixels": 3538,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "cluttered",
+        "frame": 30,
+        "detected": 0,
+        "registered": 0,
+        "truthPixels": 2524,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "cluttered",
+        "frame": 60,
+        "detected": 0,
+        "registered": 0,
+        "truthPixels": 1837,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 0,
+        "detected": 0,
+        "registered": 0,
+        "truthPixels": 3538,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 30,
+        "detected": 0,
+        "registered": 0,
+        "truthPixels": 2524,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 60,
+        "detected": 0,
+        "registered": 0,
+        "truthPixels": 1837,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      }
+    ]
+  },
+  "developmentAfter": {
+    "dataset": "enci2/PEAR@40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "heldOutInstance": "banana2",
+    "referenceInstance": "banana1",
+    "method": "Actual browser RGB upload only; source masks used afterward. Painted pixels include labels/graphics and other detected objects, not a pure mask; occluded annotations may describe hidden full shape. No pose inputs and no calibrated 6D claim.",
+    "rows": [
+      {
+        "condition": "isolated",
+        "frame": 0,
+        "detected": 1,
+        "registered": 1,
+        "reasons": [
+          ""
+        ],
+        "truthPixels": 3538,
+        "overlayPixels": 3093,
+        "intersection": 2799,
+        "precision": 0.9049466537342385,
+        "recall": 0.7911249293386093,
+        "iou": 0.730427974947808,
+        "anchors": [
+          [
+            134.32814537994287,
+            467.42375811663106
+          ]
+        ]
+      },
+      {
+        "condition": "isolated",
+        "frame": 30,
+        "detected": 1,
+        "registered": 1,
+        "reasons": [
+          ""
+        ],
+        "truthPixels": 2524,
+        "overlayPixels": 2529,
+        "intersection": 2172,
+        "precision": 0.8588374851720048,
+        "recall": 0.8605388272583201,
+        "iou": 0.7539048941339812,
+        "anchors": [
+          [
+            172.9523175252907,
+            450.541409176396
+          ]
+        ]
+      },
+      {
+        "condition": "isolated",
+        "frame": 60,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 1837,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "cluttered",
+        "frame": 0,
+        "detected": 1,
+        "registered": 1,
+        "reasons": [
+          ""
+        ],
+        "truthPixels": 3538,
+        "overlayPixels": 3252,
+        "intersection": 2847,
+        "precision": 0.8754612546125461,
+        "recall": 0.8046919163369135,
+        "iou": 0.7220390565559219,
+        "anchors": [
+          [
+            134.08940402079372,
+            465.968888448826
+          ]
+        ]
+      },
+      {
+        "condition": "cluttered",
+        "frame": 30,
+        "detected": 1,
+        "registered": 1,
+        "reasons": [
+          ""
+        ],
+        "truthPixels": 2524,
+        "overlayPixels": 2706,
+        "intersection": 2192,
+        "precision": 0.8100517368810052,
+        "recall": 0.8684627575277337,
+        "iou": 0.7215273206056616,
+        "anchors": [
+          [
+            178.69623752234565,
+            451.94503439881214
+          ]
+        ]
+      },
+      {
+        "condition": "cluttered",
+        "frame": 60,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 1837,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 0,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 3538,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 30,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 2524,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 60,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 1837,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      }
+    ]
+  },
+  "independentAfter": {
+    "dataset": "enci2/PEAR@40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "heldOutInstance": "banana3",
+    "referenceInstance": "banana1",
+    "method": "Actual browser RGB upload only; source masks used afterward. Painted pixels include labels/graphics and other detected objects, not a pure mask; occluded annotations may describe hidden full shape. No pose inputs and no calibrated 6D claim.",
+    "rows": [
+      {
+        "condition": "isolated",
+        "frame": 0,
+        "detected": 1,
+        "registered": 0,
+        "reasons": [
+          "compound-or-short-silhouette"
+        ],
+        "truthPixels": 3141,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "isolated",
+        "frame": 30,
+        "detected": 1,
+        "registered": 1,
+        "reasons": [
+          ""
+        ],
+        "truthPixels": 1978,
+        "overlayPixels": 2154,
+        "intersection": 1776,
+        "precision": 0.8245125348189415,
+        "recall": 0.897876643073812,
+        "iou": 0.7538200339558574,
+        "anchors": [
+          [
+            163.27181060528522,
+            447.34879306241345
+          ]
+        ]
+      },
+      {
+        "condition": "isolated",
+        "frame": 60,
+        "detected": 1,
+        "registered": 1,
+        "reasons": [
+          ""
+        ],
+        "truthPixels": 1533,
+        "overlayPixels": 1709,
+        "intersection": 1398,
+        "precision": 0.818022235225278,
+        "recall": 0.9119373776908023,
+        "iou": 0.7581344902386117,
+        "anchors": [
+          [
+            197.06277358196678,
+            446.15346229088027
+          ]
+        ]
+      },
+      {
+        "condition": "cluttered",
+        "frame": 0,
+        "detected": 1,
+        "registered": 0,
+        "reasons": [
+          "compound-or-short-silhouette"
+        ],
+        "truthPixels": 3141,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "cluttered",
+        "frame": 30,
+        "detected": 1,
+        "registered": 1,
+        "reasons": [
+          ""
+        ],
+        "truthPixels": 1978,
+        "overlayPixels": 2146,
+        "intersection": 1773,
+        "precision": 0.82618825722274,
+        "recall": 0.8963599595551062,
+        "iou": 0.7541471714164185,
+        "anchors": [
+          [
+            163.2082465082328,
+            447.6084488215479
+          ]
+        ]
+      },
+      {
+        "condition": "cluttered",
+        "frame": 60,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 1533,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 0,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 3141,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 30,
+        "detected": 0,
+        "registered": 0,
+        "reasons": [],
+        "truthPixels": 1978,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      },
+      {
+        "condition": "occluded",
+        "frame": 60,
+        "detected": 1,
+        "registered": 0,
+        "reasons": [
+          "width-inconsistent-with-single-fruit"
+        ],
+        "truthPixels": 1533,
+        "overlayPixels": 0,
+        "intersection": 0,
+        "precision": null,
+        "recall": 0,
+        "iou": 0,
+        "anchors": []
+      }
+    ]
+  },
+  "sourceFrames": {
+    "banana2": [
+      {
+        "scene": "scene_004_0",
+        "frame": 0,
+        "kind": "rgb",
+        "bytes": 895667,
+        "sha256": "e5c9f65b916429dba968a9b5ec1dfb44611809170cbe21d14bd1b6cd345298ca",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00000.png",
+        "path": "scene_004_0-0-rgb.png"
+      },
+      {
+        "scene": "scene_004_0",
+        "frame": 0,
+        "kind": "masks",
+        "bytes": 2191,
+        "sha256": "b24ef9578c83af6c99080514588a75116f34d7c01eadcfe1f210e310ffd221dc",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00000.png",
+        "path": "scene_004_0-0-masks.png"
+      },
+      {
+        "scene": "scene_004_0",
+        "frame": 30,
+        "kind": "rgb",
+        "bytes": 697984,
+        "sha256": "44d334f25754da8283a88cad41a6df3dcded3502e9c540154a4e6b0a142cee11",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00030.png",
+        "path": "scene_004_0-30-rgb.png"
+      },
+      {
+        "scene": "scene_004_0",
+        "frame": 30,
+        "kind": "masks",
+        "bytes": 1805,
+        "sha256": "e88d6170e2116de7d1b0784816c1435ade12b396f39f57e29833738fca565435",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00030.png",
+        "path": "scene_004_0-30-masks.png"
+      },
+      {
+        "scene": "scene_004_0",
+        "frame": 60,
+        "kind": "rgb",
+        "bytes": 671230,
+        "sha256": "50e652fa2d15c49a94f1f480a6f2c5ffa3f4c65c73a520fc41b89f23d8966b2d",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00060.png",
+        "path": "scene_004_0-60-rgb.png"
+      },
+      {
+        "scene": "scene_004_0",
+        "frame": 60,
+        "kind": "masks",
+        "bytes": 1647,
+        "sha256": "fa6e7d137b6bce7d1e39ee118d401314043f307e98d70028e631d3078e172894",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00060.png",
+        "path": "scene_004_0-60-masks.png"
+      },
+      {
+        "scene": "scene_004_1",
+        "frame": 0,
+        "kind": "rgb",
+        "bytes": 966296,
+        "sha256": "f62d6e6f3a397bed17cbda4aaab4bcdc58b222292a932a0a347a44331769076a",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_1/rgb/frame_00000.png",
+        "path": "scene_004_1-0-rgb.png"
+      },
+      {
+        "scene": "scene_004_1",
+        "frame": 0,
+        "kind": "masks",
+        "bytes": 2191,
+        "sha256": "b24ef9578c83af6c99080514588a75116f34d7c01eadcfe1f210e310ffd221dc",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_1/masks/frame_00000.png",
+        "path": "scene_004_1-0-masks.png"
+      },
+      {
+        "scene": "scene_004_1",
+        "frame": 30,
+        "kind": "rgb",
+        "bytes": 849609,
+        "sha256": "2f1087358431b3c480bb835a6dbc27ca1d6e1ba1c17b6afcbf339af18221b2d6",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_1/rgb/frame_00030.png",
+        "path": "scene_004_1-30-rgb.png"
+      },
+      {
+        "scene": "scene_004_1",
+        "frame": 30,
+        "kind": "masks",
+        "bytes": 1805,
+        "sha256": "e88d6170e2116de7d1b0784816c1435ade12b396f39f57e29833738fca565435",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_1/masks/frame_00030.png",
+        "path": "scene_004_1-30-masks.png"
+      },
+      {
+        "scene": "scene_004_1",
+        "frame": 60,
+        "kind": "rgb",
+        "bytes": 781840,
+        "sha256": "d5a7167d72e1151a79b9c61d2cb4e04b5820600aca96242e9135000d9021daee",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_1/rgb/frame_00060.png",
+        "path": "scene_004_1-60-rgb.png"
+      },
+      {
+        "scene": "scene_004_1",
+        "frame": 60,
+        "kind": "masks",
+        "bytes": 1647,
+        "sha256": "fa6e7d137b6bce7d1e39ee118d401314043f307e98d70028e631d3078e172894",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_1/masks/frame_00060.png",
+        "path": "scene_004_1-60-masks.png"
+      },
+      {
+        "scene": "scene_004_2",
+        "frame": 0,
+        "kind": "rgb",
+        "bytes": 1154273,
+        "sha256": "ac5e425eff527f0fd48468620c5b0034a7db89bacea88f5a2b083a79dae42bdd",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_2/rgb/frame_00000.png",
+        "path": "scene_004_2-0-rgb.png"
+      },
+      {
+        "scene": "scene_004_2",
+        "frame": 0,
+        "kind": "masks",
+        "bytes": 2191,
+        "sha256": "b24ef9578c83af6c99080514588a75116f34d7c01eadcfe1f210e310ffd221dc",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_2/masks/frame_00000.png",
+        "path": "scene_004_2-0-masks.png"
+      },
+      {
+        "scene": "scene_004_2",
+        "frame": 30,
+        "kind": "rgb",
+        "bytes": 902793,
+        "sha256": "6b099c8128153e2db3dd153a8efe5f0af96ce63c237585b59b953f9e5b109186",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_2/rgb/frame_00030.png",
+        "path": "scene_004_2-30-rgb.png"
+      },
+      {
+        "scene": "scene_004_2",
+        "frame": 30,
+        "kind": "masks",
+        "bytes": 1805,
+        "sha256": "e88d6170e2116de7d1b0784816c1435ade12b396f39f57e29833738fca565435",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_2/masks/frame_00030.png",
+        "path": "scene_004_2-30-masks.png"
+      },
+      {
+        "scene": "scene_004_2",
+        "frame": 60,
+        "kind": "rgb",
+        "bytes": 809738,
+        "sha256": "30749af746ee4189bc7bd63fe1e5af8134be081592d06d90fedcc23b0976ecbd",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_2/rgb/frame_00060.png",
+        "path": "scene_004_2-60-rgb.png"
+      },
+      {
+        "scene": "scene_004_2",
+        "frame": 60,
+        "kind": "masks",
+        "bytes": 1647,
+        "sha256": "fa6e7d137b6bce7d1e39ee118d401314043f307e98d70028e631d3078e172894",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_2/masks/frame_00060.png",
+        "path": "scene_004_2-60-masks.png"
+      }
+    ],
+    "banana3": [
+      {
+        "scene": "scene_005_0",
+        "frame": 0,
+        "kind": "rgb",
+        "bytes": 933339,
+        "sha256": "45b93e7814b27cbb0a14005fff8caa644776d3fcff0e6b826d38fc3f21afcd0a",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00000.png",
+        "path": "scene_005_0-0-rgb.png"
+      },
+      {
+        "scene": "scene_005_0",
+        "frame": 0,
+        "kind": "masks",
+        "bytes": 2231,
+        "sha256": "542c76f617ac12f7ce50b98ad865c7152d376944aa97e2e13cb32ed50cf55b18",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00000.png",
+        "path": "scene_005_0-0-masks.png"
+      },
+      {
+        "scene": "scene_005_0",
+        "frame": 30,
+        "kind": "rgb",
+        "bytes": 698937,
+        "sha256": "a93879e28174006d72d550f924091626105a33c11a8f41855a071abfc14de8c1",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00030.png",
+        "path": "scene_005_0-30-rgb.png"
+      },
+      {
+        "scene": "scene_005_0",
+        "frame": 30,
+        "kind": "masks",
+        "bytes": 1928,
+        "sha256": "caef75a05fdc0c494291f0a464432b55472982d861c8a1805e00d7d2d05bd1a0",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00030.png",
+        "path": "scene_005_0-30-masks.png"
+      },
+      {
+        "scene": "scene_005_0",
+        "frame": 60,
+        "kind": "rgb",
+        "bytes": 700832,
+        "sha256": "7b1d052a10a730115c3b5056ce475142cdd8e1e21eb9f33f275677d84adbd499",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00060.png",
+        "path": "scene_005_0-60-rgb.png"
+      },
+      {
+        "scene": "scene_005_0",
+        "frame": 60,
+        "kind": "masks",
+        "bytes": 1751,
+        "sha256": "a11bcd0e9d8adb380039faa53d1a8610ad7e8a0428e5e35a7715b0208adf0125",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00060.png",
+        "path": "scene_005_0-60-masks.png"
+      },
+      {
+        "scene": "scene_005_1",
+        "frame": 0,
+        "kind": "rgb",
+        "bytes": 981018,
+        "sha256": "3cb1a7930c26271b5d07dac5018e17c339f6635d162381973b02daaeace91a6e",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_1/rgb/frame_00000.png",
+        "path": "scene_005_1-0-rgb.png"
+      },
+      {
+        "scene": "scene_005_1",
+        "frame": 0,
+        "kind": "masks",
+        "bytes": 2231,
+        "sha256": "542c76f617ac12f7ce50b98ad865c7152d376944aa97e2e13cb32ed50cf55b18",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_1/masks/frame_00000.png",
+        "path": "scene_005_1-0-masks.png"
+      },
+      {
+        "scene": "scene_005_1",
+        "frame": 30,
+        "kind": "rgb",
+        "bytes": 772608,
+        "sha256": "9d5c59d80e651ae0c0d92eb21ea28c8cf0889ff78469b1f48a51ca77098484fb",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_1/rgb/frame_00030.png",
+        "path": "scene_005_1-30-rgb.png"
+      },
+      {
+        "scene": "scene_005_1",
+        "frame": 30,
+        "kind": "masks",
+        "bytes": 1928,
+        "sha256": "caef75a05fdc0c494291f0a464432b55472982d861c8a1805e00d7d2d05bd1a0",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_1/masks/frame_00030.png",
+        "path": "scene_005_1-30-masks.png"
+      },
+      {
+        "scene": "scene_005_1",
+        "frame": 60,
+        "kind": "rgb",
+        "bytes": 759597,
+        "sha256": "9f4638794ca554db6ee77d73cc4a8a995bfd0b7294ac61e6ea4d5090751e1deb",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_1/rgb/frame_00060.png",
+        "path": "scene_005_1-60-rgb.png"
+      },
+      {
+        "scene": "scene_005_1",
+        "frame": 60,
+        "kind": "masks",
+        "bytes": 1751,
+        "sha256": "a11bcd0e9d8adb380039faa53d1a8610ad7e8a0428e5e35a7715b0208adf0125",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_1/masks/frame_00060.png",
+        "path": "scene_005_1-60-masks.png"
+      },
+      {
+        "scene": "scene_005_2",
+        "frame": 0,
+        "kind": "rgb",
+        "bytes": 1045982,
+        "sha256": "d4a70facbea811028e21813180ce06b33fcca5088b2664d83a4de62feefed314",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_2/rgb/frame_00000.png",
+        "path": "scene_005_2-0-rgb.png"
+      },
+      {
+        "scene": "scene_005_2",
+        "frame": 0,
+        "kind": "masks",
+        "bytes": 2231,
+        "sha256": "542c76f617ac12f7ce50b98ad865c7152d376944aa97e2e13cb32ed50cf55b18",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_2/masks/frame_00000.png",
+        "path": "scene_005_2-0-masks.png"
+      },
+      {
+        "scene": "scene_005_2",
+        "frame": 30,
+        "kind": "rgb",
+        "bytes": 816170,
+        "sha256": "1fc34144c757a95dfba5f66e463cc3c262e33851ed3c15c913a1013b5919a647",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_2/rgb/frame_00030.png",
+        "path": "scene_005_2-30-rgb.png"
+      },
+      {
+        "scene": "scene_005_2",
+        "frame": 30,
+        "kind": "masks",
+        "bytes": 1928,
+        "sha256": "caef75a05fdc0c494291f0a464432b55472982d861c8a1805e00d7d2d05bd1a0",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_2/masks/frame_00030.png",
+        "path": "scene_005_2-30-masks.png"
+      },
+      {
+        "scene": "scene_005_2",
+        "frame": 60,
+        "kind": "rgb",
+        "bytes": 784335,
+        "sha256": "e1c95b2cf815e7a04c9146b49036e817bbb628d78d76aa97ab7c16ce579e2559",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_2/rgb/frame_00060.png",
+        "path": "scene_005_2-60-rgb.png"
+      },
+      {
+        "scene": "scene_005_2",
+        "frame": 60,
+        "kind": "masks",
+        "bytes": 1751,
+        "sha256": "a11bcd0e9d8adb380039faa53d1a8610ad7e8a0428e5e35a7715b0208adf0125",
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_2/masks/frame_00060.png",
+        "path": "scene_005_2-60-masks.png"
+      }
+    ]
+  },
+  "assessment": "Source projection is not tracker performance. Actual system: banana2 used for development, improved from 0/9 to 4/9 registered frames; banana3 independently 3/9 registered, 0/3 occluded. Conservative abstention remains, IoU is painted-overlay pixel overlap to annotated mask, including leader lines and other painted features, not exact instance mask IoU or live 6D pose. Close-up simulated motion tests are separate."
+}

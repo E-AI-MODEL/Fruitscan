@@ -1,0 +1,295 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.8167285",
+  "attribution": "Schut, Trull and Couv\u00e9e (Kanzi apple 84) via SegRef3D",
+  "license": "CC BY 4.0",
+  "revision": "520faee5e61e18206815443a1e28eaa9bf27b81c",
+  "adaptation": "19 photographed physical cuts, approximate flesh foreground mask and crop, resized to 320px and WebP; photo 20 is exterior only; spacing and slice orientation not calibrated; no CT or hidden tissue inference",
+  "defaultIndex": 7,
+  "slices": [
+    {
+      "index": 1,
+      "asset": "reference/kanzi84/slice-01.webp",
+      "bytes": 18392,
+      "sha256": "2ae777406b504fef68068fec4669df4ff9cde312e81c2b4e7593e7458a91b71b",
+      "sourceFilename": "apple_0001.jpg",
+      "sourceSha256": "062b201fae7c102d351bc0ac0ce7c155d5df8b7a068d93591c11d60c9da39fe5",
+      "cropXYXY": [
+        198,
+        166,
+        798,
+        764
+      ],
+      "maskPixels": 280041
+    },
+    {
+      "index": 2,
+      "asset": "reference/kanzi84/slice-02.webp",
+      "bytes": 19306,
+      "sha256": "5b3ee5c877f1c5e749e0ef5e2e92041f239a9462f65e9ec809f2a1bcbe5d1225",
+      "sourceFilename": "apple_0002.jpg",
+      "sourceSha256": "b38e446ed1da396c3bcb870020fb8b7bb48d44d16193626a22fb1daef2215f35",
+      "cropXYXY": [
+        182,
+        142,
+        821,
+        789
+      ],
+      "maskPixels": 319217
+    },
+    {
+      "index": 3,
+      "asset": "reference/kanzi84/slice-03.webp",
+      "bytes": 18182,
+      "sha256": "43a2b6794baae828ac6c05f93e72d4074f0dc923fda4b0e426090daa2c16596e",
+      "sourceFilename": "apple_0003.jpg",
+      "sourceSha256": "11b764448d88da7c3a7f12c7c1b720e68510170ff5f3716ad77510c95114325b",
+      "cropXYXY": [
+        168,
+        127,
+        835,
+        803
+      ],
+      "maskPixels": 354887
+    },
+    {
+      "index": 4,
+      "asset": "reference/kanzi84/slice-04.webp",
+      "bytes": 18390,
+      "sha256": "56656af374680cceeea765b71dde13ebe8abf6b7fd675d818b73c8d2833737f8",
+      "sourceFilename": "apple_0004.jpg",
+      "sourceSha256": "aaa19892ba97b8fb7b7ee31380e18924041e5f0b4c48bee9307d264ff2fbd20b",
+      "cropXYXY": [
+        153,
+        105,
+        854,
+        820
+      ],
+      "maskPixels": 395247
+    },
+    {
+      "index": 5,
+      "asset": "reference/kanzi84/slice-05.webp",
+      "bytes": 18536,
+      "sha256": "a6494f4df94b95e4923cb7ae325a973bbc4c8da45e2ac879d1eec2521544d1f1",
+      "sourceFilename": "apple_0005.jpg",
+      "sourceSha256": "65b564d7210da43ab583f219a4084dede5fd7838ce23c8918174bfbf7a3c243b",
+      "cropXYXY": [
+        140,
+        88,
+        859,
+        822
+      ],
+      "maskPixels": 419088
+    },
+    {
+      "index": 6,
+      "asset": "reference/kanzi84/slice-06.webp",
+      "bytes": 18776,
+      "sha256": "e52f837e346e9d82904d631cab00516fb924b9da53da81479beb54deef0898cc",
+      "sourceFilename": "apple_0006.jpg",
+      "sourceSha256": "40c4810991914984e463d72b411b38db90811f67091ca84f6015ea6414ddc776",
+      "cropXYXY": [
+        130,
+        83,
+        869,
+        841
+      ],
+      "maskPixels": 443635
+    },
+    {
+      "index": 7,
+      "asset": "reference/kanzi84/slice-07.webp",
+      "bytes": 18700,
+      "sha256": "c5010776e2c910a5f22c7ce675564401ca347484fff01972fd62955ace9ce847",
+      "sourceFilename": "apple_0007.jpg",
+      "sourceSha256": "9a87d05d5fa0dd94ac94719b6373129c10ed3d8be3a9b9bf36c9f598eeffb835",
+      "cropXYXY": [
+        121,
+        57,
+        880,
+        838
+      ],
+      "maskPixels": 471031
+    },
+    {
+      "index": 8,
+      "asset": "reference/kanzi84/slice-08.webp",
+      "bytes": 19056,
+      "sha256": "9efca0da6f16b8e3e9fe05c25fd76e920d3b05369dfee511e1e7cfc8c0d6a32d",
+      "sourceFilename": "apple_0008.jpg",
+      "sourceSha256": "e63e276014aa004e978db7266a3172abc2c48a7c8509c7342306e9407c103685",
+      "cropXYXY": [
+        114,
+        56,
+        886,
+        852
+      ],
+      "maskPixels": 486547
+    },
+    {
+      "index": 9,
+      "asset": "reference/kanzi84/slice-09.webp",
+      "bytes": 18902,
+      "sha256": "bf72b901d756e9b11870aecc7616d1ec67f6041b9df6d87e8aa9dc973df37837",
+      "sourceFilename": "apple_0009.jpg",
+      "sourceSha256": "c40d180eeeeb379ff216f489e1f205503738cc2d8aaacbc3cdea93f7b16d21e2",
+      "cropXYXY": [
+        111,
+        57,
+        895,
+        871
+      ],
+      "maskPixels": 505530
+    },
+    {
+      "index": 10,
+      "asset": "reference/kanzi84/slice-10.webp",
+      "bytes": 18192,
+      "sha256": "c6e0effafc9ca9b5e020e0faa7d51fc9b7ac2cbdc6796a11b9cb3c0cd126e253",
+      "sourceFilename": "apple_0010.jpg",
+      "sourceSha256": "830e5e59fa458eb87957593c15d24975b0a72d7c18d5ed4f2ebc17d3e7f4349a",
+      "cropXYXY": [
+        103,
+        53,
+        898,
+        874
+      ],
+      "maskPixels": 517693
+    },
+    {
+      "index": 11,
+      "asset": "reference/kanzi84/slice-11.webp",
+      "bytes": 17730,
+      "sha256": "c22c9e09e78ac2efef919daa33c97e2fee76ac71e38d9973c846d45c951eb3f8",
+      "sourceFilename": "apple_0011.jpg",
+      "sourceSha256": "fd266455d40967173ca9a3d8c7a2487a3fcc3c0e46d3f7eaa01bc0790c868a79",
+      "cropXYXY": [
+        104,
+        51,
+        906,
+        877
+      ],
+      "maskPixels": 521879
+    },
+    {
+      "index": 12,
+      "asset": "reference/kanzi84/slice-12.webp",
+      "bytes": 16308,
+      "sha256": "7ff698e8922247c8948984fc9da149d959de077dc3a4206ff0c7ff1d585bdc6f",
+      "sourceFilename": "apple_0012.jpg",
+      "sourceSha256": "5c859f4c04c5d00ac036691eb4b6b182510fb8bdb2a420e672c4ab600e790909",
+      "cropXYXY": [
+        105,
+        55,
+        906,
+        881
+      ],
+      "maskPixels": 526102
+    },
+    {
+      "index": 13,
+      "asset": "reference/kanzi84/slice-13.webp",
+      "bytes": 16242,
+      "sha256": "b76df7e0d93c395e109b50b1be700da7a245b4041396cd6fb6c03d5ceec69fb0",
+      "sourceFilename": "apple_0013.jpg",
+      "sourceSha256": "8eca8cdde27a914c0ec011c907314ca5ee90d0992aa8d456b975e95653734467",
+      "cropXYXY": [
+        103,
+        56,
+        893,
+        876
+      ],
+      "maskPixels": 512020
+    },
+    {
+      "index": 14,
+      "asset": "reference/kanzi84/slice-14.webp",
+      "bytes": 17702,
+      "sha256": "14751018a1dec59b5fc3932258b4ad1b1cb9b2a8647cca7affa178b096b85803",
+      "sourceFilename": "apple_0014.jpg",
+      "sourceSha256": "fd8727d9b75172ca921039a150e2681739232b270a100934aa295058b15900f6",
+      "cropXYXY": [
+        109,
+        60,
+        893,
+        866
+      ],
+      "maskPixels": 499159
+    },
+    {
+      "index": 15,
+      "asset": "reference/kanzi84/slice-15.webp",
+      "bytes": 16276,
+      "sha256": "a66cc1552e45fee65cdc4f011597879af1128dc17b6458df572150654f82714a",
+      "sourceFilename": "apple_0015.jpg",
+      "sourceSha256": "223e47b67f4b736b574c69359e96dd09b01ca3a1df70d4a7cedd094984e29e05",
+      "cropXYXY": [
+        110,
+        64,
+        880,
+        862
+      ],
+      "maskPixels": 487079
+    },
+    {
+      "index": 16,
+      "asset": "reference/kanzi84/slice-16.webp",
+      "bytes": 17440,
+      "sha256": "87f70a7407425e58e1b655defe221b225130eb800492a8ef5e99bc71ba6503c1",
+      "sourceFilename": "apple_0016.jpg",
+      "sourceSha256": "af0037bca5f44d190d3ba0bf1ef50796a39585f515bd52880b93fb351e907a4f",
+      "cropXYXY": [
+        125,
+        76,
+        873,
+        845
+      ],
+      "maskPixels": 452389
+    },
+    {
+      "index": 17,
+      "asset": "reference/kanzi84/slice-17.webp",
+      "bytes": 16830,
+      "sha256": "79a2422c677729ff40f4a3c58a2c50090002a68ce3180f5863ff89901efd6067",
+      "sourceFilename": "apple_0017.jpg",
+      "sourceSha256": "9c7c57d94b2a0bdb6d3ff19d3912bac3379a68021ee67e8b7180d3a4bcf9c283",
+      "cropXYXY": [
+        138,
+        89,
+        866,
+        824
+      ],
+      "maskPixels": 418203
+    },
+    {
+      "index": 18,
+      "asset": "reference/kanzi84/slice-18.webp",
+      "bytes": 19594,
+      "sha256": "6c71db6dc566adab9e78126b4f4159b3ea9c0f4f430219cfa745fe3fc72d3268",
+      "sourceFilename": "apple_0018.jpg",
+      "sourceSha256": "9a07695281a880878ea15c2f8bb2f9c7cd86322447d65672b20c3dfba29ca8f1",
+      "cropXYXY": [
+        173,
+        125,
+        845,
+        794
+      ],
+      "maskPixels": 351226
+    },
+    {
+      "index": 19,
+      "asset": "reference/kanzi84/slice-19.webp",
+      "bytes": 18994,
+      "sha256": "1c1e54ef380d6884e8314550f5b03be2d4d5fbbc9598bc693de94514b849f623",
+      "sourceFilename": "apple_0019.jpg",
+      "sourceSha256": "bef5811b1c02bf15d9033f62106d0b7f39adbd81786fa8ee9c65faf656fa4b0e",
+      "cropXYXY": [
+        199,
+        132,
+        837,
+        755
+      ],
+      "maskPixels": 279582
+    }
+  ]
+}
