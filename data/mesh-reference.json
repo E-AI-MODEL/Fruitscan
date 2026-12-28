@@ -1,0 +1,64 @@
+{
+  "apple": {
+    "kind": "mesh",
+    "mesh": "reference/mesh/red-apple.glb",
+    "node": "Apple_Half",
+    "sha256": "e7184322ee8e05343591cf363f8cb56f7b8ef21c8ddc9200580719604f4829a3",
+    "bytes": 504424,
+    "source": "https://vinish-models.pages.dev/fruits/red-apple.glb",
+    "license": "CC BY 4.0",
+    "attribution": "\"Red Apple\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "fallback": "reference/mesh/red-apple-half.png",
+    "fallbackSha256": "5be297ace8184b036b514201a9f53074a08f5739e294ce41fb81598b6c030f0a",
+    "fallbackBytes": 94429
+  },
+  "pear": {
+    "kind": "mesh",
+    "mesh": "reference/mesh/pear.glb",
+    "node": "Pear_Half",
+    "sha256": "bed35227de2dcf420b2ed2d1896e2bc39923c550994135d137f330404ed220e8",
+    "bytes": 467020,
+    "source": "https://vinish-models.pages.dev/fruits/pear.glb",
+    "license": "CC BY 4.0",
+    "attribution": "\"Pear\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "fallback": "reference/mesh/pear-half.png",
+    "fallbackSha256": "61772f9cc2724e4f165d79c51f124aa75a95aca516fbc234b7f454e8b822a713",
+    "fallbackBytes": 66321
+  },
+  "banana": {
+    "kind": "mesh",
+    "mesh": "reference/mesh/banana-bunch.glb",
+    "node": "Banana_Bunch",
+    "sha256": "188fc49f02fecaca6d42dacc47c075b41309958a0b3191cabc59fbe72d2d96eb",
+    "bytes": 689120,
+    "source": "https://vinish-models.pages.dev/fruits/banana-bunch.glb",
+    "license": "CC BY 4.0",
+    "attribution": "\"Banana Bunch\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0"
+  },
+  "orange": {
+    "kind": "mesh",
+    "mesh": "reference/mesh/orange.glb",
+    "node": "Orange_Half",
+    "sha256": "28df1d96e70b582c30c903fdeda7746f57c9fa116a44a499bc0c22355f01e99c",
+    "bytes": 322980,
+    "source": "https://vinish-models.pages.dev/fruits/orange.glb",
+    "license": "CC BY 4.0",
+    "attribution": "\"Orange\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "fallback": "reference/mesh/orange-half.png",
+    "fallbackSha256": "5fd1717799ee341f34980d4cb126001cba67ef40e72ad1e896b126faab68426b",
+    "fallbackBytes": 118510
+  },
+  "lemon": {
+    "kind": "mesh",
+    "mesh": "reference/mesh/lemon.glb",
+    "node": "Lemon_Half",
+    "sha256": "3bdaa02b5c5a1cb7c94517c8aa54837d0cdaeab1ddc8451b8e0aa4d05b1c4c98",
+    "bytes": 417424,
+    "source": "https://vinish-models.pages.dev/fruits/lemon.glb",
+    "license": "CC BY 4.0",
+    "attribution": "\"Lemon\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+    "fallback": "reference/mesh/lemon-half.png",
+    "fallbackSha256": "7201cab476bbfeacd4af1293fea3291b75df8ef3369341a29f12c763016e6a54",
+    "fallbackBytes": 105536
+  }
+}

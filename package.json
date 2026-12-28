@@ -13,7 +13,9 @@
   },
   "dependencies": {
     "@tensorflow-models/coco-ssd": "2.2.3",
-    "@tensorflow/tfjs": "4.22.0"
+    "@tensorflow/tfjs": "4.22.0",
+    "@zxing/browser": "0.1.5",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "playwright": "1.58.2",

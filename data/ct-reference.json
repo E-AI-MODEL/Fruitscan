@@ -1,0 +1,90 @@
+{
+  "avocado": {
+    "volume": "reference/ct/avocado.u8.gz",
+    "fallback": "reference/ct/avocado.png",
+    "shape": [
+      72,
+      72,
+      72
+    ],
+    "axisOrder": "zyx (x fastest)",
+    "sourceSpacingMm": [
+      1.5,
+      0.466796875,
+      0.466796875
+    ],
+    "cropZYX": [
+      [
+        191,
+        261
+      ],
+      [
+        96,
+        340
+      ],
+      [
+        20,
+        238
+      ]
+    ],
+    "referenceSlice": 217,
+    "densityWindowHU": [
+      -450,
+      400
+    ],
+    "mask": "largest per slice then largest 3D component, hole filled; approximate",
+    "source": "https://zenodo.org/records/1253035/files/B36f_100kVp-Sn140kVp___M_0.5.zip?download=1",
+    "sourceSha256": "19376878643d99fdcb30af61debc867eac646bdb4ba7aef3205c44bfeba00c56",
+    "license": "CC BY 4.0",
+    "attribution": "NTNU, Dual energy CT scan of ordinary objects, Zenodo DOI 10.5281/zenodo.1253035",
+    "sha256": "e7d1336f4e6f7b0ba312bb9a61363797098201a90e6f1239f18be603448659c0",
+    "bytes": 40220,
+    "fallbackSha256": "6ada817961aac1037e2853d7735b8195b808e24584b622a23fdea90d891a95d9",
+    "fallbackBytes": 27308,
+    "nonzeroVoxels": 51734
+  },
+  "orange": {
+    "volume": "reference/ct/orange.u8.gz",
+    "fallback": "reference/ct/orange.png",
+    "shape": [
+      72,
+      72,
+      72
+    ],
+    "axisOrder": "zyx (x fastest)",
+    "sourceSpacingMm": [
+      1.5,
+      0.466796875,
+      0.466796875
+    ],
+    "cropZYX": [
+      [
+        203,
+        265
+      ],
+      [
+        99,
+        329
+      ],
+      [
+        282,
+        475
+      ]
+    ],
+    "referenceSlice": 230,
+    "densityWindowHU": [
+      -450,
+      400
+    ],
+    "mask": "largest per slice then largest 3D component, hole filled; approximate",
+    "source": "https://zenodo.org/records/1253035/files/B36f_100kVp-Sn140kVp___M_0.5.zip?download=1",
+    "sourceSha256": "19376878643d99fdcb30af61debc867eac646bdb4ba7aef3205c44bfeba00c56",
+    "license": "CC BY 4.0",
+    "attribution": "NTNU, Dual energy CT scan of ordinary objects, Zenodo DOI 10.5281/zenodo.1253035",
+    "sha256": "e34a7308e2b4d31185fb202a209ed1dc8379820af51c535839daa73acbddec3a",
+    "bytes": 59416,
+    "fallbackSha256": "8b4a989e6c920c9d8fb5d465f470a9b72a332edda15b6e976dfe849b40c6d3d8",
+    "fallbackBytes": 32753,
+    "nonzeroVoxels": 72459
+  }
+}

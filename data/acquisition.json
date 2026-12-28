@@ -304,6 +304,146 @@
       "sha256": "ccba54631b9e0d3a2f932b6421913ff3683e41f5e9833ab2365df40213f6decb",
       "bytes": 22627,
       "acquiredAt": "2026-12-27T22:02:49.860111+00:00"
+    },
+    {
+      "key": "avocado",
+      "type": "usda-record",
+      "path": "data/raw/usda/avocado.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/171705",
+      "parameters": {},
+      "sha256": "cd8940890ac3eefe279504d117a399f612081d909d18c6d47b9b5f216bc2c162",
+      "bytes": 46867,
+      "acquiredAt": "2026-12-28T12:53:25.510860+00:00"
+    },
+    {
+      "key": "pear",
+      "type": "usda-record",
+      "path": "data/raw/usda/pear.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/169118",
+      "parameters": {},
+      "sha256": "94cfef4a03e44c14306deb384baedc52ce03c6027910c1357a975da1b5590b6b",
+      "bytes": 36198,
+      "acquiredAt": "2026-12-28T12:53:26.372953+00:00"
+    },
+    {
+      "key": "lemon",
+      "type": "usda-record",
+      "path": "data/raw/usda/lemon.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/167746",
+      "parameters": {},
+      "sha256": "7a6cfb6ea13d26df10a4a3b99d5cb7caf16f3fa6c38059154d147fef6d86aae7",
+      "bytes": 20156,
+      "acquiredAt": "2026-12-28T12:53:27.304410+00:00"
+    },
+    {
+      "key": "glycerol",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/glycerol-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/glycerol/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "b23c391a6bebf2b0998b96ff78bc6ee3099c5c4eebd154ff72f54afe2ce0bb16",
+      "bytes": 244,
+      "acquiredAt": "2026-12-28T12:53:29.339818+00:00"
+    },
+    {
+      "key": "glycerol",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/glycerol-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/glycerol/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "bea8a1605ba9d95369d62e2badd72d0563efabdd63db47e7df3b1912d37ae632",
+      "bytes": 9391,
+      "acquiredAt": "2026-12-28T12:53:29.092546+00:00"
+    },
+    {
+      "key": "sorbitol",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/sorbitol-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sorbitol/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "fdfa72daf497893c37aff540c096b0a195b0c237fb7bf446f19cc32f9f128cbe",
+      "bytes": 247,
+      "acquiredAt": "2026-12-28T12:53:30.735868+00:00"
+    },
+    {
+      "key": "sorbitol",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/sorbitol-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sorbitol/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "abc8e8c0645b87716e5bdf92b341a7affa431d671d1d5591ef71e2cc8fb64c94",
+      "bytes": 13745,
+      "acquiredAt": "2026-12-28T12:53:30.509090+00:00"
+    },
+    {
+      "key": "lactose",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/lactose-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/lactose/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "dc87129cd3f9beb7b2de53293a1617a857b7af9980cb53b8a9d829779488aaaf",
+      "bytes": 253,
+      "acquiredAt": "2026-12-28T12:53:32.847842+00:00"
+    },
+    {
+      "key": "lactose",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/lactose-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/lactose/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "dc92aa37464b54a84ee7d4ce9acc2a414777d6249f7c153460d3b5ef0ac12b8d",
+      "bytes": 21871,
+      "acquiredAt": "2026-12-28T12:53:32.833403+00:00"
+    },
+    {
+      "key": "caffeine",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/caffeine-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "34b714f06efb6707f0fe7c54ecbdf20e34e8b4f2d4a22029ff82887a9da417a1",
+      "bytes": 249,
+      "acquiredAt": "2026-12-28T12:53:34.399605+00:00"
+    },
+    {
+      "key": "caffeine",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/caffeine-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "47431d2119cac4bf9230e0f7838b2dd731ca7840958c4f2f2a44d9276944bacc",
+      "bytes": 11816,
+      "acquiredAt": "2026-12-28T12:53:34.386050+00:00"
+    },
+    {
+      "key": "vanillin",
+      "type": "pubchem-properties",
+      "path": "data/raw/pubchem/vanillin-properties.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/vanillin/property/Title,MolecularFormula,MolecularWeight,InChIKey/JSON",
+      "parameters": {},
+      "sha256": "a1dc99296b25867777f4fd9ac81f1658d2ceef1640b80cdf96fe07dee437f444",
+      "bytes": 246,
+      "acquiredAt": "2026-12-28T12:53:36.139795+00:00"
+    },
+    {
+      "key": "vanillin",
+      "type": "pubchem-3d",
+      "path": "data/raw/pubchem/vanillin-3d.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/vanillin/JSON",
+      "parameters": {
+        "record_type": "3d"
+      },
+      "sha256": "dda9997ca1fc807155011085bb673a2f5e8f06b31f3d0ddcb5547514e54c1d99",
+      "bytes": 11310,
+      "acquiredAt": "2026-12-28T12:53:36.069068+00:00"
     }
   ],
   "errors": []
