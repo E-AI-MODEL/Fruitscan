@@ -45,11 +45,11 @@ export function moleculeGlyph(g,m,cx,cy,r,time=0){
  g.restore();
 }
 export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,part=-1){
- const {width:mw,height:mh,mask}=surface;const mc=maskCanvas.getContext('2d');maskCanvas.width=mw;maskCanvas.height=mh;
- const im=mc.createImageData(mw,mh),alpha=mc.createImageData(mw,mh),peak=Math.max(1,shape.peak),rind=kind==='orange'?.18:kind==='banana'?.15:.09;
+ const {width:mw,height:mh,mask}=surface;const citrus=['orange','lemon'].includes(kind);const mc=maskCanvas.getContext('2d');maskCanvas.width=mw;maskCanvas.height=mh;
+ const im=mc.createImageData(mw,mh),alpha=mc.createImageData(mw,mh),peak=Math.max(1,shape.peak),rind=citrus?.18:kind==='banana'?.15:.09;
  for(let i=0;i<mask.length;i++){if(!mask[i])continue;const z=shape.distance[i]/peak,j=i*4;const outer=z<rind,edge=z<.055,grain=(Math.sin(i*12.9898)*43758.5453)%1;
-  let c=outer?[108,216,224]:kind==='orange'?[21+20*z,101+50*z,124+65*z]:kind==='banana'?[20+20*z,103+62*z,136+61*z]:[24+20*z,85+53*z,121+68*z];
-  if(edge)c=[153,222,239];if(outer&&!edge&&kind==='orange')c=[122,200,215];
+  let c=outer?[108,216,224]:citrus?[21+20*z,101+50*z,124+65*z]:kind==='banana'?[20+20*z,103+62*z,136+61*z]:[24+20*z,85+53*z,121+68*z];
+  if(active&&part===0&&outer)c=[156,234,158];if(active&&part===1&&!outer)c=[255,225,154];if(edge&&!(active&&part===0))c=[153,222,239];if(outer&&!edge&&citrus)c=[122,200,215];
   im.data[j]=clamp(c[0]+grain*7,0,255);im.data[j+1]=clamp(c[1]+grain*7,0,255);im.data[j+2]=clamp(c[2]+grain*7,0,255);im.data[j+3]=edge?95:outer?(active&&part===0?165:50):(active&&part===1?145:73);
   alpha.data[j]=alpha.data[j+1]=alpha.data[j+2]=255;alpha.data[j+3]=mask[i];
  }
@@ -64,7 +64,7 @@ export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,p
   const coherent=shape.elongation>2.65&&shape.axis.every(([x,y])=>surface.mask[clamp(Math.floor(y*mh),0,mh-1)*mw+clamp(Math.floor(x*mw),0,mw-1)])&&path.length>7;
   if(coherent){
    g.lineCap='round';g.strokeStyle='#15394baf';g.lineWidth=thick*3.1;line(g,path);g.strokeStyle='#a5d5c97d';g.lineWidth=thick*2.15;line(g,path);
-   for(let i=-1;i<=1;i++){const off=i*thick*.63,pts=path.map((v,j)=>{const a=path[Math.max(0,j-1)],b=path[Math.min(path.length-1,j+1)],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return [v[0]-dy/n*off,v[1]+dx/n*off]});g.strokeStyle=i===0?'#d7fafd':'#9bc7ce';g.lineWidth=(i===0?2.1:1.1)*(active&&part===2?1.6:1);line(g,pts);}
+   for(let i=-1;i<=1;i++){const off=i*thick*.63,pts=path.map((v,j)=>{const a=path[Math.max(0,j-1)],b=path[Math.min(path.length-1,j+1)],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return [v[0]-dy/n*off,v[1]+dx/n*off]});g.strokeStyle=active&&part===2?'#80dfff':i===0?'#d7fafd':'#9bc7ce';g.lineWidth=(i===0?2.1:1.1)*(active&&part===2?1.6:1);line(g,pts);}
   }
   const R=Math.max(5,rad*.9);
   // Transverse banana reference: peel, pulp, three carpellary regions
@@ -74,17 +74,21 @@ export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,p
   for(let i=0;i<34;i++){const a=i*2.399963,rr=R*.78*Math.sqrt((i+.5)/34);g.beginPath();g.ellipse(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.84,Math.max(.6,R*.018),Math.max(.4,R*.012),a,0,Math.PI*2);g.fillStyle='#f0f8e547';g.fill()}
   g.lineWidth=Math.max(.9,R*.028);
   for(let i=0;i<3;i++){const a=i*2*Math.PI/3-Math.PI/2;g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(R*.26,-R*.43,R*.73,-R*.26,R*.76,0);g.bezierCurveTo(R*.73,R*.26,R*.26,R*.43,0,0);g.fillStyle='#386a7fa6';g.fill();g.strokeStyle='#d7eee0b0';g.stroke();g.restore()}
-  for(let i=0;i<14;i++){const a=i*2.399963,rr=R*(.36+.44*((i*.618)%1)),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.85;g.fillStyle='#f0f9cbdf';g.beginPath();g.ellipse(x,y,Math.max(1,R*.035),Math.max(.7,R*.024),a,0,Math.PI*2);g.fill()}
- }else if(kind==='orange'){
+  for(let i=0;i<14;i++){const a=i*2.399963,rr=R*(.36+.44*((i*.618)%1)),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.85;g.fillStyle=active&&part===2?'#80dfff':'#f0f9cbdf';g.beginPath();g.ellipse(x,y,Math.max(1,R*.035),Math.max(.7,R*.024),a,0,Math.PI*2);g.fill()}
+ }else if(citrus){
   const R=Math.max(5,rad*.92),count=10; // schematic, not a counted specimen
   g.beginPath();g.arc(cx,cy,R*1.15,0,Math.PI*2);g.fillStyle='#15364bd0';g.fill();g.strokeStyle='#d2e7d0bc';g.lineWidth=Math.max(1.5,R*.07);g.stroke();
   g.lineWidth=Math.max(.8,R*.027);
-  for(let i=0;i<count;i++){const a=i*2*Math.PI/count,b=(i+1)*2*Math.PI/count;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,a+.014,b-.014);g.closePath();g.fillStyle=i%2?'#63aeb6a0':'#347a96be';g.fill();g.strokeStyle=active&&part===2?'#e7ffff':'#c2f4f3cd';g.stroke();
-   for(let j=1;j<=4;j++){const v=a+(b-a)*(.18+.64*((j*0.618)%1)),rho=R*(.36+j*.115),x=cx+Math.cos(v)*rho,y=cy+Math.sin(v)*rho;g.save();g.translate(x,y);g.rotate(v);g.fillStyle=active&&part===3?'#efffff':'#b7f4e4ae';g.beginPath();g.ellipse(0,0,Math.max(1,R*.035),Math.max(.7,R*.017),0,0,Math.PI*2);g.fill();g.restore()}
+  for(let i=0;i<count;i++){const a=i*2*Math.PI/count,b=(i+1)*2*Math.PI/count;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,a+.014,b-.014);g.closePath();g.fillStyle=i%2?'#63aeb6a0':'#347a96be';g.fill();g.strokeStyle=active&&part===2?'#ffd18d':'#c2f4f3cd';g.stroke();
+   for(let j=1;j<=4;j++){const v=a+(b-a)*(.18+.64*((j*0.618)%1)),rho=R*(.36+j*.115),x=cx+Math.cos(v)*rho,y=cy+Math.sin(v)*rho;g.save();g.translate(x,y);g.rotate(v);g.fillStyle=active&&part===3?'#9ce5f5':'#b7f4e4ae';g.beginPath();g.ellipse(0,0,Math.max(1,R*.035),Math.max(.7,R*.017),0,0,Math.PI*2);g.fill();g.restore()}
   }g.fillStyle='#e4faf3dd';g.beginPath();g.arc(cx,cy,Math.max(2,R*.08),0,2*Math.PI);g.fill();
+ }else if(kind==='avocado'){
+  const R=Math.max(5,rad*.98);
+  g.beginPath();g.ellipse(cx,cy,R*.82,R*1.04,0,0,Math.PI*2);g.fillStyle=active&&part===1?'#ffe19aef':'#acd7a8be';g.fill();g.lineWidth=Math.max(2,R*.09);g.strokeStyle=active&&part===0?'#9cea9e':'#467a57';g.stroke();
+  g.beginPath();g.ellipse(cx,cy+R*.12,R*.48,R*.56,0,0,Math.PI*2);g.fillStyle=active&&part===2?'#f1a279':'#b67c56';g.fill();g.strokeStyle='#ffe1b780';g.stroke();
  }else{
   const R=Math.max(7,rad*.7);g.beginPath();g.ellipse(cx,cy,R*1.4,R*1.4,0,0,Math.PI*2);g.fillStyle='#163a4bb8';g.fill();g.strokeStyle='#a1e5e9d8';g.beginPath();g.ellipse(cx,cy,R*1.32,R*1.24,0,0,Math.PI*2);g.stroke();
-  for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(R*.42,-R*.48,R*1.02,-R*.28,R*.98,0);g.bezierCurveTo(R*1.02,R*.28,R*.42,R*.48,0,0);g.fillStyle='#103b55dd';g.fill();g.strokeStyle='#cef4ee';g.stroke();g.fillStyle=active&&part===3?'#fff5ce':'#f0ce9f';g.beginPath();g.ellipse(R*.62,0,R*.19,R*.105,0,0,Math.PI*2);g.fill();g.restore()}
+  for(let i=0;i<5;i++){const a=i*2*Math.PI/5-Math.PI/2;g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(R*.42,-R*.48,R*1.02,-R*.28,R*.98,0);g.bezierCurveTo(R*1.02,R*.28,R*.42,R*.48,0,0);g.fillStyle=active&&part===2?'#c6adffbb':'#103b55dd';g.fill();g.strokeStyle='#cef4ee';g.stroke();g.fillStyle=active&&part===3?'#f1a279':'#f0ce9f';g.beginPath();g.ellipse(R*.62,0,R*.19,R*.105,0,0,Math.PI*2);g.fill();g.restore()}
  }
  // Distinct interior structures are visible from the first detected frame.
  g.restore();mc.putImageData(alpha,0,0);g.globalCompositeOperation='destination-in';g.drawImage(maskCanvas,0,0,w,h);g.globalCompositeOperation='source-over';

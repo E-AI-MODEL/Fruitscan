@@ -56,3 +56,22 @@ dialog .primary{background:#efe5cf;color:#1d1a13;border-radius:14px}
 .nutrients{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12px;margin:6px 0}.nutrients dt{color:#d7e4e0}.nutrients dd{margin:0;color:#e9dfc9}.nutrients+small,#nutrition-summary small{color:var(--muted);font-size:11px}
 @media(max-width:849px) and (min-height:521px){#stage[data-inspector-top=true] #inspector{top:calc(55px + env(safe-area-inset-top));bottom:auto;max-height:43%}}
 #molecule-role{font-size:12px;line-height:1.35;color:#e3e7df;margin:0 0 7px}
+/* One dock; choose a visual layer in place, not in a second floating menu. */
+#layer-dock{height:100%;display:flex;align-items:stretch;gap:2px;padding:5px 62px 5px 5px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#rail #layer-dock button{flex:1;min-width:0;padding:4px 1px;border-radius:17px;font-size:10px;overflow-wrap:anywhere;line-height:1.05;font-weight:650}
+#rail #layer-dock #layer-back{flex:0 0 27px;font-size:24px}
+#rail #layer-dock button[aria-pressed=true]{background:#efe5cf;color:#1d1a13}
+[data-menu-hidden=true] #layer-dock{visibility:hidden;pointer-events:none}
+#property-labels{position:absolute;inset:0;pointer-events:none;z-index:3}
+.property-label{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:grid;align-content:center;justify-items:start;width:112px;height:35px;padding:2px 6px;border:0;border-left:2px solid var(--property);background:transparent;color:var(--property);text-align:left;text-shadow:0 1px 3px #000,0 0 6px #000,0 0 10px #000;font-weight:720;line-height:1.12;font-size:12px}
+.property-label small{color:#f2f3e8;font-size:9px;font-weight:550;white-space:nowrap;letter-spacing:-.03em}
+.property-label:focus-visible{outline:2px solid var(--property)}
+.target{width:136px;min-height:44px;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;text-shadow:0 1px 3px #000,0 0 7px #000,0 0 13px #000}
+.target[aria-pressed=true]{background:transparent;box-shadow:none;border:0}
+.target-anatomy,.target-compound{display:none}
+.target-meter{height:7px;box-shadow:0 0 0 1px #0008}
+.target-meter-title,.target-meter-title strong{color:#f5f8ef;font-size:10px}
+#layers button{border-left:3px solid var(--part-colour,#e9dfc9)}
+#layers button[aria-pressed=true]{background:var(--part-colour,#e9dfc9)}
+.property-label span{overflow:hidden;white-space:nowrap;max-width:100%;text-overflow:ellipsis}
+.property-label small{overflow:hidden;text-overflow:ellipsis;max-width:100%}

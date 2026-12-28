@@ -192,6 +192,23 @@
       "state": "reviewed",
       "license": "CC BY 4.0",
       "boundary": "Chemical identities and roles, not proof of product presence or concentration."
+    },
+    {
+      "id": "bananaid-ripeness",
+      "role": "ripeness-benchmark",
+      "url": "https://data.mendeley.com/datasets/h6n5srjjyw/1",
+      "state": "acquired-and-audited",
+      "license": "CC BY 4.0",
+      "revision": "19c13248aca96e9000f7357ec64bc17a22815f9e",
+      "boundary": "Original 1960 images, four human-labelled ripeness categories; audit of existing colour rule on whole resized frames; no physical freshness or safety ground truth, no trained model shipped."
+    },
+    {
+      "id": "fresh-rotten-2022",
+      "role": "visible-fruit-quality-benchmark",
+      "url": "https://data.mendeley.com/datasets/bdd69gyhv8/1",
+      "state": "reviewed",
+      "license": "CC BY 4.0",
+      "boundary": "3200 originals and 12335 augmented images, expert-reviewed visual classes for eight fruits. Original images not acquired; prevent splits of augmented families."
     }
   ]
 }
