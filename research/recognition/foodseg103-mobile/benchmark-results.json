@@ -1,0 +1,1223 @@
+{
+  "checkpoint_sha256": "6ecc4da2210d8a2128f6a79670d40f25c8f5ffbf11b3358689669c431896600f",
+  "checkpoint_revision": "93d8c84b121ecce76ed752be538e01d72df15825",
+  "annotations_sha256": "8020046db8b1982a56155ff8e3a8028839efc31ec2a844d733fed5dba4175792",
+  "label_map_status": "standard FoodSeg103 IDs, model-specific mapping not supplied by publisher",
+  "threshold": 0.6,
+  "input": 512,
+  "torch": "2.8.0+cpu",
+  "smp": "0.5.0",
+  "torch_threads": 4,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "images": [
+    {
+      "file": "apple_banana_lemon_1.jpg",
+      "sha256": "504baa04364f33607bbf5c979938f935beb769fe8326c99ea5da6f7a8aa7ea8e",
+      "source_size": [
+        3024,
+        4032
+      ],
+      "inference_ms": 388.1,
+      "points": [
+        {
+          "point": [
+            0.35,
+            0.31
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 29,
+          "predicted_label": "banana",
+          "confidence": 0.6041,
+          "accepted": true,
+          "correct": true
+        },
+        {
+          "point": [
+            0.69,
+            0.47
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.2386,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.91,
+            0.65
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 29,
+          "predicted_label": "banana",
+          "confidence": 0.5916,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.54,
+            0.71
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.4001,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.91,
+            0.93
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.9976,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.13,
+            0.91
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.9971,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.05,
+            0.27
+          ],
+          "expected": "apple",
+          "target_id": 25,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.5165,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.05,
+            0.1
+          ],
+          "expected": "lemon",
+          "target_id": 37,
+          "predicted_id": 41,
+          "predicted_label": "class_41",
+          "confidence": 0.2128,
+          "accepted": false,
+          "correct": false
+        }
+      ],
+      "polygon_metrics": [],
+      "top_predicted_classes_by_pixel": [
+        [
+          0,
+          109404
+        ],
+        [
+          25,
+          78671
+        ],
+        [
+          29,
+          55294
+        ],
+        [
+          70,
+          12943
+        ],
+        [
+          59,
+          3411
+        ],
+        [
+          41,
+          1618
+        ],
+        [
+          37,
+          249
+        ],
+        [
+          98,
+          191
+        ]
+      ]
+    },
+    {
+      "file": "apple_carrot_lemon_watermelon_1.jpg",
+      "sha256": "c05644fdaf348c3c49d220fa3049d34f665dc514b86d0ade1d0eb8481e9c4b37",
+      "source_size": [
+        3024,
+        3772
+      ],
+      "inference_ms": 296.57,
+      "points": [
+        {
+          "point": [
+            0.22,
+            0.15
+          ],
+          "expected": "watermelon",
+          "target_id": 45,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.6933,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.75,
+            0.19
+          ],
+          "expected": "lemon",
+          "target_id": 37,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.3205,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.85,
+            0.32
+          ],
+          "expected": "lemon",
+          "target_id": 37,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.5192,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.46,
+            0.3
+          ],
+          "expected": "lemon",
+          "target_id": 37,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.7576,
+          "accepted": true,
+          "correct": false
+        },
+        {
+          "point": [
+            0.17,
+            0.43
+          ],
+          "expected": "apple",
+          "target_id": 25,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.666,
+          "accepted": true,
+          "correct": true
+        },
+        {
+          "point": [
+            0.56,
+            0.69
+          ],
+          "expected": "apple",
+          "target_id": 25,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.4518,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.82,
+            0.78
+          ],
+          "expected": "apple",
+          "target_id": 25,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.5972,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.03,
+            0.38
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.7413,
+          "accepted": false,
+          "correct": true
+        }
+      ],
+      "polygon_metrics": [],
+      "top_predicted_classes_by_pixel": [
+        [
+          25,
+          180169
+        ],
+        [
+          0,
+          78495
+        ],
+        [
+          41,
+          3468
+        ],
+        [
+          81,
+          8
+        ],
+        [
+          58,
+          4
+        ]
+      ]
+    },
+    {
+      "file": "apple_pear_pumpkin.jpg",
+      "sha256": "ebdff34b6e492832f84b2bbf5fd86c9617da8305735900107b1732b5d2dd8c96",
+      "source_size": [
+        3024,
+        4032
+      ],
+      "inference_ms": 344.41,
+      "points": [
+        {
+          "point": [
+            0.5,
+            0.49
+          ],
+          "expected": "apple",
+          "target_id": 25,
+          "predicted_id": 70,
+          "predicted_label": "class_70",
+          "confidence": 0.7657,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.75,
+            0.52
+          ],
+          "expected": "apple",
+          "target_id": 25,
+          "predicted_id": 70,
+          "predicted_label": "class_70",
+          "confidence": 0.4874,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.7,
+            0.91
+          ],
+          "expected": "apple",
+          "target_id": 25,
+          "predicted_id": 82,
+          "predicted_label": "class_82",
+          "confidence": 0.7373,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.48,
+            0.17
+          ],
+          "expected": "pear",
+          "target_id": 38,
+          "predicted_id": 70,
+          "predicted_label": "class_70",
+          "confidence": 0.7298,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.17,
+            0.77
+          ],
+          "expected": "pear",
+          "target_id": 38,
+          "predicted_id": 70,
+          "predicted_label": "class_70",
+          "confidence": 0.8724,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.01,
+            0.65
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.9994,
+          "accepted": false,
+          "correct": true
+        }
+      ],
+      "polygon_metrics": [],
+      "top_predicted_classes_by_pixel": [
+        [
+          70,
+          154675
+        ],
+        [
+          0,
+          79891
+        ],
+        [
+          82,
+          22961
+        ],
+        [
+          91,
+          1872
+        ],
+        [
+          8,
+          1045
+        ],
+        [
+          25,
+          952
+        ],
+        [
+          93,
+          748
+        ]
+      ]
+    },
+    {
+      "file": "avocado_1.jpg",
+      "sha256": "bd21345b7f91f9666f12bd71d7f53e77933052e8e7200780c92614fc8c9f34e1",
+      "source_size": [
+        3024,
+        4032
+      ],
+      "inference_ms": 350.76,
+      "points": [
+        {
+          "point": [
+            0.28,
+            0.13
+          ],
+          "expected": "avocado",
+          "target_id": 28,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.5987,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.63,
+            0.18
+          ],
+          "expected": "avocado",
+          "target_id": 28,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.3183,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.38,
+            0.55
+          ],
+          "expected": "avocado",
+          "target_id": 28,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.6009,
+          "accepted": true,
+          "correct": false
+        },
+        {
+          "point": [
+            0.79,
+            0.52
+          ],
+          "expected": "avocado",
+          "target_id": 28,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.8029,
+          "accepted": true,
+          "correct": false
+        },
+        {
+          "point": [
+            0.19,
+            0.77
+          ],
+          "expected": "avocado",
+          "target_id": 28,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.3855,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.04,
+            0.12
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.6246,
+          "accepted": false,
+          "correct": true
+        }
+      ],
+      "polygon_metrics": [],
+      "top_predicted_classes_by_pixel": [
+        [
+          25,
+          222530
+        ],
+        [
+          0,
+          34713
+        ],
+        [
+          41,
+          1750
+        ],
+        [
+          70,
+          1500
+        ],
+        [
+          94,
+          1481
+        ],
+        [
+          84,
+          159
+        ],
+        [
+          81,
+          11
+        ]
+      ]
+    },
+    {
+      "file": "banana_orange.jpg",
+      "sha256": "f42e2fb4de120c9970c1acfe22743b02a5c2bda79610a2ceb8818d76108956a3",
+      "source_size": [
+        3024,
+        4032
+      ],
+      "inference_ms": 349.44,
+      "points": [
+        {
+          "point": [
+            0.27,
+            0.76
+          ],
+          "expected": "orange",
+          "target_id": 44,
+          "predicted_id": 37,
+          "predicted_label": "lemon",
+          "confidence": 0.7926,
+          "accepted": true,
+          "correct": false
+        },
+        {
+          "point": [
+            0.18,
+            0.38
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.3052,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.48,
+            0.53
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 82,
+          "predicted_label": "class_82",
+          "confidence": 0.4762,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.74,
+            0.67
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 29,
+          "predicted_label": "banana",
+          "confidence": 0.4454,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.72,
+            0.15
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.1997,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.1,
+            0.08
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.9906,
+          "accepted": false,
+          "correct": true
+        }
+      ],
+      "polygon_metrics": [
+        {
+          "class": "orange",
+          "approximate_iou": 0.0,
+          "intersection_pixels": 0,
+          "union_pixels": 13591,
+          "expected_pixels": 13591,
+          "predicted_pixels": 0
+        }
+      ],
+      "top_predicted_classes_by_pixel": [
+        [
+          0,
+          103996
+        ],
+        [
+          29,
+          65427
+        ],
+        [
+          82,
+          56183
+        ],
+        [
+          25,
+          22640
+        ],
+        [
+          37,
+          13507
+        ],
+        [
+          9,
+          171
+        ],
+        [
+          88,
+          131
+        ],
+        [
+          8,
+          65
+        ]
+      ]
+    },
+    {
+      "file": "banana_pepper_tomato_1.jpg",
+      "sha256": "d45cbdbce9fba2ced6729fc87fa4d6e9ed2cf8b9e3465ced463468ac0ed0f5b8",
+      "source_size": [
+        4032,
+        3024
+      ],
+      "inference_ms": 271.34,
+      "points": [
+        {
+          "point": [
+            0.091,
+            0.21
+          ],
+          "expected": "tomato",
+          "target_id": 73,
+          "predicted_id": 73,
+          "predicted_label": "tomato",
+          "confidence": 0.9824,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.28,
+            0.19
+          ],
+          "expected": "tomato",
+          "target_id": 73,
+          "predicted_id": 73,
+          "predicted_label": "tomato",
+          "confidence": 0.9674,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.5,
+            0.44
+          ],
+          "expected": "tomato",
+          "target_id": 73,
+          "predicted_id": 73,
+          "predicted_label": "tomato",
+          "confidence": 0.9952,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.34,
+            0.75
+          ],
+          "expected": "tomato",
+          "target_id": 73,
+          "predicted_id": 73,
+          "predicted_label": "tomato",
+          "confidence": 0.9849,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.09,
+            0.4
+          ],
+          "expected": "pepper",
+          "target_id": 94,
+          "predicted_id": 73,
+          "predicted_label": "tomato",
+          "confidence": 0.9925,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.26,
+            0.39
+          ],
+          "expected": "pepper",
+          "target_id": 94,
+          "predicted_id": 73,
+          "predicted_label": "tomato",
+          "confidence": 0.9613,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.72,
+            0.44
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.3374,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.89,
+            0.51
+          ],
+          "expected": "banana",
+          "target_id": 29,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.8462,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.53,
+            0.08
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.9956,
+          "accepted": false,
+          "correct": true
+        }
+      ],
+      "polygon_metrics": [],
+      "top_predicted_classes_by_pixel": [
+        [
+          0,
+          154898
+        ],
+        [
+          73,
+          95345
+        ],
+        [
+          52,
+          5892
+        ],
+        [
+          94,
+          4481
+        ],
+        [
+          55,
+          768
+        ],
+        [
+          82,
+          450
+        ],
+        [
+          58,
+          308
+        ],
+        [
+          37,
+          2
+        ]
+      ]
+    },
+    {
+      "file": "cabbage_carrot_pepper_1.jpg",
+      "sha256": "9ea0046c7e274e3a84d06c6a782bf65f78fa0d00c2ea9b799ceb949a0e7e63dc",
+      "source_size": [
+        3024,
+        2778
+      ],
+      "inference_ms": 304.34,
+      "points": [
+        {
+          "point": [
+            0.21,
+            0.14
+          ],
+          "expected": "cabbage",
+          "target_id": 91,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.227,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.47,
+            0.13
+          ],
+          "expected": "cabbage",
+          "target_id": 91,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.4156,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.66,
+            0.23
+          ],
+          "expected": "cabbage",
+          "target_id": 91,
+          "predicted_id": 89,
+          "predicted_label": "class_89",
+          "confidence": 0.2187,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.27,
+            0.54
+          ],
+          "expected": "carrot",
+          "target_id": 84,
+          "predicted_id": 5,
+          "predicted_label": "class_5",
+          "confidence": 0.5571,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.46,
+            0.7
+          ],
+          "expected": "carrot",
+          "target_id": 84,
+          "predicted_id": 49,
+          "predicted_label": "class_49",
+          "confidence": 0.2377,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.62,
+            0.81
+          ],
+          "expected": "carrot",
+          "target_id": 84,
+          "predicted_id": 5,
+          "predicted_label": "class_5",
+          "confidence": 0.1593,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.36,
+            0.9
+          ],
+          "expected": "carrot",
+          "target_id": 84,
+          "predicted_id": 84,
+          "predicted_label": "carrot",
+          "confidence": 0.3131,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.84,
+            0.5
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.9962,
+          "accepted": false,
+          "correct": true
+        }
+      ],
+      "polygon_metrics": [],
+      "top_predicted_classes_by_pixel": [
+        [
+          0,
+          148965
+        ],
+        [
+          49,
+          34580
+        ],
+        [
+          5,
+          20408
+        ],
+        [
+          84,
+          18783
+        ],
+        [
+          89,
+          14628
+        ],
+        [
+          3,
+          9559
+        ],
+        [
+          58,
+          7539
+        ],
+        [
+          82,
+          2960
+        ]
+      ]
+    },
+    {
+      "file": "cauliflower_pumpkin_1.jpg",
+      "sha256": "584a2f048a4827f0195fc01d9b47d415c9fe4f5b0b2daa7ecf067dd13c8a9151",
+      "source_size": [
+        3024,
+        2860
+      ],
+      "inference_ms": 418.99,
+      "points": [
+        {
+          "point": [
+            0.23,
+            0.29
+          ],
+          "expected": "cauliflower",
+          "target_id": 72,
+          "predicted_id": 72,
+          "predicted_label": "cauliflower",
+          "confidence": 0.9103,
+          "accepted": false,
+          "correct": true
+        },
+        {
+          "point": [
+            0.67,
+            0.35
+          ],
+          "expected": "pumpkin",
+          "target_id": 81,
+          "predicted_id": 93,
+          "predicted_label": "class_93",
+          "confidence": 0.1644,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.84,
+            0.29
+          ],
+          "expected": "pumpkin",
+          "target_id": 81,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.4405,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.84,
+            0.66
+          ],
+          "expected": "pumpkin",
+          "target_id": 81,
+          "predicted_id": 25,
+          "predicted_label": "apple",
+          "confidence": 0.0967,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.58,
+            0.73
+          ],
+          "expected": "pumpkin",
+          "target_id": 81,
+          "predicted_id": 49,
+          "predicted_label": "class_49",
+          "confidence": 0.101,
+          "accepted": false,
+          "correct": false
+        },
+        {
+          "point": [
+            0.48,
+            0.07
+          ],
+          "expected": "background",
+          "target_id": 0,
+          "predicted_id": 0,
+          "predicted_label": "background",
+          "confidence": 0.822,
+          "accepted": false,
+          "correct": true
+        }
+      ],
+      "polygon_metrics": [],
+      "top_predicted_classes_by_pixel": [
+        [
+          0,
+          82855
+        ],
+        [
+          25,
+          46988
+        ],
+        [
+          93,
+          40817
+        ],
+        [
+          89,
+          38469
+        ],
+        [
+          72,
+          34170
+        ],
+        [
+          49,
+          5775
+        ],
+        [
+          58,
+          2719
+        ],
+        [
+          9,
+          2634
+        ]
+      ]
+    }
+  ],
+  "per_class": {
+    "banana": {
+      "sampled": 10,
+      "correct_raw": 3,
+      "correct_accepted": 1,
+      "wrong_accepted": 0,
+      "abstention": 9
+    },
+    "background": {
+      "sampled": 9,
+      "correct_raw": 9,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 9
+    },
+    "apple": {
+      "sampled": 7,
+      "correct_raw": 4,
+      "correct_accepted": 1,
+      "wrong_accepted": 0,
+      "abstention": 6
+    },
+    "lemon": {
+      "sampled": 4,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 1,
+      "abstention": 3
+    },
+    "watermelon": {
+      "sampled": 1,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 1
+    },
+    "pear": {
+      "sampled": 2,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 2
+    },
+    "avocado": {
+      "sampled": 5,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 2,
+      "abstention": 3
+    },
+    "orange": {
+      "sampled": 1,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 1,
+      "abstention": 0
+    },
+    "tomato": {
+      "sampled": 4,
+      "correct_raw": 4,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 4
+    },
+    "pepper": {
+      "sampled": 2,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 2
+    },
+    "cabbage": {
+      "sampled": 3,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 3
+    },
+    "carrot": {
+      "sampled": 4,
+      "correct_raw": 1,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 4
+    },
+    "cauliflower": {
+      "sampled": 1,
+      "correct_raw": 1,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 1
+    },
+    "pumpkin": {
+      "sampled": 4,
+      "correct_raw": 0,
+      "correct_accepted": 0,
+      "wrong_accepted": 0,
+      "abstention": 4
+    }
+  },
+  "summary": {
+    "points": 57,
+    "supported_points": 39,
+    "supported_correct_accepted": 2,
+    "supported_raw_correct": 8,
+    "accepted_total": 6,
+    "wrong_accepted_total": 4,
+    "other_or_background_points": 18,
+    "false_accept_other_or_background": 0,
+    "median_latency_ms": 346.925
+  }
+}
