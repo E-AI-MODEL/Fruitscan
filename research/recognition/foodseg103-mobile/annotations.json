@@ -1,0 +1,14 @@
+{
+  "protocol": "Visually annotated before inference on EXIF-oriented full frames. One interior point per selected visible instance; sparse points, not full masks. Other visible instances are intentionally uncounted. Unclear produce excluded. Background points are selected away from boundaries. Coordinates normalized after orientation.",
+  "images": {
+    "apple_banana_lemon_1.jpg": {"points": [[0.35,0.31,"banana"],[0.69,0.47,"banana"],[0.91,0.65,"banana"],[0.54,0.71,"banana"],[0.91,0.93,"background"],[0.13,0.91,"background"],[0.05,0.27,"apple"],[0.05,0.10,"lemon"]]},
+    "apple_carrot_lemon_watermelon_1.jpg": {"points": [[0.22,0.15,"watermelon"],[0.75,0.19,"lemon"],[0.85,0.32,"lemon"],[0.46,0.30,"lemon"],[0.17,0.43,"apple"],[0.56,0.69,"apple"],[0.82,0.78,"apple"],[0.03,0.38,"background"]]},
+    "apple_pear_pumpkin.jpg": {"points": [[0.50,0.49,"apple"],[0.75,0.52,"apple"],[0.70,0.91,"apple"],[0.48,0.17,"pear"],[0.17,0.77,"pear"],[0.01,0.65,"background"]]},
+    "avocado_1.jpg": {"points": [[0.28,0.13,"avocado"],[0.63,0.18,"avocado"],[0.38,0.55,"avocado"],[0.79,0.52,"avocado"],[0.19,0.77,"avocado"],[0.04,0.12,"background"]]},
+    "banana_orange.jpg": {"points": [[0.27,0.76,"orange"],[0.18,0.38,"banana"],[0.48,0.53,"banana"],[0.74,0.67,"banana"],[0.72,0.15,"banana"],[0.10,0.08,"background"]],"polygons": [{"class":"orange","points":[[0.11,0.74],[0.13,0.67],[0.19,0.63],[0.28,0.62],[0.35,0.65],[0.40,0.71],[0.40,0.80],[0.35,0.85],[0.27,0.87],[0.23,0.83],[0.22,0.80],[0.14,0.80]]}]},
+    "banana_pepper_tomato_1.jpg": {"points": [[0.091,0.21,"tomato"],[0.28,0.19,"tomato"],[0.50,0.44,"tomato"],[0.34,0.75,"tomato"],[0.09,0.40,"pepper"],[0.26,0.39,"pepper"],[0.72,0.44,"banana"],[0.89,0.51,"banana"],[0.53,0.08,"background"]]},
+    "cabbage_carrot_pepper_1.jpg": {"points": [[0.21,0.14,"cabbage"],[0.47,0.13,"cabbage"],[0.66,0.23,"cabbage"],[0.27,0.54,"carrot"],[0.46,0.70,"carrot"],[0.62,0.81,"carrot"],[0.36,0.90,"carrot"],[0.84,0.50,"background"]]},
+    "cauliflower_pumpkin_1.jpg": {"points": [[0.23,0.29,"cauliflower"],[0.67,0.35,"pumpkin"],[0.84,0.29,"pumpkin"],[0.84,0.66,"pumpkin"],[0.58,0.73,"pumpkin"],[0.48,0.07,"background"]]}
+  },
+  "uncertainties": ["apple_pear_pumpkin green elongated cut item is ambiguous; no positive pumpkin annotation", "apple_carrot_lemon_watermelon has no clear carrot at displayed scale; not a positive carrot scene", "yellow produce at right edge of cabbage/carrot frame not resolved; no positive pepper annotation", "sample-based contour test only for one orange using approximate hand-traced outline"]
+}
