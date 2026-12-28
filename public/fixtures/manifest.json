@@ -40,5 +40,20 @@
     "change": "EXIF orientation, resized and recompressed JPEG; metadata stripped; resized again to max 768 px and recompressed JPEG",
     "license": "CC BY-SA 4.0",
     "attribution": "Mihai Oltean, Fruits-360 dataset, 2017\u2013"
+  },
+  {
+    "path": "banana-single.jpg",
+    "sourceUrl": "https://data.mendeley.com/datasets/h6n5srjjyw/1",
+    "sourceFile": "Ambon_Half_Ripe_Left_0018.jpg",
+    "mirrorRevision": "19c13248aca96e9000f7357ec64bc17a22815f9e",
+    "sourceSha256": "5439a0d19cd43ea1946f1bf10a2ad05c0b8e37f742c036d0e2549192ca1a08a2",
+    "sha256": "3b0cacecf540f2382cf6d10ee8982660eab31cfde5ac28d63d6db97ddf004166",
+    "size": [
+      576,
+      768
+    ],
+    "change": "Original photo resized proportionally and padded with neutral background for portrait preview; JPEG recompressed.",
+    "license": "CC BY 4.0",
+    "attribution": "Siti Mutrofin et al., BananaID (2025), DOI 10.17632/h6n5srjjyw.1"
   }
 ]

@@ -6,7 +6,7 @@ const nfmt=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:2});
 const nutrientNames={1051:'Water',1162:'Vitamine C',1079:'Vezels',1092:'Kalium',1003:'Eiwit',2000:'Suikers',1009:'Zetmeel'};
 export function fruitLabels(data,kind,layer,condition){
  const f=data.fruits[kind];if(!f)return [];
- if(layer==='structure')return f.layers.map((name,index)=>({key:'s'+index,name,detail:'',colour:partColours[name]||'#e4f3f5',part:index,anchor:index===0?'edge':index===1?'pulp':'center'}));
+ if(layer==='structure')return f.layers.map((name,index)=>({key:'s'+index,name,detail:'',colour:partColours[name]||'#e4f3f5',part:index,anchor:index===0?'edge':index===1?'pulp':kind==='banana'&&name==='Vaatbundels'?'vascular':'center'}));
  if(layer==='nutrition'){const ns=data.nutrientRecords[f.nutrientRecord].nutrients;return Object.keys(nutrientNames).map(Number).map(id=>ns.find(n=>n.id===id)).filter(n=>n&&Number.isFinite(n.amount)).map(n=>({key:'n'+n.id,name:nutrientNames[n.id],detail:nfmt.format(n.amount)+' '+n.unit+'/100 g · ref.',colour:'#f4d38a',anchor:'whole'}))}
  if(layer==='molecules')return f.compounds.map(x=>({key:'m'+x.compound,name:data.compounds[x.compound].label,detail:data.compounds[x.compound].formula,colour:'#b9dfff',compound:x.compound,anchor:'whole'}));
  if(layer==='condition'&&condition?.state==='observed'&&condition.parts?.length===4)return ['Groen','Geel','Bruin'].map((name,i)=>({key:'c'+i,name,detail:nfmt.format(condition.parts[i]*100)+'% zichtbare kleur',colour:['#9cea9e','#ffe19a','#d5a180'][i],anchor:'edge'}));

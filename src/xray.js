@@ -1,3 +1,4 @@
+import {registerBanana} from './registration.js';
 // Reference anatomy rendered inside the observed silhouette. The mask is a
 // camera colour observation; no internal geometry or depth is inferred from it.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -13,7 +14,7 @@ export function peelMeter(condition,kind){
 }
 // Build a distance-to-edge map on the *same* connected mask. The strongest
 // interior point anchors the reference section (not the detection rectangle).
-export function maskGeometry(surface,aspect=1,bounds=[0,0,1,1]){
+export function maskGeometry(surface,aspect=1,bounds=[0,0,1,1],binCount=18){
  if(!surface||!surface.mask||surface.mask.length!==surface.width*surface.height||!Number.isFinite(aspect)||aspect<=0)return null;
  const {width:w,height:h,mask}=surface,d=new Float32Array(w*h),limit=w+h;let count=0,xsum=0,ysum=0;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let k=y*w+x;d[k]=mask[k]&&x&&y&&x<w-1&&y<h-1?limit:0;if(mask[k]){count++;xsum+=x;ysum+=y;}}
@@ -30,7 +31,7 @@ export function maskGeometry(surface,aspect=1,bounds=[0,0,1,1]){
  for(let i=0;i<d.length;i++)if(d[i]>=maxPeak*.53&&eligible(i)){const x=(i%w+.5)/w,y=(Math.floor(i/w)+.5)/h,dx=(x-vx)/Math.max(.05,bounds[2]-bounds[0]),dy=(y-vy)/Math.max(.05,bounds[3]-bounds[1]),score=d[i]/maxPeak-1.6*Math.hypot(dx,dy);if(score>best){best=score;anchor=i;peak=d[i]}}
  const angle=.5*Math.atan2(2*xy,xx-yy),ax=Math.cos(angle),ay=Math.sin(angle);const tr=xx+yy,delta=Math.hypot(xx-yy,2*xy),elongation=Math.sqrt((tr+delta)/Math.max(1,tr-delta));let lo=Infinity,hi=-Infinity;
  for(let i=0;i<mask.length;i++)if(mask[i]){let u=(i%w-cx)*aspect*ax+(Math.floor(i/w)-cy)*ay;lo=Math.min(lo,u);hi=Math.max(hi,u)}
- const bins=Array.from({length:18},()=>[0,0,0]);
+ const bins=Array.from({length:Math.max(12,Math.min(48,Math.round(binCount)))},()=>[0,0,0]);
  for(let i=0;i<mask.length;i++)if(mask[i]){const x=i%w,y=Math.floor(i/w),u=(x-cx)*aspect*ax+(y-cy)*ay,j=clamp(Math.floor((u-lo)/Math.max(1,hi-lo)*bins.length),0,bins.length-1);bins[j][0]+=x;bins[j][1]+=y;bins[j][2]++}
  return {distance:d,peak,center:[cx/w,cy/h],anchor:[(anchor%w+.5)/w,(Math.floor(anchor/w)+.5)/h],axis:bins.filter(b=>b[2]).map(b=>[b[0]/b[2]/w,b[1]/b[2]/h]),elongation,count};
 }
@@ -44,8 +45,9 @@ export function moleculeGlyph(g,m,cx,cy,r,time=0){
  for(const q of [...p.values()].sort((a,b)=>a.z-b.z)){const rad=clamp(s*(q.a.element===1?.17:.29),1.6,6),color=colours[q.a.element]||'#e3d8fb';const grad=g.createRadialGradient(q.x-rad*.35,q.y-rad*.35,0,q.x,q.y,rad);grad.addColorStop(0,'#fff');grad.addColorStop(.4,color);grad.addColorStop(1,color+'99');g.fillStyle=grad;g.beginPath();g.arc(q.x,q.y,rad,0,Math.PI*2);g.fill()}
  g.restore();
 }
-export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,part=-1){
- const {width:mw,height:mh,mask}=surface;const citrus=['orange','lemon'].includes(kind);const mc=maskCanvas.getContext('2d');maskCanvas.width=mw;maskCanvas.height=mh;
+export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,part=-1,registration=null){
+ const {width:mw,height:mh,mask}=surface;if(kind==='banana'){const fit=registration||registerBanana(surface,shape,w/h);g.clearRect(0,0,w,h);if(!fit.valid)return;return renderBananaRibbon(g,maskCanvas,surface,fit,w,h,active,part);}
+ const citrus=['orange','lemon'].includes(kind);const mc=maskCanvas.getContext('2d');maskCanvas.width=mw;maskCanvas.height=mh;
  const im=mc.createImageData(mw,mh),alpha=mc.createImageData(mw,mh),peak=Math.max(1,shape.peak),rind=citrus?.18:kind==='banana'?.15:.09;
  for(let i=0;i<mask.length;i++){if(!mask[i])continue;const z=shape.distance[i]/peak,j=i*4;const outer=z<rind,edge=z<.055,grain=(Math.sin(i*12.9898)*43758.5453)%1;
   let c=outer?[108,216,224]:citrus?[21+20*z,101+50*z,124+65*z]:kind==='banana'?[20+20*z,103+62*z,136+61*z]:[24+20*z,85+53*z,121+68*z];
@@ -56,26 +58,7 @@ export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,p
  mc.putImageData(im,0,0);g.clearRect(0,0,w,h);g.imageSmoothingEnabled=true;g.drawImage(maskCanvas,0,0,w,h);g.save();
  const [ax,ay]=shape.anchor, cx=ax*w,cy=ay*h,rad=Math.min(w,h)*Math.min(.46,peak/Math.min(mw,mh));
  g.lineWidth=Math.max(1.2,Math.min(w,h)*.012);g.lineCap='round';g.lineJoin='round';
- if(kind==='banana'){
-  // The detector may see an entire bunch. A long reference section is
-  // drawn only when the connected silhouette is a slender coherent region.
-  // Otherwise show a localized transverse anatomical reference window.
-  const path=shape.axis.map(([x,y])=>[x*w,y*h]),thick=Math.max(2,rad*.28);
-  const coherent=shape.elongation>2.65&&shape.axis.every(([x,y])=>surface.mask[clamp(Math.floor(y*mh),0,mh-1)*mw+clamp(Math.floor(x*mw),0,mw-1)])&&path.length>7;
-  if(coherent){
-   g.lineCap='round';g.strokeStyle='#15394baf';g.lineWidth=thick*3.1;line(g,path);g.strokeStyle='#a5d5c97d';g.lineWidth=thick*2.15;line(g,path);
-   for(let i=-1;i<=1;i++){const off=i*thick*.63,pts=path.map((v,j)=>{const a=path[Math.max(0,j-1)],b=path[Math.min(path.length-1,j+1)],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1;return [v[0]-dy/n*off,v[1]+dx/n*off]});g.strokeStyle=active&&part===2?'#80dfff':i===0?'#d7fafd':'#9bc7ce';g.lineWidth=(i===0?2.1:1.1)*(active&&part===2?1.6:1);line(g,pts);}
-  }
-  const R=Math.max(5,rad*.9);
-  // Transverse banana reference: peel, pulp, three carpellary regions
-  // and scattered vascular bundles. The number/location is schematic.
-  const cut=g.createRadialGradient(cx-R*.2,cy-R*.25,R*.12,cx,cy,R*1.12);cut.addColorStop(0,'#e0eac4e8');cut.addColorStop(.7,'#90bdb5de');cut.addColorStop(1,'#2d667dcd');
-  g.beginPath();g.ellipse(cx,cy,R,R*.88,.06,0,Math.PI*2);g.fillStyle=cut;g.fill();g.strokeStyle='#d9f9e3ed';g.lineWidth=Math.max(1.5,R*.08);g.stroke();
-  for(let i=0;i<34;i++){const a=i*2.399963,rr=R*.78*Math.sqrt((i+.5)/34);g.beginPath();g.ellipse(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.84,Math.max(.6,R*.018),Math.max(.4,R*.012),a,0,Math.PI*2);g.fillStyle='#f0f8e547';g.fill()}
-  g.lineWidth=Math.max(.9,R*.028);
-  for(let i=0;i<3;i++){const a=i*2*Math.PI/3-Math.PI/2;g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(R*.26,-R*.43,R*.73,-R*.26,R*.76,0);g.bezierCurveTo(R*.73,R*.26,R*.26,R*.43,0,0);g.fillStyle='#386a7fa6';g.fill();g.strokeStyle='#d7eee0b0';g.stroke();g.restore()}
-  for(let i=0;i<14;i++){const a=i*2.399963,rr=R*(.36+.44*((i*.618)%1)),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.85;g.fillStyle=active&&part===2?'#80dfff':'#f0f9cbdf';g.beginPath();g.ellipse(x,y,Math.max(1,R*.035),Math.max(.7,R*.024),a,0,Math.PI*2);g.fill()}
- }else if(citrus){
+ if(citrus){
   const R=Math.max(5,rad*.92),count=10; // schematic, not a counted specimen
   g.beginPath();g.arc(cx,cy,R*1.15,0,Math.PI*2);g.fillStyle='#15364bd0';g.fill();g.strokeStyle='#d2e7d0bc';g.lineWidth=Math.max(1.5,R*.07);g.stroke();
   g.lineWidth=Math.max(.8,R*.027);
@@ -92,4 +75,19 @@ export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,p
  }
  // Distinct interior structures are visible from the first detected frame.
  g.restore();mc.putImageData(alpha,0,0);g.globalCompositeOperation='destination-in';g.drawImage(maskCanvas,0,0,w,h);g.globalCompositeOperation='source-over';
+}
+
+// Draw all banana layers using the same fitted left/centre/right landmarks.
+// The mask also clips the whole coloured ribbon, including interpolated paths.
+function renderBananaRibbon(g,maskCanvas,surface,fit,w,h,active,part){
+ const mix=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+ const v=p=>[p[0]*w,p[1]*h];
+ const contour=(t)=>{const a=fit.points.map(p=>v(mix(p.center,p.left,t))),b=[...fit.points].reverse().map(p=>v(mix(p.center,p.right,t)));g.beginPath();g.moveTo(...a[0]);for(const p of a.slice(1))g.lineTo(...p);for(const p of b)g.lineTo(...p);g.closePath();};
+ g.save();g.lineJoin='round';g.lineCap='round';
+ contour(1);g.fillStyle=active&&part===0?'#9cea9e77':'#78d8ce23';g.fill();g.strokeStyle=active&&part===0?'#9cea9e':'#c3f6ebbb';g.lineWidth=1.6;g.stroke();
+ contour(.77);g.fillStyle=active&&part===1?'#ffe19a99':'#d8e6ab55';g.fill();g.strokeStyle=active&&part===1?'#ffe19a':'#d6f1dc99';g.lineWidth=1.1;g.stroke();
+ // Vascular bundles are reference ribbons, not observed physical locations.
+ for(const offset of [-.38,0,.38]){const pts=fit.points.map(p=>v(mix(p.center,offset<0?p.left:p.right,Math.abs(offset))));g.strokeStyle=active&&part===2?'#80dfff':'#86dfe8bb';g.lineWidth=offset===0?2.2:1.1;line(g,pts);}
+ g.restore();maskCanvas.width=surface.width;maskCanvas.height=surface.height;
+ const alpha=new Uint8ClampedArray(surface.mask.length*4);for(let i=0;i<surface.mask.length;i++)alpha[i*4+3]=surface.mask[i];maskCanvas.getContext('2d').putImageData(new ImageData(alpha,surface.width,surface.height),0,0);g.globalCompositeOperation='destination-in';g.drawImage(maskCanvas,0,0,w,h);g.globalCompositeOperation='source-over';
 }

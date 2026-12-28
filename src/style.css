@@ -75,3 +75,5 @@ dialog .primary{background:#efe5cf;color:#1d1a13;border-radius:14px}
 #layers button[aria-pressed=true]{background:var(--part-colour,#e9dfc9)}
 .property-label span{overflow:hidden;white-space:nowrap;max-width:100%;text-overflow:ellipsis}
 .property-label small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+#photo{object-fit:contain}
