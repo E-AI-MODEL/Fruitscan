@@ -1,0 +1,2637 @@
+[
+  {
+    "category": "banana",
+    "instance": "banana1",
+    "scene": "scene_003_0",
+    "split": "train",
+    "file": "banana1-0.png",
+    "mask": "banana1-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/rgb/frame_00000.png",
+        "sha256": "3b05aaa55ccdf5ed71d00dee3a15bd2127ee623f4f9191af4397f1911ef4f3e9",
+        "bytes": 886714
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/masks/frame_00000.png",
+        "sha256": "2aa6185ad33885fdc107a5881e356d22d90d18981e1133ad489d484ddeba6c14",
+        "bytes": 2305
+      }
+    ],
+    "bbox": [
+      257,
+      565,
+      559,
+      797
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "861225fc740e8fb969042d3712e973f4f348eca25c80c8f8af1a73c0081b8715"
+  },
+  {
+    "category": "banana",
+    "instance": "banana1",
+    "scene": "scene_003_0",
+    "split": "train",
+    "file": "banana1-45.png",
+    "mask": "banana1-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/rgb/frame_00045.png",
+        "sha256": "58d0a7fc2849b2c46299312319e82d297c2aa34c8742accff5b24b66368f5558",
+        "bytes": 655189
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/masks/frame_00045.png",
+        "sha256": "4eb3d52644df88aa262b80715e812e3a57aec5423fcee74a73a1a6ea1658962e",
+        "bytes": 2539
+      }
+    ],
+    "bbox": [
+      355,
+      431,
+      575,
+      751
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "13ece9fd5857f18b2748694bdeb35ed52c4c8ac55cf1ae67650a8c88b3fc4453"
+  },
+  {
+    "category": "banana",
+    "instance": "banana1",
+    "scene": "scene_003_0",
+    "split": "train",
+    "file": "banana1-80.png",
+    "mask": "banana1-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/rgb/frame_00080.png",
+        "sha256": "fd313f901db09f863fd1694bd9acc7f2dfdda28bf17ff934b3f245a30e66ee9a",
+        "bytes": 606421
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/masks/frame_00080.png",
+        "sha256": "efde42223872ffb00986b4b6ea92ad1cefb2e508964dd394a8a22b8367aabcbc",
+        "bytes": 2053
+      }
+    ],
+    "bbox": [
+      539,
+      433,
+      875,
+      557
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "e8402e9242061210cc5cf9f1dc12aa93eb3c3d92cca36b206f1fcb0a2603a88f"
+  },
+  {
+    "category": "banana",
+    "instance": "banana2",
+    "scene": "scene_004_0",
+    "split": "train",
+    "file": "banana2-0.png",
+    "mask": "banana2-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00000.png",
+        "sha256": "e5c9f65b916429dba968a9b5ec1dfb44611809170cbe21d14bd1b6cd345298ca",
+        "bytes": 895667
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00000.png",
+        "sha256": "b24ef9578c83af6c99080514588a75116f34d7c01eadcfe1f210e310ffd221dc",
+        "bytes": 2191
+      }
+    ],
+    "bbox": [
+      213,
+      561,
+      691,
+      743
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "5d4304ce754171f61ec4ec1b70c1357932eed8277741cb808cc0d6f674d8a799"
+  },
+  {
+    "category": "banana",
+    "instance": "banana2",
+    "scene": "scene_004_0",
+    "split": "train",
+    "file": "banana2-45.png",
+    "mask": "banana2-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00045.png",
+        "sha256": "3cc5ccf8992203adb58854041de53f5fe8c75b8016b60c14f5748db60ab9bc74",
+        "bytes": 663553
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00045.png",
+        "sha256": "922449362f7ed0275b6225f72f574c432bad655afb705d0bd7b25f4092ede7a7",
+        "bytes": 2507
+      }
+    ],
+    "bbox": [
+      335,
+      427,
+      687,
+      705
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "889b490e86d2db2f185feb75b7064fe692ccf93a17b35f585d154e67f0048115"
+  },
+  {
+    "category": "banana",
+    "instance": "banana2",
+    "scene": "scene_004_0",
+    "split": "train",
+    "file": "banana2-80.png",
+    "mask": "banana2-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00080.png",
+        "sha256": "1a1af3a70112c92bdcd3c70ea3f85977bbc5813efd38632a8431cdb8c274a6c6",
+        "bytes": 630364
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00080.png",
+        "sha256": "dbd4bcc5b340c695bf2d69c02bd54c590c2c5a240e0eaabe2712b71303edef8e",
+        "bytes": 2212
+      }
+    ],
+    "bbox": [
+      581,
+      431,
+      889,
+      631
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "61456728eeadc7db20f14be0c0933ed26336d90c8013acd110fab7a4901a48b3"
+  },
+  {
+    "category": "banana",
+    "instance": "banana3",
+    "scene": "scene_005_0",
+    "split": "train",
+    "file": "banana3-0.png",
+    "mask": "banana3-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00000.png",
+        "sha256": "45b93e7814b27cbb0a14005fff8caa644776d3fcff0e6b826d38fc3f21afcd0a",
+        "bytes": 933339
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00000.png",
+        "sha256": "542c76f617ac12f7ce50b98ad865c7152d376944aa97e2e13cb32ed50cf55b18",
+        "bytes": 2231
+      }
+    ],
+    "bbox": [
+      213,
+      563,
+      567,
+      769
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "95e38842c0d032d8c4ea035559d4b2b56bc3ab2efff1246f7552712bcbd1b7d0"
+  },
+  {
+    "category": "banana",
+    "instance": "banana3",
+    "scene": "scene_005_0",
+    "split": "train",
+    "file": "banana3-45.png",
+    "mask": "banana3-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00045.png",
+        "sha256": "62e1a03f4e0fa068e60b7612996ad8af1912c516dd3f6c38ce1533e3ed46323e",
+        "bytes": 662425
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00045.png",
+        "sha256": "9d7fdf88338631e6f12b2a1ffff0a738e5718b8974c84f6d546a2f1442f49ac4",
+        "bytes": 2530
+      }
+    ],
+    "bbox": [
+      323,
+      425,
+      583,
+      725
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "ef6f36e2dd645eee780a10929082263a8d5a364821a8770a390a3a30d00c7042"
+  },
+  {
+    "category": "banana",
+    "instance": "banana3",
+    "scene": "scene_005_0",
+    "split": "train",
+    "file": "banana3-80.png",
+    "mask": "banana3-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00080.png",
+        "sha256": "0a2f9b828b2ac45d39126f0aaaf62136a4e49b35ef0078cdf71945f56becf4c2",
+        "bytes": 650510
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00080.png",
+        "sha256": "3f4fcfccb01e0348aca724fa35e557367f64e4f4fe62f1435d5c35abdf8c4841",
+        "bytes": 2146
+      }
+    ],
+    "bbox": [
+      565,
+      415,
+      883,
+      565
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "e17d1ab3d673ad58d2c9674c8fe39f003158dadd2b002308464b4ec1a0cb2cee"
+  },
+  {
+    "category": "banana",
+    "instance": "banana4",
+    "scene": "scene_006_0",
+    "split": "test",
+    "file": "banana4-0.png",
+    "mask": "banana4-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_006_0/rgb/frame_00000.png",
+        "sha256": "860b609bcf5eb1f809d6128b5cb879e6bfc70607e1740ebf8335b79795841b0f",
+        "bytes": 937787
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_006_0/masks/frame_00000.png",
+        "sha256": "0e480004a3d9535460fd94ebc3e3e73999bef4fbc456a825ecc209f5b15836b6",
+        "bytes": 2081
+      }
+    ],
+    "bbox": [
+      283,
+      555,
+      679,
+      721
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "7da4a17f21b08927cc62499b67a506998069560119e46b6b4fe391ef888e2643"
+  },
+  {
+    "category": "banana",
+    "instance": "banana5",
+    "scene": "scene_042_0",
+    "split": "test",
+    "file": "banana5-0.png",
+    "mask": "banana5-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_042_0/rgb/frame_00000.png",
+        "sha256": "d743e03eb2c233b3c3c3fabd5d45391ccad15c3e7b586ead54401480fe2e2d0e",
+        "bytes": 833988
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_042_0/masks/frame_00000.png",
+        "sha256": "99689e97bd99a509910522b9a982de4500a4eeb30f4f4ff7595ec930eb637e90",
+        "bytes": 2166
+      }
+    ],
+    "bbox": [
+      281,
+      551,
+      689,
+      747
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "a9a4b0818a2d9d310c1e1893336ae21f73b9064e03ea637b77471fbcd4076cf2"
+  },
+  {
+    "category": "apple",
+    "instance": "apple2",
+    "scene": "scene_011_0",
+    "split": "train",
+    "file": "apple2-1.png",
+    "mask": "apple2-1-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/rgb/frame_00001.png",
+        "sha256": "0e05c6aba2331f3c558fcbce18d264cf0ed38fc752fec1f515425edbde38291c",
+        "bytes": 793313
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/masks/frame_00001.png",
+        "sha256": "8a676518a2ad005edf823da11c5689f07951f09bef327e3ad24d481b16b4f3d0",
+        "bytes": 2202
+      }
+    ],
+    "bbox": [
+      305,
+      445,
+      509,
+      685
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "5315e117a5bf29e71dced484a8e20507211ebcf124265e31361a815e92737b94"
+  },
+  {
+    "category": "apple",
+    "instance": "apple2",
+    "scene": "scene_011_0",
+    "split": "train",
+    "file": "apple2-45.png",
+    "mask": "apple2-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/rgb/frame_00045.png",
+        "sha256": "04f95364de4bc2e142f8bf1a6d6d7c22613287a71c188f45a58137f179199447",
+        "bytes": 629852
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/masks/frame_00045.png",
+        "sha256": "968416f93750cf96f271dcc0a9fd5e3f9940119a9f28587d321dba76bcb974d5",
+        "bytes": 2042
+      }
+    ],
+    "bbox": [
+      347,
+      411,
+      519,
+      599
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "b6eeb9c6b50430605115f47889cf8006f01a6067bce91608a8bce7238092353d"
+  },
+  {
+    "category": "apple",
+    "instance": "apple2",
+    "scene": "scene_011_0",
+    "split": "train",
+    "file": "apple2-80.png",
+    "mask": "apple2-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/rgb/frame_00080.png",
+        "sha256": "0823df177c89d7c55f52ff4b640672fa43fba22a0d3449344fd03b3b4efc21b0",
+        "bytes": 655819
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/masks/frame_00080.png",
+        "sha256": "e9956c54884468ecee3869166f25c3e73fb1a3d668d4f7d1f9498b299907dba3",
+        "bytes": 1903
+      }
+    ],
+    "bbox": [
+      663,
+      377,
+      797,
+      527
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "3cf9ef1cc218825e7eab71caa17b1ae0eecb78caed4c0de23b0ec77c0cd9f0bc"
+  },
+  {
+    "category": "apple",
+    "instance": "apple1",
+    "scene": "scene_013_0",
+    "split": "train",
+    "file": "apple1-1.png",
+    "mask": "apple1-1-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/rgb/frame_00001.png",
+        "sha256": "28b1ffebd63940a5414cb1c993c32a7987c9156bff84e1aacfc9259a2b47a6ac",
+        "bytes": 767132
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/masks/frame_00001.png",
+        "sha256": "a70e62064ab7eec3ae9ceb9f43bab0654a6ac0291383b5cdad3b835ab5a5906b",
+        "bytes": 2359
+      }
+    ],
+    "bbox": [
+      358,
+      479,
+      553,
+      661
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "533fa25c18bb56c0892582689358fe317ef4dcde95961f02cda931cdf8e2d400"
+  },
+  {
+    "category": "apple",
+    "instance": "apple1",
+    "scene": "scene_013_0",
+    "split": "train",
+    "file": "apple1-47.png",
+    "mask": "apple1-47-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/rgb/frame_00047.png",
+        "sha256": "36cd5804fb05b9976a9dfa4ea47bcf82e392492d3eb812b02e2f290a39d74ef6",
+        "bytes": 535973
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/masks/frame_00047.png",
+        "sha256": "2f9cd95e811833c681456f3e09a33b9fabf308c2a8573c63c5325ede34d7d80c",
+        "bytes": 2162
+      }
+    ],
+    "bbox": [
+      454,
+      366,
+      610,
+      511
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "1536b9531c7743533d8fa74d210a94a3a33d08bc91c999f0bb021017b07eda66"
+  },
+  {
+    "category": "apple",
+    "instance": "apple1",
+    "scene": "scene_013_0",
+    "split": "train",
+    "file": "apple1-77.png",
+    "mask": "apple1-77-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/rgb/frame_00077.png",
+        "sha256": "034d4edcb476fde7d30938f264a593c1670248e051fb4c344ea0c14273b96a07",
+        "bytes": 511140
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/masks/frame_00077.png",
+        "sha256": "4837ef9fe611cf910781960ae3cd63920c6fb0d4e341bf5eb6676c61a2297228",
+        "bytes": 1995
+      }
+    ],
+    "bbox": [
+      593,
+      366,
+      725,
+      490
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "27ac773978f70ed7f179d844ce10c004201429fcff2f7f0dd8d356806afee894"
+  },
+  {
+    "category": "apple",
+    "instance": "apple3",
+    "scene": "scene_019_0",
+    "split": "train",
+    "file": "apple3-2.png",
+    "mask": "apple3-2-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/rgb/frame_00002.png",
+        "sha256": "a22de88b927a6ccd4cdf1d362a268888eb2cddca25b2df88214a98e9a72e4875",
+        "bytes": 720501
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/masks/frame_00002.png",
+        "sha256": "8851eeace3f6c659b4246ff1c835b3990d3ec9bbc2a35d71d9ee3cde31f3e807",
+        "bytes": 2064
+      }
+    ],
+    "bbox": [
+      459,
+      485,
+      635,
+      673
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "7b2a5b0858f4d7ab7afd8528b9f985d267c73f77ca09135d142d79b4e6a6cb40"
+  },
+  {
+    "category": "apple",
+    "instance": "apple3",
+    "scene": "scene_019_0",
+    "split": "train",
+    "file": "apple3-49.png",
+    "mask": "apple3-49-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/rgb/frame_00049.png",
+        "sha256": "fd6ac3906ff2bc3a37ec6e31a90c0c83341a12b8dafe8229f7ffc7d9c0e0036a",
+        "bytes": 494212
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/masks/frame_00049.png",
+        "sha256": "989670363dbc502ba190995cd7f6451e77547581428290189f9fc254e0bbbff4",
+        "bytes": 1893
+      }
+    ],
+    "bbox": [
+      561,
+      389,
+      703,
+      533
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "7ad34735e7f20f812b32cfea7b4053ce6f0ddc9e9a8430bd67a22e283e6de5dd"
+  },
+  {
+    "category": "apple",
+    "instance": "apple3",
+    "scene": "scene_019_0",
+    "split": "train",
+    "file": "apple3-80.png",
+    "mask": "apple3-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/rgb/frame_00080.png",
+        "sha256": "7380299d1abe5ff254b7462e94beb2d7c81a03841dab56f3ee428497a2577e3b",
+        "bytes": 619412
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/masks/frame_00080.png",
+        "sha256": "004d6c9c0f7479b8016491bf031a4035875a234200802bc31f1fd03121b895c3",
+        "bytes": 1830
+      }
+    ],
+    "bbox": [
+      663,
+      431,
+      785,
+      559
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "034b47c04dd5758e04dba74c419ee0558745ab0975eef671a18d49624f1aa0a2"
+  },
+  {
+    "category": "apple",
+    "instance": "apple4",
+    "scene": "scene_020_0",
+    "split": "test",
+    "file": "apple4-0.png",
+    "mask": "apple4-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_020_0/rgb/frame_00000.png",
+        "sha256": "4fae02d1b45d4a25f7ac1e1ff41c4ce64d50ad9d515de7f57a3c99c035ea06ce",
+        "bytes": 842142
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_020_0/masks/frame_00000.png",
+        "sha256": "9e90fca003177a0058d2b85c430c51747a2afeea84e5e23f5645bdd7f4a17763",
+        "bytes": 2327
+      }
+    ],
+    "bbox": [
+      397,
+      453,
+      583,
+      636
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "bb7160a74fb3c4ad7750e53ba889defac20f6883aa3628f0b842abe670b27407"
+  },
+  {
+    "category": "apple",
+    "instance": "apple5",
+    "scene": "scene_035_0",
+    "split": "test",
+    "file": "apple5-1.png",
+    "mask": "apple5-1-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_035_0/rgb/frame_00001.png",
+        "sha256": "ed4b4234d65688fee04d8f751dd9d3662c7c88dce48392505681380e5e2cc3bd",
+        "bytes": 839301
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_035_0/masks/frame_00001.png",
+        "sha256": "1aa0feda573b17f2c5d9c131a41850e64a8ded089384f4339eeeffa25a295b4d",
+        "bytes": 2307
+      }
+    ],
+    "bbox": [
+      307,
+      455,
+      579,
+      683
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "7b0a051afcf22ffcd386d7331373789146eed5e5d9a946469ba0961ff0b81ed0"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pump",
+    "scene": "scene_012_0",
+    "split": "train",
+    "file": "pump-1.png",
+    "mask": "pump-1-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/rgb/frame_00001.png",
+        "sha256": "e598bbf5b592d37a38cfc9e6af32fe53e589f92db6ca3a1e65df56c104e72c74",
+        "bytes": 876081
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/masks/frame_00001.png",
+        "sha256": "4f46e11df833f5873da322a3b64b9b265203e71cefd1a95f70eeadd92af2a133",
+        "bytes": 3449
+      }
+    ],
+    "bbox": [
+      149,
+      221,
+      661,
+      697
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "226b4481f1c5c9c65baa88b523b778c337fd9d133133431a6c1d807b046cc671"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pump",
+    "scene": "scene_012_0",
+    "split": "train",
+    "file": "pump-45.png",
+    "mask": "pump-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/rgb/frame_00045.png",
+        "sha256": "0346b70f54ef285d1b841bffb8d58a2ac6e4347dd58e84a67457271772e6a6d5",
+        "bytes": 779407
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/masks/frame_00045.png",
+        "sha256": "f8ec8685e90877a98dfa5fb383aea4f8bfef67ba0951c08c68838fbf1d29010d",
+        "bytes": 3122
+      }
+    ],
+    "bbox": [
+      191,
+      223,
+      653,
+      637
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "9a927d98b6af4cb23ae5fe151ee7e16188a034ba98b697bd2ee1d2c99ff74587"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pump",
+    "scene": "scene_012_0",
+    "split": "train",
+    "file": "pump-80.png",
+    "mask": "pump-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/rgb/frame_00080.png",
+        "sha256": "80f2ab17a4940e1c729063c3174c5a1c257d5d520c4891de41927a86d2178c90",
+        "bytes": 771536
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/masks/frame_00080.png",
+        "sha256": "07ba54dd89474e26ade376ec473b1a471d367077dfafc28787356f8c44fd9844",
+        "bytes": 2773
+      }
+    ],
+    "bbox": [
+      551,
+      5,
+      895,
+      553
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "1d315ccfdd88ded496c54065cae96be25cf805f66ed4d4192ce88f264e8f2c48"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin2",
+    "scene": "scene_049_0",
+    "split": "train",
+    "file": "pumpkin2-0.png",
+    "mask": "pumpkin2-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/rgb/frame_00000.png",
+        "sha256": "43512f7e49be2ba97f35e8aab33624f5c9fc325e9774196caedba3793623b5f9",
+        "bytes": 976701
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/masks/frame_00000.png",
+        "sha256": "81cb14f425e7638813b666763b0f4d8486db0ba4bd2a7dcea84b6f04ee47677a",
+        "bytes": 3431
+      }
+    ],
+    "bbox": [
+      163,
+      237,
+      849,
+      715
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "cb76190a8bc5baa419bf46bba105f5be75fce4fe40715868bce929446414bbaa"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin2",
+    "scene": "scene_049_0",
+    "split": "train",
+    "file": "pumpkin2-45.png",
+    "mask": "pumpkin2-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/rgb/frame_00045.png",
+        "sha256": "3089b9d13cb084e5a6f9673a4e1d3d027969ec12d82273f1dc92f8631cac1a73",
+        "bytes": 818977
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/masks/frame_00045.png",
+        "sha256": "ea74cacbf76ef2f1e226e70b8c64fc33ee78875b2b088ec684372eda913756ab",
+        "bytes": 3333
+      }
+    ],
+    "bbox": [
+      255,
+      199,
+      815,
+      681
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "ac3a58d1144027c850b3f090d9f8dcd81c985730031a9c8c92270cdd331cd6fc"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin2",
+    "scene": "scene_049_0",
+    "split": "train",
+    "file": "pumpkin2-80.png",
+    "mask": "pumpkin2-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/rgb/frame_00080.png",
+        "sha256": "f021c14f7069a62d0300b17cb9377ce1d037626586e1fa7de346191335ab4348",
+        "bytes": 847323
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/masks/frame_00080.png",
+        "sha256": "ed0089aeed25734c9e7fc399a841a2defc9671e5f0adda5fabf805ad0fcd0ba5",
+        "bytes": 2890
+      }
+    ],
+    "bbox": [
+      487,
+      243,
+      943,
+      629
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "b14bd0d5dba5c725734548c4fb9ee2d533e0a20165d56cd1fe6bcea9a5fd94d4"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin3",
+    "scene": "scene_050_0",
+    "split": "train",
+    "file": "pumpkin3-0.png",
+    "mask": "pumpkin3-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/rgb/frame_00000.png",
+        "sha256": "e01a577745fc96916b859ed5592a4699cda07f83c2f3b18dd501802c86cc272d",
+        "bytes": 977000
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/masks/frame_00000.png",
+        "sha256": "5a56283fbb8c979a62db9eeb7a1e53d593721f1338fc6b392c01966fb9122508",
+        "bytes": 3452
+      }
+    ],
+    "bbox": [
+      13,
+      189,
+      703,
+      657
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "0ea90fc04dbe4d0db6114a195e5e467e90075720d7e0d584a8694d5d9db68436"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin3",
+    "scene": "scene_050_0",
+    "split": "train",
+    "file": "pumpkin3-45.png",
+    "mask": "pumpkin3-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/rgb/frame_00045.png",
+        "sha256": "5fd9d7b95c818158a803f0b097d9ccc8edf22241da6005c04c0124b2614ffb34",
+        "bytes": 788431
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/masks/frame_00045.png",
+        "sha256": "35aa992767b56e93d711c98f13fd9cb7abc7c1183e702bc16b2c15c1e2b30ce6",
+        "bytes": 3390
+      }
+    ],
+    "bbox": [
+      95,
+      133,
+      701,
+      585
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "94957b8bb12d2f14e8ec5e239ec79f6dde248039830eeb9ecc86b82be7a369a0"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin3",
+    "scene": "scene_050_0",
+    "split": "train",
+    "file": "pumpkin3-80.png",
+    "mask": "pumpkin3-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/rgb/frame_00080.png",
+        "sha256": "fc1bdd277af7a84ea449db545c10469be78b7aa094750052ad4a605bac80f9ee",
+        "bytes": 826700
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/masks/frame_00080.png",
+        "sha256": "11dedab42d6c057cdbcf3f738f27b57f28cea6f51797c37dbd94dd9c53a0eb67",
+        "bytes": 2907
+      }
+    ],
+    "bbox": [
+      583,
+      177,
+      1063,
+      557
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "7f6c67949f5909a5ae88ceda0867306ee43d8f24b3df8fda772790977a2617c8"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin4",
+    "scene": "scene_051_0",
+    "split": "test",
+    "file": "pumpkin4-1.png",
+    "mask": "pumpkin4-1-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_051_0/rgb/frame_00001.png",
+        "sha256": "a16fae07f93046ae899b21e43cd8cc942dc519ab4591aa32b41d79ec5735f205",
+        "bytes": 986083
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_051_0/masks/frame_00001.png",
+        "sha256": "1bc29b0f77cada2d66ca8e2f4355a460abfce4381e497b61a69d22d65091d255",
+        "bytes": 3431
+      }
+    ],
+    "bbox": [
+      0,
+      197,
+      675,
+      673
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "e5c19f3db64ef40f6ccba6b47d6ea20364bfb6fee6be6408d2b8d52fb6379875"
+  },
+  {
+    "category": "pumpkin",
+    "instance": "pumpkin5",
+    "scene": "scene_052_0",
+    "split": "test",
+    "file": "pumpkin5-1.png",
+    "mask": "pumpkin5-1-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_052_0/rgb/frame_00001.png",
+        "sha256": "73e3483cbc2d3adc5cad576caad72210d80c9452c9aca5b099fb8013a6917413",
+        "bytes": 958950
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_052_0/masks/frame_00001.png",
+        "sha256": "a3ecdc59271ba9fc8b2cbd7863621d4222aa8414ebc65578eafa45f08245614e",
+        "bytes": 3387
+      }
+    ],
+    "bbox": [
+      135,
+      179,
+      713,
+      671
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "4bfdda7fdb4558cffa4d4028e3db305734429294edf3b97481c53dec4bf1c922"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado1",
+    "scene": "scene_014_0",
+    "split": "train",
+    "file": "avocado1-0.png",
+    "mask": "avocado1-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/rgb/frame_00000.png",
+        "sha256": "2f807c2f48502b3705e95c94ed3482f833cfc31012493605686beb334f3b3604",
+        "bytes": 845758
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/masks/frame_00000.png",
+        "sha256": "d9da9c748f2d6b187485be5cc0577bcb7599c22210941c23532c01f8375141b7",
+        "bytes": 2118
+      }
+    ],
+    "bbox": [
+      295,
+      497,
+      587,
+      673
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "8ed882b587024a0ecb5208a65add0a77177fb8707e04b416dba079e94e3e6f26"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado1",
+    "scene": "scene_014_0",
+    "split": "train",
+    "file": "avocado1-45.png",
+    "mask": "avocado1-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/rgb/frame_00045.png",
+        "sha256": "3926b480d4b9931ff8e70dfda9793f486f7a85e23f4d137e557edf2e1e3bd8c7",
+        "bytes": 606110
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/masks/frame_00045.png",
+        "sha256": "107e60def303773a3ca87f32a7a866da710c2c1ed8c0dc0fb3935d362dba5f3f",
+        "bytes": 1980
+      }
+    ],
+    "bbox": [
+      363,
+      421,
+      601,
+      565
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "78b7d7191763428a9c5d7ec50d2c97ee15bb5c86c5b2e03f458660007c913f8a"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado1",
+    "scene": "scene_014_0",
+    "split": "train",
+    "file": "avocado1-80.png",
+    "mask": "avocado1-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/rgb/frame_00080.png",
+        "sha256": "967106e2e7cbdf2723cf1e2aa8a4f03f8eb47952f812887ee1d4a9c4fb958d8b",
+        "bytes": 610176
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/masks/frame_00080.png",
+        "sha256": "e82780915c65b67ff6e9fbf8cead570579276de33199a740ace7e941ed0bc759",
+        "bytes": 1977
+      }
+    ],
+    "bbox": [
+      695,
+      395,
+      813,
+      569
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "351fdf5ab72d3ac150f8ac6b7d034641732a4212f04bf204e9d325fbbab78a95"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado2",
+    "scene": "scene_015_0",
+    "split": "train",
+    "file": "avocado2-0.png",
+    "mask": "avocado2-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/rgb/frame_00000.png",
+        "sha256": "24ef2f3539bf3dfe66c1a7df928e699630b8bc5ea752249ca5c60b2794e8ea71",
+        "bytes": 910611
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/masks/frame_00000.png",
+        "sha256": "ccb01195db10a7198f26edef87aeb4b000fe3e24e6bc6f39ecccd2ba9b03dbc0",
+        "bytes": 2250
+      }
+    ],
+    "bbox": [
+      289,
+      479,
+      545,
+      697
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "92f7efbdf9adb23973f7858a049954e3d5a8add902babbf050aa5d5828de44fc"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado2",
+    "scene": "scene_015_0",
+    "split": "train",
+    "file": "avocado2-43.png",
+    "mask": "avocado2-43-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/rgb/frame_00043.png",
+        "sha256": "6c8a239e621b925b0acd9c3caf90d12f6c33bf54eb240fce75bd4a2279147a14",
+        "bytes": 662825
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/masks/frame_00043.png",
+        "sha256": "2af089c21aedb9511a5e4b75b55421b41abcb785a48a51e52ae86393150874ca",
+        "bytes": 1949
+      }
+    ],
+    "bbox": [
+      609,
+      421,
+      837,
+      563
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "767b798d9f25138d819c124361c208daa0efa1bd2f9a8d7ce232d4b1af6b96eb"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado2",
+    "scene": "scene_015_0",
+    "split": "train",
+    "file": "avocado2-76.png",
+    "mask": "avocado2-76-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/rgb/frame_00076.png",
+        "sha256": "083719d19909b4096f2b2428deeded5ebe8d0f91af48face5083295d80219fbb",
+        "bytes": 500442
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/masks/frame_00076.png",
+        "sha256": "98687e8a21cfda53ae7baa14ec75d20f1dac7309ce388b04388b7f7b0854b149",
+        "bytes": 1913
+      }
+    ],
+    "bbox": [
+      501,
+      357,
+      715,
+      493
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "b3f29524da50b334c05b9fe615aef65bc76b5202066766964d9681b6b0c8fc46"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado3",
+    "scene": "scene_038_0",
+    "split": "train",
+    "file": "avocado3-0.png",
+    "mask": "avocado3-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/rgb/frame_00000.png",
+        "sha256": "8f81d7d5848903711408c11ca2db007e339477a9d6c0abac767108cb319ea7e4",
+        "bytes": 875492
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/masks/frame_00000.png",
+        "sha256": "93b8d2b973ba613abc4218035b5fe6bb3777b551f0a78ed7a72c48ebe22ec034",
+        "bytes": 2253
+      }
+    ],
+    "bbox": [
+      404,
+      481,
+      599,
+      655
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "91e6a66a5364373d469e4b73a442f02d6974d603d3dd2565026ed97824dbdeec"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado3",
+    "scene": "scene_038_0",
+    "split": "train",
+    "file": "avocado3-40.png",
+    "mask": "avocado3-40-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/rgb/frame_00040.png",
+        "sha256": "0d986b6f17988156c4e9b863ecc10deebeb794f9be9d2f92ebe1df10378a1e19",
+        "bytes": 638964
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/masks/frame_00040.png",
+        "sha256": "5ccf2d1f3f0b53d79ab35aad65d10b3d16b745590549658dded5eb12cacdeed6",
+        "bytes": 2139
+      }
+    ],
+    "bbox": [
+      581,
+      408,
+      714,
+      577
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "07b5ddcce757fd0caade7add220203191743a1d721b9e3d3235de378f34b98fd"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado3",
+    "scene": "scene_038_0",
+    "split": "train",
+    "file": "avocado3-71.png",
+    "mask": "avocado3-71-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/rgb/frame_00071.png",
+        "sha256": "216788c5ace71a34999ed2512ca3b6aec3947153b220df1e9b5222dff5165c25",
+        "bytes": 778795
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/masks/frame_00071.png",
+        "sha256": "9c0e8bde54bc9bb087cf3b97cd3e7b6b10c7344ea708ada523e602792e9a4ba7",
+        "bytes": 2029
+      }
+    ],
+    "bbox": [
+      684,
+      452,
+      823,
+      587
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "8e1371a212adfcc66233321133a970540e0be9ef31ab094f232b4ab508e2cf49"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado4",
+    "scene": "scene_039_0",
+    "split": "test",
+    "file": "avocado4-0.png",
+    "mask": "avocado4-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_039_0/rgb/frame_00000.png",
+        "sha256": "9e0cb44bd169e22b22e27bcd6fa562e534b1e971375cdf33284c1e686d3508de",
+        "bytes": 885445
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_039_0/masks/frame_00000.png",
+        "sha256": "1cbfde528e07b801e785d60f5f7c1ccc7b331b6339e65497d906ca0afe3c7a3b",
+        "bytes": 2189
+      }
+    ],
+    "bbox": [
+      389,
+      501,
+      544,
+      663
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "9465e5cbcf24f040e565bac6285ec741420ef05e5f8af5cf973899b9dd3aded0"
+  },
+  {
+    "category": "avocado",
+    "instance": "avocado5",
+    "scene": "scene_048_0",
+    "split": "test",
+    "file": "avocado5-0.png",
+    "mask": "avocado5-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_048_0/rgb/frame_00000.png",
+        "sha256": "d00c299e7d470acaa07084cd98aa2f286b317b9cc7a05cf68a8f83f34803727a",
+        "bytes": 839533
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_048_0/masks/frame_00000.png",
+        "sha256": "4f71e34b2bc863f6a71bf3d0363155704d0cccdd85b95c0b42a57671ba0a13b5",
+        "bytes": 2110
+      }
+    ],
+    "bbox": [
+      273,
+      491,
+      629,
+      659
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "a08f6cc8d68409483a1f2ef3fa610ce48f6f9da46c90aaed1313d64e8a5795b3"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon1",
+    "scene": "scene_021_0",
+    "split": "train",
+    "file": "lemon1-0.png",
+    "mask": "lemon1-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/rgb/frame_00000.png",
+        "sha256": "9cf2bd323a97f097025591a79756459e0303f471d30e1fb4d10228d4f0759a21",
+        "bytes": 847461
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/masks/frame_00000.png",
+        "sha256": "277aebaad5133e91aa7ff42fb335e5a5bb056fb6090d7ee04156c49540aa99cf",
+        "bytes": 2100
+      }
+    ],
+    "bbox": [
+      390,
+      506,
+      555,
+      646
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "6900aa659f12d19ffbfe50dede556622ea3ecc06f4220479fdc533860668fb24"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon1",
+    "scene": "scene_021_0",
+    "split": "train",
+    "file": "lemon1-45.png",
+    "mask": "lemon1-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/rgb/frame_00045.png",
+        "sha256": "019b8f724334aed001babbbe367f0644f5cbbd76f08d34db84acbe3d551d107c",
+        "bytes": 608899
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/masks/frame_00045.png",
+        "sha256": "04a989b24f7185c7b49984afb6fe46575057e90ab59ba4ce2cba8796a6295c72",
+        "bytes": 1936
+      }
+    ],
+    "bbox": [
+      443,
+      451,
+      576,
+      564
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "e741fc1b3595a38e48328ef4490e01905c3fb4fb32ca60a605995398d54ac4d4"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon1",
+    "scene": "scene_021_0",
+    "split": "train",
+    "file": "lemon1-80.png",
+    "mask": "lemon1-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/rgb/frame_00080.png",
+        "sha256": "0a50448cdfa93822f8d5160491acbe87ded29c14a53d5c7b556a52bc43914215",
+        "bytes": 599719
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/masks/frame_00080.png",
+        "sha256": "b087e7f1144a209312a3337f6f81c3e0fa89275b523f60e1ebf6c50ece1169ca",
+        "bytes": 1829
+      }
+    ],
+    "bbox": [
+      682,
+      432,
+      779,
+      534
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "68e4985fc5ee8b8f00716ed80083fff5e168c120cfd3496efe7ba4b87316f8cd"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon2",
+    "scene": "scene_022_0",
+    "split": "train",
+    "file": "lemon2-0.png",
+    "mask": "lemon2-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/rgb/frame_00000.png",
+        "sha256": "2d5faf09274a0a7ec9d27b853117fe22c94e480ecc1b54e969a93e22f1d964a5",
+        "bytes": 818098
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/masks/frame_00000.png",
+        "sha256": "53140efbd7416003b094acfa2b66ac5c13c13032d67698d2ed769806054f9569",
+        "bytes": 2070
+      }
+    ],
+    "bbox": [
+      412,
+      490,
+      571,
+      630
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "e59234f4d1e4421677a630a68d78b31b431292d781dd619e2ea40d5388bc8763"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon2",
+    "scene": "scene_022_0",
+    "split": "train",
+    "file": "lemon2-45.png",
+    "mask": "lemon2-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/rgb/frame_00045.png",
+        "sha256": "318e72796c64ec81a634b128a05c3aa0fda52f29d35dbf4a26eb4b292d01be24",
+        "bytes": 594948
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/masks/frame_00045.png",
+        "sha256": "c3b9a6dc496b24a5b83d165692db86be54ff0a5db7fbbc32ea870f1d1b0150b9",
+        "bytes": 1934
+      }
+    ],
+    "bbox": [
+      458,
+      412,
+      588,
+      530
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "6a354d274d39ede02798f4093aee6cf05a3bc4f35a6ed3b912eb2f7593219b6c"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon2",
+    "scene": "scene_022_0",
+    "split": "train",
+    "file": "lemon2-80.png",
+    "mask": "lemon2-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/rgb/frame_00080.png",
+        "sha256": "83e651804ad3092d63ebca515eae11b61eec355505cf3822a44480950e9823a7",
+        "bytes": 593809
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/masks/frame_00080.png",
+        "sha256": "e766a9e1fbf1360bf494b5a5e360163ab15eeaae1118dbd7c106dc7f356b1ad5",
+        "bytes": 1861
+      }
+    ],
+    "bbox": [
+      720,
+      434,
+      826,
+      544
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "4bc098565e0c5efe540fcfc3022e041d58e70411df68dbdba27a612dc8e82567"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon3",
+    "scene": "scene_023_0",
+    "split": "train",
+    "file": "lemon3-0.png",
+    "mask": "lemon3-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/rgb/frame_00000.png",
+        "sha256": "2a64a86778a703d206a3a3abb708655fb4ca517fc0efc94bb473ee46bf5ee53d",
+        "bytes": 823537
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/masks/frame_00000.png",
+        "sha256": "3c6f32a7621616bf61b17b68da44774d0f316e9bafe37f6e1f257572716c4792",
+        "bytes": 2328
+      }
+    ],
+    "bbox": [
+      361,
+      469,
+      545,
+      640
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "cd0441e0f2ebad55e0ce14080929989ce7ac067623a73beb240fc5e228ae28b5"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon3",
+    "scene": "scene_023_0",
+    "split": "train",
+    "file": "lemon3-45.png",
+    "mask": "lemon3-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/rgb/frame_00045.png",
+        "sha256": "4abd1a87be0c1fdd58291914969f2bc3e3e1cd4b1e1224f597a24d607c7dbca0",
+        "bytes": 620183
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/masks/frame_00045.png",
+        "sha256": "0adc6961140a6e77727b13ea9f9974de303de7c5c3df0436b83637f16dbab1dc",
+        "bytes": 2066
+      }
+    ],
+    "bbox": [
+      417,
+      411,
+      566,
+      547
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "1348b1a0ea77277fd453b3694baf735047cba06f5c9723e6ba35ed05ee36c7ed"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon3",
+    "scene": "scene_023_0",
+    "split": "train",
+    "file": "lemon3-80.png",
+    "mask": "lemon3-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/rgb/frame_00080.png",
+        "sha256": "e4e9ff90d9c56f6da5b682673e86b9890316fa9b9a67dd3e451836403d53af53",
+        "bytes": 602669
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/masks/frame_00080.png",
+        "sha256": "449d22fff807e4e699b923fb360c3b23f2eaa03b15f3ce7664572448ddc7df81",
+        "bytes": 1910
+      }
+    ],
+    "bbox": [
+      701,
+      411,
+      818,
+      526
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "d4773b4b4c29eddab3e018b0c4f5ed72c61f7c6a0fae2cf9c9d04af7f5665f0a"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon4",
+    "scene": "scene_043_0",
+    "split": "test",
+    "file": "lemon4-1.png",
+    "mask": "lemon4-1-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_043_0/rgb/frame_00001.png",
+        "sha256": "8dad3f51d7eff749af11d911b1671acd9664da110851d311243684479b2f5218",
+        "bytes": 817434
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_043_0/masks/frame_00001.png",
+        "sha256": "1fd403b8a449caa79ad6ed2659311471dfd4790ac8ebb2104a9408711c871a69",
+        "bytes": 2075
+      }
+    ],
+    "bbox": [
+      393,
+      530,
+      550,
+      656
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "19e44584de23aa45fe20f99c9a5cf10e7cc9be761c46df9fc68d9df4a5887971"
+  },
+  {
+    "category": "lemon",
+    "instance": "lemon5",
+    "scene": "scene_044_0",
+    "split": "test",
+    "file": "lemon5-0.png",
+    "mask": "lemon5-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_044_0/rgb/frame_00000.png",
+        "sha256": "eaf4d04560f148635d875ab9244b64b83cb329a7f712dde9312fae90005f70fe",
+        "bytes": 905876
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_044_0/masks/frame_00000.png",
+        "sha256": "b55842faa631cf6461f0951f3939422bb62db55ba02fab93d5cb7688739e9dd3",
+        "bytes": 2042
+      }
+    ],
+    "bbox": [
+      317,
+      532,
+      466,
+      664
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "693d4ee7fcd3e014213c30655bae30dc2468a935533e6fbb04d13ef972bf8cf7"
+  },
+  {
+    "category": "pear",
+    "instance": "pear2",
+    "scene": "scene_024_0",
+    "split": "train",
+    "file": "pear2-0.png",
+    "mask": "pear2-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/rgb/frame_00000.png",
+        "sha256": "7763588577ba913b3b42aee25d5e27a7c7df9746ea02d453e18c8c274443e9ca",
+        "bytes": 843790
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/masks/frame_00000.png",
+        "sha256": "62f3988872aa07c857f4140e5f362bb9915afd4d6f946e0a2260d1d53fd158ea",
+        "bytes": 2140
+      }
+    ],
+    "bbox": [
+      237,
+      515,
+      513,
+      699
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "0067c97be34476cd1a56bfe8cb11f958160a948ef011e40de29659d51849e930"
+  },
+  {
+    "category": "pear",
+    "instance": "pear2",
+    "scene": "scene_024_0",
+    "split": "train",
+    "file": "pear2-39.png",
+    "mask": "pear2-39-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/rgb/frame_00039.png",
+        "sha256": "fa6e054826e13897546804d708b95a184289aefd0196b55f6b834d99e9af08fb",
+        "bytes": 614981
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/masks/frame_00039.png",
+        "sha256": "e62ef44e5dc098e7faba148cf40ddb885fbb68d7469e77b11ae64d06d6956258",
+        "bytes": 1923
+      }
+    ],
+    "bbox": [
+      393,
+      437,
+      619,
+      561
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "9ec8b3394f1e61efbd9384f5c749120889bf4de0f41c0c948ff78ef6891d3e4b"
+  },
+  {
+    "category": "pear",
+    "instance": "pear2",
+    "scene": "scene_024_0",
+    "split": "train",
+    "file": "pear2-74.png",
+    "mask": "pear2-74-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/rgb/frame_00074.png",
+        "sha256": "7064c431306e0e6f3fd6bd3027c42f3d67932c09cbf6a0f8c5baccebb6e8dd61",
+        "bytes": 522150
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/masks/frame_00074.png",
+        "sha256": "534c31a799df93ebef24821b55d9dc53587342a9c49650cd7126e839e4e00246",
+        "bytes": 1866
+      }
+    ],
+    "bbox": [
+      405,
+      413,
+      597,
+      543
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "fa8692906811c457a7e0fb24b9d73d10c349b378c243f27715213293e52d79f1"
+  },
+  {
+    "category": "pear",
+    "instance": "pear3",
+    "scene": "scene_025_0",
+    "split": "train",
+    "file": "pear3-0.png",
+    "mask": "pear3-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/rgb/frame_00000.png",
+        "sha256": "6add3a038ecae069b5d37d74917bb7ffc915af3267afb8a8684343d6cd607e2b",
+        "bytes": 828835
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/masks/frame_00000.png",
+        "sha256": "93ad0094b6b3514b835ab34d5d62e664e15e5233160679de0e810498985b1256",
+        "bytes": 2042
+      }
+    ],
+    "bbox": [
+      367,
+      467,
+      561,
+      651
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "144c85baaadde194f4173c9a3946916a567bb6a4c7247747b4170d325f2073ef"
+  },
+  {
+    "category": "pear",
+    "instance": "pear3",
+    "scene": "scene_025_0",
+    "split": "train",
+    "file": "pear3-47.png",
+    "mask": "pear3-47-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/rgb/frame_00047.png",
+        "sha256": "724fbf4962422479af485255d97ef29e0f8f9972efd564cc8bd6d454103ddc38",
+        "bytes": 527131
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/masks/frame_00047.png",
+        "sha256": "87a2c4ea03b89338b1fe0240e604b3e52ebe48b01b5845878e7a9b07c0fcd0ee",
+        "bytes": 1917
+      }
+    ],
+    "bbox": [
+      469,
+      383,
+      639,
+      529
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "24ae8adc203eccf3ee9c1310c7a971f9eacd944e1235a1ff40ed1df69e12fb03"
+  },
+  {
+    "category": "pear",
+    "instance": "pear3",
+    "scene": "scene_025_0",
+    "split": "train",
+    "file": "pear3-80.png",
+    "mask": "pear3-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/rgb/frame_00080.png",
+        "sha256": "8ce42128d81f02d2bf1390354e9401fa5d462afaf26ce5c8bd94c9cec32c51c3",
+        "bytes": 601814
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/masks/frame_00080.png",
+        "sha256": "affff37306c08c5b173a418b0c2a5051538fd062e6b50c437dd7737d2643d1c7",
+        "bytes": 1780
+      }
+    ],
+    "bbox": [
+      675,
+      419,
+      793,
+      531
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "c7422e3ab061b12030b1529af8032e0352ddb8c28833586a8abf82a611645ca5"
+  },
+  {
+    "category": "pear",
+    "instance": "pear4",
+    "scene": "scene_036_0",
+    "split": "test",
+    "file": "pear4-0.png",
+    "mask": "pear4-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_036_0/rgb/frame_00000.png",
+        "sha256": "c218ce90469b0b7e6a4559856e84c6b4338467291825bc95a3b5b7bbf132e050",
+        "bytes": 929330
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_036_0/masks/frame_00000.png",
+        "sha256": "307e77a034d86afc17f928ffbba41e1727acbdd4e9d2b05868d6baa31215a986",
+        "bytes": 2177
+      }
+    ],
+    "bbox": [
+      339,
+      471,
+      669,
+      649
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "a777c6f686dc19f9b7c21f8bc9f0160dd9d4746a178133766fb77a805eef2471"
+  },
+  {
+    "category": "pear",
+    "instance": "pear5",
+    "scene": "scene_037_0",
+    "split": "test",
+    "file": "pear5-7.png",
+    "mask": "pear5-7-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_037_0/rgb/frame_00007.png",
+        "sha256": "ad82333e14ec7308f4c8ea244f2cb6b4dcc4877de5aff4f895d84ac8ede355c9",
+        "bytes": 768139
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_037_0/masks/frame_00007.png",
+        "sha256": "ac7a3dcaffa6579f093c9e64d1095b8fa77f6e6f34d37acd613c82374256d5ab",
+        "bytes": 2259
+      }
+    ],
+    "bbox": [
+      667,
+      495,
+      933,
+      711
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "57f157bade1b72932b33061a876870e3ec4483db57853aab417bbba9901dc51c"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper1",
+    "scene": "scene_026_0",
+    "split": "train",
+    "file": "longpepper1-0.png",
+    "mask": "longpepper1-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/rgb/frame_00000.png",
+        "sha256": "dacb630ed5fae46f9a9a242740830f3366ec03ff97cd440c0c63538a5e5cfbb7",
+        "bytes": 824066
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/masks/frame_00000.png",
+        "sha256": "fe7afd95a6fe5fbb96faec5ec55e76e7e74f518d7271b74e0d22f6c59ee5af3b",
+        "bytes": 1977
+      }
+    ],
+    "bbox": [
+      191,
+      529,
+      691,
+      703
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "0a3147c6564fe9c83d989658d1706166b3b75301e1288ef72ca392ef6bdadafe"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper1",
+    "scene": "scene_026_0",
+    "split": "train",
+    "file": "longpepper1-41.png",
+    "mask": "longpepper1-41-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/rgb/frame_00041.png",
+        "sha256": "48496e34d99636f0f616aba18512c08664a6989e0e67f6cb0e30372b3edb1fb5",
+        "bytes": 543553
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/masks/frame_00041.png",
+        "sha256": "291df9e53219102096185c33283930312b8883be7052c64f52a43953d6e8a49b",
+        "bytes": 2049
+      }
+    ],
+    "bbox": [
+      551,
+      433,
+      855,
+      571
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "7f585664dbe5fad98f4f73b5bc17fbbae2c42ac2796df8abafeac8fc4c9156a9"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper1",
+    "scene": "scene_026_0",
+    "split": "train",
+    "file": "longpepper1-78.png",
+    "mask": "longpepper1-78-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/rgb/frame_00078.png",
+        "sha256": "2e0ffa2a4ab1ca3dd207f30b62f413fbb87a79ba228c6dd7df3535d396d20292",
+        "bytes": 533732
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/masks/frame_00078.png",
+        "sha256": "8fe3c66f1b09105f8c930d9af91ac293032d92a46cd453e8022743b20b967970",
+        "bytes": 2140
+      }
+    ],
+    "bbox": [
+      621,
+      369,
+      849,
+      539
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "73b17357391a1c6c405c783a9c69b9992aa109ebf9c894dad6214a2ffa7f7e48"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper2",
+    "scene": "scene_027_0",
+    "split": "train",
+    "file": "longpepper2-0.png",
+    "mask": "longpepper2-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/rgb/frame_00000.png",
+        "sha256": "5a8ce77069e7e0778e18496822d1f9df3516ae6405f0dbdff5ab847a5d2bb46d",
+        "bytes": 808896
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/masks/frame_00000.png",
+        "sha256": "ec98b42bc008917765577462617b17258cdf0df6d0569bb76c3fa825a266ac43",
+        "bytes": 2039
+      }
+    ],
+    "bbox": [
+      97,
+      529,
+      647,
+      677
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "da9bff3b611fd5a383ad2f7709eed274d6ffec152dea081b6877f175be88550a"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper2",
+    "scene": "scene_027_0",
+    "split": "train",
+    "file": "longpepper2-45.png",
+    "mask": "longpepper2-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/rgb/frame_00045.png",
+        "sha256": "3cd29f1297f05bd2a7912b74d5e1e72f053d437ea3d16e4ea0065ead95307fbb",
+        "bytes": 596587
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/masks/frame_00045.png",
+        "sha256": "ebae7faedcb346e5d41d040d72b215465e427862ff3630ff5a4008b25a83c8b9",
+        "bytes": 2264
+      }
+    ],
+    "bbox": [
+      247,
+      423,
+      649,
+      635
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "6a7c7ca8b2548e27e54a2950b7a281035ca210141ff0b66d841102cb9ea02ebe"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper2",
+    "scene": "scene_027_0",
+    "split": "train",
+    "file": "longpepper2-80.png",
+    "mask": "longpepper2-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/rgb/frame_00080.png",
+        "sha256": "fcf56e8812fa2eb628dc5a6bdf0bb0c4508fcc784d783427b6cbf02541c1b0ea",
+        "bytes": 682946
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/masks/frame_00080.png",
+        "sha256": "bf519d995ac798c0e1c3c2352c594d9f81a49d5543facd54542e0e78d1fc5214",
+        "bytes": 2092
+      }
+    ],
+    "bbox": [
+      621,
+      385,
+      835,
+      561
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "17d5d99b861454e0c75eaf8db71f4e77afdc804fa4b1797975bf5e054f0f34bd"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper3",
+    "scene": "scene_032_0",
+    "split": "train",
+    "file": "longpepper3-0.png",
+    "mask": "longpepper3-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/rgb/frame_00000.png",
+        "sha256": "c547ee6c0f166704e8bfc5e9efc7a518e49ca0ed25274d48ff68f93c01d1dcac",
+        "bytes": 869494
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/masks/frame_00000.png",
+        "sha256": "35aa2c854fd822c89e62b80642ac7d57214914e48c94fca5ccd1d405b9518d28",
+        "bytes": 2214
+      }
+    ],
+    "bbox": [
+      251,
+      469,
+      565,
+      653
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "ff4fab00b57d5f1c19758e21612f9e1a0bae358d9c075a8d0d65a56cdd2dcc3b"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper3",
+    "scene": "scene_032_0",
+    "split": "train",
+    "file": "longpepper3-45.png",
+    "mask": "longpepper3-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/rgb/frame_00045.png",
+        "sha256": "c1abf36539ee6b0ec0235ba949599fa7e872c8988cbd0689254400f257a63082",
+        "bytes": 604000
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/masks/frame_00045.png",
+        "sha256": "97aff8c7dba0294df76ac4e8be7c06a237a37d1844a12aa28da74f848b3be2ff",
+        "bytes": 2277
+      }
+    ],
+    "bbox": [
+      343,
+      325,
+      579,
+      555
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "2e23cb765d100905de2fc8ba9b07e76e605abb900f812cd3840c6c5ce317884e"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper3",
+    "scene": "scene_032_0",
+    "split": "train",
+    "file": "longpepper3-80.png",
+    "mask": "longpepper3-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/rgb/frame_00080.png",
+        "sha256": "3ed446ee83311e07e83b0bf26585792415cef8371b397f4945e3df0007923c70",
+        "bytes": 652516
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/masks/frame_00080.png",
+        "sha256": "c9207434ed51cebc4243a63368cc5832a73915cae7a946cd5ada3a78aa76a4ce",
+        "bytes": 2075
+      }
+    ],
+    "bbox": [
+      695,
+      391,
+      951,
+      537
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "7f44237bc4c250a2c5116a1c98a0dcc6c9a6e5539253344cc0bd78693edc4d91"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper4",
+    "scene": "scene_033_0",
+    "split": "test",
+    "file": "longpepper4-0.png",
+    "mask": "longpepper4-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_033_0/rgb/frame_00000.png",
+        "sha256": "052ab08643e35331ff33bbe19d9ab670806356f12e8298be2435d0665e6720de",
+        "bytes": 907353
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_033_0/masks/frame_00000.png",
+        "sha256": "a91c060d0b1f3c71941cc8f3a165d1b9691f22a99e82c555589ae84193e21501",
+        "bytes": 2117
+      }
+    ],
+    "bbox": [
+      177,
+      537,
+      609,
+      707
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "a52280fd703c2e4346673c726249ca5d3adfb56e5ea5573d16e208490d86f406"
+  },
+  {
+    "category": "longpepper",
+    "instance": "longpepper5",
+    "scene": "scene_034_0",
+    "split": "test",
+    "file": "longpepper5-0.png",
+    "mask": "longpepper5-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_034_0/rgb/frame_00000.png",
+        "sha256": "d7d668fdc16ba198759ae29961e8602132266c86f50270c38fb6305943e41d7a",
+        "bytes": 916436
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_034_0/masks/frame_00000.png",
+        "sha256": "253c53b2f97cd2f288ff043e36f90f1ad0e2ecc6713490ccd79b92742e91420b",
+        "bytes": 2343
+      }
+    ],
+    "bbox": [
+      127,
+      523,
+      611,
+      711
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "d186cecd287503c31d4fd4d47f4a2273e73198ce070fbd9a6778b1e6ef23eec3"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot1",
+    "scene": "scene_029_0",
+    "split": "train",
+    "file": "carrot1-0.png",
+    "mask": "carrot1-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/rgb/frame_00000.png",
+        "sha256": "2c691eeb3759c7bb07011cbce2cb4e9f5fd867055e52eb0605fa535c08a44605",
+        "bytes": 801423
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/masks/frame_00000.png",
+        "sha256": "47db2549bebe27ae00c533d27352ba2480175b240cf8d61242585c65facccfe2",
+        "bytes": 1824
+      }
+    ],
+    "bbox": [
+      189,
+      583,
+      589,
+      683
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "998ce0fd37ad09c23d04a29ee60484d4d406b6e757745d02e3965ce1434471b0"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot1",
+    "scene": "scene_029_0",
+    "split": "train",
+    "file": "carrot1-46.png",
+    "mask": "carrot1-46-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/rgb/frame_00046.png",
+        "sha256": "4ff5a3fa80c20fe6698ad43b3b10c8108ab778b8b6fc7a0cd43a3594538c8cc6",
+        "bytes": 562615
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/masks/frame_00046.png",
+        "sha256": "438544ce2537c5831181ed8ef0f5fa4b7aa2f41a9f2c0000eb050c3ca4fc1a3b",
+        "bytes": 1880
+      }
+    ],
+    "bbox": [
+      315,
+      455,
+      637,
+      573
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "bb0c76679ad6b2f8f46b527bc479a237df761c1f572838c3cbf488cdc5e3bc6e"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot1",
+    "scene": "scene_029_0",
+    "split": "train",
+    "file": "carrot1-79.png",
+    "mask": "carrot1-79-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/rgb/frame_00079.png",
+        "sha256": "6b0c511c897ed4c92939787db6a6901e1e6782834b5138dabda7ead0006abb19",
+        "bytes": 591382
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/masks/frame_00079.png",
+        "sha256": "ea1865d992bbf0e4373fc0ce70c8d19347ef4f9fd0543d90a76db31b57aeb4eb",
+        "bytes": 1964
+      }
+    ],
+    "bbox": [
+      595,
+      395,
+      813,
+      539
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "4335597a36472ea86077588737ab97098d2a1efe07b2244f519063e0194772f3"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot2",
+    "scene": "scene_030_0",
+    "split": "train",
+    "file": "carrot2-0.png",
+    "mask": "carrot2-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/rgb/frame_00000.png",
+        "sha256": "611e45b52b7c8eecc4b0d4dd570597000e95a702417bdfc3a04a7441798e70dc",
+        "bytes": 773075
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/masks/frame_00000.png",
+        "sha256": "7e7a0685e290873112f5f5ce6ad124a763f91bcfc226a8db5bd71822aa06e319",
+        "bytes": 1927
+      }
+    ],
+    "bbox": [
+      278,
+      563,
+      516,
+      654
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "a322037b7eb96ea8f18b1b6e9440dfda242ee8c01791fa27daeb615889df1825"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot2",
+    "scene": "scene_030_0",
+    "split": "train",
+    "file": "carrot2-45.png",
+    "mask": "carrot2-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/rgb/frame_00045.png",
+        "sha256": "2954f5e780d535a5dd7f89bae6e8452f07fec9d6b04208741937e3464af2012a",
+        "bytes": 574284
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/masks/frame_00045.png",
+        "sha256": "4d2231a7e65091bac3c6a634ae044a7caef6b1961ed1f0caac7ff085309046c6",
+        "bytes": 2091
+      }
+    ],
+    "bbox": [
+      365,
+      438,
+      541,
+      571
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "c39b1454bfb30e5bca6a0f812fbdce28e20fc00be75d20b9fe27aa029ad8605a"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot2",
+    "scene": "scene_030_0",
+    "split": "train",
+    "file": "carrot2-80.png",
+    "mask": "carrot2-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/rgb/frame_00080.png",
+        "sha256": "1ed94c922151a6b7ec9b6da8ec077ef2a4d47405eff1e8962b43829c6d857d33",
+        "bytes": 657338
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/masks/frame_00080.png",
+        "sha256": "20ce2a4233df34e0782e151d4144225c79975fa3be0104e70c7aac606281dca1",
+        "bytes": 1933
+      }
+    ],
+    "bbox": [
+      692,
+      433,
+      848,
+      528
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "61777225d7c357203d0a425885349bd1d47feb80fdd99faf297d5a48ed855819"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot3",
+    "scene": "scene_045_0",
+    "split": "train",
+    "file": "carrot3-0.png",
+    "mask": "carrot3-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/rgb/frame_00000.png",
+        "sha256": "f000c715829c588ce432fb69f4b6fd5441416ad88a27ca17a35b81a100ef3e42",
+        "bytes": 909900
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/masks/frame_00000.png",
+        "sha256": "ec9d98ea35592f8356d35e8180324c9e8d0893d7310a47eb98a883ac656ed740",
+        "bytes": 1774
+      }
+    ],
+    "bbox": [
+      255,
+      587,
+      591,
+      685
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "f695af46b3f22575c4197ec19cc929d9ee0e4052f154f2c5eb1931b4ee22b965"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot3",
+    "scene": "scene_045_0",
+    "split": "train",
+    "file": "carrot3-45.png",
+    "mask": "carrot3-45-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/rgb/frame_00045.png",
+        "sha256": "b21ebf143888e5bbd67f29ff2ba01d9207ac8eddf933b6479476829467f58b55",
+        "bytes": 587956
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/masks/frame_00045.png",
+        "sha256": "e3421952f1f5e8fff87958d72136591abc8c5af0bd6ce83ecfd61ff36f397488",
+        "bytes": 1982
+      }
+    ],
+    "bbox": [
+      363,
+      457,
+      601,
+      607
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "843f65aa93125401117d9f6309165c6e423580398ea3827e9f67e50c198b2a42"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot3",
+    "scene": "scene_045_0",
+    "split": "train",
+    "file": "carrot3-80.png",
+    "mask": "carrot3-80-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/rgb/frame_00080.png",
+        "sha256": "fe017c269f38ec124b5bcd9698f0cc0dd1cbb2363f31da20fbd978d1aa37f2d0",
+        "bytes": 643995
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/masks/frame_00080.png",
+        "sha256": "469790bd5e54c85609ad1b9f5bac9ecccd77f500096308fad74b0e606e7e22c6",
+        "bytes": 1942
+      }
+    ],
+    "bbox": [
+      651,
+      427,
+      841,
+      567
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "28b945f8a00707e2c9b68b4cb12e6686cb8b1411080715661999caf245eec733"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot4",
+    "scene": "scene_046_0",
+    "split": "test",
+    "file": "carrot4-0.png",
+    "mask": "carrot4-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_046_0/rgb/frame_00000.png",
+        "sha256": "ba5af49a1b34e6a8120d352c1b685dee43d346d872b406aa1b982d68439976bb",
+        "bytes": 854691
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_046_0/masks/frame_00000.png",
+        "sha256": "656c5ceea5e6094a7f64d74917fd60fe4dca345964ffdd964e51f4a3abafd01b",
+        "bytes": 1641
+      }
+    ],
+    "bbox": [
+      271,
+      581,
+      593,
+      653
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "e2ed99f924f387fb2321ed14d9eeb30653ffed7cb78909d0d39162e22c112a87"
+  },
+  {
+    "category": "carrot",
+    "instance": "carrot5",
+    "scene": "scene_047_0",
+    "split": "test",
+    "file": "carrot5-0.png",
+    "mask": "carrot5-0-mask.png",
+    "source": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_047_0/rgb/frame_00000.png",
+        "sha256": "f633e98b9b79425fc3329ef01ff16fd207d250cb6a9a2b28a77b620644d6b76c",
+        "bytes": 847857
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_047_0/masks/frame_00000.png",
+        "sha256": "939a635431821a23d531ce182b2920b8c57ae2cd8e718612214e062b01c3c828",
+        "bytes": 1899
+      }
+    ],
+    "bbox": [
+      235,
+      575,
+      631,
+      699
+    ],
+    "image_size": [
+      1280,
+      960
+    ],
+    "crop_sha256": "2fbe92a55ffa471415412c6cdf11912e9d231e36bcd33318c5dc1e6aeac7cb13"
+  }
+]

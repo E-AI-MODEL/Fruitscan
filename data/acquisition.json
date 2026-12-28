@@ -444,6 +444,36 @@
       "sha256": "dda9997ca1fc807155011085bb673a2f5e8f06b31f3d0ddcb5547514e54c1d99",
       "bytes": 11310,
       "acquiredAt": "2026-12-28T12:53:36.069068+00:00"
+    },
+    {
+      "key": "carrot",
+      "type": "usda-record",
+      "path": "data/raw/usda/carrot.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/170393",
+      "parameters": {},
+      "sha256": "df72a03a69ab3b9eaaf0800c068ef76e912d1639244adaed885f5a6bf72df258",
+      "bytes": 51345,
+      "acquiredAt": "2026-12-28T20:43:11.066423+00:00"
+    },
+    {
+      "key": "pumpkin",
+      "type": "usda-record",
+      "path": "data/raw/usda/pumpkin.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/168448",
+      "parameters": {},
+      "sha256": "5d77e684af53f8726da10ed9a15f006efed95e13ca65c53fc1f7f8d3825fc4fc",
+      "bytes": 22818,
+      "acquiredAt": "2026-12-28T20:43:11.066423+00:00"
+    },
+    {
+      "key": "longpepper",
+      "type": "usda-record",
+      "path": "data/raw/usda/longpepper.json",
+      "url": "https://api.nal.usda.gov/fdc/v1/food/170108",
+      "parameters": {},
+      "sha256": "94b0141aef3434d0b7c766653e2884cbec4fa508a1c949db94efa687a4b93f90",
+      "bytes": 43910,
+      "acquiredAt": "2026-12-28T20:43:11.066423+00:00"
     }
   ],
   "errors": []

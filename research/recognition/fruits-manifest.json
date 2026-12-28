@@ -1,0 +1,914 @@
+[
+  {
+    "category": "apple",
+    "instance": "Apple Golden 1",
+    "file": "apple-Apple-Golden-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/0_100.jpg",
+    "sha256": "5a6c4e59aadfcb22546793ca5e01b4485d2b98cb27bb4b092e66637b8ea77458",
+    "git_blob": "6bda3c1cbe3879e84ca0ac59809902338e8a94a2"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Golden 1",
+    "file": "apple-Apple-Golden-1-230_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/230_100.jpg",
+    "sha256": "fbc190b1c462ffeff1236d8ee5c27804044e16f59f2e33b9945e8e5bd9b8ca60",
+    "git_blob": "6eda70bd5b3c952ff5182233f34100cce40a2de3"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Golden 1",
+    "file": "apple-Apple-Golden-1-36_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/36_100.jpg",
+    "sha256": "497622e9390e65cd09e533cf5a50aa65802f35557f8477da9282fc535f2c3161",
+    "git_blob": "bdd72936455485bd4c1c3b9dde2cb063cb733bbe"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Golden 1",
+    "file": "apple-Apple-Golden-1-r_148_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/r_148_100.jpg",
+    "sha256": "7ac98e254d6724cb5539cec38fff1ad9b58bc5a4ad1d933114c981fa3b9d0f88",
+    "git_blob": "8ff706cd76e23b925260bea20c487865168e16cb"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Golden 1",
+    "file": "apple-Apple-Golden-1-r_234_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/r_234_100.jpg",
+    "sha256": "cbb190ae60246532a4238ddaac7d9b328e2df3efc1bcac56b2ddc2378d5c4d17",
+    "git_blob": "27b46f9b0de6e178a02c195167df29f002bb4b6f"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Golden 1",
+    "file": "apple-Apple-Golden-1-r_320_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/r_320_100.jpg",
+    "sha256": "5d2874d2c7609cfae3573ee5b88504a5dffc4abad157400a1b98faa65f9487d7",
+    "git_blob": "25608d1ce3731f6c169bead236aeefd48a429f48"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Red 1",
+    "file": "apple-Apple-Red-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/0_100.jpg",
+    "sha256": "a4e5ebf0f3f677513e73ce80b1fab344237964769fc97ce8aedad9e89f25ec67",
+    "git_blob": "433dc1031dafb2ef7372d8f83801d3c757999797"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Red 1",
+    "file": "apple-Apple-Red-1-189_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/189_100.jpg",
+    "sha256": "0537d9eb79d2ba7f7f61313b659cb9285b0c2b7d080a1cd1a1c6be0564b6d360",
+    "git_blob": "afa544af284d51e9d2e0b54660c59f252a9e6bf3"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Red 1",
+    "file": "apple-Apple-Red-1-277_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/277_100.jpg",
+    "sha256": "3d0b5e0923423c118fcc9c234aba93afc6913fce2da36e2d6eec8bc08509c680",
+    "git_blob": "a8adc0072769a2880d22ff95518f6fb2ce1b31ad"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Red 1",
+    "file": "apple-Apple-Red-1-r_144_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/r_144_100.jpg",
+    "sha256": "cd6f3b067a7d8f549403ce3ef6a20664c3c3b653c92881ae59c65efbc272de35",
+    "git_blob": "e2c005f40e9e9c54e071c0be4df6603c933bb544"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Red 1",
+    "file": "apple-Apple-Red-1-r_232_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/r_232_100.jpg",
+    "sha256": "18405be830744908ee5337680b406237f0eae503a1f54a12bc3607a718ba6518",
+    "git_blob": "f8c55afd263a3cf32e3f8ede25f425cecbd3d635"
+  },
+  {
+    "category": "apple",
+    "instance": "Apple Red 1",
+    "file": "apple-Apple-Red-1-r_320_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/r_320_100.jpg",
+    "sha256": "f2128ac5c4e52e814bdf365f8d7e74198a196781f3e794b3183b1127bbb2bba7",
+    "git_blob": "2a16d35ac6251800b61d33fd91212bf772c28caa"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana 1",
+    "file": "banana-Banana-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/0_100.jpg",
+    "sha256": "b01131974412e89a7ebc337924f5473a5d8dc28af6713205bbda23ae661ab540",
+    "git_blob": "ab8211787bc86be892aed609cac9fb4c9f58f03e"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana 1",
+    "file": "banana-Banana-1-220_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/220_100.jpg",
+    "sha256": "9070082e39b4cc4ed2ce86a9853a4c9cd6b2f070d4eb828e70bfa8dc0e5d7b65",
+    "git_blob": "8b0049d5349a5a662e73d219959667b11ea10921"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana 1",
+    "file": "banana-Banana-1-52_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/52_100.jpg",
+    "sha256": "47b6c471f8d443b572ea85a6f899739639a2473a369c85717e83faaf8da405ed",
+    "git_blob": "90f65bee707aac2cb314d4e0dd08bfcdd17b256c"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana 1",
+    "file": "banana-Banana-1-r_144_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/r_144_100.jpg",
+    "sha256": "afcb27343fbb33e2384eba8c0a4394b15b30b99f07b3c34ab1ed6d76a10e020d",
+    "git_blob": "565b319482690c1f182911c78cd3a62aacafe8d7"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana 1",
+    "file": "banana-Banana-1-r_263_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/r_263_100.jpg",
+    "sha256": "1af57f4befeef66fceaaa13434721a643454acf8da9f597249b686ec04758072",
+    "git_blob": "ec1732743af84b0086a644207940d577011959d0"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana 1",
+    "file": "banana-Banana-1-r_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/r_9_100.jpg",
+    "sha256": "f89c9aac9ccda409ea53431ffd8af649cc3db4b54c884d15aac14b41995cc657",
+    "git_blob": "b47dd87fc7b64cb51ae1d931f70bc7b4d7c91d4a"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana Red 1",
+    "file": "banana-Banana-Red-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/0_100.jpg",
+    "sha256": "3ccadce3e3ba45916aa63eaa07ac7afaf483f80d793ffcdc1587f034400a797a",
+    "git_blob": "8c4d1aa54cc3b4b24b1e9c318b9d4f307d0a918e"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana Red 1",
+    "file": "banana-Banana-Red-1-222_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/222_100.jpg",
+    "sha256": "9d1c7876208edad49a0e94e66130a458291a24e0f22de55cdd3c83563ae7a9ff",
+    "git_blob": "a3f4bc04da31899596c3210e8674eed40b204078"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana Red 1",
+    "file": "banana-Banana-Red-1-37_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/37_100.jpg",
+    "sha256": "f2c1c38a02198beca2066b10d908ce6e108042a4f2e01d5bd3acd559c139a269",
+    "git_blob": "4661dcd1bd7da1723ad39b0c6128c844a2c75e0b"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana Red 1",
+    "file": "banana-Banana-Red-1-r_206_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/r_206_100.jpg",
+    "sha256": "36c2be514d99237e17b1d51a8f90bb8f9c5bdacdc12841cdbcfa333a2c901d1e",
+    "git_blob": "c6a65b8004f34c442e264496161ce4a321e56e59"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana Red 1",
+    "file": "banana-Banana-Red-1-r_302_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/r_302_100.jpg",
+    "sha256": "4309bb21261ee09233e5d17e1fa81a62b9961a17202b8a52850d42e50a78596e",
+    "git_blob": "0cae30b08d1490abd719643f2fd5f36d222d1676"
+  },
+  {
+    "category": "banana",
+    "instance": "Banana Red 1",
+    "file": "banana-Banana-Red-1-r_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/r_9_100.jpg",
+    "sha256": "20d3b2b30278f0aba928a8bdab1ba78ffb55a98f44e50186e2ebc78b916c0ba4",
+    "git_blob": "3c1eee1eacf8715c0da757f19e6bf8b4203f22ae"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 1",
+    "file": "orange-Orange-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/0_100.jpg",
+    "sha256": "26102bdce04d0976993078463e5b43fb1b02b4001ce0ef65a077c33b2137050a",
+    "git_blob": "7bb83cb553dfc71cadca918fc4fc4f5a9e3531d2"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 1",
+    "file": "orange-Orange-1-187_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/187_100.jpg",
+    "sha256": "37be06484f63b16574a1252c6dd74f5afc802e1b3da93e6ed8b7c6bafd53d0a6",
+    "git_blob": "7f7a68f6682ed8e8acd365d406da8442528470e8"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 1",
+    "file": "orange-Orange-1-272_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/272_100.jpg",
+    "sha256": "31b2e0d19c7e1896be915ffa5396b70d763bc2bfa15d2ea2d6eaf079a0f84e87",
+    "git_blob": "ba7ba1da736b95985f340606e6337a683fbd4c2c"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 1",
+    "file": "orange-Orange-1-r_149_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/r_149_100.jpg",
+    "sha256": "b0ee3b39463498cea6f886e901df4bd6ecec4b4b097ae64b1e0a4869f595d6d6",
+    "git_blob": "ab4ec5690ffc4c11f4cbc8d30edfbddbae2deac3"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 1",
+    "file": "orange-Orange-1-r_234_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/r_234_100.jpg",
+    "sha256": "4481f360294f043444660d5e9d450a11e87fd6cde52235ea3aad793c735587c1",
+    "git_blob": "f9604ec323942ccbe4de4a7f4611cdad80974388"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 1",
+    "file": "orange-Orange-1-r_320_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/r_320_100.jpg",
+    "sha256": "41641b2012cb326fc16006520201f6a101bd9cce7e757be01ccfc3d47116e94f",
+    "git_blob": "7b913f6de8f167fccb0c0786034a09a6e7fbbea4"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 2",
+    "file": "orange-Orange-2-r0_0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r0_0_100.jpg",
+    "sha256": "89346fd9ea3fcdc185068febc79d01d8c9ea2bbbfee85bc9f8a758ce4671a882",
+    "git_blob": "19ac3e2ae7ec86ef34e00256ae14ab31eaf71602"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 2",
+    "file": "orange-Orange-2-r0_268_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r0_268_100.jpg",
+    "sha256": "25b11bacc8dcbb25506e33b0c5fbe6b0da732ac3180c650336db12e184ed515c",
+    "git_blob": "019dc749c9f7902f265c7b44dd46301014c60ec9"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 2",
+    "file": "orange-Orange-2-r1_154_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r1_154_100.jpg",
+    "sha256": "29957ca6521f5a2f36dc7e16e2c9c4c13b7978a99126bc1896d095edebc0e633",
+    "git_blob": "ed5538544b90d77bf7a388b815d35f061c4045ac"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 2",
+    "file": "orange-Orange-2-r1_44_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r1_44_100.jpg",
+    "sha256": "c8f9c800b427f0733b9950ab83fa99bcff40360e4b00b653c095c83bbef8e56a",
+    "git_blob": "9ea9dcfd4e909c3b4d1dbca03da016375ce6acf2"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 2",
+    "file": "orange-Orange-2-r2_210_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r2_210_100.jpg",
+    "sha256": "909c475dd93f9b8d9cf093e862ddada3d41fe8621ebcfbae766ea833197515bc",
+    "git_blob": "cdd8f47f99620ab51a9bd9aea886e56babc335c8"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 2",
+    "file": "orange-Orange-2-r2_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r2_9_100.jpg",
+    "sha256": "c8d67b95bde1f142d0296906968f40da15a1f75aa455d125c110a452477d4b28",
+    "git_blob": "88550477b880f98b3e5ee73a91ce24d701fcad31"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 3",
+    "file": "orange-Orange-3-r0_0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r0_0_100.jpg",
+    "sha256": "fcc8cd9e8c30aed1e0ea0741cc6b70da6487ece3b668aee89374c739f14f93dc",
+    "git_blob": "6acffecdcf10eab0a49efdeba81ad8b7d253a3b0"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 3",
+    "file": "orange-Orange-3-r0_270_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r0_270_100.jpg",
+    "sha256": "c6bd3e5ed11b11dec51387f6fa2f1b059ee50a22d7906acfb6da2ea52c45d90c",
+    "git_blob": "36ca75c06c38fdb4ac32680a752322925a6271df"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 3",
+    "file": "orange-Orange-3-r1_156_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r1_156_100.jpg",
+    "sha256": "909e4706664732ce4b46052a1805070ef80a5eba5ca5109f3f31188f0f18e784",
+    "git_blob": "f8eb9c53f91d2a3ff7d92c09b89d30b382441b2c"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 3",
+    "file": "orange-Orange-3-r1_41_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r1_41_100.jpg",
+    "sha256": "cfedf829855efb154b7c230668db872460e77cb5f0a77068c9129dae5d4b5d9d",
+    "git_blob": "b152f3fa4dbf0eabfa5c5e5f13913624a499c7bf"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 3",
+    "file": "orange-Orange-3-r2_212_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r2_212_100.jpg",
+    "sha256": "e16b97e6348ddbd27c4fa78991f586aeb9c552b3dd84eb3b7fb4cdc4a27794cc",
+    "git_blob": "3eaacd648ce0fb1bc82e3baebc242c426cef99de"
+  },
+  {
+    "category": "orange",
+    "instance": "Orange 3",
+    "file": "orange-Orange-3-r2_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r2_9_100.jpg",
+    "sha256": "5b56a79c708cf6f6955512b9b4a57f1df60c6dc7e809d0d7023880ef45b0e372",
+    "git_blob": "446d242b844d54c38e44f9f911f4afd69d1c6eaf"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon 1",
+    "file": "lemon-Lemon-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/0_100.jpg",
+    "sha256": "b7e67265dd10e2edb86787a62d895d9a2b651321f1dfb1233efabb13c5928369",
+    "git_blob": "752aece48f5a9cb0cb26a01b65dd5102df5237a8"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon 1",
+    "file": "lemon-Lemon-1-189_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/189_100.jpg",
+    "sha256": "7574f369ee81b524003decfe730748be950c8c13dc3b50ed8eda8d2ba7260657",
+    "git_blob": "83c5744b7be1949bd0abd7bb598b0fad80d58981"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon 1",
+    "file": "lemon-Lemon-1-277_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/277_100.jpg",
+    "sha256": "ff0465e7253230caa3dab8ff3a7c99b5db5089a120b5c195c147297dbc3677c6",
+    "git_blob": "4a9b6835515609b317ed5a2052169874d3b8b973"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon 1",
+    "file": "lemon-Lemon-1-r_148_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/r_148_100.jpg",
+    "sha256": "404c63954bd33ffae7bf98260b1ee18c0a78f851d46d2e3f6293e4bb15f017fe",
+    "git_blob": "b0e747b03ed574fe7edd1f245bb069d0a0f60f74"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon 1",
+    "file": "lemon-Lemon-1-r_285_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/r_285_100.jpg",
+    "sha256": "1f790a234aa91d004b09cafcd7d5f6d168a64add0c1e54522700666036f2651b",
+    "git_blob": "f5bd03c72f466329c00a3b511c94a4814918ab11"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon 1",
+    "file": "lemon-Lemon-1-r_99_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/r_99_100.jpg",
+    "sha256": "384d93019184c655fa7a3cd461d5c888dc5f9c6423557d4d881f5caf4f492a54",
+    "git_blob": "4775b92578590be6555aba714f288ca0c8ca4fa8"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon Meyer 1",
+    "file": "lemon-Lemon-Meyer-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/0_100.jpg",
+    "sha256": "43f7568ad97577e60ad5e3ecb556356c1e0783de8f7b1b287e6c3d79d4a76291",
+    "git_blob": "513d32c757c69567b6a6bed4260b49981ecdeee7"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon Meyer 1",
+    "file": "lemon-Lemon-Meyer-1-233_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/233_100.jpg",
+    "sha256": "e3ca06b070ee4b479222573f7be547d37434183830a79b43a817dc5faa80fdd5",
+    "git_blob": "db7cc870afa6c652e428bfee5746145c624d64e4"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon Meyer 1",
+    "file": "lemon-Lemon-Meyer-1-33_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/33_100.jpg",
+    "sha256": "b6ac19a773d7ec41d3af7980ff2a2eb2ccf3e60108be53fd0e1a4a2e02b13304",
+    "git_blob": "5684833abd40acfdab58fc6e39cef9db77478169"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon Meyer 1",
+    "file": "lemon-Lemon-Meyer-1-r_148_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/r_148_100.jpg",
+    "sha256": "1e7740cef8c0a41de2016a599feb808f2bc72aaf6a90344981c0db31eece1896",
+    "git_blob": "cf6f80be39ba02f14167456f96139ef8109b4eef"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon Meyer 1",
+    "file": "lemon-Lemon-Meyer-1-r_267_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/r_267_100.jpg",
+    "sha256": "e78c745d8f5d6c8c336c380013665531c1a5116f7b2687f19618a0a86e79be20",
+    "git_blob": "b87cc8f53e7d4c4d8854bc0a26a2e20308623000"
+  },
+  {
+    "category": "lemon",
+    "instance": "Lemon Meyer 1",
+    "file": "lemon-Lemon-Meyer-1-r_99_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/r_99_100.jpg",
+    "sha256": "a25939700425513dce717e234ffca85090de53764b31d2d6504b97bd1edbd292",
+    "git_blob": "ac0d1f931642eaf3f372ecca7c47a5cab449dbcb"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado 1",
+    "file": "avocado-Avocado-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/0_100.jpg",
+    "sha256": "5702f67bc177f50dfa0411d996d424fb2eec67b9d7162a31eab2201bcb2b62c7",
+    "git_blob": "45ae23930b69c2dcd49a53d94a94305dea03dc31"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado 1",
+    "file": "avocado-Avocado-1-177_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/177_100.jpg",
+    "sha256": "c6c4ef68598eed5028b6a1e6837d48d249c6a26481e63e3d98ee2b94e95a79be",
+    "git_blob": "ccc1f92b6aa9317071acf8ec13c6e4cde44d1d0d"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado 1",
+    "file": "avocado-Avocado-1-35_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/35_100.jpg",
+    "sha256": "4a8205ea07fe1e2d6b9b5733abc0916db36d0775cfb6f91601f05d65ca618102",
+    "git_blob": "4a82d8b1f68b6cb11852a497a3047706a5513f93"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado 1",
+    "file": "avocado-Avocado-1-r_168_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/r_168_100.jpg",
+    "sha256": "674bccdc373fea328150c19f87160a4110f9a7ba5dbe74a3907bf525d2fb7c44",
+    "git_blob": "81b1b6e16472138c9fe84d48908fd9b43bd2734c"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado 1",
+    "file": "avocado-Avocado-1-r_244_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/r_244_100.jpg",
+    "sha256": "afe200304288f6670e42d8ec3d1b1489312c9dc1d5c1e34a3a9efca0a86143e6",
+    "git_blob": "fd975462023f9f01bf0882bc9e27cda42daaa264"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado 1",
+    "file": "avocado-Avocado-1-r_320_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/r_320_100.jpg",
+    "sha256": "c787e8b5fdef0574aa68560932ce2d82b48f2007e0ffb6945b0aaf7ac35f48ec",
+    "git_blob": "39921cd75cca6450efe17d80e66fdf3bd556d833"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado Black 1",
+    "file": "avocado-Avocado-Black-1-r0_0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r0_0_100.jpg",
+    "sha256": "80758a2a50bce829eb3ceee1ff167dcb403984b191069b5875c08e6703edcb18",
+    "git_blob": "281e1d7ce590586c7ce5513305b496f2e1a176d2"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado Black 1",
+    "file": "avocado-Avocado-Black-1-r0_268_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r0_268_100.jpg",
+    "sha256": "885a99f1bb2dfd3a2e125da99decc90df498a4f5c9ee78aec3f0d61fea29a4c9",
+    "git_blob": "4e4ea61c48d66bb51b12cecedcca2cf11f6d13e5"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado Black 1",
+    "file": "avocado-Avocado-Black-1-r1_154_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r1_154_100.jpg",
+    "sha256": "78516e62ffab153df7426750aca353a8ced005f6d1e38c0369aff0d1a62e8b7c",
+    "git_blob": "92cf944fe2d3a8cf33bac53e52135be0a02e81ab"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado Black 1",
+    "file": "avocado-Avocado-Black-1-r1_44_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r1_44_100.jpg",
+    "sha256": "ae9931fbef9457511bc3fdaa2f1663b9bc316689714702e65d383ac4e3d5d0a8",
+    "git_blob": "613584d5c62dd726b7f6ae0ca1aba91bb16f3bd3"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado Black 1",
+    "file": "avocado-Avocado-Black-1-r2_210_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r2_210_100.jpg",
+    "sha256": "f8144269df6bd469ab4bca3cb661f4983cc8a90053e9de229ca49c86d3aa44b1",
+    "git_blob": "725aa50e9227fe01acd54d5d9c3b0ef7cca02217"
+  },
+  {
+    "category": "avocado",
+    "instance": "Avocado Black 1",
+    "file": "avocado-Avocado-Black-1-r2_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r2_9_100.jpg",
+    "sha256": "1dfff59366b1fad9347bde052f0aae60bfee8736de23cc8edb5e3d8962b8fb39",
+    "git_blob": "7347c4a0254d704e40ae5fd9a9aaa200d165d089"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear 1",
+    "file": "pear-Pear-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/0_100.jpg",
+    "sha256": "ed6b4e43bdf4e48707047dda3b0ea0c0913dce30c6826138d3cbd1582b948c57",
+    "git_blob": "ec3810ebfe14a2b3d300be847c44c6716e06b6cb"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear 1",
+    "file": "pear-Pear-1-189_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/189_100.jpg",
+    "sha256": "3ef7e1f060c60190368fb2083ceb0d8376ffbc32a5c17e8dae650bb121851e37",
+    "git_blob": "f8460b8d646e2f3709db3a0a557ccc240f6299c7"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear 1",
+    "file": "pear-Pear-1-277_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/277_100.jpg",
+    "sha256": "bc1b7d89a891e7307e2dc7b350bcdf92439e1877226ed830b0a323ccd8d66195",
+    "git_blob": "0f197c42d0151c65cdab616503e964a28d326cb1"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear 1",
+    "file": "pear-Pear-1-r_144_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/r_144_100.jpg",
+    "sha256": "4a0eed61d6fc6f5ca3d2e1ea82ba9561e53fa46b29e94c2e34fd2842377f11dd",
+    "git_blob": "8437416b287c6fedf43939704dea82954ade8105"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear 1",
+    "file": "pear-Pear-1-r_232_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/r_232_100.jpg",
+    "sha256": "378c0905266b99a9ac943c7046710d2d908aada6431621cddaa32615b6013c7d",
+    "git_blob": "0be8ebe811f50f1ad65b15b56b785378a4775fba"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear 1",
+    "file": "pear-Pear-1-r_320_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/r_320_100.jpg",
+    "sha256": "f5f68e1fb1e23fe996ca7543a557f58b11c7fc083a35a1bf7828e609c4bb1346",
+    "git_blob": "849e3efe9b46cd67a8698d43393648afb38b7cad"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear Red 1",
+    "file": "pear-Pear-Red-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/0_100.jpg",
+    "sha256": "806556b2a082f5f07bbfe5ab19e715f3ef6b9ac54fd2bb658f81df9bff77c8bf",
+    "git_blob": "ed99880a17e8c02ee1cbd93cae904f476c777ad8"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear Red 1",
+    "file": "pear-Pear-Red-1-287_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/287_100.jpg",
+    "sha256": "12e6424cdcba0d2e438e3ab523425f60f21e7dda00d098bd2206884fab5ee2e0",
+    "git_blob": "9f38bcc6d1e53c16947da3ff81cc5e60f7e93743"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear Red 1",
+    "file": "pear-Pear-Red-1-r2_184_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r2_184_100.jpg",
+    "sha256": "d4f8c2d0e1c35c03ec0ef36a69bdcafd4853c478fd9c76fb8bac96ca1fdbb362",
+    "git_blob": "6c086ac96f13a5261045c084a35df102eb39028f"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear Red 1",
+    "file": "pear-Pear-Red-1-r2_47_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r2_47_100.jpg",
+    "sha256": "e3f62ea543c164286f7b3152d8da70af2603a01a75aa14c1d1d460c15fd68d05",
+    "git_blob": "103edfd0aef576e43303a59eadd0a23426ae03fd"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear Red 1",
+    "file": "pear-Pear-Red-1-r_219_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r_219_100.jpg",
+    "sha256": "87c188699c0ab87bdd25a366293afc1d5497d755654a9c1d7fb57e51c7793535",
+    "git_blob": "7e8341cdc79977e8ee14823698bb7afa3e4a0cb4"
+  },
+  {
+    "category": "pear",
+    "instance": "Pear Red 1",
+    "file": "pear-Pear-Red-1-r_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r_9_100.jpg",
+    "sha256": "a7c724bea1758c8556a123dc05f1fc5c368ce84d3b8fec053fbc0f66fd458ea1",
+    "git_blob": "61d66292a0ad4ed327b836b7d7aee9a17ba9b7bb"
+  },
+  {
+    "category": "carrot",
+    "instance": "Carrot 1",
+    "file": "carrot-Carrot-1-r0_0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_0_100.jpg",
+    "sha256": "478ee814961314fa4c31f664cd864b666582878d8a09c53d233e831c63c8f04e",
+    "git_blob": "acd1a31366872b514b7e5552374b4d1cc9840a62"
+  },
+  {
+    "category": "carrot",
+    "instance": "Carrot 1",
+    "file": "carrot-Carrot-1-r0_136_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_136_100.jpg",
+    "sha256": "fea18b2e32b2466e24abf42c5b2492c86b6bbe00029ce95dbbbdde9b4d05802c",
+    "git_blob": "a70c3116c3ef22507f76ded51360fc7bac45b284"
+  },
+  {
+    "category": "carrot",
+    "instance": "Carrot 1",
+    "file": "carrot-Carrot-1-r0_172_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_172_100.jpg",
+    "sha256": "9a68271774e58e052281daa141dcaa7b92cf757397877cd38b63ea47df1fa3a8",
+    "git_blob": "5f3b10ebcffce398d93488b4bf311853221d400a"
+  },
+  {
+    "category": "carrot",
+    "instance": "Carrot 1",
+    "file": "carrot-Carrot-1-r0_26_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_26_100.jpg",
+    "sha256": "b9fb76ffcc4c352087b78d65925a0ce55a457582edca6635efb170f65c07404b",
+    "git_blob": "8bf9ebfb1b456bd3240002d2d8e619bcaf2e9232"
+  },
+  {
+    "category": "carrot",
+    "instance": "Carrot 1",
+    "file": "carrot-Carrot-1-r0_62_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_62_100.jpg",
+    "sha256": "b7ba000827faec5c2bd04514dab2d32c116eb05535c95d7e884d43352cd8cddb",
+    "git_blob": "18451521429493416597683a8630734910aa69de"
+  },
+  {
+    "category": "carrot",
+    "instance": "Carrot 1",
+    "file": "carrot-Carrot-1-r0_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_9_100.jpg",
+    "sha256": "09291b9f765516edede1457640533683ec9cf8d2b2fe28920954b0e2234f1ae1",
+    "git_blob": "55e180f7bc2bd584e8c5f189a700cc3a709a9081"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 1",
+    "file": "longpepper-Pepper-1-r0_0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r0_0_100.jpg",
+    "sha256": "38f77467da1cc4c46256f5083f43acf014e8dfc1a408d0a14b5d0e4c5e181299",
+    "git_blob": "1afbaded3449d7903f871de4de7c8fdb3f315f38"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 1",
+    "file": "longpepper-Pepper-1-r0_264_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r0_264_100.jpg",
+    "sha256": "d940f012ed31af540e3f81817ad367f5791af80457d0b1ded73cafa2b2ca26ab",
+    "git_blob": "675ce40014f17f06e0f436467a88799ee4ca047c"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 1",
+    "file": "longpepper-Pepper-1-r1_154_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r1_154_100.jpg",
+    "sha256": "d414502188f7888f2d63e316d623542ce09d3530e91d03d35acb697bb341b0bf",
+    "git_blob": "28812540966e20098eef2217aee1f7ecfbd3deb5"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 1",
+    "file": "longpepper-Pepper-1-r1_45_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r1_45_100.jpg",
+    "sha256": "aa8459198e7205fa321b43510e90e10b985252e5f9d7dfdb89b7eae839b7d41c",
+    "git_blob": "cc2509370143f05a86ce126ba6b9a684e5f0940c"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 1",
+    "file": "longpepper-Pepper-1-r2_209_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r2_209_100.jpg",
+    "sha256": "811e168cc790e8b4331744c75c6a52bede1233fc7e546f990ca49f87af1177fb",
+    "git_blob": "3087b8a51a276c29af8722eb92951669f5e910c9"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 1",
+    "file": "longpepper-Pepper-1-r2_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r2_9_100.jpg",
+    "sha256": "edfe77a91cc18cf11ddbf48be974491ad52305eb6c1c7a0dcff1b7bf761d98f4",
+    "git_blob": "3f765f0147c93caf52c4aad8cc1c952fd218371e"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 2",
+    "file": "longpepper-Pepper-2-r0_0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r0_0_100.jpg",
+    "sha256": "9400a938648f6fcb20b1620dba61a6cf1850c0b66e891d65970a77414b716bfe",
+    "git_blob": "4bf7870c4fbd2920d0bd88b15a308abc0e5b85e1"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 2",
+    "file": "longpepper-Pepper-2-r0_214_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r0_214_100.jpg",
+    "sha256": "14227e0a38544bf197028cdae76b46bbe088e6a7728b9022adc840bf74de7626",
+    "git_blob": "b51cd0f8b47b0ee4e9741186d0210c643e59db13"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 2",
+    "file": "longpepper-Pepper-2-r0_42_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r0_42_100.jpg",
+    "sha256": "4ced38d74b158793da81aade745cd99c12cf6122ff3f9b6d2c9916d0e26d7b7a",
+    "git_blob": "3e76f876fae4cd0dbed755d216f909a61d547ae5"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 2",
+    "file": "longpepper-Pepper-2-r1_156_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r1_156_100.jpg",
+    "sha256": "bff2d6e364337275bc04cd71720b0793ca9383d6434c4f86f429f9ebb3de55b3",
+    "git_blob": "3a64fca3884bb76e3549890d242d59673ca321c3"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 2",
+    "file": "longpepper-Pepper-2-r1_270_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r1_270_100.jpg",
+    "sha256": "aa373dcb694ab82fff3fb25e789fddf2f6a8c7639a78adef65cc4d86a8911e66",
+    "git_blob": "5de5d7567a8f107f0c73e7e17a1f4001d85bf7e5"
+  },
+  {
+    "category": "longpepper",
+    "instance": "Pepper 2",
+    "file": "longpepper-Pepper-2-r1_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r1_9_100.jpg",
+    "sha256": "6ccdb602adc5b7a6f0a23bf11789f5cab35878ff60fb03c0a420bd557e1fd293",
+    "git_blob": "0577a7a3e838b5bea480b6a6432012fb07d00e9d"
+  },
+  {
+    "category": "negative",
+    "instance": "Tomato Cherry Red 1",
+    "file": "negative-Tomato-Cherry-Red-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/0_100.jpg",
+    "sha256": "3e4271734124c32c791fde99fa5d4e136a14392713ac2851b03dd5fc81a4187d",
+    "git_blob": "f08521242881f2fbe92bf28471c79347326048a8"
+  },
+  {
+    "category": "negative",
+    "instance": "Tomato Cherry Red 1",
+    "file": "negative-Tomato-Cherry-Red-1-189_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/189_100.jpg",
+    "sha256": "c9d1deed29fa593718b42d4a19f720096d932d6044c087435c83d4a756a38502",
+    "git_blob": "12229a0d28341739f9e205ad35d7d5092d26fbf9"
+  },
+  {
+    "category": "negative",
+    "instance": "Tomato Cherry Red 1",
+    "file": "negative-Tomato-Cherry-Red-1-322_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/322_100.jpg",
+    "sha256": "47030480589e68f6a313b0991b28ed4a1419214384df48cc1a3a81bde0b44dd8",
+    "git_blob": "c5e1e186a4aa3104600906fe9f63fc25999b2acc"
+  },
+  {
+    "category": "negative",
+    "instance": "Tomato Cherry Red 1",
+    "file": "negative-Tomato-Cherry-Red-1-r_145_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/r_145_100.jpg",
+    "sha256": "794774e3184486c647d89a20f460dd4c0f5599f74d0dd8561da8e2e1f9a9a6a7",
+    "git_blob": "92f7e11a9bbc41d73444ed7a4c005635d889c705"
+  },
+  {
+    "category": "negative",
+    "instance": "Tomato Cherry Red 1",
+    "file": "negative-Tomato-Cherry-Red-1-r_269_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/r_269_100.jpg",
+    "sha256": "af71c23190fe26aa54e687618f0d3b03105444273ca8d4c61ca5c0c37b5a3c11",
+    "git_blob": "0f2455a20bfaed042cc3c6109b8b3e413c0762ea"
+  },
+  {
+    "category": "negative",
+    "instance": "Tomato Cherry Red 1",
+    "file": "negative-Tomato-Cherry-Red-1-r_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/r_9_100.jpg",
+    "sha256": "3dfba03a315f120616c675b2bb670b85460e915ad120fc47ded760a2a00414ea",
+    "git_blob": "469a9d3dd10306c156d604defbb783fa9512e61e"
+  },
+  {
+    "category": "negative",
+    "instance": "Potato Red 1",
+    "file": "negative-Potato-Red-1-0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/0_100.jpg",
+    "sha256": "02e9b25dcdce2bbd7aaf0c7ad3fa65e531f5f4b8cb77cf0380429320b08fb26d",
+    "git_blob": "901b0e0cb427e4db802d208827758f1b8efad4ff"
+  },
+  {
+    "category": "negative",
+    "instance": "Potato Red 1",
+    "file": "negative-Potato-Red-1-181_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/181_100.jpg",
+    "sha256": "c87087e3e1fdb79dfd90837b7f3e732b53728d7d55c128cea94f6ffd0422012d",
+    "git_blob": "ceb48b100cdd057cd83951bc2ac57a2e645a00cc"
+  },
+  {
+    "category": "negative",
+    "instance": "Potato Red 1",
+    "file": "negative-Potato-Red-1-r2_150_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r2_150_100.jpg",
+    "sha256": "5db9b7c4f95c575abb122ff4acc2c31e7622cdf5d18eca2c2101d350399848e7",
+    "git_blob": "0c30b4b946aef78c3a90a7fd408aa452c4bbfe7e"
+  },
+  {
+    "category": "negative",
+    "instance": "Potato Red 1",
+    "file": "negative-Potato-Red-1-r2_62_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r2_62_100.jpg",
+    "sha256": "78d4d8d03aadcc38a61cd2e55c1217154ed8dda3d6b62ced3dff6dd598201015",
+    "git_blob": "dce7fdcec465948a8b346828dfcf5f7b33fc0f00"
+  },
+  {
+    "category": "negative",
+    "instance": "Potato Red 1",
+    "file": "negative-Potato-Red-1-r_154_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r_154_100.jpg",
+    "sha256": "78a65bf0d0bbdada248c2bfdc8d80523567c82aeb3765f0cac65c57adeadeb4a",
+    "git_blob": "a83162b861e538db2c0e02c413b4583c5ae67af2"
+  },
+  {
+    "category": "negative",
+    "instance": "Potato Red 1",
+    "file": "negative-Potato-Red-1-r_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r_9_100.jpg",
+    "sha256": "7a764d5c40163e5e9799b24a841c7243e29844d618248d088582497fc1e3a6ff",
+    "git_blob": "14cdf42adf1d9d83a486e803b355a52751c17144"
+  },
+  {
+    "category": "negative",
+    "instance": "Cucumber 1",
+    "file": "negative-Cucumber-1-r0_0_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_0_100.jpg",
+    "sha256": "a2734532699387f846731dea104a7e72c8030e3bc128486748ee7a731bc75afd",
+    "git_blob": "e3aa35b038a2931efb2e79f71484c7b88bc02b57"
+  },
+  {
+    "category": "negative",
+    "instance": "Cucumber 1",
+    "file": "negative-Cucumber-1-r0_136_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_136_100.jpg",
+    "sha256": "9f875f0d0e9e8973694a7af54c34f8b50be7705727e773bec6b7b19c12ede5ac",
+    "git_blob": "49f66738040d17745f3834378413c5e1ba5faac1"
+  },
+  {
+    "category": "negative",
+    "instance": "Cucumber 1",
+    "file": "negative-Cucumber-1-r0_172_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_172_100.jpg",
+    "sha256": "d286b4844e1ee76247f8f6ba65b9cc418573c4e27ccdc532f54aadba8d453c3c",
+    "git_blob": "d1bb8ac53e64e36afe54e8469c6a55d60eb90a49"
+  },
+  {
+    "category": "negative",
+    "instance": "Cucumber 1",
+    "file": "negative-Cucumber-1-r0_26_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_26_100.jpg",
+    "sha256": "566fab2eedaa1e24025079a988731a6e9c8ecbb2682af6292689ffad6f8058ba",
+    "git_blob": "0a343c1cd2dbd259abb1dad0a3c6ad37850f47a4"
+  },
+  {
+    "category": "negative",
+    "instance": "Cucumber 1",
+    "file": "negative-Cucumber-1-r0_62_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_62_100.jpg",
+    "sha256": "355b57bcc90ae456040dbe25585374bde27487f460bc8bea0360545ada41e179",
+    "git_blob": "0e38dcece7266b7592aecaf00f214aa0bdafd9ef"
+  },
+  {
+    "category": "negative",
+    "instance": "Cucumber 1",
+    "file": "negative-Cucumber-1-r0_9_100.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_9_100.jpg",
+    "sha256": "96a8d33e6799d7a5a36a41079e7b93351d294d7022ab91010cd86657145f0504",
+    "git_blob": "fbcdee63c2701125b9e752d64f3f29666476962b"
+  }
+]

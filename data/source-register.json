@@ -40,7 +40,7 @@
       "url": "https://github.com/fruits-360/fruits-360-meta",
       "revision": "33adb90fa9c738b90c468eac03f3639ffe9bea3a",
       "state": "acquired",
-      "license": "CC BY-SA 4.0; Mihai Oltean 2017\u2013",
+      "license": "CC BY-SA 4.0; Mihai Oltean 2017–",
       "boundary": "Publisher annotations, not chemically measured values. Unknown '?' retained"
     },
     {
@@ -49,7 +49,7 @@
       "url": "https://github.com/fruits-360/fruits-360-multi",
       "revision": "0e643ac3c54da713c2bce0307d6e725f35e821e2",
       "state": "reviewed",
-      "license": "CC BY-SA 4.0; Mihai Oltean 2017\u2013",
+      "license": "CC BY-SA 4.0; Mihai Oltean 2017–",
       "boundary": "Large dataset; acquire selected labelled samples, independent of training"
     },
     {
@@ -218,14 +218,30 @@
       "state": "integrated",
       "license": "CC BY 4.0",
       "manifest": "pear-reference.json",
-      "boundary": "Eight exterior meshes, five connected to existing fruit classes; carrot, longpepper, pumpkin registered for later recognition. No interior, no exact specimen identity/pose inference.",
+      "boundary": "Eight exterior meshes, five connected to existing fruit classes. Eight accessible in the standalone reference viewer. Carrot, longpepper, pumpkin have USDA composition data; automatic camera detection of new classes is not validated. No interior, no exact specimen identity/pose inference.",
       "coverRender": {
         "asset": "reference/pear/apple-hero.png",
         "sha256": "749058fe6161e1da558b8e67c7f3a930728199c6d6482d094019bdf99038ac7d",
         "bytes": 170808,
         "source": "reference/pear/apple.glb",
         "adaptation": "Transparent 700x700 perspective rendering of the actual apple2 exterior mesh; no internal measurement.",
-        "script": "scripts/render_cover.mjs"
+        "script": "scripts/render_cover.mjs",
+        "additionalModels": [
+          {
+            "asset": "reference/pear/carrot-hero.png",
+            "sha256": "c16e41affdad2e1bb7232fc10f371418e28fab192ac19d1dd05575d53fe67d3e",
+            "bytes": 50587,
+            "source": "reference/pear/carrot.glb",
+            "adaptation": "Transparent perspective rendering of the actual exterior model."
+          },
+          {
+            "asset": "reference/pear/pumpkin-hero.png",
+            "sha256": "f654d7200be1245216fda2b0c7f44a6b6e18c498f1b7490143d5647cabca0272",
+            "bytes": 274537,
+            "source": "reference/pear/pumpkin.glb",
+            "adaptation": "Transparent perspective rendering of the actual exterior model."
+          }
+        ]
       }
     },
     {
@@ -237,6 +253,27 @@
       "license": "CC BY 4.0",
       "manifest": "apple-slices.json",
       "boundary": "19 photographed physical cuts with approximate foreground masks, separate exterior photo omitted. Not CT, no calibrated spacing or internal measurement of the scanned specimen."
+    },
+    {
+      "id": "usda-vegetable-refs",
+      "role": "vegetable-source-composition",
+      "url": "https://fdc.nal.usda.gov/",
+      "state": "integrated",
+      "license": "US government public data",
+      "records": [
+        170393,
+        168448,
+        170108
+      ],
+      "boundary": "Raw carrots, pumpkin, sweet red pepper reference values. The generic pepper visual category does not identify a cultivar; no values measured on the observed specimen."
+    },
+    {
+      "id": "recognition-expansion-sandbox",
+      "role": "automatic-produce-recognition-evaluation",
+      "url": "https://huggingface.co/ustc-community/dfine-small-obj365",
+      "state": "evaluated-not-admitted",
+      "manifest": "../research/recognition/model-lock.json",
+      "boundary": "Distinct model and own geometry-assisted classification trials. Insufficient real-photo performance; all experimental weights excluded from the serving app."
     }
   ]
 }

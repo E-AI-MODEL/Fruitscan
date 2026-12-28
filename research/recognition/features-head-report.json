@@ -1,0 +1,198 @@
+{
+  "training_sources": {
+    "banana": 21,
+    "apple": 21,
+    "pumpkin": 9,
+    "avocado": 21,
+    "lemon": 21,
+    "pear": 18,
+    "longpepper": 21,
+    "carrot": 15,
+    "orange": 18,
+    "negative": 18
+  },
+  "training_augmented_count": 687,
+  "test_results": [
+    {
+      "expected": "banana",
+      "instance": "banana4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "banana",
+      "score": 0.67155433951745,
+      "margin": 0.5484889366759353
+    },
+    {
+      "expected": "banana",
+      "instance": "banana5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "avocado",
+      "score": 0.5483623230447373,
+      "margin": 0.44713848198106954
+    },
+    {
+      "expected": "apple",
+      "instance": "apple4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "lemon",
+      "score": 0.5616712635043484,
+      "margin": 0.3633577367530616
+    },
+    {
+      "expected": "apple",
+      "instance": "apple5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "pumpkin",
+      "score": 0.41015954152311823,
+      "margin": 0.1452979498423485
+    },
+    {
+      "expected": "pumpkin",
+      "instance": "pumpkin4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "pumpkin",
+      "score": 0.2997775659523453,
+      "margin": 0.005273497026412832
+    },
+    {
+      "expected": "pumpkin",
+      "instance": "pumpkin5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "lemon",
+      "score": 0.397158395763086,
+      "margin": 0.1647946861123963
+    },
+    {
+      "expected": "avocado",
+      "instance": "avocado4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "apple",
+      "score": 0.5496456656488578,
+      "margin": 0.11966868796151892
+    },
+    {
+      "expected": "avocado",
+      "instance": "avocado5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "avocado",
+      "score": 0.8067981063261224,
+      "margin": 0.6963977274458711
+    },
+    {
+      "expected": "lemon",
+      "instance": "lemon4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "apple",
+      "score": 0.6200286507727852,
+      "margin": 0.27388038481038474
+    },
+    {
+      "expected": "lemon",
+      "instance": "lemon5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "lemon",
+      "score": 0.4416094652942099,
+      "margin": 0.11874590675873065
+    },
+    {
+      "expected": "pear",
+      "instance": "pear4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "pumpkin",
+      "score": 0.3165892601294647,
+      "margin": 0.10832577013216801
+    },
+    {
+      "expected": "pear",
+      "instance": "pear5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "negative",
+      "score": 0.23462093405180315,
+      "margin": 0.01638199823816866
+    },
+    {
+      "expected": "longpepper",
+      "instance": "longpepper4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "longpepper",
+      "score": 0.4413196103186054,
+      "margin": 0.12022920519831204
+    },
+    {
+      "expected": "longpepper",
+      "instance": "longpepper5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "carrot",
+      "score": 0.6289587818568003,
+      "margin": 0.4145273409276374
+    },
+    {
+      "expected": "carrot",
+      "instance": "carrot4",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "carrot",
+      "score": 0.6626761646618948,
+      "margin": 0.5422575676314432
+    },
+    {
+      "expected": "carrot",
+      "instance": "carrot5",
+      "scope": "PEAR heldout mask crop",
+      "predicted": "carrot",
+      "score": 0.5948848899622438,
+      "margin": 0.3734631341436534
+    },
+    {
+      "expected": "pear",
+      "instance": "pear.jpg",
+      "scope": "Fruits360 isolated check; dataset family overlap possible",
+      "predicted": "pear",
+      "score": 0.5340639153256915,
+      "margin": 0.35327668837325915
+    },
+    {
+      "expected": "orange",
+      "instance": "orange.jpg",
+      "scope": "Fruits360 isolated check; dataset family overlap possible",
+      "predicted": "orange",
+      "score": 0.8034812635458756,
+      "margin": 0.7335385260753384
+    },
+    {
+      "expected": "lemon",
+      "instance": "lemon.jpg",
+      "scope": "Fruits360 isolated check; dataset family overlap possible",
+      "predicted": "lemon",
+      "score": 0.5245512287344445,
+      "margin": 0.26433480167080137
+    },
+    {
+      "expected": "avocado",
+      "instance": "avocado.jpg",
+      "scope": "Fruits360 isolated check; dataset family overlap possible",
+      "predicted": "avocado",
+      "score": 0.4777562771874911,
+      "margin": 0.3177015877324536
+    },
+    {
+      "expected": "apple",
+      "instance": "apple.jpg",
+      "scope": "Fruits360 isolated check; dataset family overlap possible",
+      "predicted": "lemon",
+      "score": 0.33430159401365117,
+      "margin": 0.0639717892790459
+    }
+  ],
+  "head_classes": [
+    "apple",
+    "avocado",
+    "banana",
+    "carrot",
+    "lemon",
+    "longpepper",
+    "negative",
+    "orange",
+    "pear",
+    "pumpkin"
+  ],
+  "source_digest": "2d74f2915b424897ed538e2b64bf8644ce5ef978243606029569cd7ddf6f759e"
+}
