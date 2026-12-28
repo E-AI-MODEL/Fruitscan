@@ -1,0 +1,10 @@
+import fs from 'node:fs';import {pathToFileURL} from 'node:url';
+const root=process.env.EAI_EXISTING_SRC;if(!root)throw Error('EAI_EXISTING_SRC required');const {selectRoiSurface}=await import(pathToFileURL(root+'/roi-adapter.mjs'));const {maskGeometry}=await import(pathToFileURL(root+'/xray.js'));const {registerBanana,registerSurface}=await import(pathToFileURL(root+'/registration.js'));
+const cases=JSON.parse(fs.readFileSync('refine-private.json','utf8')),results=[];
+function iou(a,b){const h=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));return h/Math.max(1,(a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-h)}
+for(const r of cases){const rows=[];for(const q of r.proposals){const {mask_b64,...m}=q,[x0,y0,x1,y1]=q.crop_box,w=x1-x0,h=y1-y0;const mask=selectRoiSurface(Buffer.from(mask_b64,'base64'),160,160);if(!mask){rows.push({...m,accepted:false,reason:'uncertain foreground'});continue;}let minx=160,miny=160,maxx=-1,maxy=-1;for(let i=0;i<mask.mask.length;i++)if(mask.mask[i]){const x=i%160,y=Math.floor(i/160);minx=Math.min(minx,x);miny=Math.min(miny,y);maxx=Math.max(maxx,x);maxy=Math.max(maxy,y);}const bbox=[x0+minx/160*w,y0+miny/160*h,x0+(maxx+1)/160*w,y0+(maxy+1)/160*h];const shape=maskGeometry(mask,w/h,[0,0,1,1],q.label==='banana'?42:18);const reg=q.label==='banana'?registerBanana(mask,shape,w/h):registerSurface(mask,shape,w/h,q.label);rows.push({...m,refined_bbox:bbox,mask_coverage:mask.coverage,registration_valid:!!reg?.valid,registration_reason:reg?.reason??null,mask_b64:Buffer.from(mask.mask).toString('base64'),accepted:true});}
+ // Refined mask bounds, not raw oversized object proposal, determine same-class duplicates.
+ const kept=[];for(const q of rows.filter(x=>x.accepted).sort((a,b)=>b.score-a.score)){if(kept.some(k=>k.label===q.label&&iou(k.refined_bbox,q.refined_bbox)>=.5)){q.accepted=false;q.reason='duplicate-refined-box'}else kept.push(q);}
+ results.push({...r,proposals:rows});
+}
+fs.writeFileSync('refine-selected-private.json',JSON.stringify(results));console.log('regions',results.reduce((n,r)=>n+r.proposals.filter(x=>x.accepted).length,0));
