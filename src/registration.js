@@ -16,8 +16,13 @@ const fail=reason=>({valid:false,reason,points:[],anchors:{}});
 // Fit a longitudinal ribbon, not a circle on the bounding box.
 export function registerBanana(mask,shape,aspect){
  if(!shape?.axis||shape.axis.length<12||!Number.isFinite(aspect)||aspect<=0||shape.elongation<2.8)return fail('compound-or-short-silhouette');
- const axis=shape.axis.filter((p,i)=>i>0&&i<shape.axis.length-1);
- if(axis.length<10||axis.some(p=>!inMask(mask,p)))return fail('centerline-outside-mask');
+ let axis=shape.axis.filter((p,i)=>i>0&&i<shape.axis.length-1);
+ if(axis.length<10)return fail('centerline-outside-mask');
+ // Averages can fall on a small dark mark despite nearby observed peel.
+ // Move only a local, isolated anchor to a real interior mask pixel; reject
+ // larger gaps or repeated corrections rather than bridging occluded objects.
+ let corrected=0;axis=axis.map(p=>{if(inMask(mask,p))return p;let best=null,cost=Infinity;const lim=Math.max(2,Math.min(7,Math.round(shape.peak*.40))),cx=Math.floor(p[0]*mask.width),cy=Math.floor(p[1]*mask.height);for(let dy=-lim;dy<=lim;dy++)for(let dx=-lim;dx<=lim;dx++){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=mask.width||y>=mask.height||!mask.mask[y*mask.width+x])continue;const q=[(x+.5)/mask.width,(y+.5)/mask.height],d=Math.hypot(dx,dy);if(d>lim)continue;const score=d-.35*Math.min(3,shape.distance?.[y*mask.width+x]||0);if(score<cost){best=q;cost=score}}if(best)corrected++;return best||p;});
+ if(corrected>Math.ceil(axis.length*.15)||axis.some(p=>!inMask(mask,p)))return fail('centerline-outside-mask');
  const physical=p=>[p[0]*aspect,p[1]];
  let length=0;for(let i=1;i<axis.length;i++)length+=dist(physical(axis[i]),physical(axis[i-1]));
  const points=[];for(let i=0;i<axis.length;i++){

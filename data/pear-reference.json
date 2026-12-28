@@ -1,0 +1,338 @@
+{
+  "apple": {
+    "asset": "reference/pear/apple.glb",
+    "node": "apple2",
+    "sha256": "8b47e2391c0878b4b7775417954f9a5beb354c1ac1ba386cf8959a8735901220",
+    "bytes": 473232,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "apple2",
+    "scene": "scene_011_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "apple2.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/mesh/apple2.mtl",
+        "bytes": 59,
+        "sha256": "6dc57f423fb9e4e29865eb438295ec27a32936eac1c678f0ce0419bf9d99a762",
+        "expected_lfs": null,
+        "gitBlob": "ef4d1a6a41af7cb2644059dac5339e2b43ec4e7c"
+      },
+      {
+        "name": "apple2.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/mesh/apple2.obj",
+        "bytes": 28420217,
+        "sha256": "95ecd8b35daef152cb64dec78bff7a5b18c521ae1c07e8ab9fc0128df0f4dc2b",
+        "expected_lfs": "95ecd8b35daef152cb64dec78bff7a5b18c521ae1c07e8ab9fc0128df0f4dc2b",
+        "gitBlob": "0e9c3cf747de26e503426c5b72b28dedd2a1923c"
+      },
+      {
+        "name": "apple2.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/mesh/apple2.png",
+        "bytes": 8772323,
+        "sha256": "94be9be512ed37c4cd6c1fae39d062a0f4e4d01806277df53d0503b1684c03a8",
+        "expected_lfs": "94be9be512ed37c4cd6c1fae39d062a0f4e4d01806277df53d0503b1684c03a8",
+        "gitBlob": "962597e03d66cf645c0ba6ac714cd8a759bb1649"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  },
+  "avocado": {
+    "asset": "reference/pear/avocado.glb",
+    "node": "avocado1",
+    "sha256": "f10c48cd681b33fdea49fd713a062598d51044f4f3ff1e972d04fcfb2e04481f",
+    "bytes": 467676,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "avocado1",
+    "scene": "scene_014_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "avocado1.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/mesh/avocado1.mtl",
+        "bytes": 61,
+        "sha256": "4ba296f416ea0831a2ca32a94abacc7268c28bee4523de36dec6f410ceaabbd9",
+        "expected_lfs": null,
+        "gitBlob": "1b0835f0afc47ee21a041f9f4b003863eb53b5ca"
+      },
+      {
+        "name": "avocado1.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/mesh/avocado1.obj",
+        "bytes": 27207874,
+        "sha256": "371e6c3105fac077085aa770b5ca7f9303ee11cef88468c70133b5f42c5075fc",
+        "expected_lfs": "371e6c3105fac077085aa770b5ca7f9303ee11cef88468c70133b5f42c5075fc",
+        "gitBlob": "62db595beae8a4de1af01e201a610932e438faf5"
+      },
+      {
+        "name": "avocado1.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/mesh/avocado1.png",
+        "bytes": 8653681,
+        "sha256": "fdd597183c32074dc2c5ef50cc46dcc1440c327f89728d667f9bdc6844997d57",
+        "expected_lfs": "fdd597183c32074dc2c5ef50cc46dcc1440c327f89728d667f9bdc6844997d57",
+        "gitBlob": "638c7b9366db91abf70c666b51e9913e9a7e15dd"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  },
+  "banana": {
+    "asset": "reference/pear/banana.glb",
+    "node": "banana1",
+    "sha256": "b1e0076930777f8ed1c905c1f66a55444ce14b7c2ab9419329cb2373642ca8f8",
+    "bytes": 477088,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "banana1",
+    "scene": "scene_003_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "banana1.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/mesh/banana1.mtl",
+        "bytes": 60,
+        "sha256": "38d06724439324d1f6552d083d4fc02c1c1a66e045f29073fd248efe7a2576c7",
+        "expected_lfs": null,
+        "gitBlob": "c6dc810eada4defed3bff93bcbd34a553be20f7a"
+      },
+      {
+        "name": "banana1.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/mesh/banana1.obj",
+        "bytes": 32262832,
+        "sha256": "058dd3c05d8cb72ae63e6e388ed947d1806f91f4accb1cffb3dc0a6105c87645",
+        "expected_lfs": "058dd3c05d8cb72ae63e6e388ed947d1806f91f4accb1cffb3dc0a6105c87645",
+        "gitBlob": "9ca229145d82c1c75db3a2b056c55f0424afe937"
+      },
+      {
+        "name": "banana1.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/mesh/banana1.png",
+        "bytes": 8982429,
+        "sha256": "56cde8d7fbef380bab370cd0ca4145d2a6ef273982141e465678f180fe724b11",
+        "expected_lfs": "56cde8d7fbef380bab370cd0ca4145d2a6ef273982141e465678f180fe724b11",
+        "gitBlob": "5046bd8204ac3353855e7e04b9f88b0ef974cd7a"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  },
+  "carrot": {
+    "asset": "reference/pear/carrot.glb",
+    "node": "carrot1",
+    "sha256": "f0e7c10daebc24fdd305e41784f00144ca2c3f91a630287240e8bb50668c6916",
+    "bytes": 478772,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "carrot1",
+    "scene": "scene_029_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "carrot1.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/mesh/carrot1.mtl",
+        "bytes": 60,
+        "sha256": "a0da71825009003919627b67dcc894d8e0b9ffd04e3a9aae50716e34d4fb7ef2",
+        "expected_lfs": null,
+        "gitBlob": "b92b3d624f4f22efab04599b050e06acc23ba091"
+      },
+      {
+        "name": "carrot1.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/mesh/carrot1.obj",
+        "bytes": 13698675,
+        "sha256": "db06d14aba39fe0bd1c6c6c78d648de5c5bac7a0d7276df87795680d1280c665",
+        "expected_lfs": "db06d14aba39fe0bd1c6c6c78d648de5c5bac7a0d7276df87795680d1280c665",
+        "gitBlob": "3d045476e50a59af882af56bf35ec698272ea944"
+      },
+      {
+        "name": "carrot1.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/mesh/carrot1.png",
+        "bytes": 8625416,
+        "sha256": "e174dd98c7ec4be1e50ac863cde3691626e417d881b03210ff9a0dc497929836",
+        "expected_lfs": "e174dd98c7ec4be1e50ac863cde3691626e417d881b03210ff9a0dc497929836",
+        "gitBlob": "cd8e2db3bc2520fd95a97d2e348c8d252df78ddf"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  },
+  "lemon": {
+    "asset": "reference/pear/lemon.glb",
+    "node": "lemon1",
+    "sha256": "b0f46c88db31b0793a2d727cdc4236aadd4b562b5a9141614ac6c68d5e5969af",
+    "bytes": 474292,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "lemon1",
+    "scene": "scene_021_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "lemon1.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/mesh/lemon1.mtl",
+        "bytes": 59,
+        "sha256": "f04b6adea663e95a139aef828a44e15b1e62e82fa62e606d360708c2a0abed8f",
+        "expected_lfs": null,
+        "gitBlob": "80558a9d4d5a2f2391ce5485282837c89223a56c"
+      },
+      {
+        "name": "lemon1.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/mesh/lemon1.obj",
+        "bytes": 13755550,
+        "sha256": "7dfe09851002047cd0375b62f48c646966c8d6bc0dd99ba70f907e5f08c54707",
+        "expected_lfs": "7dfe09851002047cd0375b62f48c646966c8d6bc0dd99ba70f907e5f08c54707",
+        "gitBlob": "6af5deb8ac59700059e3fb8e88b500338b391625"
+      },
+      {
+        "name": "lemon1.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/mesh/lemon1.png",
+        "bytes": 8107563,
+        "sha256": "f200fb750cf840ff63bf215540958638d777ad23966befb04db5dce066ce1bc7",
+        "expected_lfs": "f200fb750cf840ff63bf215540958638d777ad23966befb04db5dce066ce1bc7",
+        "gitBlob": "de0e02d017db44060905beec0432fa98ae8747e9"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  },
+  "longpepper": {
+    "asset": "reference/pear/longpepper.glb",
+    "node": "longpepper1",
+    "sha256": "bb0c54619c6b573aa2aa8b31d17f9156a326bd3f14245390be0ecda5c3040a2d",
+    "bytes": 467364,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "longpepper1",
+    "scene": "scene_026_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "longpepper1.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/mesh/longpepper1.mtl",
+        "bytes": 64,
+        "sha256": "c7ca3be4ef853bb2435390f5acb97829329143c294cc125d8c11200a7f52b6b1",
+        "expected_lfs": null,
+        "gitBlob": "620d04ec2dc438b62ef8db358a8c6716e41af4d8"
+      },
+      {
+        "name": "longpepper1.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/mesh/longpepper1.obj",
+        "bytes": 27808935,
+        "sha256": "2256a3d70dc2df59abe5baa65c36465e69529dbdb6410c7d4f3cde23f495a5f7",
+        "expected_lfs": "2256a3d70dc2df59abe5baa65c36465e69529dbdb6410c7d4f3cde23f495a5f7",
+        "gitBlob": "285a79a059f81f308f310032e456023352cea609"
+      },
+      {
+        "name": "longpepper1.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/mesh/longpepper1.png",
+        "bytes": 8453955,
+        "sha256": "7a7b292d667b89ed0ea19fdc555c477649514b76f1da2ffdd16cf86a32aa6e37",
+        "expected_lfs": "7a7b292d667b89ed0ea19fdc555c477649514b76f1da2ffdd16cf86a32aa6e37",
+        "gitBlob": "3cc6bf94d8ddaaa64d5cba37224a560c44db9efc"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  },
+  "pear": {
+    "asset": "reference/pear/pear.glb",
+    "node": "pear2",
+    "sha256": "8ffff1b991ecf29debc9e32d72665cef79ebbc1141e7fb31ef194b1f5f18d45f",
+    "bytes": 470696,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "pear2",
+    "scene": "scene_024_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "pear2.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/mesh/pear2.mtl",
+        "bytes": 58,
+        "sha256": "76c6b34c81e554a997a494a9ed4b5434570bf13cf84b6f0fdae63075eb40d353",
+        "expected_lfs": null,
+        "gitBlob": "af1f34e240a92de6768cf0c18d24493b07a219a7"
+      },
+      {
+        "name": "pear2.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/mesh/pear2.obj",
+        "bytes": 15777945,
+        "sha256": "3dd003a73d586d6f42c820eb99c498a1687ece82327e67a5796586b33ba0b77b",
+        "expected_lfs": "3dd003a73d586d6f42c820eb99c498a1687ece82327e67a5796586b33ba0b77b",
+        "gitBlob": "f0fc66f4405df27321b890c64dee42edbd01aceb"
+      },
+      {
+        "name": "pear2.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/mesh/pear2.png",
+        "bytes": 7991807,
+        "sha256": "7473ac06addf48c50633716501e694a21d21d0fd52ff068efab989d0e54f0675",
+        "expected_lfs": "7473ac06addf48c50633716501e694a21d21d0fd52ff068efab989d0e54f0675",
+        "gitBlob": "f37549fb21d6b130a768fdd73b7076a0aa1a3996"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  },
+  "pumpkin": {
+    "asset": "reference/pear/pumpkin.glb",
+    "node": "pump",
+    "sha256": "2eeee594365b8a1d8cacff0fca72dfb3adf4175043f75e5d517d183e2f21618a",
+    "bytes": 483192,
+    "triangles": 18000,
+    "kind": "exterior-scan",
+    "instance": "pump",
+    "scene": "scene_012_0",
+    "units": "mm",
+    "sourceFiles": [
+      {
+        "name": "pump.mtl",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/mesh/pump.mtl",
+        "bytes": 57,
+        "sha256": "932ea4452fc8f2be0dc03bfba68049784b6482a18a300fbce6c7a975388a254c",
+        "expected_lfs": null,
+        "gitBlob": "e09480cf2610531871c693f44dce8c3391266093"
+      },
+      {
+        "name": "pump.obj",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/mesh/pump.obj",
+        "bytes": 79949299,
+        "sha256": "b4bd0cc239ed5465fbe9841c228a432bb42ac3cad96795c820d14dcb19238697",
+        "expected_lfs": "b4bd0cc239ed5465fbe9841c228a432bb42ac3cad96795c820d14dcb19238697",
+        "gitBlob": "a936b80af23b28d54b7bc7b0f3ed8ce5bf3d91e8"
+      },
+      {
+        "name": "pump.png",
+        "source": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/mesh/pump.png",
+        "bytes": 11146371,
+        "sha256": "c4598e0d7466b9ee9b17922254e31c16708e9358dff89dba5cd227f703eea2c9",
+        "expected_lfs": "c4598e0d7466b9ee9b17922254e31c16708e9358dff89dba5cd227f703eea2c9",
+        "gitBlob": "d39ba603480bfe2292b8614b92103306f76a0dcc"
+      }
+    ],
+    "license": "CC BY 4.0",
+    "source": "https://huggingface.co/datasets/enci2/PEAR",
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "attribution": "PEAR/SEED dataset creators, Mind the Shape Gap (https://arxiv.org/abs/2603.27429), CC BY 4.0",
+    "adaptation": "Converted original OBJ to GLB, reduced to 18,000 triangles, 512 px texture, source coordinate scale retained."
+  }
+}
