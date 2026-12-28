@@ -1,0 +1,1152 @@
+{
+  "summary": {
+    "all": {
+      "pairs": 20,
+      "baselineMean": 0.7272970645380863,
+      "currentModelMean": 0.9073595288379848,
+      "oracle": {
+        "accepted": 0,
+        "registered": 0,
+        "meanIoUAll": 0,
+        "acceptedIoU": null,
+        "acceptedStaleIoU": null,
+        "acceptedCenterError": null,
+        "staleCenterError": null,
+        "meanMs": 3.5486622499999725,
+        "reasons": {
+          "inconsistent-observed-motion": 13,
+          "global-appearance": 1,
+          "insufficient-correspondence": 6
+        }
+      },
+      "predicted": {
+        "accepted": 0,
+        "registered": 0,
+        "meanIoUAll": 0,
+        "acceptedIoU": null,
+        "acceptedStaleIoU": null,
+        "acceptedCenterError": null,
+        "staleCenterError": null,
+        "meanMs": 3.2528367000000116,
+        "reasons": {
+          "inconsistent-observed-motion": 14,
+          "global-appearance": 1,
+          "insufficient-correspondence": 5
+        }
+      }
+    },
+    "banana": {
+      "pairs": 11,
+      "baselineMean": 0.6780202368040167,
+      "currentModelMean": 0.8496119988526367,
+      "oracle": {
+        "accepted": 0,
+        "registered": 0,
+        "meanIoUAll": 0,
+        "acceptedIoU": null,
+        "acceptedStaleIoU": null,
+        "acceptedCenterError": null,
+        "staleCenterError": null,
+        "meanMs": 3.617612090909068,
+        "reasons": {
+          "inconsistent-observed-motion": 9,
+          "global-appearance": 1,
+          "insufficient-correspondence": 1
+        }
+      },
+      "predicted": {
+        "accepted": 0,
+        "registered": 0,
+        "meanIoUAll": 0,
+        "acceptedIoU": null,
+        "acceptedStaleIoU": null,
+        "acceptedCenterError": null,
+        "staleCenterError": null,
+        "meanMs": 2.983590090909068,
+        "reasons": {
+          "inconsistent-observed-motion": 9,
+          "global-appearance": 1,
+          "insufficient-correspondence": 1
+        }
+      }
+    },
+    "apple": {
+      "pairs": 9,
+      "baselineMean": 0.787524298435282,
+      "currentModelMean": 0.9779398432645215,
+      "oracle": {
+        "accepted": 0,
+        "registered": 0,
+        "meanIoUAll": 0,
+        "acceptedIoU": null,
+        "acceptedStaleIoU": null,
+        "acceptedCenterError": null,
+        "staleCenterError": null,
+        "meanMs": 3.4643902222221894,
+        "reasons": {
+          "insufficient-correspondence": 5,
+          "inconsistent-observed-motion": 4
+        }
+      },
+      "predicted": {
+        "accepted": 0,
+        "registered": 0,
+        "meanIoUAll": 0,
+        "acceptedIoU": null,
+        "acceptedStaleIoU": null,
+        "acceptedCenterError": null,
+        "staleCenterError": null,
+        "meanMs": 3.5819158888889433,
+        "reasons": {
+          "insufficient-correspondence": 4,
+          "inconsistent-observed-motion": 5
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 0,
+      "b": 1,
+      "box": [
+        235,
+        535,
+        726,
+        740
+      ],
+      "current_gt_visible_fraction": 0.9969329617061823,
+      "baseline": {
+        "iou": 0.7276276584814548,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9308580268951565,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 7.343046999999956,
+          "features": 24,
+          "matched": 11,
+          "inliers": 4,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.7946997270245678,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 11.374434587051514
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.6662399999999025,
+          "features": 24,
+          "matched": 13,
+          "inliers": 8,
+          "seedIoU": 0.9113987058237929,
+          "seedFit": true,
+          "staleIoU": 0.7603865807598311,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 12.999353901508606
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 1,
+      "b": 2,
+      "box": [
+        243,
+        534,
+        772,
+        725
+      ],
+      "current_gt_visible_fraction": 0.9984930221451164,
+      "baseline": {
+        "iou": 0.7556338028169014,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9373499485537898,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.723365000000058,
+          "features": 25,
+          "matched": 14,
+          "inliers": 7,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.7693042002545609,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 12.9705687938888
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 2.7105849999999236,
+          "features": 24,
+          "matched": 14,
+          "inliers": 8,
+          "seedIoU": 0.9334442595673876,
+          "seedFit": true,
+          "staleIoU": 0.7442564745196324,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 14.013972765077916
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 2,
+      "b": 3,
+      "box": [
+        258,
+        531,
+        825,
+        712
+      ],
+      "current_gt_visible_fraction": 0.9996908752881917,
+      "baseline": {
+        "iou": 0.7544015825914936,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.924631531933899,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 4.44699700000001,
+          "features": 27,
+          "matched": 17,
+          "inliers": 11,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.7270068576038725,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 13.683939876540153
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 4.303393999999912,
+          "features": 27,
+          "matched": 21,
+          "inliers": 11,
+          "seedIoU": 0.9286533608625832,
+          "seedFit": true,
+          "staleIoU": 0.712869303955934,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 13.808526386712641
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 3,
+      "b": 4,
+      "box": [
+        288,
+        533,
+        875,
+        696
+      ],
+      "current_gt_visible_fraction": 0.9978045460972851,
+      "baseline": {
+        "iou": 0.7511741412653099,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9392838609237156,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 4.1674319999999625,
+          "features": 27,
+          "matched": 15,
+          "inliers": 9,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.7006623718355867,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 14.758800183457844
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.089336000000003,
+          "features": 28,
+          "matched": 18,
+          "inliers": 9,
+          "seedIoU": 0.9240134340890008,
+          "seedFit": true,
+          "staleIoU": 0.6727651480844127,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 15.985469136376873
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 4,
+      "b": 5,
+      "box": [
+        331,
+        536,
+        924,
+        685
+      ],
+      "current_gt_visible_fraction": 1.0004698862832484,
+      "baseline": {
+        "iou": 0.7511729079587136,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9387560720068578,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.4652829999999994,
+          "features": 31,
+          "matched": 23,
+          "inliers": 11,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.689757545769421,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 15.841813768304881
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.4030099999999948,
+          "features": 31,
+          "matched": 24,
+          "inliers": 11,
+          "seedIoU": 0.9362208472156116,
+          "seedFit": true,
+          "staleIoU": 0.6730832510694308,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 16.377321857511838
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 5,
+      "b": 6,
+      "box": [
+        384,
+        541,
+        965,
+        680
+      ],
+      "current_gt_visible_fraction": 0.9958984690274415,
+      "baseline": {
+        "iou": 0.7770486424411451,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9450193467110591,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 4.091170000000034,
+          "features": 32,
+          "matched": 25,
+          "inliers": 12,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.6950137656775772,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 16.084647299910266
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.4292789999999513,
+          "features": 32,
+          "matched": 26,
+          "inliers": 14,
+          "seedIoU": 0.9331585845347313,
+          "seedFit": true,
+          "staleIoU": 0.6743242208438625,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 17.287064960211534
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 6,
+      "b": 7,
+      "box": [
+        441,
+        546,
+        992,
+        699
+      ],
+      "current_gt_visible_fraction": 0.999088454239751,
+      "baseline": {
+        "iou": 0.7761440751696538,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9430131213485299,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.6849079999999503,
+          "features": 31,
+          "matched": 23,
+          "inliers": 14,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.7104895104895105,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 16.425121247443226
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.30183999999997,
+          "features": 32,
+          "matched": 22,
+          "inliers": 14,
+          "seedIoU": 0.9413358243811303,
+          "seedFit": true,
+          "staleIoU": 0.678948661262589,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 17.869762056087396
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 7,
+      "b": 8,
+      "box": [
+        499,
+        550,
+        1014,
+        721
+      ],
+      "current_gt_visible_fraction": 1.0000598584144234,
+      "baseline": {
+        "iou": 0.7726525392765802,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9362395599918517,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 2.915858999999955,
+          "features": 27,
+          "matched": 20,
+          "inliers": 12,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.7228979845511853,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 17.24968302787548
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.148864000000003,
+          "features": 28,
+          "matched": 20,
+          "inliers": 13,
+          "seedIoU": 0.956027369692091,
+          "seedFit": true,
+          "staleIoU": 0.7057883522727273,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 17.619322973423877
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 8,
+      "b": 9,
+      "box": [
+        554,
+        555,
+        1053,
+        738
+      ],
+      "current_gt_visible_fraction": 0,
+      "baseline": {
+        "iou": 0,
+        "fit": false
+      },
+      "currentModel": {
+        "iou": 0,
+        "fit": false
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "global-appearance",
+          "ms": 1.8592439999999897,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": null
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "global-appearance",
+          "ms": 1.8867049999998926,
+          "seedIoU": 0.9534174553101998,
+          "seedFit": true,
+          "staleIoU": 0,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": null
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 9,
+      "b": 10,
+      "box": [
+        242,
+        444,
+        723,
+        763
+      ],
+      "current_gt_visible_fraction": 0.9967256556843814,
+      "baseline": {
+        "iou": 0.7005383580080754,
+        "fit": false
+      },
+      "currentModel": {
+        "iou": 0.9242566510172144,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 2.0939019999998436,
+          "features": 20,
+          "matched": 10,
+          "inliers": 5,
+          "seedIoU": 1,
+          "seedFit": false,
+          "staleIoU": 0.698465829846583,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 17.9458882436976
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 1.9186220000001413,
+          "features": 20,
+          "matched": 9,
+          "inliers": 3,
+          "seedIoU": 0.9301517067003793,
+          "seedFit": false,
+          "staleIoU": 0.6885403769431834,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 18.449326894906644
+        }
+      }
+    },
+    {
+      "scene": "scene_006_0",
+      "class": "banana",
+      "a": 10,
+      "b": 11,
+      "box": [
+        252,
+        430,
+        777,
+        723
+      ],
+      "current_gt_visible_fraction": 1.0007620993384299,
+      "baseline": {
+        "iou": 0.6918288968348563,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9263238679969301,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 2.002525999999989,
+          "features": 21,
+          "matched": 7,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.7097761090251703,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 17.611079425243716
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 1.961616000000049,
+          "features": 21,
+          "matched": 7,
+          "seedIoU": 0.9264614427860697,
+          "seedFit": false,
+          "staleIoU": 0.6726734803657881,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 17.90853868315875
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 0,
+      "b": 1,
+      "box": [
+        374,
+        431,
+        605,
+        657
+      ],
+      "current_gt_visible_fraction": 0.9995515526263824,
+      "baseline": {
+        "iou": 0.7635617416131335,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9781132075471698,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 3.051279999999906,
+          "features": 32,
+          "matched": 12,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.6416257707310935,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 22.15576669804028
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 3.4990629999999783,
+          "features": 32,
+          "matched": 14,
+          "seedIoU": 0.9744684037136867,
+          "seedFit": true,
+          "staleIoU": 0.6472390719779876,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 22.014409275485953
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 1,
+      "b": 2,
+      "box": [
+        402,
+        452,
+        627,
+        678
+      ],
+      "current_gt_visible_fraction": 0.974116663835509,
+      "baseline": {
+        "iou": 0.6622892262436308,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9776690119302539,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 3.552071000000069,
+          "features": 32,
+          "matched": 9,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.6425166227574959,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 21.78307468739947
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 3.178929000000153,
+          "features": 32,
+          "matched": 13,
+          "seedIoU": 0.9731710892830964,
+          "seedFit": true,
+          "staleIoU": 0.6387887078721552,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 21.815481658212587
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 2,
+      "b": 3,
+      "box": [
+        437,
+        448,
+        659,
+        677
+      ],
+      "current_gt_visible_fraction": 0.9515495376518377,
+      "baseline": {
+        "iou": 0.6372289793759915,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9785212392206962,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.196854999999914,
+          "features": 32,
+          "matched": 19,
+          "inliers": 8,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.5953695570335048,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 24.97828381886155
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.241991999999982,
+          "features": 32,
+          "matched": 19,
+          "inliers": 9,
+          "seedIoU": 0.9819927971188476,
+          "seedFit": true,
+          "staleIoU": 0.5985095190380761,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 24.691488183472284
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 3,
+      "b": 4,
+      "box": [
+        477,
+        449,
+        697,
+        675
+      ],
+      "current_gt_visible_fraction": 0.9285939361596505,
+      "baseline": {
+        "iou": 0.7333747669359851,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9834068988066046,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.360967999999957,
+          "features": 31,
+          "matched": 16,
+          "inliers": 8,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.565565627716379,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 26.997826001007578
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.906457000000046,
+          "features": 31,
+          "matched": 14,
+          "inliers": 6,
+          "seedIoU": 0.9817611003139483,
+          "seedFit": true,
+          "staleIoU": 0.5664547194271251,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 26.822239329046468
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 4,
+      "b": 5,
+      "box": [
+        521,
+        451,
+        740,
+        677
+      ],
+      "current_gt_visible_fraction": 0.9184608816490973,
+      "baseline": {
+        "iou": 0.8713724304715841,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9794589178356713,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 3.1590590000000702,
+          "features": 30,
+          "matched": 8,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.5465602195471839,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 28.183584294495734
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 4.144659000000047,
+          "features": 32,
+          "matched": 9,
+          "seedIoU": 0.9846772358340287,
+          "seedFit": true,
+          "staleIoU": 0.5491660443116754,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 27.935221542611494
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 5,
+      "b": 6,
+      "box": [
+        566,
+        456,
+        785,
+        680
+      ],
+      "current_gt_visible_fraction": 0.9269309580009767,
+      "baseline": {
+        "iou": 0.8904987036754614,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9776734223101005,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 2.945742999999993,
+          "features": 31,
+          "matched": 12,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.5534272300469484,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 27.61360871701388
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.1747130000001107,
+          "features": 31,
+          "matched": 14,
+          "inliers": 7,
+          "seedIoU": 0.9796260969095765,
+          "seedFit": true,
+          "staleIoU": 0.5568686300256362,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 27.254340790145612
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 6,
+      "b": 7,
+      "box": [
+        609,
+        461,
+        829,
+        685
+      ],
+      "current_gt_visible_fraction": 0.9365818633641586,
+      "baseline": {
+        "iou": 0.8955144314979818,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9825576589237001,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.4473759999998492,
+          "features": 31,
+          "matched": 17,
+          "inliers": 6,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.5626106754363774,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 26.886205936586958
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 2.8987540000000536,
+          "features": 30,
+          "matched": 11,
+          "seedIoU": 0.9796154737085939,
+          "seedFit": true,
+          "staleIoU": 0.5674583122789287,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 26.46062159035953
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 9,
+      "b": 10,
+      "box": [
+        371,
+        402,
+        607,
+        634
+      ],
+      "current_gt_visible_fraction": 0.9965593757952521,
+      "baseline": {
+        "iou": 0.8280525249885673,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.9720810257188377,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "insufficient-correspondence",
+          "ms": 3.681252000000086,
+          "features": 32,
+          "matched": 13,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.6727390599675851,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 19.659830082476773
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 4.3175260000000435,
+          "features": 32,
+          "matched": 19,
+          "inliers": 8,
+          "seedIoU": 0.9747924528301887,
+          "seedFit": true,
+          "staleIoU": 0.6645111722901594,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 20.020900100400027
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "class": "apple",
+      "a": 10,
+      "b": 11,
+      "box": [
+        401,
+        394,
+        632,
+        626
+      ],
+      "current_gt_visible_fraction": 0.9645586617739491,
+      "baseline": {
+        "iou": 0.8058258811152025,
+        "fit": true
+      },
+      "currentModel": {
+        "iou": 0.971977207087659,
+        "fit": true
+      },
+      "modes": {
+        "oracle": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 4.784907999999859,
+          "features": 32,
+          "matched": 20,
+          "inliers": 11,
+          "seedIoU": 1,
+          "seedFit": true,
+          "staleIoU": 0.6029678792811972,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 24.556079742910406
+        },
+        "predicted": {
+          "valid": false,
+          "reason": "inconsistent-observed-motion",
+          "ms": 3.875150000000076,
+          "features": 32,
+          "matched": 15,
+          "inliers": 6,
+          "seedIoU": 0.9747260120778349,
+          "seedFit": true,
+          "staleIoU": 0.5970546377080627,
+          "transportIoU": 0,
+          "registered": false,
+          "centerErrorPx": null,
+          "staleCenterErrorPx": 24.900522478884287
+        }
+      }
+    }
+  ]
+}

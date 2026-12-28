@@ -1,0 +1,33 @@
+{
+  "unit": {
+    "passed": 45,
+    "failed": 0
+  },
+  "default_browser": {
+    "scripts_passed": 4,
+    "interface_viewports": 5,
+    "moving_registration_samples": 23,
+    "anchors_on_current_coloured_pixels": 23,
+    "automatic_barcode_samples": 23,
+    "barcode_requests": 1,
+    "lost_cleared": true
+  },
+  "build": {
+    "success": true,
+    "private_weight_directory_in_default_dist": false,
+    "local_runtime_only": true
+  },
+  "sources": {
+    "base_commit": "0c12f4eb6aa12e44c772f58289841ebf4a39d3b6",
+    "anatomy_arm_registration_blob": "94d994d83a6278378804c998e8e32c85e02c1562",
+    "anatomy_hand_validation_blob": "d435b497448b7a5ca5f53a57dbb0715e7bedb020",
+    "fruit_registration_blob": "7250873aca3730220bf6bbf8e5aa49e27899f07b"
+  },
+  "local_test_log_hashes": {
+    "final-unit.log": "0d034c05fd5e569929f6981bc7eb51f40f82dd2ee8d9a30c14b1617da2eeb38b",
+    "final-default-browser.log": "6868398e69db2d92efd06508fe34d5a4e1c4d91c31d65418f977a3fecb68f77c",
+    "build-final.log": "15a0ac6a053c381cc9a1b622d15e825e3e2c42b034ccbaa10341536af28ad72b",
+    "browser-motion-final.log": "ff97b036c1dc93bef228249745be331e67d314f01f21e04458707adc354c1180",
+    "browser-occlusion.log": "ac2e65d61e809d1624f35366c2c969fa99be678d8fedfbd3fab3cdea2cea40fc"
+  }
+}

@@ -8,6 +8,7 @@ import {references,exteriorReferences,referenceImage,referenceName,ReferenceView
 import {layerNames,partColours,fruitLabels,anchorPoint,placeLabel} from './overlay-labels.js';
 import {validGTIN,lookupProduct,labelledCompounds,LocalBarcodeReader} from './products.js';
 import {RoiScheduler,ROI_SIDE} from './roi-scheduler.mjs';
+import {MotionRoiScheduler} from './motion-scheduler.mjs';
 import {researchRoiEnabled,makeRoiInfer} from './roi-client.js';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const propertyRoot=document.createElement('div');propertyRoot.id='property-labels';stage.append(propertyRoot);
@@ -33,13 +34,15 @@ const setStatus=t=>{$('status').textContent=t;stage.dataset.statusAlert=String(t
 function modelStatus(){if(!productMode&&!manualActive&&!manualBox&&(mode==='idle'||waitingModel)){if(modelState==='loading')setStatus(modelProgress===0?'Herkenning voorbereiden…':modelProgress<100?'Herkenning laden '+modelProgress+'%…':'Herkenning starten…');else if(modelState==='ready'&&mode==='idle')setStatus('Klaar');else if(modelState==='failed')setStatus('Herkenning niet beschikbaar');}$('retry').hidden=modelState!=='failed';}
 const rel=p=>new URL(p,document.baseURI).href;
 const roiResearch=researchRoiEnabled();
-const roiScheduler=roiResearch?new RoiScheduler({infer:makeRoiInfer(rel('research-weights/')),cadenceMs:100,maxAgeMs:200}):null;
+const motionResearch=roiResearch&&new URLSearchParams(location.search).get('research-motion')==='1';
+const RoiClass=motionResearch?MotionRoiScheduler:RoiScheduler;
+const roiScheduler=roiResearch?new RoiClass({infer:makeRoiInfer(rel('research-weights/')),cadenceMs:100,maxAgeMs:200}):null;
 const roiFrame=roiResearch?document.createElement('canvas'):null;let roiFrameGeneration=-1;
 const roiCrop=roiResearch?document.createElement('canvas'):null;
 const roiCtx=roiCrop?.getContext('2d',{willReadFrequently:true});
 if(roiCrop)roiCrop.width=roiCrop.height=ROI_SIDE;
 let roiCursor=0;
-if(roiResearch)stage.dataset.contourResearch='enabled';
+if(roiResearch)stage.dataset.contourResearch='enabled';if(motionResearch)stage.dataset.motionResearch='enabled';
 const getSource=()=>mode==='live'||mode==='paused'?video:mode==='photo'?photo:null;
 const intrinsic=source=>source===video?[video.videoWidth,video.videoHeight]:[photo.naturalWidth,photo.naturalHeight];
 function sourceRect(source,w,h){const [iw,ih]=intrinsic(source);if(!iw||!ih||!w||!h)return null;if(source===video)return coverRect(iw,ih,w,h);const scale=Math.min(w/iw,h/ih);return {x:(w-iw*scale)/2,y:(h-ih*scale)/2,width:iw*scale,height:ih*scale};}
@@ -122,22 +125,22 @@ function roiSnapshot(t,now=performance.now()){
  if(source===video&&(roiFrameGeneration!==generation||roiFrame.width!==iw||roiFrame.height!==ih))return null;
  try{roiCtx.drawImage(source===video?roiFrame:source,...box,0,0,ROI_SIDE,ROI_SIDE);const pixels=roiCtx.getImageData(0,0,ROI_SIDE,ROI_SIDE).data;return {id:t.id,mode,box,pixels,key:JSON.stringify([generation,productGeneration,mode,t.id,t.class,t.seen,iw,ih,...box])};}catch{return null;}
 }
-function roiSurface(s,mask,kind){const {box,pixels}=s,side=ROI_SIDE,shape=maskGeometry(mask,box[2]/box[3],[0,0,1,1],kind==='banana'?42:18),registration=kind==='banana'?registerBanana(mask,shape,box[2]/box[3]):registerSurface(mask,shape,box[2]/box[3],kind);return registration?.valid?{pixels,mask,side,box,shape,registration,fitTime:performance.now(),origin:'roi'}:null;}
-function resetResearchContour(){if(!roiScheduler)return;roiScheduler.invalidate();const source=getSource();let changed=false;for(const t of tracks){t.roiEntry=null;if(t.surface?.origin==='roi'){t.surface=source?extractSurface(source,t):null;t.condition=source?measureSurface(source,t):null;changed=true;}}if(changed)renderTargets();}
+function roiSurface(s,mask,kind,origin='roi'){const {box,pixels}=s,side=ROI_SIDE,shape=maskGeometry(mask,box[2]/box[3],[0,0,1,1],kind==='banana'?42:18),registration=kind==='banana'?registerBanana(mask,shape,box[2]/box[3]):registerSurface(mask,shape,box[2]/box[3],kind);return registration?.valid?{pixels,mask,side,box,shape,registration,fitTime:performance.now(),origin}:null;}
+function resetResearchContour(){if(!roiScheduler)return;roiScheduler.invalidate();const source=getSource();let changed=false;for(const t of tracks){t.roiEntry=null;if(['roi','motion'].includes(t.surface?.origin)){t.surface=source?extractSurface(source,t):null;t.condition=source?measureSurface(source,t):null;changed=true;}}if(changed)renderTargets();}
 function refreshResearchContours(time){
  if(!roiScheduler)return;const source=getSource(),eligible=tracks.slice(0,3).filter(t=>source&&!productMode&&!manualActive&&!t.manual&&['live','photo','paused'].includes(mode)&&!(mode==='live'&&time-t.seen>1100));roiScheduler.prune(eligible.map(t=>t.id));
  let changed=false;const requests=[];
  for(const t of tracks){
   const s=eligible.includes(t)?roiSnapshot(t,time):null,c=s?roiScheduler.observe(s):null;
-  if(t.surface?.origin==='roi'&&(!c||t.roiEntry!==c)){t.surface=s?extractSurface(source,t):null;t.condition=s?measureSurface(source,t):null;t.roiEntry=null;changed=true;}
-  if(c&&c.mask&&(t.roiEntry!==c||t.surface?.origin!=='roi'&&t.roiFitValid)){
-   const surf=roiSurface(c.snapshot,c.mask,t.class);t.roiEntry=c;t.roiFitValid=!!surf;if(surf){t.surface=surf;t.condition=measureSurface(source,t);changed=true;}
+  if(['roi','motion'].includes(t.surface?.origin)&&(!c||t.roiEntry!==c)){t.surface=s?extractSurface(source,t):null;t.condition=s?measureSurface(source,t):null;t.roiEntry=null;changed=true;}
+  if(c&&c.mask&&(t.roiEntry!==c||!['roi','motion'].includes(t.surface?.origin)&&t.roiFitValid)){
+   const surf=roiSurface(c.snapshot,c.mask,t.class,c.origin||'roi');t.roiEntry=c;t.roiFitValid=!!surf;if(surf){t.surface=surf;t.condition=measureSurface(source,t);changed=true;}
   }else if(c&&!c.mask){t.roiEntry=c;t.roiFitValid=false;}
-  if(s&&!c)requests.push(s);
+  if(s&&(!c||c.origin==='motion'))requests.push(s);
  }
  // A single in-flight job; no queued frames. Round-robin among current eligible tracks.
  if(requests.length){const s=requests[roiCursor%requests.length];if(roiScheduler.request(s,()=>{const t=tracks.find(t=>t.id===s.id);return roiSnapshot(t);}))roiCursor++;}
- if(changed){const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}if(tracks.length===1&&tracks[0].surface?.origin==='roi'&&$('status').textContent==='Richt op één banaan')setStatus('1 object');renderTargets();}
+ if(changed){const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}if(tracks.length===1&&['roi','motion'].includes(tracks[0].surface?.origin)&&$('status').textContent==='Richt op één banaan')setStatus('1 object');renderTargets();}
  stage.dataset.roiStats=JSON.stringify(roiScheduler.stats);
 }
 function measureSurface(source,t){const surf=t.surface||extractSurface(source,t);if(!surf||!surf.mask||!surf.registration?.valid)return{state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};return visibleSurface(surf.pixels,surf.side,surf.side,t.class,surf.mask);}
@@ -219,7 +222,7 @@ function renderTargets(){
    el=document.createElement('button');el.className='target';el.dataset.id=t.id;el.innerHTML='<span class="target-name"></span><span class="target-anatomy"></span><span class="target-compound"></span><span class="target-meter-title"><span>Versheid</span><strong></strong></span><span class="target-meter"><i></i><i></i><i></i><i></i></span>';
    el.onclick=()=>pick(t.id);targetRoot.append(el);
   }
-  present.add(t.id);if(roiResearch)el.dataset.contourSource=t.surface?.origin==='roi'?'roi':'colour';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);el.querySelector('.target-name').textContent=f.label+(t.manual?' · zelf':'');el.querySelector('.target-anatomy').textContent=anatomyText[t.class]||'Structuur';el.querySelector('.target-compound').textContent=(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water');
+  present.add(t.id);if(roiResearch)el.dataset.contourSource=['roi','motion'].includes(t.surface?.origin)?t.surface.origin:'colour';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);el.querySelector('.target-name').textContent=f.label+(t.manual?' · zelf':'');el.querySelector('.target-anatomy').textContent=anatomyText[t.class]||'Structuur';el.querySelector('.target-compound').textContent=(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water');
   el.querySelector('.target-meter-title strong').textContent=meter.stage===null?'Onbekend':meter.label;el.querySelector('.target-meter').dataset.unknown=String(meter.stage===null);
   [...el.querySelectorAll('.target-meter i')].forEach((b,i)=>{b.style.flexBasis=meter.parts&&meter.stage!==null?meter.parts[i]*100+'%':'0%';b.style.background=peelColours[i]});
   el.setAttribute('aria-label',f.label+(t.manual?' zelf gekozen':'')+', versheidsindicatie: '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));

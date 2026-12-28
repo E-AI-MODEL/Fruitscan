@@ -1,0 +1,112 @@
+{
+  "summary": {
+    "all": {
+      "pairs": 248,
+      "baselineMean": 0.28873468730018875,
+      "currentModelMean": 0.3955957225788926,
+      "oracle": {
+        "accepted": 104,
+        "registered": 80,
+        "meanIoUAll": 0.41606211975152596,
+        "acceptedIoU": 0.9921481317151772,
+        "acceptedStaleIoU": 0.7842213406997197,
+        "acceptedCenterError": 0.2401269981888541,
+        "staleCenterError": 9.249874183194525,
+        "meanMs": 3.5850183064516203,
+        "reasons": {
+          "global-appearance": 90,
+          "localized-correspondence": 27,
+          "invalid-seed": 16,
+          "missing-local-support": 4,
+          "clipped-mask": 3,
+          "insufficient-correspondence": 4
+        }
+      },
+      "predicted": {
+        "accepted": 109,
+        "registered": 89,
+        "meanIoUAll": 0.36237237523943167,
+        "acceptedIoU": 0.8244802665998079,
+        "acceptedStaleIoU": 0.7146617630664771,
+        "acceptedCenterError": 6.50877666724258,
+        "staleCenterError": 12.167378295232671,
+        "meanMs": 3.6121686330644973,
+        "reasons": {
+          "localized-correspondence": 20,
+          "global-appearance": 94,
+          "missing-local-support": 10,
+          "inconsistent-observed-motion": 1,
+          "invalid-seed": 12,
+          "insufficient-correspondence": 1,
+          "clipped-mask": 1
+        }
+      }
+    },
+    "banana": {
+      "pairs": 8,
+      "baselineMean": 0.21838315387393553,
+      "currentModelMean": 0.3905246038602237,
+      "oracle": {
+        "accepted": 4,
+        "registered": 0,
+        "meanIoUAll": 0.48781422281870446,
+        "acceptedIoU": 0.9756284456374089,
+        "acceptedStaleIoU": 0.7318909804166875,
+        "acceptedCenterError": 0.7014105888564218,
+        "staleCenterError": 9.42680499178007,
+        "meanMs": 3.315101124999501,
+        "reasons": {
+          "global-appearance": 4
+        }
+      },
+      "predicted": {
+        "accepted": 3,
+        "registered": 0,
+        "meanIoUAll": 0.30487077027216564,
+        "acceptedIoU": 0.812988720725775,
+        "acceptedStaleIoU": 0.7015701804031597,
+        "acceptedCenterError": 7.949645228562074,
+        "staleCenterError": 11.491929426608344,
+        "meanMs": 2.9492104999999356,
+        "reasons": {
+          "global-appearance": 5
+        }
+      }
+    },
+    "apple": {
+      "pairs": 28,
+      "baselineMean": 0.423963482342146,
+      "currentModelMean": 0.4809017916546345,
+      "oracle": {
+        "accepted": 14,
+        "registered": 14,
+        "meanIoUAll": 0.49686964192680455,
+        "acceptedIoU": 0.9937392838536091,
+        "acceptedStaleIoU": 0.8352957798810258,
+        "acceptedCenterError": 0.1367137099241985,
+        "staleCenterError": 9.136014197785348,
+        "meanMs": 3.9337356071429377,
+        "reasons": {
+          "localized-correspondence": 4,
+          "global-appearance": 10
+        }
+      },
+      "predicted": {
+        "accepted": 14,
+        "registered": 14,
+        "meanIoUAll": 0.4803307748505369,
+        "acceptedIoU": 0.9606615497010738,
+        "acceptedStaleIoU": 0.8365845521930276,
+        "acceptedCenterError": 1.2090017839134208,
+        "staleCenterError": 8.911016686825128,
+        "meanMs": 3.773097678571292,
+        "reasons": {
+          "localized-correspondence": 3,
+          "global-appearance": 10,
+          "missing-local-support": 1
+        }
+      }
+    }
+  },
+  "source_input_sha256": "ae196f026049ce8a7d15a041bf0976aa34895494481c48c9e6b4a1b0bd518dfc"
+}

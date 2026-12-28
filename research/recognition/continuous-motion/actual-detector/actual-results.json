@@ -1,0 +1,491 @@
+{
+  "ok": true,
+  "backend": "webgl",
+  "results": [
+    {
+      "scene": "scene_006_0",
+      "frame_id": 0,
+      "photo": "sequence/scene_006_0/rgb_frame_00000.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 874.3999999985099,
+      "predictions": [
+        {
+          "bbox": [
+            275.407657623291,
+            549.2239379882812,
+            398.6945915222168,
+            184.80960845947266
+          ],
+          "class": "banana",
+          "score": 0.8251104354858398
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 1,
+      "photo": "sequence/scene_006_0/rgb_frame_00001.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 577.6000000014901,
+      "predictions": [
+        {
+          "bbox": [
+            267.10033416748047,
+            542.6556587219238,
+            468.5770034790039,
+            175.87039947509766
+          ],
+          "class": "banana",
+          "score": 0.7785683274269104
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 2,
+      "photo": "sequence/scene_006_0/rgb_frame_00002.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 566.6000000014901,
+      "predictions": [
+        {
+          "bbox": [
+            311.9345283508301,
+            539.831371307373,
+            476.0357475280762,
+            175.8464813232422
+          ],
+          "class": "banana",
+          "score": 0.7269659638404846
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 3,
+      "photo": "sequence/scene_006_0/rgb_frame_00003.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 429.30000000447035,
+      "predictions": [
+        {
+          "bbox": [
+            334.91455078125,
+            536.6095733642578,
+            501.3261413574219,
+            173.21903228759766
+          ],
+          "class": "banana",
+          "score": 0.7153376936912537
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 4,
+      "photo": "sequence/scene_006_0/rgb_frame_00004.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1037.5,
+      "predictions": [
+        {
+          "bbox": [
+            393.8748840332031,
+            545.8191902160645,
+            489.43377685546886,
+            142.51292266845704
+          ],
+          "class": "banana",
+          "score": 0.9079134464263916
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 5,
+      "photo": "sequence/scene_006_0/rgb_frame_00005.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 427.59999999403954,
+      "predictions": [
+        {
+          "bbox": [
+            432.5342559814453,
+            556.9966506958008,
+            494.9296569824219,
+            132.62924194335938
+          ],
+          "class": "banana",
+          "score": 0.5858637690544128
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 6,
+      "photo": "sequence/scene_006_0/rgb_frame_00006.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 437.3999999985099,
+      "predictions": [
+        {
+          "bbox": [
+            484.0454864501953,
+            561.5212440490723,
+            468.9051818847656,
+            136.56715393066406
+          ],
+          "class": "banana",
+          "score": 0.7124742269515991
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 7,
+      "photo": "sequence/scene_006_0/rgb_frame_00007.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 563.7999999970198,
+      "predictions": [
+        {
+          "bbox": [
+            537.6987838745117,
+            566.0087013244629,
+            422.17838287353516,
+            148.54145050048828
+          ],
+          "class": "banana",
+          "score": 0.7936399579048157
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 8,
+      "photo": "sequence/scene_006_0/rgb_frame_00008.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 575.5,
+      "predictions": [
+        {
+          "bbox": [
+            593.4049224853516,
+            568.8922119140625,
+            423.2322692871094,
+            168.57662200927734
+          ],
+          "class": "banana",
+          "score": 0.6948179602622986
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 9,
+      "photo": "sequence/scene_006_0/rgb_frame_00009.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 562.1000000014901,
+      "predictions": [
+        {
+          "bbox": [
+            286.7012023925781,
+            473.40946197509766,
+            384.9528503417969,
+            268.72947692871094
+          ],
+          "class": "banana",
+          "score": 0.9641438722610474
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 10,
+      "photo": "sequence/scene_006_0/rgb_frame_00010.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 600.7999999970198,
+      "predictions": [
+        {
+          "bbox": [
+            302.4785041809082,
+            450.9694004058838,
+            438.77050399780273,
+            248.15382957458496
+          ],
+          "class": "banana",
+          "score": 0.7423191070556641
+        }
+      ]
+    },
+    {
+      "scene": "scene_006_0",
+      "frame_id": 11,
+      "photo": "sequence/scene_006_0/rgb_frame_00011.png",
+      "expected": "banana",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 555.6999999955297,
+      "predictions": [
+        {
+          "bbox": [
+            322.63221740722656,
+            446.22862815856934,
+            466.3923645019531,
+            233.53320121765137
+          ],
+          "class": "banana",
+          "score": 0.9369587898254395
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 0,
+      "photo": "sequence/scene_020_0/rgb_frame_00000.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1056.3999999985099,
+      "predictions": [
+        {
+          "bbox": [
+            395.0651901245117,
+            450.1336853027344,
+            196.96311645507814,
+            196.17988586425784
+          ],
+          "class": "apple",
+          "score": 0.8521127104759216
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 1,
+      "photo": "sequence/scene_020_0/rgb_frame_00001.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1057.2000000029802,
+      "predictions": [
+        {
+          "bbox": [
+            427.4418426513672,
+            466.51691780090334,
+            181.70513916015628,
+            199.31915702819828
+          ],
+          "class": "apple",
+          "score": 0.7602199912071228
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 2,
+      "photo": "sequence/scene_020_0/rgb_frame_00002.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1156.8999999985099,
+      "predictions": [
+        {
+          "bbox": [
+            457.9187316894531,
+            471.5642143249512,
+            185.4115936279297,
+            189.6408416748047
+          ],
+          "class": "apple",
+          "score": 0.8376163244247437
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 3,
+      "photo": "sequence/scene_020_0/rgb_frame_00003.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1016.3000000044703,
+      "predictions": [
+        {
+          "bbox": [
+            495.37579956054685,
+            468.17759284973147,
+            184.6699188232422,
+            192.7794902801514
+          ],
+          "class": "apple",
+          "score": 0.9007889628410339
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 4,
+      "photo": "sequence/scene_020_0/rgb_frame_00004.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1339.2000000029802,
+      "predictions": [
+        {
+          "bbox": [
+            541.2664611816406,
+            469.98618392944337,
+            179.67513122558597,
+            191.3524108886719
+          ],
+          "class": "apple",
+          "score": 0.890277624130249
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 5,
+      "photo": "sequence/scene_020_0/rgb_frame_00005.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 977.7000000029802,
+      "predictions": [
+        {
+          "bbox": [
+            584.6594177246094,
+            475.12964630126953,
+            176.66853637695314,
+            189.92145996093754
+          ],
+          "class": "apple",
+          "score": 0.8627285957336426
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 6,
+      "photo": "sequence/scene_020_0/rgb_frame_00006.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 539.3000000044703,
+      "predictions": [
+        {
+          "bbox": [
+            634.5991134643555,
+            487.3056221008301,
+            168.45287322998047,
+            182.74658203125
+          ],
+          "class": "apple",
+          "score": 0.75205397605896
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 7,
+      "photo": "sequence/scene_020_0/rgb_frame_00007.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 653.7000000029802,
+      "predictions": [
+        {
+          "bbox": [
+            674.9904632568359,
+            492.95671463012695,
+            171.98898315429688,
+            188.00994873046875
+          ],
+          "class": "apple",
+          "score": 0.74261075258255
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 9,
+      "photo": "sequence/scene_020_0/rgb_frame_00009.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1032.5999999940395,
+      "predictions": [
+        {
+          "bbox": [
+            390.2598289489746,
+            426.2801971435547,
+            204.52591934204105,
+            192.18718414306645
+          ],
+          "class": "apple",
+          "score": 0.8663462400436401
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 10,
+      "photo": "sequence/scene_020_0/rgb_frame_00010.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1152.8999999985099,
+      "predictions": [
+        {
+          "bbox": [
+            428.81261291503904,
+            411.7310417175293,
+            182.74154357910157,
+            201.90337829589848
+          ],
+          "class": "apple",
+          "score": 0.8906903266906738
+        }
+      ]
+    },
+    {
+      "scene": "scene_020_0",
+      "frame_id": 11,
+      "photo": "sequence/scene_020_0/rgb_frame_00011.png",
+      "expected": "apple",
+      "width": 1280,
+      "height": 960,
+      "detectMs": 1041.5,
+      "predictions": [
+        {
+          "bbox": [
+            460.8416442871094,
+            399.3800239562988,
+            192.72027587890628,
+            203.9343978881836
+          ],
+          "class": "apple",
+          "score": 0.8753373026847839
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "outside": []
+}

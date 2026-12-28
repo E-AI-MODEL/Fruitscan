@@ -1,0 +1,182 @@
+[
+  {
+    "scene": "scene_006_0",
+    "a": 0,
+    "b": 1,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.8251104354858398,
+    "iou": 0.8715005674784957
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 1,
+    "b": 2,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.7785683274269104,
+    "iou": 0.7960797908452947
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 2,
+    "b": 3,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.7269659638404846,
+    "iou": 0.7988129269395297
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 3,
+    "b": 4,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.7153376936912537,
+    "iou": 0.7205038629736427
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 4,
+    "b": 5,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.9079134464263916,
+    "iou": 0.8072013956172635
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 5,
+    "b": 6,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.5858637690544128,
+    "iou": 0.7732684559183649
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 6,
+    "b": 7,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.7124742269515991,
+    "iou": 0.8530553221781443
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 7,
+    "b": 8,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.7936399579048157,
+    "iou": 0.8940853124151561
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 8,
+    "b": 9,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.6948179602622986,
+    "iou": 0.8338955348921684
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 9,
+    "b": 10,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.9641438722610474,
+    "iou": 0.9417834935230315
+  },
+  {
+    "scene": "scene_006_0",
+    "a": 10,
+    "b": 11,
+    "eligible": true,
+    "label": "banana",
+    "score": 0.7423191070556641,
+    "iou": 0.919008340904052
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 0,
+    "b": 1,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.8521127104759216,
+    "iou": 0.8808960227307587
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 1,
+    "b": 2,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.7602199912071228,
+    "iou": 0.8868019088798014
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 2,
+    "b": 3,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.8376163244247437,
+    "iou": 0.9311565496162498
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 3,
+    "b": 4,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.9007889628410339,
+    "iou": 0.9098449107272678
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 4,
+    "b": 5,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.890277624130249,
+    "iou": 0.936789142284839
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 5,
+    "b": 6,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.8627285957336426,
+    "iou": 0.9217191975466723
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 6,
+    "b": 7,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.75205397605896,
+    "iou": 0.900417938322193
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 9,
+    "b": 10,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.8663462400436401,
+    "iou": 0.8968618853696703
+  },
+  {
+    "scene": "scene_020_0",
+    "a": 10,
+    "b": 11,
+    "eligible": true,
+    "label": "apple",
+    "score": 0.8906903266906738,
+    "iou": 0.8964429426666541
+  }
+]

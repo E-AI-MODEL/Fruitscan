@@ -1,0 +1,83 @@
+// Research-only, bounded current-pixel correspondence. This extends the
+// Anatomiespiegel rule: observe and gate points before projecting geometry.
+// A transported silhouette is a 2D reference hypothesis, never measured tissue.
+import {selectRoiSurface} from '../../../../src/roi-adapter.mjs';
+const N=160,PATCH=[-3,0,3],R=36,MAX_FEATURES=32;
+const valid=(v)=>v?.length===N*N*4;
+const median=a=>{const b=[...a].sort((x,y)=>x-y);return b[Math.floor(b.length/2)]};
+const inside=(x,y)=>x>=4&&y>=4&&x<N-4&&y<N-4;
+function pixelCost(a,b,ax,ay,bx,by){
+ let d=0;for(const sy of PATCH)for(const sx of PATCH){let i=4*((ay+sy)*N+ax+sx),j=4*((by+sy)*N+bx+sx);d+=Math.abs(a[i]-b[j])+Math.abs(a[i+1]-b[j+1])+Math.abs(a[i+2]-b[j+2]);}return d/27;
+}
+function texture(a,x,y){let s=0;const k=(y*N+x)*4;for(const sy of PATCH)for(const sx of PATCH){let j=((y+sy)*N+x+sx)*4;s+=Math.abs(a[k]-a[j])+Math.abs(a[k+1]-a[j+1])+Math.abs(a[k+2]-a[j+2]);}return s/27}
+function choose(a,mask){
+ const cells=new Map();let count=0,x0=N,y0=N,x1=0,y1=0;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(mask[y*N+x]){count++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+ if(!count||x1-x0<20||y1-y0<20)return null;
+ // One high-texture point per spatial cell. Prefer boundary sites but do not
+ // track neighbouring background merely because its texture is stronger.
+ for(let y=Math.max(7,y0);y<=Math.min(N-8,y1);y+=2)for(let x=Math.max(7,x0);x<=Math.min(N-8,x1);x+=2){
+  if(!mask[y*N+x])continue;let edge=false;
+  for(const [dx,dy] of [[5,0],[-5,0],[0,5],[0,-5]])if(!mask[(y+dy)*N+x+dx])edge=true;
+  const t=texture(a,x,y);if(t<8)continue;
+  const key=Math.floor((x-x0)/Math.max(1,(x1-x0+1)/6))+':'+Math.floor((y-y0)/Math.max(1,(y1-y0+1)/6));
+  const score=t+(edge?8:0),old=cells.get(key);
+  if(!old||old.score<score)cells.set(key,{x,y,edge,score});
+ }
+ const features=[...cells.values()].sort((a,b)=>b.score-a.score).slice(0,MAX_FEATURES);
+ return {features,bounds:[x0,y0,x1,y1],count};
+}
+function match(a,b,x,y,dx0,dy0){
+ let best={cost:Infinity,x:0,y:0};const records=[];
+ const examine=(u,v)=>{if(!inside(u,v))return;const cost=pixelCost(a,b,x,y,u,v);records.push({x:u,y:v,cost});if(cost<best.cost)best={x:u,y:v,cost};};
+ for(let dy=-6;dy<=6;dy+=2)for(let dx=-6;dx<=6;dx+=2)examine(x+dx0+dx,y+dy0+dy);
+ const coarse={...best};for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)examine(coarse.x+dx,coarse.y+dy);
+ const second=records.filter(p=>Math.hypot(p.x-best.x,p.y-best.y)>3).reduce((s,p)=>Math.min(s,p.cost),Infinity);
+ if(best.cost>22||second-best.cost<.7||Math.hypot(best.x-x,best.y-y)>R)return null;
+ return best;
+}
+function pairModel(p,q){
+ const x=q.x-p.x,y=q.y-p.y,u=q.u-p.u,v=q.v-p.v,d=x*x+y*y;if(d<225)return null;
+ const a=(u*x+v*y)/d,b=(v*x-u*y)/d;return {a,b,tx:p.u-a*p.x+b*p.y,ty:p.v-b*p.x-a*p.y};
+}
+function fitModel(points){const n=points.length,c=points.reduce((s,p)=>[s[0]+p.x/n,s[1]+p.y/n,s[2]+p.u/n,s[3]+p.v/n],[0,0,0,0]);let d=0,a=0,b=0;for(const p of points){const x=p.x-c[0],y=p.y-c[1],u=p.u-c[2],v=p.v-c[3];d+=x*x+y*y;a+=x*u+y*v;b+=x*v-y*u}if(d<1)return null;a/=d;b/=d;return {a,b,tx:c[2]-a*c[0]+b*c[1],ty:c[3]-b*c[0]-a*c[1]}}
+function apply(m,x,y){return [m.a*x-m.b*y+m.tx,m.b*x+m.a*y+m.ty]}
+function error(m,p){const [x,y]=apply(m,p.x,p.y);return Math.hypot(x-p.u,y-p.v)}
+const plausible=m=>m&&Math.hypot(m.a,m.b)>=.89&&Math.hypot(m.a,m.b)<=1.12&&Math.abs(Math.atan2(m.b,m.a))<=.19;
+export function seedMotion(pixels,mask){
+ if(!valid(pixels)||mask?.width!==N||mask?.height!==N||mask?.mask?.length!==N*N)return null;
+ const selection=choose(pixels,mask.mask);if(!selection||selection.features.length<8||selection.features.filter(p=>p.edge).length<4)return null;
+ return {...selection,pixels:new Uint8ClampedArray(pixels),mask:new Uint8Array(mask.mask)};
+}
+export function transportMotion(seed,current){
+ const start=performance.now(),fail=(reason,stats={})=>({valid:false,reason,ms:performance.now()-start,...stats});
+ if(!seed||!valid(current))return fail('invalid-seed');
+ const {pixels,mask,bounds,features,count}=seed,matched=[];
+ // A coarse-to-fine robust translation from actual current image patches;
+ // local correspondences subsequently estimate and validate a similarity.
+ let shift={x:0,y:0,cost:Infinity};
+ const cost=(dx,dy)=>{const costs=[];for(const p of features){const u=p.x+dx,v=p.y+dy;if(inside(u,v))costs.push(pixelCost(pixels,current,p.x,p.y,u,v));else costs.push(90);}costs.sort((a,b)=>a-b);return costs.slice(0,Math.ceil(costs.length*.8)).reduce((a,b)=>a+b,0)/Math.ceil(costs.length*.8);};
+ for(let dy=-R;dy<=R;dy+=4)for(let dx=-R;dx<=R;dx+=4){const c=cost(dx,dy);if(c<shift.cost)shift={x:dx,y:dy,cost:c};}
+ const coarse={...shift};for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const c=cost(coarse.x+dx,coarse.y+dy);if(c<shift.cost)shift={x:coarse.x+dx,y:coarse.y+dy,cost:c};}
+ if(shift.cost>28)return fail('global-appearance');
+ for(const p of features){const q=match(pixels,current,p.x,p.y,shift.x,shift.y);if(!q)continue;const r=match(current,pixels,q.x,q.y,-shift.x,-shift.y);if(!r||Math.hypot(r.x-p.x,r.y-p.y)>1.5)continue;matched.push({...p,u:q.x,v:q.y,cost:q.cost});}
+ if(matched.length<8||matched.length/features.length<.45)return fail('insufficient-correspondence',{features:features.length,matched:matched.length});
+ let best=[];
+ for(let i=0;i<matched.length;i++)for(let j=i+1;j<matched.length;j++){const m=pairModel(matched[i],matched[j]);if(!plausible(m))continue;const inliers=matched.filter(p=>error(m,p)<=2.2);if(inliers.length>best.length)best=inliers}
+ if(best.length<8||best.length/matched.length<.72||best.filter(p=>p.edge).length<4)return fail('inconsistent-observed-motion',{features:features.length,matched:matched.length,inliers:best.length});
+ const m=fitModel(best);if(!plausible(m)||median(best.map(p=>error(m,p)))>1.3)return fail('residual-or-transform');
+ const xs=best.map(p=>p.x),ys=best.map(p=>p.y);
+ if((Math.max(...xs)-Math.min(...xs))/(bounds[2]-bounds[0])<.50||(Math.max(...ys)-Math.min(...ys))/(bounds[3]-bounds[1])<.50)return fail('localized-correspondence');
+ const [cx,cy]=apply(m,(bounds[0]+bounds[2])/2,(bounds[1]+bounds[3])/2);if(Math.hypot(cx-(bounds[0]+bounds[2])/2,cy-(bounds[1]+bounds[3])/2)>R)return fail('outside-motion-budget');
+ // Validate visible content patches through observed motion, not only geometry.
+ // Sample many interior pixels against transformed current RGB; reject occlusion,
+ // clipping or dissimilar appearance. No recursive extrapolation of masks.
+ let tested=0,bad=0;
+ for(let y=bounds[1];y<=bounds[3];y+=3)for(let x=bounds[0];x<=bounds[2];x+=3){if(!mask[y*N+x])continue;tested++;const [u0,v0]=apply(m,x,y),u=Math.round(u0),v=Math.round(v0);if(u<0||u>=N||v<0||v>=N){bad++;continue;}const i=4*(y*N+x),j=4*(v*N+u);if((Math.abs(pixels[i]-current[j])+Math.abs(pixels[i+1]-current[j+1])+Math.abs(pixels[i+2]-current[j+2]))/3>38)bad++;}
+ if(tested<45||bad/tested>.18)return fail('appearance-or-occlusion',{tested,bad});
+ const output=new Uint8Array(N*N),den=m.a*m.a+m.b*m.b;let area=0;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x-m.tx,v=y-m.ty,sx=Math.round((m.a*u+m.b*v)/den),sy=Math.round((-m.b*u+m.a*v)/den);if(sx>=0&&sx<N&&sy>=0&&sy<N&&mask[sy*N+sx]){output[y*N+x]=255;area++;}}
+ if(area/(count*den)<.92)return fail('clipped-mask');
+ const surface=selectRoiSurface(output,N,N);if(!surface)return fail('invalid-transported-mask');
+ return {valid:true,mask:surface,ms:performance.now()-start,transform:m,features:features.length,matched:matched.length,inliers:best.length,medianResidual:median(best.map(p=>error(m,p))),appearanceBadFraction:bad/tested};
+}

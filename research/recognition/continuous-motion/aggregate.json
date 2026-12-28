@@ -1,0 +1,187 @@
+{
+  "sequence-results": {
+    "positiveCases": 20,
+    "negativeCases": 0,
+    "colourIoU": 0.7272970645380863,
+    "colourRegistrations": 18,
+    "currentModelIoU": 0.9073595288379848,
+    "modes": {
+      "oracle": {
+        "accepted": 5,
+        "registered": 5,
+        "acceptedIoU": 0.9327765935862559,
+        "acceptedStaleIoU": 0.714868226243248,
+        "acceptedCenterError": 1.8221959551263378,
+        "staleCenterError": 15.786646106958178,
+        "medianMs": 4.124571999999944,
+        "p95Ms": 14.522208999999975,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7728997966735867,
+        "combinedRegistered": 18
+      },
+      "predicted": {
+        "accepted": 7,
+        "registered": 7,
+        "acceptedIoU": 0.913171461932848,
+        "acceptedStaleIoU": 0.6898457914430927,
+        "acceptedCenterError": 1.9852209222398487,
+        "staleCenterError": 16.17866512073385,
+        "medianMs": 5.051354999999944,
+        "p95Ms": 13.510909999999967,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7840368737606793,
+        "combinedRegistered": 18
+      }
+    }
+  },
+  "detected-sequence-results": {
+    "positiveCases": 20,
+    "negativeCases": 0,
+    "colourIoU": 0.7137262780645866,
+    "colourRegistrations": 15,
+    "currentModelIoU": 0.9029758747797976,
+    "modes": {
+      "oracle": {
+        "accepted": 4,
+        "registered": 4,
+        "acceptedIoU": 0.941613503885574,
+        "acceptedStaleIoU": 0.7175161310765061,
+        "acceptedCenterError": 1.3941490581989242,
+        "staleCenterError": 14.209836642622342,
+        "medianMs": 4.696198999999979,
+        "p95Ms": 14.001907000000017,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7507999313685529,
+        "combinedRegistered": 15
+      },
+      "predicted": {
+        "accepted": 6,
+        "registered": 6,
+        "acceptedIoU": 0.9027036935318097,
+        "acceptedStaleIoU": 0.6678891984816767,
+        "acceptedCenterError": 2.828169356509258,
+        "staleCenterError": 17.49016333729882,
+        "medianMs": 4.497604000000024,
+        "p95Ms": 7.701031000000057,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7639265576791994,
+        "combinedRegistered": 15
+      }
+    }
+  },
+  "cadence-results": {
+    "positiveCases": 15,
+    "negativeCases": 0,
+    "colourIoU": 0.7494144693240382,
+    "colourRegistrations": 11,
+    "currentModelIoU": 0.9468744064255544,
+    "modes": {
+      "oracle": {
+        "accepted": 2,
+        "registered": 2,
+        "acceptedIoU": 0.9379665699982076,
+        "acceptedStaleIoU": 0.7035184576165182,
+        "acceptedCenterError": 1.309040150022859,
+        "staleCenterError": 14.841279261260954,
+        "medianMs": 6.385128000000009,
+        "p95Ms": 28.228359999999952,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7729062540623564,
+        "combinedRegistered": 11
+      },
+      "predicted": {
+        "accepted": 3,
+        "registered": 3,
+        "acceptedIoU": 0.9040996220824679,
+        "acceptedStaleIoU": 0.6358831708243721,
+        "acceptedCenterError": 3.323660879987298,
+        "staleCenterError": 19.840346044041805,
+        "medianMs": 5.736118000000033,
+        "p95Ms": 9.770807999999988,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7820832338609757,
+        "combinedRegistered": 11
+      }
+    }
+  },
+  "independent-results": {
+    "positiveCases": 18,
+    "negativeCases": 12,
+    "colourIoU": 0.4368007041619164,
+    "colourRegistrations": 6,
+    "currentModelIoU": 0.9565554186156997,
+    "modes": {
+      "oracle": {
+        "accepted": 16,
+        "registered": 15,
+        "acceptedIoU": 0.991495629436329,
+        "acceptedStaleIoU": 0.8112819657222491,
+        "acceptedCenterError": 0.16147008970062135,
+        "staleCenterError": 7.786408688608095,
+        "medianMs": 4.766503000000057,
+        "p95Ms": 24.340361999999914,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.8745352276663202,
+        "combinedRegistered": 16
+      },
+      "predicted": {
+        "accepted": 17,
+        "registered": 15,
+        "acceptedIoU": 0.957969537844199,
+        "acceptedStaleIoU": 0.82460980164343,
+        "acceptedCenterError": 0.7151375989062638,
+        "staleCenterError": 7.769604468430415,
+        "medianMs": 4.642428999999993,
+        "p95Ms": 30.459613999999874,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.8905077753293309,
+        "combinedRegistered": 15
+      }
+    }
+  },
+  "oi-motion": {
+    "positiveCases": 124,
+    "negativeCases": 124,
+    "colourIoU": 0.5774693746003775,
+    "colourRegistrations": 61,
+    "currentModelIoU": 0.7911914451577852,
+    "modes": {
+      "oracle": {
+        "accepted": 104,
+        "registered": 80,
+        "acceptedIoU": 0.9921481317151772,
+        "acceptedStaleIoU": 0.7842213406997197,
+        "acceptedCenterError": 0.2401269981888541,
+        "staleCenterError": 9.249874183194525,
+        "medianMs": 4.290406000000075,
+        "p95Ms": 7.591897000000245,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7999898703025768,
+        "combinedRegistered": 99
+      },
+      "predicted": {
+        "accepted": 109,
+        "registered": 89,
+        "acceptedIoU": 0.8244802665998079,
+        "acceptedStaleIoU": 0.7146617630664771,
+        "acceptedCenterError": 6.50877666724258,
+        "staleCenterError": 12.167378295232671,
+        "medianMs": 4.339537999999266,
+        "p95Ms": 7.0932959999991,
+        "negativeAccepted": 0,
+        "negativeRegistered": 0,
+        "combinedIoU": 0.7466209344470535,
+        "combinedRegistered": 100
+      }
+    }
+  }
+}
