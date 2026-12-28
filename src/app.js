@@ -188,12 +188,12 @@ function drawOverlay(time){
   if(fw<14||fh<14||!surf?.mask||!surf.shape||!surf.registration?.valid)continue;
   const ew=Math.round(Math.max(28,Math.min(280,fw))),eh=Math.round(Math.max(28,Math.min(280,fh)));
   const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)];
-  const interactive=t.class!=='banana'&&active&&layer==='structure'&&!refViewer.root.hidden&&['ct','slices','mesh'].includes(refViewer.canvas.dataset.mode)&&refViewer.render&&refViewer.root.dataset.kind===t.class;const img=interactive?refViewer.canvas:referenceImage(t.class,()=>{for(const t1 of tracks)if(t1.surface)t1.surface.sectionKey=null;});const sectionKey=[ew,eh,active,part,!!img,interactive?refViewer.version:0,...inset.map(v=>v.toFixed(2))].join(':');
+  const interactive=t.class!=='banana'&&active&&layer==='structure'&&!refViewer.root.hidden&&['ct','slices','mesh'].includes(refViewer.canvas.dataset.mode)&&refViewer.render&&refViewer.root.dataset.kind===t.class;const img=interactive?refViewer.canvas:referenceImage(t.class,()=>{for(const t1 of tracks)if(t1.surface)t1.surface.sectionKey=null;});const tinted=['apple','pear','lemon'].includes(t.class);const sectionKey=[ew,eh,active,part,!!img,interactive?refViewer.version:0,...inset.map(v=>v.toFixed(2))].join(':');
   if(surf.sectionKey!==sectionKey){
    const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:maskGeometry(surf.mask,fw/fh,inset);if(!shape)continue;
    surf.sectionShape=shape;surf.section=document.createElement('canvas');surf.section.width=ew;surf.section.height=eh;
-   const g=surf.section.getContext('2d');if((t.class==='banana'||!img||active&&layer==='structure'&&part>=0)&&data.fruits[t.class])renderSection(g,maskCanvas,surf.mask,shape,t.class,ew,eh,active,part,surf.registration);else if(img){
-    g.globalAlpha=.88;warpReference(g,img,surf.registration,ew,eh);g.globalAlpha=1;
+   const g=surf.section.getContext('2d');if((t.class==='banana'||!img||(!tinted&&active&&layer==='structure'&&part>=0))&&data.fruits[t.class])renderSection(g,maskCanvas,surf.mask,shape,t.class,ew,eh,active,part,surf.registration);else if(img){
+    g.globalAlpha=.88;warpReference(g,img,surf.registration,ew,eh,{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class});g.globalAlpha=1;
     maskCanvas.width=surf.side;maskCanvas.height=surf.side;const alpha=new Uint8ClampedArray(surf.side*surf.side*4);for(let i=0;i<surf.mask.mask.length;i++)alpha[i*4+3]=surf.mask.mask[i];maskCanvas.getContext('2d').putImageData(new ImageData(alpha,surf.side,surf.side),0,0);g.globalCompositeOperation='destination-in';g.drawImage(maskCanvas,0,0,ew,eh);g.globalCompositeOperation='source-over';
    }surf.sectionKey=sectionKey;
   }

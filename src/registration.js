@@ -100,7 +100,21 @@ function texture(img){
  }
  const t={raw,sw,sh,center,radii};if(img.tagName!=='CANVAS')textureCache.set(img,t);return t;
 }
-export function warpReference(g,img,fit,w,h){
+// X-ray display palette for optical references; contrast and normalized rim
+// are visual encodings, not measured CT density or labelled tissue masks.
+export function referencePalette(r,g,b,rho,part=-1,kind='apple'){
+ const l=clamp((.2126*r+.7152*g+.0722*b)/255,0,1),rim=clamp((rho-.88)/.10,0,1),center=clamp((.66-rho)/.42,0,1),detail=clamp((.58-l)/.34,0,1)*center;
+ const base=[19+94*l,68+156*l,103+148*l];let c=lerp(base,[156,234,222],rim*.70);
+ // The dark contrast visible in the reference image is preserved as a warm
+ // detail, rather than replaced by invented seed geometry.
+ c=lerp(c,[213,177,255],detail*.88);
+ if(part===0)c=lerp(c,[156,234,158],rim*.92);
+ else if(part===1)c=lerp(c,[255,225,154],(1-rim)*(1-detail)*.66);
+ else if(part===2)c=lerp(c,kind==='lemon'?[255,209,141]:[198,173,255],center*(.2+.65*detail));
+ else if(part===3)c=lerp(c,kind==='lemon'?[156,229,245]:[241,162,121],detail*.90);
+ return c.map(v=>Math.round(clamp(v,0,255)));
+}
+export function warpReference(g,img,fit,w,h,{palette=false,part=-1,kind='apple'}={}){
  if(!fit?.valid||fit.kind!=='radial'||!img?.width||!img?.height)return false;
  const src=texture(img);if(!src)return false;
  const {raw,sw,sh,center,radii}=src,n=fit.boundary.length,dc=[fit.center[0]*w,fit.center[1]*h];
@@ -118,6 +132,7 @@ export function warpReference(g,img,fit,w,h){
   const sx=clamp(center[0]+Math.cos(a)*r,0,sw-1),sy=clamp(center[1]+Math.sin(a)*r,0,sh-1);
   const ix=Math.floor(sx),iy=Math.floor(sy),jx=Math.min(sw-1,ix+1),jy=Math.min(sh-1,iy+1),u1=sx-ix,v1=sy-iy,di=(y*w+x)*4;
   for(let k=0;k<4;k++){const a0=raw[(iy*sw+ix)*4+k],b0=raw[(iy*sw+jx)*4+k],a1=raw[(jy*sw+ix)*4+k],b1=raw[(jy*sw+jx)*4+k];data[di+k]=(a0*(1-u1)+b0*u1)*(1-v1)+(a1*(1-u1)+b1*u1)*v1;}
+  if(palette&&data[di+3]){const c=referencePalette(data[di],data[di+1],data[di+2],rho,part,kind);data[di]=c[0];data[di+1]=c[1];data[di+2]=c[2];}
   data[di+3]*=.88;
  }
  g.putImageData(output,0,0);return true;
