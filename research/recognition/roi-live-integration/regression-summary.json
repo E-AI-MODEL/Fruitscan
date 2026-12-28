@@ -1,0 +1,26 @@
+{
+  "nodeUnitTests": 36,
+  "nodePassed": 36,
+  "ordinaryBuild": "passed",
+  "privateDirectoryBuildGuard": "rejected as intended",
+  "ordinaryDistContainsResearchModel": false,
+  "separateLocalBuildModelHash": "f0ea6110052330b31e91fd07884d0ea7fdf502554a99370d1d48f0d6946d1c72",
+  "defaultBrowserRegressions": {
+    "interfaceViewports": [
+      "320x568",
+      "390x664",
+      "430x932",
+      "844x390",
+      "1440x900"
+    ],
+    "recognitionReferenceBarcode": "passed",
+    "motionRegistered": 25,
+    "motionAnchorsOnCurrentColour": 25,
+    "automaticBarcodeSamples": 21,
+    "automaticBarcodeRequests": 1,
+    "lostBarcodeCleared": true
+  },
+  "physicalMobileCameraTested": false,
+  "browser": "Chromium",
+  "webkit": "not verified"
+}

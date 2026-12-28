@@ -1,0 +1,1895 @@
+{
+  "method": "Simulated camera using actual banana fixture translated and rotated after four seconds; compared both modes; physical iPhone not tested",
+  "modes": {
+    "baseline": {
+      "summary": {
+        "samples": 58,
+        "registered": 52,
+        "onColour": 52,
+        "roiSamples": 0,
+        "roiOnColour": 0,
+        "xSpread": 42.300305866745305,
+        "ySpread": 50.76032825692698,
+        "endStats": null
+      },
+      "readings": [
+        {
+          "videoTime": 1.167095,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 1.833897,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 2.000502,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 2.833971,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 3.000551,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 3.583844,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 3.750457,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 4.335623,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            193.29161931818186,
+            380.57827655896614
+          ],
+          "angle": -0.03343312116691305,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 4.500902,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            190.6166548295455,
+            386.3788581732145
+          ],
+          "angle": 0.016102458349929547,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 5.255224,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            178.8048245614035,
+            404.3497785655053
+          ],
+          "angle": 0.14359348077780168,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 5.41728,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            176.20202850877195,
+            407.9230952500707
+          ],
+          "angle": 0.15188967560219477,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 6.000651,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            181.10304588607596,
+            425.57828871587367
+          ],
+          "angle": 0.10029816545482614,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 6.167231,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            185.820263671875,
+            426.7339237538326
+          ],
+          "angle": 0.06863270855536267,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 7.419091,
+          "registered": false,
+          "stats": null
+        },
+        {
+          "videoTime": 7.584194,
+          "registered": false,
+          "stats": null
+        },
+        {
+          "videoTime": 8.084571,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            217.69979508196724,
+            400.9521476794389
+          ],
+          "angle": -0.28546079402493685,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 8.251227,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            215.68789062500002,
+            396.901873318091
+          ],
+          "angle": -0.27019839502640414,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 8.833958,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            204.44105113636368,
+            385.2380049197603
+          ],
+          "angle": -0.15118506097555487,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 9.000926,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            199.16034226190476,
+            389.46292022263555
+          ],
+          "angle": -0.1330598090517695,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 9.254188,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            198.98037347560984,
+            379.0322347162472
+          ],
+          "angle": -0.05799744869833145,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 9.667168,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            182.96745621019113,
+            389.6018982738598
+          ],
+          "angle": 0.07424638270028681,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 9.833805,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            181.07424271472394,
+            396.2967669615166
+          ],
+          "angle": 0.09685228880038524,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 10.334044,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.27697841726615,
+            406.2800431968014
+          ],
+          "angle": -0.07458442412139878,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 10.583893,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.27697841726615,
+            406.2800431968014
+          ],
+          "angle": -0.07458442412139878,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 11.085921,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.2666015625,
+            406.2795711410375
+          ],
+          "angle": -0.06982361642387423,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 11.421407,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.2666015625,
+            406.2795711410375
+          ],
+          "angle": -0.06982361642387423,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 12.170497,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.22034438775512,
+            406.2194421940831
+          ],
+          "angle": -0.07080072951379152,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 12.417099,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.22034438775512,
+            406.2194421940831
+          ],
+          "angle": -0.07080072951379152,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 12.917047,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.28507543103456,
+            406.4745160455272
+          ],
+          "angle": -0.07431698761813132,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 13.084201,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.28507543103456,
+            406.4745160455272
+          ],
+          "angle": -0.07431698761813132,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 13.836746,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.28507543103456,
+            406.58637849198306
+          ],
+          "angle": -0.0707553813729473,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 14.000989,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.28507543103456,
+            406.58637849198306
+          ],
+          "angle": -0.0707553813729473,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 14.584318,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            187.56894841269843,
+            386.72649626723995
+          ],
+          "angle": 0.029758389882157475,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 14.75044,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            183.2307087988827,
+            389.5703438216463
+          ],
+          "angle": 0.0741663015636878,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 15.334438,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            175.96054687500003,
+            405.34514538527463
+          ],
+          "angle": 0.14955155714288615,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 15.50051,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            175.65418632075472,
+            411.2256403224569
+          ],
+          "angle": 0.15142531162787248,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 16.169906,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            185.77938508064517,
+            426.89988507425096
+          ],
+          "angle": 0.06866504489026114,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 16.337498,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            184.32190485668792,
+            429.7925629731742
+          ],
+          "angle": 0.055689278712511454,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 17.417142,
+          "registered": false,
+          "stats": null
+        },
+        {
+          "videoTime": 17.583823,
+          "registered": false,
+          "stats": null
+        },
+        {
+          "videoTime": 18.250362,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            217.95449218750002,
+            398.55178139818554
+          ],
+          "angle": -0.27290071972326935,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 18.417025,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            216.12997159090907,
+            393.39151325967003
+          ],
+          "angle": -0.2535529393198151,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 18.917086,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            204.5316910282258,
+            385.5464544942219
+          ],
+          "angle": -0.15096419195207705,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 19.083706,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            203.17233845338984,
+            386.0816154157145
+          ],
+          "angle": -0.1168051732523427,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 20.25683,
+          "registered": false,
+          "stats": null
+        },
+        {
+          "videoTime": 20.417938,
+          "registered": false,
+          "stats": null
+        },
+        {
+          "videoTime": 21.000559,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 21.167207,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 21.750413,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 21.917192,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 22.587885,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 22.750408,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 23.2528,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 23.417624,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 24.000315,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 24.167077,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 24.750347,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            184.47805851063833,
+            390.1856528196645
+          ],
+          "angle": 0.056281266388905404,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        },
+        {
+          "videoTime": 24.922542,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            183.08260758196724,
+            391.75047570859135
+          ],
+          "angle": 0.09036501214247378,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null
+        }
+      ],
+      "errors": [],
+      "outside": []
+    },
+    "research": {
+      "summary": {
+        "samples": 58,
+        "registered": 48,
+        "onColour": 48,
+        "roiSamples": 11,
+        "roiOnColour": 11,
+        "xSpread": 25.936296839244903,
+        "ySpread": 53.54801238252719,
+        "endStats": {
+          "started": 41,
+          "accepted": 14,
+          "discarded": 26,
+          "errors": 0,
+          "invalidated": 2
+        }
+      },
+      "readings": [
+        {
+          "videoTime": 0.918682,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 2,
+            "accepted": 1,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 1.088609,
+          "registered": true,
+          "source": "roi",
+          "id": "2",
+          "a": [
+            191.04375000000005,
+            404.0903527032584
+          ],
+          "angle": -0.07534059100331011,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 2,
+            "accepted": 2,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 1.668465,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 2,
+            "accepted": 2,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 1.917125,
+          "registered": true,
+          "source": "roi",
+          "id": "2",
+          "a": [
+            191.04375000000005,
+            404.0903527032584
+          ],
+          "angle": -0.07534059100331011,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 3,
+            "accepted": 3,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 2.755238,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 3,
+            "accepted": 3,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 3.001176,
+          "registered": true,
+          "source": "roi",
+          "id": "2",
+          "a": [
+            191.04375000000005,
+            404.0903527032584
+          ],
+          "angle": -0.07534059100331011,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 4,
+            "accepted": 4,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 3.667084,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 4,
+            "accepted": 4,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 3.917257,
+          "registered": true,
+          "source": "roi",
+          "id": "2",
+          "a": [
+            191.04375000000005,
+            404.0903527032584
+          ],
+          "angle": -0.07534059100331011,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 5,
+            "accepted": 5,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 4.750593,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            183.08260758196724,
+            391.75047570859135
+          ],
+          "angle": 0.09036501214247378,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 5,
+            "accepted": 5,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 5.000419,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            181.07787024456525,
+            396.83535672002614
+          ],
+          "angle": 0.09750411815313803,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 7,
+            "accepted": 5,
+            "discarded": 1,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 5.667344,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            179.13118077531647,
+            416.97423625785973
+          ],
+          "angle": 0.14188265029501929,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 7,
+            "accepted": 5,
+            "discarded": 2,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 5.834781,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            178.7781150477707,
+            419.01517314776214
+          ],
+          "angle": 0.11902426162315348,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 9,
+            "accepted": 5,
+            "discarded": 3,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 6.587854,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            199.97218919836962,
+            431.3377896855441
+          ],
+          "angle": -0.06324949838030396,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 10,
+            "accepted": 5,
+            "discarded": 4,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 6.751102,
+          "registered": true,
+          "source": "colour",
+          "id": "2",
+          "a": [
+            199.9453125,
+            431.08694984119006
+          ],
+          "angle": -0.08352256786674668,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 12,
+            "accepted": 5,
+            "discarded": 6,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 8.33503,
+          "registered": false,
+          "stats": {
+            "started": 12,
+            "accepted": 5,
+            "discarded": 7,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 8.500565,
+          "registered": false,
+          "stats": {
+            "started": 12,
+            "accepted": 5,
+            "discarded": 7,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 9.333943,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            191.51118364726028,
+            388.15306808457603
+          ],
+          "angle": -0.002430339562096866,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 12,
+            "accepted": 5,
+            "discarded": 7,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 9.501189,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            187.53156887755108,
+            386.8934640631292
+          ],
+          "angle": 0.030018505212481398,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 14,
+            "accepted": 5,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 10.169988,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.2333669354839,
+            405.98851598075083
+          ],
+          "angle": -0.07392051305046632,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 14,
+            "accepted": 6,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 10.417369,
+          "registered": true,
+          "source": "roi",
+          "id": "3",
+          "a": [
+            190.85308734939764,
+            401.4658826678122
+          ],
+          "angle": -0.07187362983426494,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 15,
+            "accepted": 7,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 11.083745,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.27412180656933,
+            406.2877789778604
+          ],
+          "angle": -0.07118513127101046,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 15,
+            "accepted": 7,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 11.334602,
+          "registered": true,
+          "source": "roi",
+          "id": "3",
+          "a": [
+            191.0286498091603,
+            404.11824608927134
+          ],
+          "angle": -0.07486344780543538,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 16,
+            "accepted": 8,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 12.084134,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.21328671328678,
+            406.3697370459628
+          ],
+          "angle": -0.074900140231044,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 16,
+            "accepted": 8,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 12.33392,
+          "registered": true,
+          "source": "roi",
+          "id": "3",
+          "a": [
+            191.05787946428575,
+            403.1131246743012
+          ],
+          "angle": -0.07604602825987818,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 17,
+            "accepted": 9,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 13.000626,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.22034438775512,
+            406.12598351876636
+          ],
+          "angle": -0.07019798583238143,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 17,
+            "accepted": 9,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 13.251348,
+          "registered": true,
+          "source": "roi",
+          "id": "3",
+          "a": [
+            191.04375000000005,
+            403.99949749931864
+          ],
+          "angle": -0.0748820542602914,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 18,
+            "accepted": 10,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 14.083717,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            197.23555222602744,
+            406.1777003463207
+          ],
+          "angle": -0.07385983055599797,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 18,
+            "accepted": 10,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 14.427466,
+          "registered": true,
+          "source": "colour",
+          "id": "3",
+          "a": [
+            199.10297905219784,
+            379.3718398811974
+          ],
+          "angle": -0.06195889685247674,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 19,
+            "accepted": 10,
+            "discarded": 8,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 15.250491,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            179.0805389747191,
+            404.6760933579957
+          ],
+          "angle": 0.14398089217611196,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 20,
+            "accepted": 10,
+            "discarded": 9,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 15.500474,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            179.0805389747191,
+            404.6760933579957
+          ],
+          "angle": 0.14398089217611196,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 21,
+            "accepted": 10,
+            "discarded": 10,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 16.250804,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            184.645751953125,
+            429.99959986606575
+          ],
+          "angle": 0.05138269055736113,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 22,
+            "accepted": 10,
+            "discarded": 11,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 16.500489,
+          "registered": true,
+          "source": "colour",
+          "id": "4",
+          "a": [
+            190.85231854838713,
+            432.73128496701327
+          ],
+          "angle": -0.0005658036636580769,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 24,
+            "accepted": 10,
+            "discarded": 13,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 17.834338,
+          "registered": false,
+          "stats": {
+            "started": 24,
+            "accepted": 10,
+            "discarded": 14,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 18.001828,
+          "registered": false,
+          "stats": {
+            "started": 24,
+            "accepted": 10,
+            "discarded": 14,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 18.919083,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            204.460597826087,
+            385.96935478629723
+          ],
+          "angle": -0.15068749188250535,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 24,
+            "accepted": 10,
+            "discarded": 14,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 19.167442,
+          "registered": true,
+          "source": "colour",
+          "id": "5",
+          "a": [
+            203.24218750000006,
+            386.67035969753283
+          ],
+          "angle": -0.11823474958189932,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 26,
+            "accepted": 10,
+            "discarded": 15,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 20.667148,
+          "registered": false,
+          "stats": {
+            "started": 27,
+            "accepted": 11,
+            "discarded": 15,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 20.834303,
+          "registered": false,
+          "stats": {
+            "started": 27,
+            "accepted": 11,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 21.917979,
+          "registered": true,
+          "source": "colour",
+          "id": "6",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 27,
+            "accepted": 11,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 22.1723,
+          "registered": true,
+          "source": "roi",
+          "id": "6",
+          "a": [
+            191.04375000000005,
+            404.0903527032584
+          ],
+          "angle": -0.07534059100331011,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 28,
+            "accepted": 12,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 23.0931,
+          "registered": true,
+          "source": "colour",
+          "id": "6",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 28,
+            "accepted": 12,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 23.333918,
+          "registered": true,
+          "source": "roi",
+          "id": "6",
+          "a": [
+            191.04375000000005,
+            404.0903527032584
+          ],
+          "angle": -0.07534059100331011,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 29,
+            "accepted": 13,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 24.167036,
+          "registered": true,
+          "source": "colour",
+          "id": "7",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 29,
+            "accepted": 13,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 24.417169,
+          "registered": true,
+          "source": "colour",
+          "id": "7",
+          "a": [
+            198.93948622881362,
+            379.1832725844861
+          ],
+          "angle": -0.05887637544976228,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 30,
+            "accepted": 13,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 25.250521,
+          "registered": true,
+          "source": "colour",
+          "id": "7",
+          "a": [
+            178.5243009868421,
+            398.5073814704632
+          ],
+          "angle": 0.12169811189460754,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 31,
+            "accepted": 13,
+            "discarded": 17,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 25.500437,
+          "registered": true,
+          "source": "colour",
+          "id": "7",
+          "a": [
+            179.32676091269843,
+            404.49547461024525
+          ],
+          "angle": 0.13512209490900698,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 33,
+            "accepted": 13,
+            "discarded": 19,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 26.334573,
+          "registered": true,
+          "source": "colour",
+          "id": "7",
+          "a": [
+            185.9485795454546,
+            426.6696105974275
+          ],
+          "angle": 0.06157733776422083,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 34,
+            "accepted": 13,
+            "discarded": 20,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 26.595336,
+          "registered": true,
+          "source": "colour",
+          "id": "7",
+          "a": [
+            187.69977678571433,
+            429.54090198143444
+          ],
+          "angle": 0.026247483563179436,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 35,
+            "accepted": 13,
+            "discarded": 21,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 27.91701,
+          "registered": false,
+          "stats": {
+            "started": 36,
+            "accepted": 13,
+            "discarded": 22,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 28.084337,
+          "registered": false,
+          "stats": {
+            "started": 36,
+            "accepted": 13,
+            "discarded": 23,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 29.000414,
+          "registered": true,
+          "source": "colour",
+          "id": "8",
+          "a": [
+            204.460597826087,
+            385.96935478629723
+          ],
+          "angle": -0.15068749188250535,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 36,
+            "accepted": 13,
+            "discarded": 23,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 29.251309,
+          "registered": true,
+          "source": "colour",
+          "id": "8",
+          "a": [
+            199.11416754201684,
+            389.9338898549054
+          ],
+          "angle": -0.1303372870291876,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 38,
+            "accepted": 13,
+            "discarded": 24,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 30.666969,
+          "registered": false,
+          "stats": {
+            "started": 39,
+            "accepted": 13,
+            "discarded": 25,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 30.835681,
+          "registered": false,
+          "stats": {
+            "started": 39,
+            "accepted": 13,
+            "discarded": 26,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 31.667193,
+          "registered": true,
+          "source": "colour",
+          "id": "9",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 39,
+            "accepted": 13,
+            "discarded": 26,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 32.000852,
+          "registered": true,
+          "source": "roi",
+          "id": "9",
+          "a": [
+            191.04375000000005,
+            404.0903527032584
+          ],
+          "angle": -0.07534059100331011,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 40,
+            "accepted": 14,
+            "discarded": 26,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 32.917134,
+          "registered": true,
+          "source": "colour",
+          "id": "10",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 40,
+            "accepted": 14,
+            "discarded": 26,
+            "errors": 0,
+            "invalidated": 2
+          }
+        },
+        {
+          "videoTime": 33.167454,
+          "registered": true,
+          "source": "colour",
+          "id": "10",
+          "a": [
+            197.23555222602744,
+            406.34298887995305
+          ],
+          "angle": -0.07012491703126318,
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 41,
+            "accepted": 14,
+            "discarded": 26,
+            "errors": 0,
+            "invalidated": 2
+          }
+        }
+      ],
+      "errors": [],
+      "outside": []
+    }
+  },
+  "pauseResume": {
+    "pre": {
+      "started": 41,
+      "accepted": 15,
+      "discarded": 26,
+      "errors": 0,
+      "invalidated": 2
+    },
+    "paused": {
+      "started": 44,
+      "accepted": 17,
+      "discarded": 27,
+      "errors": 0,
+      "invalidated": 3
+    },
+    "resumed": {
+      "started": 48,
+      "accepted": 18,
+      "discarded": 29,
+      "errors": 0,
+      "invalidated": 4
+    },
+    "homeCleared": true
+  }
+}

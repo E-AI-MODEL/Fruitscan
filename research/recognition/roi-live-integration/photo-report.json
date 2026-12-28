@@ -1,0 +1,213 @@
+{
+  "method": "Real RGB upload, same existing detector and rendering path; truth only after recognition; painted overlay pixels include display graphics, so not isolated mask IoU.",
+  "modes": {
+    "baseline": {
+      "rows": [
+        {
+          "scene": "scene_006_0",
+          "expected": "Banaan",
+          "tags": [
+            {
+              "name": "Banaan",
+              "id": "1",
+              "registration": "uncertain",
+              "source": "colour",
+              "anchor": null
+            }
+          ],
+          "truthPixels": 2802,
+          "overlayPixels": 0,
+          "intersection": 0,
+          "precision": 0,
+          "recall": 0,
+          "iou": 0
+        },
+        {
+          "scene": "scene_042_0",
+          "expected": "Banaan",
+          "tags": [
+            {
+              "name": "Banaan",
+              "id": "2",
+              "registration": "uncertain",
+              "source": "colour",
+              "anchor": null
+            }
+          ],
+          "truthPixels": 2849,
+          "overlayPixels": 0,
+          "intersection": 0,
+          "precision": 0,
+          "recall": 0,
+          "iou": 0
+        },
+        {
+          "scene": "scene_020_0",
+          "expected": "Appel",
+          "tags": [
+            {
+              "name": "Appel",
+              "id": "3",
+              "registration": "registered",
+              "source": "colour",
+              "anchor": [
+                145.42547483851666,
+                435.99948558746837
+              ]
+            }
+          ],
+          "truthPixels": 2475,
+          "overlayPixels": 2917,
+          "intersection": 2421,
+          "precision": 0.8299622900239972,
+          "recall": 0.9781818181818182,
+          "iou": 0.8148771457421744
+        },
+        {
+          "scene": "scene_035_0",
+          "expected": "Appel",
+          "tags": [
+            {
+              "name": "Appel",
+              "id": "4",
+              "registration": "registered",
+              "source": "colour",
+              "anchor": [
+                136.6550934888655,
+                449.039981809305
+              ]
+            }
+          ],
+          "truthPixels": 4078,
+          "overlayPixels": 4426,
+          "intersection": 3868,
+          "precision": 0.8739267962042476,
+          "recall": 0.9485041687101521,
+          "iou": 0.8343399482312338
+        }
+      ],
+      "requests": [],
+      "outside": [],
+      "errors": [],
+      "meanOverlayIoU": 0.4123042734933521
+    },
+    "research": {
+      "rows": [
+        {
+          "scene": "scene_006_0",
+          "expected": "Banaan",
+          "tags": [
+            {
+              "name": "Banaan",
+              "id": "1",
+              "registration": "registered",
+              "source": "roi",
+              "anchor": [
+                143.36913451331816,
+                457.2268698766004
+              ]
+            }
+          ],
+          "truthPixels": 2802,
+          "overlayPixels": 2824,
+          "intersection": 2532,
+          "precision": 0.896600566572238,
+          "recall": 0.9036402569593148,
+          "iou": 0.8183581124757595
+        },
+        {
+          "scene": "scene_042_0",
+          "expected": "Banaan",
+          "tags": [
+            {
+              "name": "Banaan",
+              "id": "2",
+              "registration": "registered",
+              "source": "roi",
+              "anchor": [
+                146.42967800609685,
+                455.5949059757089
+              ]
+            }
+          ],
+          "truthPixels": 2849,
+          "overlayPixels": 2970,
+          "intersection": 2588,
+          "precision": 0.8713804713804714,
+          "recall": 0.9083889083889084,
+          "iou": 0.80099040544723
+        },
+        {
+          "scene": "scene_020_0",
+          "expected": "Appel",
+          "tags": [
+            {
+              "name": "Appel",
+              "id": "3",
+              "registration": "registered",
+              "source": "roi",
+              "anchor": [
+                149.1916723485477,
+                441.61660198725014
+              ]
+            }
+          ],
+          "truthPixels": 2475,
+          "overlayPixels": 2748,
+          "intersection": 2469,
+          "precision": 0.898471615720524,
+          "recall": 0.9975757575757576,
+          "iou": 0.8965141612200436
+        },
+        {
+          "scene": "scene_035_0",
+          "expected": "Appel",
+          "tags": [
+            {
+              "name": "Appel",
+              "id": "4",
+              "registration": "registered",
+              "source": "roi",
+              "anchor": [
+                137.2603922140248,
+                450.68038488506227
+              ]
+            }
+          ],
+          "truthPixels": 4078,
+          "overlayPixels": 4016,
+          "intersection": 3922,
+          "precision": 0.976593625498008,
+          "recall": 0.9617459538989701,
+          "iou": 0.9400767018216682
+        }
+      ],
+      "requests": [
+        "ort.wasm.min.mjs",
+        "roi.onnx",
+        "ort-wasm-simd-threaded.mjs",
+        "ort-wasm-simd-threaded.wasm"
+      ],
+      "outside": [],
+      "errors": [],
+      "meanOverlayIoU": 0.8639848452411752
+    }
+  },
+  "switchInvalidation": {
+    "before": {
+      "started": 4,
+      "accepted": 4,
+      "discarded": 0,
+      "errors": 0,
+      "invalidated": 4
+    },
+    "after": {
+      "started": 4,
+      "accepted": 4,
+      "discarded": 0,
+      "errors": 0,
+      "invalidated": 5
+    },
+    "noOldTrack": true
+  }
+}

@@ -6,3 +6,7 @@ __pycache__/
 data/raw/
 data/datasets/fruits-360-meta/annotations.json
 public/model/
+# Private experimental contour runtime and weights; never part of a public build.
+research-local-assets/
+research-local-dist/
+public/research-weights/

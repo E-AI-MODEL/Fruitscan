@@ -1,0 +1,13 @@
+{
+  "checksumFailureHits": 1,
+  "roiTags": 0,
+  "baselineTags": 1,
+  "stats": {
+    "started": 1,
+    "accepted": 0,
+    "discarded": 0,
+    "errors": 1,
+    "invalidated": 1
+  },
+  "pageErrors": []
+}
