@@ -8,11 +8,14 @@ if not raw.exists():
             if not path.parts or path.parts[0]!='raw' or '..' in path.parts or path.is_absolute(): raise ValueError('invalid raw archive path')
             dest=R/'data'/path; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(archive.read(member))
 load=lambda p: json.loads(p.read_bytes())
-labels={'water':'Water','glucose':'Glucose','fructose':'Fructose','sucrose':'Sacharose','malic':'Appelzuur','citric':'Citroenzuur','ascorbic':'Vitamine C','oxalic':'Oxaalzuur','ethylene':'Ethyleen','limonene':'Limoneen','isoamyl-acetate':'Isoamylacetaat','ethyl-butanoate':'Ethylbutanoaat'}
+labels={'water':'Water','glucose':'Glucose','fructose':'Fructose','sucrose':'Sacharose','malic':'Appelzuur','citric':'Citroenzuur','ascorbic':'Vitamine C','oxalic':'Oxaalzuur','ethylene':'Ethyleen','limonene':'Limoneen','isoamyl-acetate':'Isoamylacetaat','ethyl-butanoate':'Ethylbutanoaat','glycerol':'Glycerol','sorbitol':'Sorbitol','lactose':'Lactose','caffeine':'Cafeïne','vanillin':'Vanilline'}
 FOODS={
 'apple':{'label':'Appel','scientific':'Malus domestica','nutrientRecord':'apple','layers':['Schil','Vruchtvlees','Klokhuis','Pitten'],'chemistry':['water','fructose','glucose','sucrose','malic','citric','ascorbic','ethyl-butanoate','ethylene']},
 'banana':{'label':'Banaan','scientific':'Musa spp.','nutrientRecord':'banana','layers':['Schil','Vruchtvlees','Vaatbundels'],'chemistry':['water','fructose','glucose','sucrose','malic','citric','ascorbic','oxalic','isoamyl-acetate','ethylene']},
-'orange':{'label':'Sinaasappel','scientific':'Citrus sinensis','nutrientRecord':'orange','layers':['Schil','Witte laag','Partjes','Sapblaasjes'],'chemistry':['water','fructose','glucose','sucrose','citric','ascorbic','limonene','ethyl-butanoate']}}
+'orange':{'label':'Sinaasappel','scientific':'Citrus sinensis','nutrientRecord':'orange','layers':['Schil','Witte laag','Partjes','Sapblaasjes'],'chemistry':['water','fructose','glucose','sucrose','citric','ascorbic','limonene','ethyl-butanoate']},
+'pear':{'label':'Peer','scientific':'Pyrus communis','nutrientRecord':'pear','layers':['Schil','Vruchtvlees','Klokhuis','Pitten'],'chemistry':['water','fructose','glucose','sucrose','ascorbic']},
+'lemon':{'label':'Citroen','scientific':'Citrus limon','nutrientRecord':'lemon','layers':['Schil','Witte laag','Partjes','Sapblaasjes'],'chemistry':['water','fructose','glucose','sucrose','ascorbic']},
+'avocado':{'label':'Avocado','scientific':'Persea americana','nutrientRecord':'avocado','layers':['Schil','Vruchtvlees','Pit'],'chemistry':['water','fructose','glucose','sucrose','ascorbic']}}
 NUTRIENTS={'water':'Water','glucose':'Glucose','fructose':'Fructose','sucrose':'Sucrose','ascorbic':'Vitamin C, total ascorbic acid'}
 def run():
     a=load(R/'data/acquisition.json'); assert not a['errors'], a['errors']
@@ -25,7 +28,7 @@ def run():
         bonds=[{'a':i,'b':j,'order':o} for i,j,o in zip(p.get('bonds',{}).get('aid1',[]),p.get('bonds',{}).get('aid2',[]),p.get('bonds',{}).get('order',[]))]; assert all(b['a'] in ids and b['b'] in ids for b in bonds)
         compounds[key]={'label':label,'title':prop['Title'],'cid':prop['CID'],'formula':prop['MolecularFormula'],'molecularWeight':float(prop['MolecularWeight']),'inchiKey':prop['InChIKey'],'atoms':atoms,'bonds':bonds,'coordinateUnit':'angstrom','structureKind':'computed-conformer','source':'pubchem','url':f'https://pubchem.ncbi.nlm.nih.gov/compound/{prop["CID"]}'}
     records={}
-    for key in ('apple','banana','banana-overripe','orange'):
+    for key in ('apple','banana','banana-overripe','orange','pear','lemon','avocado'):
         d=load(raw/f'usda/{key}.json'); nutrients=[]
         for n in d.get('foodNutrients',[]):
             v=n.get('nutrient',{}); amt=n.get('amount')
@@ -34,7 +37,9 @@ def run():
     for key,f in FOODS.items():
         nc={n['name']:n for n in records[f['nutrientRecord']]['nutrients']}; refs=[]
         for chem in f.pop('chemistry'):
-            n=nc.get(NUTRIENTS.get(chem,'')); refs.append({'compound':chem,'presenceBasis':'nutrient-reference' if n else 'qualitative-literature','referenceAmount':{'amount':n['amount'],'unit':n['unit'],'basis':'100 g edible portion','nutrientId':n['id']} if n else None,'source':'usda-fdc' if n else 'usda-storage','note':'typical presence; not measured in scanned specimen'})
+            n=nc.get(NUTRIENTS.get(chem,''));
+            if key in ('pear','lemon','avocado') and not n:continue
+            refs.append({'compound':chem,'presenceBasis':'nutrient-reference' if n else 'qualitative-literature','referenceAmount':{'amount':n['amount'],'unit':n['unit'],'basis':'100 g edible portion','nutrientId':n['id']} if n else None,'source':'usda-fdc' if n else 'usda-storage','note':'typical presence; not measured in scanned specimen'})
         f['compounds']=refs
     meta=[]
     for p in sorted((R/'data/datasets/fruits-360-meta/Meta').glob('*/info.txt')):

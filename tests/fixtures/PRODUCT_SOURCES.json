@@ -1,0 +1,20 @@
+[
+  {
+    "file": "tests/fixtures/food-product.json",
+    "source": "https://world.openfoodfacts.org/api/v3/product/3017620422003.json?product_type=all&fields=code,product_type,product_name,generic_name,brands,quantity,ingredients_text,ingredients,nutriments,allergens_tags,traces_tags,additives_tags,categories_tags,labels_tags,countries_tags,origins,packaging_text,manufacturing_places,nutrition_data_per,serving_size,last_modified_t",
+    "sha256": "d4701f2e52813af9967fa73508a6f358d6288243ed08348190f7309dd149f048",
+    "bytes": 5970,
+    "acquiredAt": "2026-12-28T12:59:15.329539+00:00",
+    "license": "ODbL 1.0; Open*Facts contributors",
+    "scope": "test fixture; no real user scan data, not production cache"
+  },
+  {
+    "file": "tests/fixtures/beauty-product.json",
+    "source": "https://world.openfoodfacts.org/api/v3/product/3560070791460.json?product_type=all&fields=code,product_type,product_name,generic_name,brands,quantity,ingredients_text,ingredients,nutriments,allergens_tags,traces_tags,additives_tags,categories_tags,labels_tags,countries_tags,origins,packaging_text,manufacturing_places,nutrition_data_per,serving_size,last_modified_t",
+    "sha256": "a6fd1d4819120f68ae2934ce02611b88fb6a7e04431d1b952eec0a742fb50c6b",
+    "bytes": 2870,
+    "acquiredAt": "2026-12-28T12:59:18.740691+00:00",
+    "license": "ODbL 1.0; Open*Facts contributors",
+    "scope": "test fixture; no real user scan data, not production cache"
+  }
+]

@@ -1,23 +1,197 @@
 {
   "schemaVersion": 1,
-  "scope": ["apple", "banana", "orange"],
+  "scope": [
+    "apple",
+    "banana",
+    "orange",
+    "pear",
+    "lemon",
+    "avocado",
+    "barcoded products"
+  ],
   "sources": [
-    {"id":"pubchem","role":"molecular-identity-and-conformers","url":"https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest","state":"acquired","license":"NIH PubChem data; source attribution and depositor terms apply","boundary":"Computed conformers, not measured in a specific fruit"},
-    {"id":"usda-fdc","role":"nutrient-reference","url":"https://fdc.nal.usda.gov/data-documentation/","state":"acquired","license":"USDA public domain; cite FoodData Central","boundary":"Per 100 g edible portion, food reference not scan measurement"},
-    {"id":"usda-storage","role":"fruit-chemistry-and-ripening","url":"https://www.ars.usda.gov/ARSUserFiles/oc/np/commercialstorage/commercialstorage.pdf#page=148","state":"reviewed","license":"USDA Agriculture Handbook 66; cite individual source chapters","boundary":"Qualitative presence and associations; no quantities inferred"},
-    {"id":"fruits360-meta","role":"image-sample-maturity-and-defects","url":"https://github.com/fruits-360/fruits-360-meta","revision":"33adb90fa9c738b90c468eac03f3639ffe9bea3a","state":"acquired","license":"CC BY-SA 4.0; Mihai Oltean 2017–","boundary":"Publisher annotations, not chemically measured values. Unknown '?' retained"},
-    {"id":"fruits360-multi","role":"multi-fruit validation","url":"https://github.com/fruits-360/fruits-360-multi","revision":"0e643ac3c54da713c2bce0307d6e725f35e821e2","state":"reviewed","license":"CC BY-SA 4.0; Mihai Oltean 2017–","boundary":"Large dataset; acquire selected labelled samples, independent of training"},
-    {"id":"fruit-freshness-detection","role":"visible-condition-candidate","url":"https://github.com/zijianchen98/Fruit-freshness-detection-dataset","revision":"0cdcf30cb86a6a051b666d9138b5436264972040","state":"candidate","license":"Repo Apache-2.0; confirm image rights and provenance before redistribution","boundary":"Manual image labels, not food safety or chemical assays"},
-    {"id":"rawripe","role":"maturity-candidate","url":"https://github.com/ai-agriculture-circuits-and-systems/RawRipe","revision":"1d666290b096cc746a00c94d2ec595fe414c1e93","state":"candidate","license":"Not yet resolved","boundary":"Do not ingest until image rights resolved"},
-    {"id":"tfjs-coco-ssd","role":"local-object-detection","url":"https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd","revision":"c731b9ebbd6f4c9e8bf99b0df76bbdbf9c25b07f","state":"reviewed","license":"Apache-2.0","boundary":"Supports apple, banana, orange; bounding boxes and scores, not calibrated condition"},
-    {"id":"foodon","role":"food-ontology","url":"https://github.com/FoodOntology/foodon","revision":"81363ed8de075aa125931fb05b0f8f999704bb37","state":"reviewed","license":"CC BY 4.0","boundary":"Terms and relationships, not concentration measurements"},
-    {"id":"3dmol","role":"molecular-renderer-alternative","url":"https://github.com/3dmol/3Dmol.js","revision":"d226b4ae9ec75304d8a94a059fff8ab074ccccb0","state":"reviewed","license":"BSD per project README","boundary":"Renderer; no food-to-molecule inference"},
-    {"id":"molstar","role":"large-biomolecule-renderer-alternative","url":"https://github.com/molstar/molstar","revision":"f8aeb7fad86d44099d7c17647257e206aac4ba0c","state":"reviewed","license":"MIT","boundary":"Defer complex proteins until needed; avoid two render engines"},
-    {"id":"nevo","role":"dutch-food-nutrient-reference","url":"https://www.rivm.nl/nederlands-voedingsstoffenbestand/gebruik-nevo-online/download-bestand","state":"reviewed","license":"CC BY 4.0, NEVO-online 2025/9.0 per current RIVM copyright; download terms to be verified","boundary":"Alternative reference, preserve source/unit/basis; no silent merging with USDA"},
-    {"id":"metabolights","role":"study-specific-metabolite-candidate","url":"https://www.ebi.ac.uk/metabolights/","state":"candidate","license":"Check per study","boundary":"Study-specific cultivar, tissue, stage and assay; not automatically quantitative"},
-    {"id":"our-anatomy","role":"camera-registration-and-layer-UI","url":"https://github.com/E-AI-MODEL/website/tree/main/content/anatomie/labs/anatomiespiegel","state":"reviewed","files":{"mirror-ui.mjs":"2aaa26fa479ea0760e6e1e872ece7ccfea9ff685","mirror-view.mjs":"63485f5622c77d2d188ee6d2446ca556af1f1eee"},"boundary":"Reuse cover geometry and one-control state; no change to anatomy site"},
-    {"id":"our-nesy","role":"source-bound-uncertainty","url":"https://github.com/E-AI-MODEL/eainesy/blob/main/research/nesy-abc/c2-uncertainty.mjs","state":"reviewed","files":{"c2-uncertainty.mjs":"512b068423eafccaafb1774cd574bb4c9191863c"},"boundary":"Adapt evidence/unknown semantics, not unrelated domain weights; no change to NeSy"},
-    {"id":"our-ngbse","role":"source-receipt-pattern","url":"https://github.com/E-AI-MODEL/NGBSE20.3","state":"reviewed","boundary":"Separate source identity, observation and conclusion; no engine dependency"},
-    {"id":"openfoodfacts","role":"future-packaged-food","url":"https://github.com/openfoodfacts/openfoodfacts-js","revision":"af627bc1e65f5630ce3f565f36cf4eeaf22def57","state":"deferred","license":"Apache-2.0 SDK, ODbL database","boundary":"Raw fruit does not require barcode data"}
+    {
+      "id": "pubchem",
+      "role": "molecular-identity-and-conformers",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+      "state": "acquired",
+      "license": "NIH PubChem data; source attribution and depositor terms apply",
+      "boundary": "Computed conformers, not measured in a specific fruit"
+    },
+    {
+      "id": "usda-fdc",
+      "role": "nutrient-reference",
+      "url": "https://fdc.nal.usda.gov/data-documentation/",
+      "state": "acquired",
+      "license": "USDA public domain; cite FoodData Central",
+      "boundary": "Per 100 g edible portion, food reference not scan measurement"
+    },
+    {
+      "id": "usda-storage",
+      "role": "fruit-chemistry-and-ripening",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/oc/np/commercialstorage/commercialstorage.pdf#page=148",
+      "state": "reviewed",
+      "license": "USDA Agriculture Handbook 66; cite individual source chapters",
+      "boundary": "Qualitative presence and associations; no quantities inferred"
+    },
+    {
+      "id": "fruits360-meta",
+      "role": "image-sample-maturity-and-defects",
+      "url": "https://github.com/fruits-360/fruits-360-meta",
+      "revision": "33adb90fa9c738b90c468eac03f3639ffe9bea3a",
+      "state": "acquired",
+      "license": "CC BY-SA 4.0; Mihai Oltean 2017–",
+      "boundary": "Publisher annotations, not chemically measured values. Unknown '?' retained"
+    },
+    {
+      "id": "fruits360-multi",
+      "role": "multi-fruit validation",
+      "url": "https://github.com/fruits-360/fruits-360-multi",
+      "revision": "0e643ac3c54da713c2bce0307d6e725f35e821e2",
+      "state": "reviewed",
+      "license": "CC BY-SA 4.0; Mihai Oltean 2017–",
+      "boundary": "Large dataset; acquire selected labelled samples, independent of training"
+    },
+    {
+      "id": "fruit-freshness-detection",
+      "role": "visible-condition-candidate",
+      "url": "https://github.com/zijianchen98/Fruit-freshness-detection-dataset",
+      "revision": "0cdcf30cb86a6a051b666d9138b5436264972040",
+      "state": "candidate",
+      "license": "Repo Apache-2.0; confirm image rights and provenance before redistribution",
+      "boundary": "Manual image labels, not food safety or chemical assays"
+    },
+    {
+      "id": "rawripe",
+      "role": "maturity-candidate",
+      "url": "https://github.com/ai-agriculture-circuits-and-systems/RawRipe",
+      "revision": "1d666290b096cc746a00c94d2ec595fe414c1e93",
+      "state": "candidate",
+      "license": "Not yet resolved",
+      "boundary": "Do not ingest until image rights resolved"
+    },
+    {
+      "id": "tfjs-coco-ssd",
+      "role": "local-object-detection",
+      "url": "https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd",
+      "revision": "c731b9ebbd6f4c9e8bf99b0df76bbdbf9c25b07f",
+      "state": "reviewed",
+      "license": "Apache-2.0",
+      "boundary": "Supports apple, banana, orange; bounding boxes and scores, not calibrated condition"
+    },
+    {
+      "id": "foodon",
+      "role": "food-ontology",
+      "url": "https://github.com/FoodOntology/foodon",
+      "revision": "81363ed8de075aa125931fb05b0f8f999704bb37",
+      "state": "reviewed",
+      "license": "CC BY 4.0",
+      "boundary": "Terms and relationships, not concentration measurements"
+    },
+    {
+      "id": "3dmol",
+      "role": "molecular-renderer-alternative",
+      "url": "https://github.com/3dmol/3Dmol.js",
+      "revision": "d226b4ae9ec75304d8a94a059fff8ab074ccccb0",
+      "state": "reviewed",
+      "license": "BSD per project README",
+      "boundary": "Renderer; no food-to-molecule inference"
+    },
+    {
+      "id": "molstar",
+      "role": "large-biomolecule-renderer-alternative",
+      "url": "https://github.com/molstar/molstar",
+      "revision": "f8aeb7fad86d44099d7c17647257e206aac4ba0c",
+      "state": "reviewed",
+      "license": "MIT",
+      "boundary": "Defer complex proteins until needed; avoid two render engines"
+    },
+    {
+      "id": "nevo",
+      "role": "dutch-food-nutrient-reference",
+      "url": "https://www.rivm.nl/nederlands-voedingsstoffenbestand/gebruik-nevo-online/download-bestand",
+      "state": "reviewed",
+      "license": "CC BY 4.0, NEVO-online 2025/9.0 per current RIVM copyright; download terms to be verified",
+      "boundary": "Alternative reference, preserve source/unit/basis; no silent merging with USDA"
+    },
+    {
+      "id": "metabolights",
+      "role": "study-specific-metabolite-candidate",
+      "url": "https://www.ebi.ac.uk/metabolights/",
+      "state": "candidate",
+      "license": "Check per study",
+      "boundary": "Study-specific cultivar, tissue, stage and assay; not automatically quantitative"
+    },
+    {
+      "id": "our-anatomy",
+      "role": "camera-registration-and-layer-UI",
+      "url": "https://github.com/E-AI-MODEL/website/tree/main/content/anatomie/labs/anatomiespiegel",
+      "state": "reviewed",
+      "files": {
+        "mirror-ui.mjs": "2aaa26fa479ea0760e6e1e872ece7ccfea9ff685",
+        "mirror-view.mjs": "63485f5622c77d2d188ee6d2446ca556af1f1eee"
+      },
+      "boundary": "Reuse cover geometry and one-control state; no change to anatomy site"
+    },
+    {
+      "id": "our-nesy",
+      "role": "source-bound-uncertainty",
+      "url": "https://github.com/E-AI-MODEL/eainesy/blob/main/research/nesy-abc/c2-uncertainty.mjs",
+      "state": "reviewed",
+      "files": {
+        "c2-uncertainty.mjs": "512b068423eafccaafb1774cd574bb4c9191863c"
+      },
+      "boundary": "Adapt evidence/unknown semantics, not unrelated domain weights; no change to NeSy"
+    },
+    {
+      "id": "our-ngbse",
+      "role": "source-receipt-pattern",
+      "url": "https://github.com/E-AI-MODEL/NGBSE20.3",
+      "state": "reviewed",
+      "boundary": "Separate source identity, observation and conclusion; no engine dependency"
+    },
+    {
+      "id": "openfoodfacts",
+      "role": "universal-barcode-product-record",
+      "url": "https://openfoodfacts.github.io/openfoodfacts-server/api/tutorials/scanning-cosmetics-pet-food-and-other-products/",
+      "revision": "af627bc1e65f5630ce3f565f36cf4eeaf22def57",
+      "state": "integrated",
+      "license": "Apache-2.0 SDK, ODbL database",
+      "boundary": "Per explicit scan, exact GTIN and source-reported product data; transient display only; no merged persistent database, no image transmission. Browser sends barcode only. ODbL attribution preserved."
+    },
+    {
+      "id": "ntnu-ct",
+      "role": "measured-reference-volumes",
+      "url": "https://zenodo.org/records/1253035",
+      "state": "acquired",
+      "license": "CC BY 4.0",
+      "boundary": "Cropped and resampled orange and avocado reference CT; approximate object mask; not the specimen in camera",
+      "manifest": "ct-reference.json"
+    },
+    {
+      "id": "vinish-fruit",
+      "role": "3d-reference-meshes",
+      "url": "https://vinish.dev/free-3d-models/fruits",
+      "state": "acquired",
+      "license": "CC BY 4.0",
+      "boundary": "Illustrative GLB meshes, four models with cut halves; banana exterior only",
+      "manifest": "mesh-reference.json"
+    },
+    {
+      "id": "gso",
+      "role": "future-verified-exact-product-3d-models",
+      "url": "https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/",
+      "state": "reviewed",
+      "license": "CC BY 4.0",
+      "boundary": "Exterior scans; individual metadata sometimes has GTIN. No automatic joining without exact pack verification."
+    },
+    {
+      "id": "chebi",
+      "role": "future-chemical-ontology",
+      "url": "https://www.ebi.ac.uk/chebi/about/",
+      "state": "reviewed",
+      "license": "CC BY 4.0",
+      "boundary": "Chemical identities and roles, not proof of product presence or concentration."
+    }
   ]
 }
