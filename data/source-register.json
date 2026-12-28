@@ -218,7 +218,15 @@
       "state": "integrated",
       "license": "CC BY 4.0",
       "manifest": "pear-reference.json",
-      "boundary": "Eight exterior meshes, five connected to existing fruit classes; carrot, longpepper, pumpkin registered for later recognition. No interior, no exact specimen identity/pose inference."
+      "boundary": "Eight exterior meshes, five connected to existing fruit classes; carrot, longpepper, pumpkin registered for later recognition. No interior, no exact specimen identity/pose inference.",
+      "coverRender": {
+        "asset": "reference/pear/apple-hero.png",
+        "sha256": "749058fe6161e1da558b8e67c7f3a930728199c6d6482d094019bdf99038ac7d",
+        "bytes": 170808,
+        "source": "reference/pear/apple.glb",
+        "adaptation": "Transparent 700x700 perspective rendering of the actual apple2 exterior mesh; no internal measurement.",
+        "script": "scripts/render_cover.mjs"
+      }
     },
     {
       "id": "kanzi84-slices",
