@@ -81,10 +81,14 @@ function renderTargets(){
   el.querySelector('.target-meter-title strong').textContent=meter.label;el.querySelector('.target-meter').dataset.unknown=String(meter.stage===null);
   [...el.querySelectorAll('.target-meter i')].forEach((b,i)=>{b.style.flexBasis=meter.parts&&meter.stage!==null?meter.parts[i]*100+'%':'0%';b.style.background=peelColours[i]});
   el.setAttribute('aria-label',f.label+(t.manual?' zelf gekozen':'')+', versheidsindicatie: '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));
-  const cw=136,ch=76,anchor=[left+fw/2,top+fh*.55];
-  const options=[[left+fw+cw/2+8,anchor[1]],[left-cw/2-8,anchor[1]],[anchor[0],top+fh+ch/2+6],[anchor[0],top-ch/2-6],[anchor[0],top+fh*.75]];
+  const cw=136,ch=76,surf=t.surface;
+  const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((vw-18-left)/fw,0,1),cap((vh-90-top)/fh,0,1)];
+  if(surf?.mask){surf.sectionShape=maskGeometry(surf.mask,fw/fh,inset);surf.visibleKey=inset.map(v=>v.toFixed(2)).join(':');}
+  const a=surf?.sectionShape?.anchor||[.5,.55],anchor=[left+a[0]*fw,top+a[1]*fh];
+  const radius=surf?.sectionShape?cap(Math.min(fw,fh)*surf.sectionShape.peak/surf.side,12,110):18;
+  const options=[[anchor[0]+radius+cw/2+8,anchor[1]],[anchor[0]-radius-cw/2-8,anchor[1]],[anchor[0],anchor[1]+radius+ch/2+8],[anchor[0],anchor[1]-radius-ch/2-8]];
   const candidates=options.map(([a,b])=>[cap(a,cw/2+6,vw-cw/2-6),cap(b,63+ch/2,vh-82-ch/2)]);
-  const cost=([a,b])=>occupied.reduce((v,o)=>v+Math.max(0,cw-Math.abs(a-o[0]))*Math.max(0,ch-Math.abs(b-o[1]))*10,0)+Math.hypot(a-anchor[0],b-anchor[1]);
+  const cost=([a,b])=>{const dx=Math.max(0,Math.abs(a-anchor[0])-cw/2),dy=Math.max(0,Math.abs(b-anchor[1])-ch/2);return occupied.reduce((v,o)=>v+Math.max(0,cw-Math.abs(a-o[0]))*Math.max(0,ch-Math.abs(b-o[1]))*10,0)+Math.max(0,radius-Math.hypot(dx,dy))*55+Math.hypot(a-anchor[0],b-anchor[1])};
   candidates.sort((a,b)=>cost(a)-cost(b));const point=candidates[0];occupied.push(point);t.tag=point;
   el.style.left=point[0]+'px';el.style.top=point[1]+'px';
  }
@@ -100,13 +104,13 @@ function drawOverlay(time){
   const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)];
   const sectionKey=[ew,eh,active,part,...inset.map(v=>v.toFixed(2))].join(':');
   if(surf.sectionKey!==sectionKey){
-   const shape=maskGeometry(surf.mask,fw/fh,inset);if(!shape)continue;
+   const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:maskGeometry(surf.mask,fw/fh,inset);if(!shape)continue;
    surf.sectionShape=shape;surf.section=document.createElement('canvas');surf.section.width=ew;surf.section.height=eh;
    renderSection(surf.section.getContext('2d'),maskCanvas,surf.mask,shape,t.class,ew,eh,active,part);surf.sectionKey=sectionKey;
   }
   ctx.drawImage(surf.section,left,top,fw,fh);
   const [ax,ay]=surf.sectionShape.anchor,px=left+ax*fw,py=top+ay*fh;
-  if(t.tag){ctx.save();ctx.strokeStyle='#c8f4fed0';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(...t.tag);ctx.stroke();ctx.fillStyle='#ddfbff';ctx.beginPath();ctx.arc(px,py,2.4,0,Math.PI*2);ctx.fill();ctx.restore();}
+  if(t.tag){ctx.save();ctx.strokeStyle='#c8f4fed0';ctx.lineWidth=1.1;ctx.beginPath();const dx=t.tag[0]-px,dy=t.tag[1]-py,n=Math.hypot(dx,dy)||1,rr=Math.min(n,Math.min(fw,fh)*surf.sectionShape.peak/surf.side*.85);ctx.moveTo(px+dx/n*rr,py+dy/n*rr);ctx.lineTo(...t.tag);ctx.stroke();ctx.fillStyle='#ddfbff';ctx.beginPath();ctx.arc(px,py,2.4,0,Math.PI*2);ctx.fill();ctx.restore();}
   // Real conformer geometry, placed as a schematic magnified overlay; never
   // a claim to have measured molecules at this location.
   if(active&&layer==='molecules'&&moleculeId){
