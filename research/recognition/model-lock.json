@@ -1,0 +1,48 @@
+{
+  "dfine": {
+    "repo": "onnx-community/dfine_s_obj365-ONNX",
+    "revision": "a61e4cdfe4f9d3188a305d91e37dbf38688ffbb8",
+    "upstream": "ustc-community/dfine-small-obj365",
+    "upstream_revision": "2f6da2b7f591abc61a55beda9debd67aca3ef4d3",
+    "upstream_license": "Apache-2.0",
+    "status": "research-only, do not deploy",
+    "weights": [
+      {
+        "name": "model_quantized.onnx",
+        "local": "model.onnx",
+        "sha256": "6f4343599a65e57cc299980db0cca320d7fc27e92c57d682a12fe0d7daf891db"
+      },
+      {
+        "name": "model.onnx",
+        "local": "model-fp32.onnx",
+        "sha256": "372feaa33ac6ba67d7df8589628f6abc395b3c6981c4edc70dfcfe2949751120"
+      }
+    ]
+  },
+  "mobilenet": {
+    "repo": "onnx-community/mobilenet_v2_1.0_224-ONNX",
+    "revision": "f7f884d9505b4c69f8a260d9967ff7791bafa498",
+    "upstream": "google/mobilenet_v2_1.0_224",
+    "status": "research-only, do not deploy",
+    "weight": "onnx/model_quantized.onnx",
+    "local": "mobile.onnx",
+    "sha256": "3f5472fc817442cc5584fffb1081adc2df1e1f52186ae4ea965dc1de34c5029b",
+    "extracted_output": "/mobilenet_v2/Flatten_output_0",
+    "derived_sha256": "671b895a158d226a648091b733152fb13c61214657405ed2fe046e7609447c56"
+  },
+  "datasets": {
+    "pear": {
+      "url": "https://huggingface.co/datasets/enci2/PEAR",
+      "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+      "license": "CC BY 4.0",
+      "manifest_sha256": "ff7737b05f1a602e310b15170c36a45f23fe27b728b14789813eaea8d1037814",
+      "frames_sha256": "e8ceeacea143964de160748f8c9af2967f6a4ed642e719c5eeaa51e16416b9a6"
+    },
+    "fruits360": {
+      "url": "https://github.com/fruits-360/fruits-360-100x100",
+      "revision": "9d540929a958d919fc839cc9bbdc448d6cf34d5b",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Mihai Oltean"
+    }
+  }
+}
