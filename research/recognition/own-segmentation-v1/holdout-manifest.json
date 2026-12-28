@@ -1,0 +1,72 @@
+[
+  {
+    "file": "apple_banana.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_banana.jpg",
+    "git_blob": "01c89b2e22e55673dc47224a6007b0f0a4c07916",
+    "sha256": "87b00a5fdf12813eed85d09b89a8a23dc6243693b5816a91e5dbadde0564faee",
+    "status": "ok"
+  },
+  {
+    "file": "apple_pear_pepper.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_pear_pepper.jpg",
+    "git_blob": "90649c428f98cda48cb1c6d9e60d221371f5fdde",
+    "sha256": "60d0694d35351316f7ad6a80d53eb1a11d2c2d8abab58e2de06352cc347cccc5",
+    "status": "ok"
+  },
+  {
+    "file": "carrot_cucumber_pepper_1.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/carrot_cucumber_pepper_1.jpg",
+    "git_blob": "cc73bda118b364d3a52ab59de9e0df704138d7d7",
+    "sha256": "fd8449176788a87cb815de8f068d98ad81cb0282f93402a0d71c8010d9fb08d0",
+    "status": "ok"
+  },
+  {
+    "file": "lemon_orange.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/lemon_orange.jpg",
+    "git_blob": "4b879bd7f759516781e6a013f7551ed452ebbcdb",
+    "sha256": "177c612e4cc5171c34a36257921f320767813ff3fe808952a5a5730fe60af5aa",
+    "status": "ok"
+  },
+  {
+    "file": "pumpkin_2.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/pumpkin_2.jpg",
+    "git_blob": "779c2117ea394502d12a061b398c65ac4ce872b0",
+    "sha256": "6bf7d0da43b2ae01ee597296708b90c7c48dd03c40aec15ca06d1209e151736c",
+    "status": "ok"
+  },
+  {
+    "file": "orange_3.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/orange_3.jpg",
+    "git_blob": "c232c2e6580ef952e6bece3ed693d59db50988c5",
+    "sha256": "5fc18b346d15a24db1ac843238a696e5fb9db55dafa452deb4ee7d41b35940db",
+    "status": "ok"
+  },
+  {
+    "file": "apple_cucumber_pear_1.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_cucumber_pear_1.jpg",
+    "git_blob": "7642045153372ecc3a6b7fab87692488edb37267",
+    "sha256": "466cc2bc44be672b035cc308e716e11595b9a23d7bf5680e7ec34ca97a928ba3",
+    "status": "ok"
+  },
+  {
+    "file": "tomato_3.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/tomato_3.jpg",
+    "git_blob": "13d31bb94612ab1908706cbd9feae1a4153c373a",
+    "sha256": "28b97f5d69136aee452ae423ad22c7b2807ee0663dc7488595bfad332b426042",
+    "status": "ok"
+  },
+  {
+    "file": "apple_banana_pomegranate_pepper.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_banana_pomegranate_pepper.jpg",
+    "git_blob": "fd1bbc6de0dcf53b1e355ced569e9ad10c519fbf",
+    "sha256": "1a73a3a45148b01f1a7652a967097859377b9f8ade3950c3137dd18de8c23ce7",
+    "status": "ok"
+  },
+  {
+    "file": "potato_zucchini.jpg",
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/potato_zucchini.jpg",
+    "git_blob": "a5789147393eab12e1953e4f69c67cb42b8baf3c",
+    "sha256": "3d36a20c8a17bedac3b69667ae2b55843b66b538b19174987caab67fcfb52ecc",
+    "status": "ok"
+  }
+]

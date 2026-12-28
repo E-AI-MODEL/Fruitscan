@@ -1,0 +1,311 @@
+[
+  {
+    "scene": "scene_006_0",
+    "category": "banana",
+    "instance": "banana4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_006_0/rgb/frame_00000.png",
+        "sha256": "860b609bcf5eb1f809d6128b5cb879e6bfc70607e1740ebf8335b79795841b0f",
+        "bytes": 937787,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_006_0/masks/frame_00000.png",
+        "sha256": "0e480004a3d9535460fd94ebc3e3e73999bef4fbc456a825ecc209f5b15836b6",
+        "bytes": 2081,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_042_0",
+    "category": "banana",
+    "instance": "banana5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_042_0/rgb/frame_00000.png",
+        "sha256": "d743e03eb2c233b3c3c3fabd5d45391ccad15c3e7b586ead54401480fe2e2d0e",
+        "bytes": 833988,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_042_0/masks/frame_00000.png",
+        "sha256": "99689e97bd99a509910522b9a982de4500a4eeb30f4f4ff7595ec930eb637e90",
+        "bytes": 2166,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_020_0",
+    "category": "apple",
+    "instance": "apple4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_020_0/rgb/frame_00000.png",
+        "sha256": "4fae02d1b45d4a25f7ac1e1ff41c4ce64d50ad9d515de7f57a3c99c035ea06ce",
+        "bytes": 842142,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_020_0/masks/frame_00000.png",
+        "sha256": "9e90fca003177a0058d2b85c430c51747a2afeea84e5e23f5645bdd7f4a17763",
+        "bytes": 2327,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_035_0",
+    "category": "apple",
+    "instance": "apple5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_035_0/rgb/frame_00001.png",
+        "sha256": "ed4b4234d65688fee04d8f751dd9d3662c7c88dce48392505681380e5e2cc3bd",
+        "bytes": 839301,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_035_0/masks/frame_00001.png",
+        "sha256": "1aa0feda573b17f2c5d9c131a41850e64a8ded089384f4339eeeffa25a295b4d",
+        "bytes": 2307,
+        "file": "masks_frame_00000.png"
+      }
+    ],
+    "prior_error_note": "HTTP Error 404: Not Found"
+  },
+  {
+    "scene": "scene_051_0",
+    "category": "pumpkin",
+    "instance": "pumpkin4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_051_0/rgb/frame_00001.png",
+        "sha256": "a16fae07f93046ae899b21e43cd8cc942dc519ab4591aa32b41d79ec5735f205",
+        "bytes": 986083,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_051_0/masks/frame_00001.png",
+        "sha256": "1bc29b0f77cada2d66ca8e2f4355a460abfce4381e497b61a69d22d65091d255",
+        "bytes": 3431,
+        "file": "masks_frame_00000.png"
+      }
+    ],
+    "prior_error_note": "HTTP Error 404: Not Found"
+  },
+  {
+    "scene": "scene_052_0",
+    "category": "pumpkin",
+    "instance": "pumpkin5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_052_0/rgb/frame_00001.png",
+        "sha256": "73e3483cbc2d3adc5cad576caad72210d80c9452c9aca5b099fb8013a6917413",
+        "bytes": 958950,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_052_0/masks/frame_00001.png",
+        "sha256": "a3ecdc59271ba9fc8b2cbd7863621d4222aa8414ebc65578eafa45f08245614e",
+        "bytes": 3387,
+        "file": "masks_frame_00000.png"
+      }
+    ],
+    "prior_error_note": "HTTP Error 404: Not Found"
+  },
+  {
+    "scene": "scene_039_0",
+    "category": "avocado",
+    "instance": "avocado4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_039_0/rgb/frame_00000.png",
+        "sha256": "9e0cb44bd169e22b22e27bcd6fa562e534b1e971375cdf33284c1e686d3508de",
+        "bytes": 885445,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_039_0/masks/frame_00000.png",
+        "sha256": "1cbfde528e07b801e785d60f5f7c1ccc7b331b6339e65497d906ca0afe3c7a3b",
+        "bytes": 2189,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_048_0",
+    "category": "avocado",
+    "instance": "avocado5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_048_0/rgb/frame_00000.png",
+        "sha256": "d00c299e7d470acaa07084cd98aa2f286b317b9cc7a05cf68a8f83f34803727a",
+        "bytes": 839533,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_048_0/masks/frame_00000.png",
+        "sha256": "4f71e34b2bc863f6a71bf3d0363155704d0cccdd85b95c0b42a57671ba0a13b5",
+        "bytes": 2110,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_043_0",
+    "category": "lemon",
+    "instance": "lemon4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_043_0/rgb/frame_00001.png",
+        "sha256": "8dad3f51d7eff749af11d911b1671acd9664da110851d311243684479b2f5218",
+        "bytes": 817434,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_043_0/masks/frame_00001.png",
+        "sha256": "1fd403b8a449caa79ad6ed2659311471dfd4790ac8ebb2104a9408711c871a69",
+        "bytes": 2075,
+        "file": "masks_frame_00000.png"
+      }
+    ],
+    "prior_error_note": "HTTP Error 404: Not Found"
+  },
+  {
+    "scene": "scene_044_0",
+    "category": "lemon",
+    "instance": "lemon5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_044_0/rgb/frame_00000.png",
+        "sha256": "eaf4d04560f148635d875ab9244b64b83cb329a7f712dde9312fae90005f70fe",
+        "bytes": 905876,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_044_0/masks/frame_00000.png",
+        "sha256": "b55842faa631cf6461f0951f3939422bb62db55ba02fab93d5cb7688739e9dd3",
+        "bytes": 2042,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_036_0",
+    "category": "pear",
+    "instance": "pear4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_036_0/rgb/frame_00000.png",
+        "sha256": "c218ce90469b0b7e6a4559856e84c6b4338467291825bc95a3b5b7bbf132e050",
+        "bytes": 929330,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_036_0/masks/frame_00000.png",
+        "sha256": "307e77a034d86afc17f928ffbba41e1727acbdd4e9d2b05868d6baa31215a986",
+        "bytes": 2177,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_037_0",
+    "category": "pear",
+    "instance": "pear5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_037_0/rgb/frame_00007.png",
+        "sha256": "ad82333e14ec7308f4c8ea244f2cb6b4dcc4877de5aff4f895d84ac8ede355c9",
+        "bytes": 768139,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_037_0/masks/frame_00007.png",
+        "sha256": "ac7a3dcaffa6579f093c9e64d1095b8fa77f6e6f34d37acd613c82374256d5ab",
+        "bytes": 2259,
+        "file": "masks_frame_00000.png"
+      }
+    ],
+    "prior_error_note": "HTTP Error 404: Not Found"
+  },
+  {
+    "scene": "scene_033_0",
+    "category": "longpepper",
+    "instance": "longpepper4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_033_0/rgb/frame_00000.png",
+        "sha256": "052ab08643e35331ff33bbe19d9ab670806356f12e8298be2435d0665e6720de",
+        "bytes": 907353,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_033_0/masks/frame_00000.png",
+        "sha256": "a91c060d0b1f3c71941cc8f3a165d1b9691f22a99e82c555589ae84193e21501",
+        "bytes": 2117,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_034_0",
+    "category": "longpepper",
+    "instance": "longpepper5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_034_0/rgb/frame_00000.png",
+        "sha256": "d7d668fdc16ba198759ae29961e8602132266c86f50270c38fb6305943e41d7a",
+        "bytes": 916436,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_034_0/masks/frame_00000.png",
+        "sha256": "253c53b2f97cd2f288ff043e36f90f1ad0e2ecc6713490ccd79b92742e91420b",
+        "bytes": 2343,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_046_0",
+    "category": "carrot",
+    "instance": "carrot4",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_046_0/rgb/frame_00000.png",
+        "sha256": "ba5af49a1b34e6a8120d352c1b685dee43d346d872b406aa1b982d68439976bb",
+        "bytes": 854691,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_046_0/masks/frame_00000.png",
+        "sha256": "656c5ceea5e6094a7f64d74917fd60fe4dca345964ffdd964e51f4a3abafd01b",
+        "bytes": 1641,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  },
+  {
+    "scene": "scene_047_0",
+    "category": "carrot",
+    "instance": "carrot5",
+    "records": [
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_047_0/rgb/frame_00000.png",
+        "sha256": "f633e98b9b79425fc3329ef01ff16fd207d250cb6a9a2b28a77b620644d6b76c",
+        "bytes": 847857,
+        "file": "rgb_frame_00000.png"
+      },
+      {
+        "url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_047_0/masks/frame_00000.png",
+        "sha256": "939a635431821a23d531ce182b2920b8c57ae2cd8e718612214e062b01c3c828",
+        "bytes": 1899,
+        "file": "masks_frame_00000.png"
+      }
+    ]
+  }
+]
