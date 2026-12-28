@@ -1,0 +1,4 @@
+import json,numpy as np,torch,onnx,onnxruntime as ort
+from train import ROOT,sha
+from train_roi import ROI,model_init
+model=model_init(False);model.load_state_dict(torch.load(ROOT/'roi.pth',weights_only=True,map_location='cpu'));model.eval();torch.set_num_threads(4);torch.manual_seed(11);x=torch.randn(1,3,ROI,ROI);path=ROOT/'browser'/'roi.onnx';torch.onnx.export(model,x,path,input_names=['rgb'],output_names=['logits'],opset_version=17,dynamo=False,do_constant_folding=True);onnx.checker.check_model(onnx.load(path));s=ort.InferenceSession(str(path),providers=['CPUExecutionProvider']);z=s.run(None,{'rgb':x.numpy()})[0];ref=model(x).detach().numpy();assert np.max(abs(z-ref))<.001;out={'sha256':sha(path),'bytes':path.stat().st_size,'input_shape':list(x.shape),'output_shape':list(z.shape),'max_abs_error':float(np.max(abs(z-ref)))};(ROOT/'roi-export.json').write_text(json.dumps(out,indent=2));print(out)

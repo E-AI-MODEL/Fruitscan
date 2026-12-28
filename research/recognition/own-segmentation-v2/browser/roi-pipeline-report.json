@@ -1,0 +1,296 @@
+{
+  "backend": "webgl",
+  "metrics": {
+    "photos": 16,
+    "actualCorrectClassDetectorResults": 4,
+    "wrongSupportedDetections": 0,
+    "candidateMeanIoU": 0.9455720088176166,
+    "baselineMeanIoU": 0.6190763613189779,
+    "candidateRegistrationFits": 4,
+    "baselineRegistrationFits": 2
+  },
+  "errors": [],
+  "outside": [],
+  "scenes": [
+    {
+      "scene": "scene_006_0",
+      "expected": "banana",
+      "detectMs": 659.2999999970198,
+      "detections": [
+        {
+          "class": "banana",
+          "score": 0.8251104354858398,
+          "box": [
+            275.407657623291,
+            549.2239379882812,
+            398.6945915222168,
+            184.80960845947266
+          ],
+          "roiMs": 38.399999998509884,
+          "baselineIoU": 0.6980231765507839,
+          "candidateIoU": 0.9298519095869057,
+          "baselineFit": {
+            "valid": false,
+            "reason": "compound-or-short-silhouette"
+          },
+          "candidateFit": {
+            "valid": true,
+            "reason": null
+          }
+        }
+      ],
+      "best": {
+        "class": "banana",
+        "score": 0.8251104354858398,
+        "box": [
+          275.407657623291,
+          549.2239379882812,
+          398.6945915222168,
+          184.80960845947266
+        ],
+        "roiMs": 38.399999998509884,
+        "baselineIoU": 0.6980231765507839,
+        "candidateIoU": 0.9298519095869057,
+        "baselineFit": {
+          "valid": false,
+          "reason": "compound-or-short-silhouette"
+        },
+        "candidateFit": {
+          "valid": true,
+          "reason": null
+        }
+      }
+    },
+    {
+      "scene": "scene_042_0",
+      "expected": "banana",
+      "detectMs": 881.9999999925494,
+      "detections": [
+        {
+          "class": "banana",
+          "score": 0.8637269735336304,
+          "box": [
+            268.5969902038574,
+            553.5978652954102,
+            429.55392532348634,
+            185.5052627563477
+          ],
+          "roiMs": 22.5,
+          "baselineIoU": 0,
+          "candidateIoU": 0.9253393665158371,
+          "baselineFit": {
+            "valid": false,
+            "reason": "compound-or-short-silhouette"
+          },
+          "candidateFit": {
+            "valid": true,
+            "reason": null
+          }
+        }
+      ],
+      "best": {
+        "class": "banana",
+        "score": 0.8637269735336304,
+        "box": [
+          268.5969902038574,
+          553.5978652954102,
+          429.55392532348634,
+          185.5052627563477
+        ],
+        "roiMs": 22.5,
+        "baselineIoU": 0,
+        "candidateIoU": 0.9253393665158371,
+        "baselineFit": {
+          "valid": false,
+          "reason": "compound-or-short-silhouette"
+        },
+        "candidateFit": {
+          "valid": true,
+          "reason": null
+        }
+      }
+    },
+    {
+      "scene": "scene_020_0",
+      "expected": "apple",
+      "detectMs": 815.5,
+      "detections": [
+        {
+          "class": "apple",
+          "score": 0.8521127104759216,
+          "box": [
+            395.0651901245117,
+            450.1336853027344,
+            196.96311645507814,
+            196.17988586425784
+          ],
+          "roiMs": 22.80000000447035,
+          "baselineIoU": 0.8979933110367893,
+          "candidateIoU": 0.9643811219946572,
+          "baselineFit": {
+            "valid": true,
+            "reason": null
+          },
+          "candidateFit": {
+            "valid": true,
+            "reason": null
+          }
+        }
+      ],
+      "best": {
+        "class": "apple",
+        "score": 0.8521127104759216,
+        "box": [
+          395.0651901245117,
+          450.1336853027344,
+          196.96311645507814,
+          196.17988586425784
+        ],
+        "roiMs": 22.80000000447035,
+        "baselineIoU": 0.8979933110367893,
+        "candidateIoU": 0.9643811219946572,
+        "baselineFit": {
+          "valid": true,
+          "reason": null
+        },
+        "candidateFit": {
+          "valid": true,
+          "reason": null
+        }
+      }
+    },
+    {
+      "scene": "scene_035_0",
+      "expected": "apple",
+      "detectMs": 833.2000000029802,
+      "detections": [
+        {
+          "class": "apple",
+          "score": 0.9739239811897278,
+          "box": [
+            333.3613845825195,
+            451.77867965698243,
+            247.40597839355473,
+            231.89404907226566
+          ],
+          "roiMs": 21.899999998509884,
+          "baselineIoU": 0.8802889576883385,
+          "candidateIoU": 0.9627156371730662,
+          "baselineFit": {
+            "valid": true,
+            "reason": null
+          },
+          "candidateFit": {
+            "valid": true,
+            "reason": null
+          }
+        }
+      ],
+      "best": {
+        "class": "apple",
+        "score": 0.9739239811897278,
+        "box": [
+          333.3613845825195,
+          451.77867965698243,
+          247.40597839355473,
+          231.89404907226566
+        ],
+        "roiMs": 21.899999998509884,
+        "baselineIoU": 0.8802889576883385,
+        "candidateIoU": 0.9627156371730662,
+        "baselineFit": {
+          "valid": true,
+          "reason": null
+        },
+        "candidateFit": {
+          "valid": true,
+          "reason": null
+        }
+      }
+    },
+    {
+      "scene": "scene_051_0",
+      "expected": "pumpkin",
+      "detectMs": 827.2999999970198,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_052_0",
+      "expected": "pumpkin",
+      "detectMs": 788.8000000044703,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_039_0",
+      "expected": "avocado",
+      "detectMs": 805.2000000029802,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_048_0",
+      "expected": "avocado",
+      "detectMs": 892.6000000014901,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_043_0",
+      "expected": "lemon",
+      "detectMs": 941.6999999955297,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_044_0",
+      "expected": "lemon",
+      "detectMs": 887.5,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_036_0",
+      "expected": "pear",
+      "detectMs": 839.5000000074506,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_037_0",
+      "expected": "pear",
+      "detectMs": 851.3000000044703,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_033_0",
+      "expected": "longpepper",
+      "detectMs": 871.5000000074506,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_034_0",
+      "expected": "longpepper",
+      "detectMs": 855.2999999970198,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_046_0",
+      "expected": "carrot",
+      "detectMs": 924.8999999985099,
+      "detections": [],
+      "best": null
+    },
+    {
+      "scene": "scene_047_0",
+      "expected": "carrot",
+      "detectMs": 849.2000000029802,
+      "detections": [],
+      "best": null
+    }
+  ]
+}
