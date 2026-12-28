@@ -1,0 +1,82 @@
+{
+  "strongest": {
+    "previous-current-crop": {
+      "pairs": 20,
+      "proposals": 20,
+      "accepted": 19,
+      "correct": 19,
+      "registered": 19,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8852391420178298
+    },
+    "vote-current-crop": {
+      "pairs": 20,
+      "proposals": 19,
+      "accepted": 19,
+      "correct": 19,
+      "registered": 18,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8654686578086771
+    }
+  },
+  "clip_geometry": {
+    "previous-current-crop": {
+      "pairs": 20,
+      "proposals": 20,
+      "accepted": 19,
+      "correct": 19,
+      "registered": 19,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8852391420178298
+    },
+    "vote-current-crop": {
+      "pairs": 20,
+      "proposals": 19,
+      "accepted": 19,
+      "correct": 19,
+      "registered": 18,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8654686578086771
+    }
+  },
+  "actual_aligned": {
+    "previous-current-crop": {
+      "pairs": 20,
+      "proposals": 20,
+      "accepted": 19,
+      "correct": 19,
+      "registered": 19,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8852391420178298
+    },
+    "vote-current-crop": {
+      "pairs": 20,
+      "proposals": 19,
+      "accepted": 19,
+      "correct": 19,
+      "registered": 18,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8654686578086771
+    }
+  },
+  "fast_identity": {
+    "previous-current-crop": {
+      "pairs": 20,
+      "proposals": 20,
+      "accepted": 16,
+      "correct": 16,
+      "registered": 16,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8852391420178298
+    },
+    "vote-current-crop": {
+      "pairs": 20,
+      "proposals": 19,
+      "accepted": 16,
+      "correct": 16,
+      "registered": 15,
+      "mask_iou_ge_05": 19,
+      "mean_iou_all": 0.8654686578086771
+    }
+  }
+}

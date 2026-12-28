@@ -1,0 +1,10 @@
+{
+  "source_rows": 1969,
+  "prior_files": 491,
+  "threshold_hamming": 4,
+  "cross_suspect_rows": 0,
+  "cross_pairs": [],
+  "within_pairs": 266,
+  "within_connected_groups": 1828,
+  "note": "Near-duplicate groups alone do not guarantee distinct physical specimens or scenes, do not split related views."
+}

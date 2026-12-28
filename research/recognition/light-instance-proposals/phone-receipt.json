@@ -1,0 +1,101 @@
+[
+  {
+    "group": "apple",
+    "path": "test-multiple_fruits/apple_162.JPG",
+    "blob": "1741bc754ab0fbd8b2f5400277d223de220edd8e",
+    "expected_size": 3560838,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_162.JPG",
+    "status": "ok",
+    "sha256": "09dd48b30e4e88da6c2cd352090fe2358be86b5b770f7c6f90936b3044c158ad",
+    "bytes": 3560838,
+    "file": "apple_162.JPG"
+  },
+  {
+    "group": "banana",
+    "path": "test-multiple_fruits/banana_2.jpg",
+    "blob": "6be4cf11ea46cb9a1ed908ab97d55dba3731e65d",
+    "expected_size": 2310409,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/banana_2.jpg",
+    "status": "ok",
+    "sha256": "993a2739175ca0b7f54ec74cc0e5b42eed4b89a9339cd7d964d8b5adc8e43b4f",
+    "bytes": 2310409,
+    "file": "banana_2.jpg"
+  },
+  {
+    "group": "orange",
+    "path": "test-multiple_fruits/orange_2.jpg",
+    "blob": "51dae111cc1ef29d850c357cf17922f36cedc72d",
+    "expected_size": 2577732,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/orange_2.jpg",
+    "status": "ok",
+    "sha256": "f97401819aeab6caeb186f5f3347fb70771e6a6aa0feaf7bbdf2584f59f73bfb",
+    "bytes": 2577732,
+    "file": "orange_2.jpg"
+  },
+  {
+    "group": "pear",
+    "path": "test-multiple_fruits/pear_47.JPG",
+    "blob": "bac4699ac195173021891cf08f4317d6ff88de9e",
+    "expected_size": 3494527,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/pear_47.JPG",
+    "status": "ok",
+    "sha256": "25384073938dca988057a6f1e387c2b69a5fc54ac21b867c0e2cc06721ad47d6",
+    "bytes": 3494527,
+    "file": "pear_47.JPG"
+  },
+  {
+    "group": "lemon",
+    "path": "test-multiple_fruits/lemon_5.jpg",
+    "blob": "c10f24f1bab97925cc1daa9af1334cdb00eb0704",
+    "expected_size": 3006296,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/lemon_5.jpg",
+    "status": "ok",
+    "sha256": "b64e897042fab6b064dddef0a749f9da135d9c44e1e2bf3c16a878aabe95d0f0",
+    "bytes": 3006296,
+    "file": "lemon_5.jpg"
+  },
+  {
+    "group": "carrot",
+    "path": "test-multiple_fruits/carrot_13.jpg",
+    "blob": "3c32e75b65d26f8d53896f79e3c509955b34de8b",
+    "expected_size": 3551335,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/carrot_13.jpg",
+    "status": "ok",
+    "sha256": "34888334952ef80f9955332b8b913fb4dc0b91fa60e1e81deb807f78072bc171",
+    "bytes": 3551335,
+    "file": "carrot_13.jpg"
+  },
+  {
+    "group": "pepper",
+    "path": "test-multiple_fruits/pepper_71.jpg",
+    "blob": "50257444bf92936db18894a6993635ea34492924",
+    "expected_size": 2206825,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/pepper_71.jpg",
+    "status": "ok",
+    "sha256": "0bb0efc565370f11a733e7e700da4111be723af92e6b3e60ae4bfcce1b761c4a",
+    "bytes": 2206825,
+    "file": "pepper_71.jpg"
+  },
+  {
+    "group": "tomato",
+    "path": "test-multiple_fruits/tomato_39.jpg",
+    "blob": "27c2ac3cf8c9ef6af6630b676fed0e9109573aa9",
+    "expected_size": 3152194,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/tomato_39.jpg",
+    "status": "ok",
+    "sha256": "4824522e80a3bf85ebd2a0da4abe016472ffc9428e6d9c2d6cbeb0fbf08609eb",
+    "bytes": 3152194,
+    "file": "tomato_39.jpg"
+  },
+  {
+    "group": "cucumber",
+    "path": "test-multiple_fruits/cucumber_3.jpg",
+    "blob": "6a969065e24f28042ffe4493f59609c66696cc55",
+    "expected_size": 4088194,
+    "url": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/cucumber_3.jpg",
+    "status": "ok",
+    "sha256": "f311ed82f9bd1964ab987a968b83b996b8867847fbe131904f1a61a16384f5e1",
+    "bytes": 4088194,
+    "file": "cucumber_3.jpg"
+  }
+]

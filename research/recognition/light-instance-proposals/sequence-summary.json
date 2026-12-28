@@ -1,0 +1,7 @@
+{
+  "frames": 23,
+  "proposal_iou_ge_05": 20,
+  "median_inference_ms": 15.397637005662546,
+  "median_postprocess_ms": 3.7921069961157627,
+  "scenes": 2
+}

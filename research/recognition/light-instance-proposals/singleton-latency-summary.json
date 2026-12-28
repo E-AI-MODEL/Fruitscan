@@ -1,0 +1,203 @@
+{
+  "scope": "sum of measured local inference/postprocess times, not end-to-end UI or physical-phone latency",
+  "splits": {
+    "previous": {
+      "full640": {
+        "median": {
+          "detector_ms": 898.751277000003,
+          "roi_registration_ms": 146.801353999992,
+          "clip_ms": 728.5460849999981,
+          "mobile_ms": 166.87797899999896,
+          "full_fusion_compute_ms": 2034.1019399999932,
+          "clip_geometry_compute_ms": 1867.2239609999942,
+          "proposals": 3,
+          "valid_roi": 3,
+          "fast_identity_ms": 13.553477000000157,
+          "fast_compute_ms": 1084.3786169999958
+        },
+        "p95_full_fusion_compute_ms": 4681.909876999984,
+        "scenes": 23
+      },
+      "full480": {
+        "median": {
+          "detector_ms": 581.5302489999995,
+          "roi_registration_ms": 74.75832299999456,
+          "clip_ms": 612.295858999998,
+          "mobile_ms": 141.46632300000056,
+          "full_fusion_compute_ms": 1481.5504369999971,
+          "clip_geometry_compute_ms": 1340.0841139999966,
+          "proposals": 3,
+          "valid_roi": 3,
+          "fast_identity_ms": 13.642978999999968,
+          "fast_compute_ms": 655.2595950000009
+        },
+        "p95_full_fusion_compute_ms": 4965.981664000014,
+        "scenes": 23
+      },
+      "full480+votes": {
+        "median": {
+          "detector_ms": 599.1910369984653,
+          "roi_registration_ms": 254.36567100000684,
+          "clip_ms": 2401.905963000012,
+          "mobile_ms": 568.0526689999824,
+          "full_fusion_compute_ms": 3839.0670779984684,
+          "clip_geometry_compute_ms": 3249.253477998467,
+          "proposals": 10,
+          "valid_roi": 9,
+          "fast_identity_ms": 41.96269000000029,
+          "fast_compute_ms": 884.2767049981994
+        },
+        "p95_full_fusion_compute_ms": 6444.2804219956015,
+        "scenes": 23
+      },
+      "halves480+votes": {
+        "median": {
+          "detector_ms": 1175.1773979988784,
+          "roi_registration_ms": 337.55792200000724,
+          "clip_ms": 3257.2536850000033,
+          "mobile_ms": 766.442699999985,
+          "full_fusion_compute_ms": 5457.562428993231,
+          "clip_geometry_compute_ms": 4691.119728993246,
+          "proposals": 14,
+          "valid_roi": 12,
+          "fast_identity_ms": 57.80226700000003,
+          "fast_compute_ms": 1578.881043008897
+        },
+        "p95_full_fusion_compute_ms": 9310.868033994127,
+        "scenes": 23
+      }
+    },
+    "fresh": {
+      "full640": {
+        "median": {
+          "detector_ms": 989.1744529999996,
+          "roi_registration_ms": 182.66937699999835,
+          "clip_ms": 1505.0937849999973,
+          "mobile_ms": 335.06868399999803,
+          "full_fusion_compute_ms": 3005.5466480000014,
+          "clip_geometry_compute_ms": 2670.4779640000033,
+          "proposals": 7,
+          "valid_roi": 7,
+          "fast_identity_ms": 30.546576999999616,
+          "fast_compute_ms": 1182.9941330000065
+        },
+        "p95_full_fusion_compute_ms": 4481.088080000005,
+        "scenes": 21
+      },
+      "full480": {
+        "median": {
+          "detector_ms": 580.5838779999904,
+          "roi_registration_ms": 192.14024900000368,
+          "clip_ms": 2028.7345109999587,
+          "mobile_ms": 457.7446029999992,
+          "full_fusion_compute_ms": 3239.2737179999604,
+          "clip_geometry_compute_ms": 2781.529114999961,
+          "proposals": 8,
+          "valid_roi": 8,
+          "fast_identity_ms": 35.27434899999935,
+          "fast_compute_ms": 832.0541400000511
+        },
+        "p95_full_fusion_compute_ms": 4882.909191000013,
+        "scenes": 21
+      },
+      "full480+votes": {
+        "median": {
+          "detector_ms": 598.7180390004796,
+          "roi_registration_ms": 353.50023999996483,
+          "clip_ms": 3380.135070999997,
+          "mobile_ms": 767.3811899999928,
+          "full_fusion_compute_ms": 5053.541400996917,
+          "clip_geometry_compute_ms": 4286.160210996924,
+          "proposals": 14,
+          "valid_roi": 13,
+          "fast_identity_ms": 65.0043870000004,
+          "fast_compute_ms": 1027.3173469945282
+        },
+        "p95_full_fusion_compute_ms": 7230.954057994328,
+        "scenes": 21
+      },
+      "halves480+votes": {
+        "median": {
+          "detector_ms": 1223.684969002832,
+          "roi_registration_ms": 403.07406000010087,
+          "clip_ms": 3685.489803000004,
+          "mobile_ms": 862.4467069999519,
+          "full_fusion_compute_ms": 6229.408924000512,
+          "clip_geometry_compute_ms": 5330.4145750005555,
+          "proposals": 18,
+          "valid_roi": 18,
+          "fast_identity_ms": 90.0030369999995,
+          "fast_compute_ms": 1802.192582995308
+        },
+        "p95_full_fusion_compute_ms": 9567.183092999076,
+        "scenes": 21
+      }
+    },
+    "oi": {
+      "full640": {
+        "median": {
+          "detector_ms": 1081.240509999996,
+          "roi_registration_ms": 131.33862000000227,
+          "clip_ms": 934.3350699999992,
+          "mobile_ms": 241.96711100000175,
+          "full_fusion_compute_ms": 2613.2831150000056,
+          "clip_geometry_compute_ms": 2317.170317999975,
+          "proposals": 5,
+          "valid_roi": 5,
+          "fast_identity_ms": 24.4762639999999,
+          "fast_compute_ms": 1242.613329
+        },
+        "p95_full_fusion_compute_ms": 4679.012191000016,
+        "scenes": 47
+      },
+      "full480": {
+        "median": {
+          "detector_ms": 675.0573090000034,
+          "roi_registration_ms": 114.32082100001571,
+          "clip_ms": 1245.7105929999962,
+          "mobile_ms": 291.6731690000015,
+          "full_fusion_compute_ms": 2316.9811970000374,
+          "clip_geometry_compute_ms": 2003.767859000036,
+          "proposals": 5,
+          "valid_roi": 5,
+          "fast_identity_ms": 24.4725310000008,
+          "fast_compute_ms": 872.6402339999945
+        },
+        "p95_full_fusion_compute_ms": 4624.181542000027,
+        "scenes": 47
+      },
+      "full480+votes": {
+        "median": {
+          "detector_ms": 698.1890520007073,
+          "roi_registration_ms": 206.7282880001003,
+          "clip_ms": 2036.379992999995,
+          "mobile_ms": 467.1647130000056,
+          "full_fusion_compute_ms": 3313.374309992447,
+          "clip_geometry_compute_ms": 2871.866645996968,
+          "proposals": 9,
+          "valid_roi": 9,
+          "fast_identity_ms": 43.178695999999945,
+          "fast_compute_ms": 1027.9542679943902
+        },
+        "p95_full_fusion_compute_ms": 6634.792863006026,
+        "scenes": 47
+      },
+      "votes": {
+        "median": {
+          "detector_ms": 15.429883998876903,
+          "roi_registration_ms": 129.75827099999879,
+          "clip_ms": 1263.8952120000322,
+          "mobile_ms": 278.604136000009,
+          "full_fusion_compute_ms": 1698.3312999988848,
+          "clip_geometry_compute_ms": 1418.6622729988885,
+          "proposals": 6,
+          "valid_roi": 5,
+          "fast_identity_ms": 23.947422000000188,
+          "fast_compute_ms": 164.91621699838106
+        },
+        "p95_full_fusion_compute_ms": 2963.7250100036617,
+        "scenes": 47
+      }
+    }
+  }
+}

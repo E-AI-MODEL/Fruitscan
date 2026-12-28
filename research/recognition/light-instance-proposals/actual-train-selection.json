@@ -1,0 +1,21 @@
+{
+  "scope": "exact existing training-source masks only; no source holdout or unlabelled region used as negative",
+  "counts": {
+    "unlabelled_or_low_overlap": 2430,
+    "dfine480": 368,
+    "label:banana": 26,
+    "own-votes": 239,
+    "label:apple": 85,
+    "label:pumpkin": 81,
+    "label:avocado": 16,
+    "label:lemon": 112,
+    "label:pear": 22,
+    "label:longpepper": 44,
+    "label:carrot": 39,
+    "label:orange": 92,
+    "ambiguous_multiple_instances": 43,
+    "label:negative": 90
+  },
+  "selected": 607,
+  "groups": 169
+}

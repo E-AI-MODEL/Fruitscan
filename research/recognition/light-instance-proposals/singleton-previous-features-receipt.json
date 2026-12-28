@@ -1,0 +1,17 @@
+{
+  "name": "previous",
+  "count": 518,
+  "validCount": 494,
+  "skippedInvalid": 24,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "timings": {
+    "roi": 11510.401667000126,
+    "clip": 127374.66305900006,
+    "mobile": 29209.67213200002,
+    "registration": 2504.8827330001295
+  }
+}

@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {independentVisualSignature} from './single-crop-identity.mjs';
+class Tensor{constructor(type,data,dims){Object.assign(this,{type,data,dims})}}
+test('exactly one crop per model call and normalized feature',async()=>{let calls=[];const s={run:async({pixel_values:x})=>{calls.push(x.dims);return {image_embeds:{dims:[1,2],data:Float32Array.from([3,4])}}}};let v=await independentVisualSignature(s,Tensor,new Float32Array(12),{width:2,height:2});assert.deepEqual(calls,[[1,3,2,2]]);assert(Math.abs(v[0]-.6)<1e-6&&Math.abs(v[1]-.8)<1e-6);});
+test('refuses batch or malformed model feature',async()=>{let s={run:async()=>({image_embeds:{dims:[2,2],data:Float32Array.from([1,2,3,4])}})};await assert.rejects(independentVisualSignature(s,Tensor,new Float32Array(24),{width:2,height:2}));await assert.rejects(independentVisualSignature(s,Tensor,new Float32Array(12),{width:2,height:2}));});

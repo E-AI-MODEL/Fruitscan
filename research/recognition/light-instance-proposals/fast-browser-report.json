@@ -1,0 +1,40 @@
+[
+  {
+    "kind": "chromium",
+    "status": "passed",
+    "viewport": "390x844",
+    "errors": [],
+    "outside": [],
+    "details": [
+      {
+        "index": 0,
+        "max": 0,
+        "ms": 7.200000002980232,
+        "top1Equal": true
+      },
+      {
+        "index": 1,
+        "max": 0,
+        "ms": 5.699999995529652,
+        "top1Equal": true
+      },
+      {
+        "index": 2,
+        "max": 0,
+        "ms": 5.600000001490116,
+        "top1Equal": true
+      },
+      {
+        "index": 3,
+        "max": 0,
+        "ms": 10.899999998509884,
+        "top1Equal": true
+      }
+    ]
+  },
+  {
+    "kind": "webkit",
+    "status": "not-passed",
+    "error": "WebKit executable not installed; no WebKit/Safari test."
+  }
+]

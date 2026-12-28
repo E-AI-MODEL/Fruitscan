@@ -1,0 +1,17 @@
+{
+  "name": "oi",
+  "count": 785,
+  "validCount": 764,
+  "skippedInvalid": 21,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "timings": {
+    "roi": 15610.359146999843,
+    "clip": 177196.6286020002,
+    "mobile": 41533.16831899968,
+    "registration": 3219.5802810000964
+  }
+}

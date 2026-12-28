@@ -1,0 +1,17 @@
+{
+  "name": "recovery",
+  "count": 39,
+  "validCount": 39,
+  "skippedInvalid": 0,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "timings": {
+    "roi": 862.1731449999984,
+    "clip": 9639.348973999997,
+    "mobile": 2448.9762729999957,
+    "registration": 275.2235809999959
+  }
+}

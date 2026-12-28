@@ -1,0 +1,121 @@
+{
+  "base_branch_commit": "18d27276f4f4e17cb703604784ddb5db317c063e",
+  "source_phone": {
+    "repo": "fruits-360/fruits-360-multi",
+    "pin": "0e643ac3c54da713c2bce0307d6e725f35e821e2",
+    "license": "CC BY-SA 4.0",
+    "license_blob": "c09f53ff8d604252e1c7fb2cd13241871e02e0a5",
+    "readme_blob": "e857d5f316684e668d1b30eab2f44184c11b779f",
+    "credit": "Mihai Oltean, Fruits-360 dataset 2017\u2013",
+    "raw_images_not_distributed": true
+  },
+  "source_oi": {
+    "dataset": "Open Images validation segmentation",
+    "annotations_license": "CC BY 4.0",
+    "image_metadata_license_claim": "CC BY 2.0; individual image rights require verification before distribution",
+    "project_source": "https://storage.googleapis.com/openimages/web/factsfigures.html",
+    "raw_images_not_distributed": true
+  },
+  "additional_source": {
+    "repo": "Project-AgML/fruitseg30_segmentation",
+    "pin": "df9686aa504b6509ccc8365c4ffe8f4f9eb01668",
+    "license": "cc-by-4.0",
+    "parquet": {
+      "rfilename": "data/train-00000-of-00001.parquet",
+      "blobId": "6385e16af9217284503abbca2c54b8a0bcad7832",
+      "size": 84142287,
+      "lfs": {
+        "sha256": "90bd3326fc461e6d892a70c66e85e2dcb51be64daf1505b5cdb3c10a14b5e211",
+        "size": 84142287,
+        "pointerSize": 133
+      }
+    },
+    "source_doi": "10.17632/vkht8pfsp3.3",
+    "used_for_training": false
+  },
+  "models": {
+    "dfine_onnx_sha256": "6f4343599a65e57cc299980db0cca320d7fc27e92c57d682a12fe0d7daf891db",
+    "clip_onnx_sha256": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299",
+    "mobile_feature_onnx_sha256": "671b895a158d226a648091b733152fb13c61214657405ed2fe046e7609447c56",
+    "mobile_rights": "existing local diagnostic model; upstream google/mobilenet_v2_1.0_224 model card license other; distribution not authorized here",
+    "roi_onnx_sha256": "f0ea6110052330b31e91fd07884d0ea7fdf502554a99370d1d48f0d6946d1c72",
+    "pytorch_backbone_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+    "center.pth": {
+      "sha256": "3f49ce87a6b20f9cc232ae999e6735fe7dc84ced2cc9f342ddabd8bfb49c3290",
+      "bytes": 514643,
+      "distributed": false
+    },
+    "center.onnx": {
+      "sha256": "6088b25b96a6c4e0d87eaa03a416b52232d8d7c7d1052a7abe2978c7e9d0d2ad",
+      "bytes": 463390,
+      "distributed": false
+    },
+    "votes.pth": {
+      "sha256": "5558182cf01b5d27392b01f504a83eb49ce913c4fac072b916aa79267ab86d33",
+      "bytes": 3662971,
+      "distributed": false
+    },
+    "votes.onnx": {
+      "sha256": "8695e3a3e24583790e5ab698ab915872b6d8bd84b15aa5cdb61f2e750e8bebd1",
+      "bytes": 3553056,
+      "distributed": false
+    },
+    "fast-identity.pth": {
+      "sha256": "9112fb4041b3ad6ed2a6fdd947241db5459ba0cab1a058dc6e5d85beb10062d0",
+      "bytes": 3711459,
+      "distributed": false
+    },
+    "fast-identity.onnx": {
+      "sha256": "4786c8032c3e7c198b5be372313db4dda59bd5f2cd2519a91868e5088e543166",
+      "bytes": 3596403,
+      "distributed": false
+    }
+  },
+  "heads": {
+    "strongest-head.npz": {
+      "sha256": "d17fce3c57d211726153f839aa5fe7029b19d4c6b1b9377911c248308c705b83",
+      "bytes": 149628,
+      "distributed": false
+    },
+    "actual_aligned-head.npz": {
+      "sha256": "9c2374b703c15db3f0cb9017bf091c5482f7f32504eb0dd797e78012d3469c18",
+      "bytes": 149628,
+      "distributed": false
+    },
+    "negative_subtypes-head.npz": {
+      "sha256": "1bac0751006b8a651c2d0445db7fa37f70944785ab83b267f49ae5b7a3acab44",
+      "bytes": 65716,
+      "distributed": false
+    },
+    "clip_geometry-head.npz": {
+      "sha256": "b6c02e17df901d24a119409536d8f1c0ad6fcf6d9514564624d80c8b36b0b92d",
+      "bytes": 47220,
+      "distributed": false
+    },
+    "lightweight-head.npz": {
+      "sha256": "28d4b552d3057b03778edd4c44322c4b31653f2ba3e752e994407ba2dc5e54f6",
+      "bytes": 108668,
+      "distributed": false
+    }
+  },
+  "private_numeric_receipt_hashes": {
+    "phone-annotations.json": "0be31237d1af934b51a52497eb7a64100ba204a6826bcbee99f4825f28f38163",
+    "train-receipt.json": "64d1be2ecc7e10d9adde799922513d74ac1202380c7f8f86e2823c60b2be550d",
+    "own-evaluation.json": "f4bfdb4a116fc8ad04cdf293199b198ee8fd4a851d7190394b12e424edf4b168",
+    "single-previous-results.json": "af2d52c4d9c2a7fbc37ac30df03781d94251c150d9b5ddc3dbb56682b6a91151",
+    "single-fresh-results.json": "9c45f0de7bcaae16c676830d85bab9299c0822ec4727dc060e64b52da10bf89a",
+    "single-oi-results.json": "4f38f1b27b43e64c80e76084b913fec619d80d98462df48ceb8759d220e81a67",
+    "single-recovery-results.json": "a34d782d703c91c51dabed4bc3800cbc627071b6b932ada8fa0ab614a4fa5fe2",
+    "batch-invariance.json": "69a0dac82e9c33ef7ebdad20ead85917934c86b89f3f41766109558304f42b88",
+    "batch-decision-drift.json": "acb41eec30af9d37949df8a056917b50efeb27f216f8d368a8a1794cdda6bd4f",
+    "fast-identity-training.json": "94f66413257b7fbf2f3ce76f1a7ebb4a2a5b39199e1b6593259480a2165798da",
+    "fast-identity-parity.json": "37e53ac9b9eef6a9633f2b35218bd20a1706b756fbd92163303716c0641a4693",
+    "source-qualification/fruitseg30-row-receipts.json": "33cbec1854c2fc144422e6040a77adb67d7036d4fb79fa076fb0ef8b25208079",
+    "source-qualification/fruitseg30-overlap.json": "d793b811ac0d56ebd4335b923d6eee07d23da0d58a94ac4af9f2e269cbeacd24"
+  },
+  "private_feature_hashes": {
+    "train-clip.f32": "b77a91b1d2dc1e1b5c7d17273061fded19d27d5f717ff8a669264c1a377ca2e6",
+    "train-geom.f32": "fe14033d1d277bd71b8dfa510a9e8e7d850c2ece50a6e3506f99da82e09e1eef",
+    "train-mobile.f32": "1461a469bab5aebcd75d8e6db306a0e08b82deb43d9142e8323add48ec6d27e8"
+  }
+}

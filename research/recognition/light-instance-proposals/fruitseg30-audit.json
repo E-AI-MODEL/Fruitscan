@@ -1,0 +1,285 @@
+{
+  "dataset": "Project-AgML/fruitseg30_segmentation",
+  "source_doi": "10.17632/vkht8pfsp3.3",
+  "pin": "df9686aa504b6509ccc8365c4ffe8f4f9eb01668",
+  "licence": "CC BY 4.0",
+  "parquet_sha256": "90bd3326fc461e6d892a70c66e85e2dcb51be64daf1505b5cdb3c10a14b5e211",
+  "bytes": 84142287,
+  "rows": 1969,
+  "class_counts": {
+    "Apple_Gala": 65,
+    "Apple_Golden Delicious": 57,
+    "Avocado": 72,
+    "Banana": 82,
+    "Berry": 62,
+    "Burmese Grape": 78,
+    "Carambola": 100,
+    "Date Palm": 147,
+    "Dragon": 96,
+    "Elephant Apple": 81,
+    "Grape": 82,
+    "Green Coconut": 37,
+    "Guava": 55,
+    "Hog Plum": 91,
+    "Kiwi": 61,
+    "Lichi": 48,
+    "Malta": 50,
+    "Mango Golden Queen": 16,
+    "Mango_Alphonso": 45,
+    "Mango_Amrapali": 67,
+    "Mango_Bari": 57,
+    "Mango_Himsagar": 85,
+    "Olive": 51,
+    "Orange": 83,
+    "Palm": 59,
+    "Persimmon": 33,
+    "Pineapple": 65,
+    "Pomegranate": 61,
+    "Watermelon": 42,
+    "White Pear": 41
+  },
+  "class_geometry_screen": {
+    "Apple_Gala": {
+      "rows": 65,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 65,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Apple_Golden Delicious": {
+      "rows": 57,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 57,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Avocado": {
+      "rows": 72,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 72,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Banana": {
+      "rows": 82,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 82,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Berry": {
+      "rows": 62,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 62,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Burmese Grape": {
+      "rows": 78,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 78,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Carambola": {
+      "rows": 100,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 100,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Date Palm": {
+      "rows": 147,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 147,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Dragon": {
+      "rows": 96,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 96,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Elephant Apple": {
+      "rows": 81,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 81,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Grape": {
+      "rows": 82,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 82,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Green Coconut": {
+      "rows": 37,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 37,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Guava": {
+      "rows": 55,
+      "dimension_mismatch": 52,
+      "usable_geometry_screen": 3,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Hog Plum": {
+      "rows": 91,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 91,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Kiwi": {
+      "rows": 61,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 61,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Lichi": {
+      "rows": 48,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 48,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Malta": {
+      "rows": 50,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 50,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Mango Golden Queen": {
+      "rows": 16,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 16,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Mango_Alphonso": {
+      "rows": 45,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 45,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Mango_Amrapali": {
+      "rows": 67,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 67,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Mango_Bari": {
+      "rows": 57,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 57,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Mango_Himsagar": {
+      "rows": 85,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 85,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Olive": {
+      "rows": 51,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 51,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Orange": {
+      "rows": 83,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 83,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Palm": {
+      "rows": 59,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 59,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Persimmon": {
+      "rows": 33,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 33,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Pineapple": {
+      "rows": 65,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 65,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Pomegranate": {
+      "rows": 61,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 61,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "Watermelon": {
+      "rows": 42,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 42,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    },
+    "White Pear": {
+      "rows": 41,
+      "dimension_mismatch": 0,
+      "usable_geometry_screen": 41,
+      "empty_or_nearly_full": 0,
+      "fragmented": 0,
+      "mask_nonbinary": 0
+    }
+  },
+  "exact_duplicate_pairs": 0,
+  "scope": "Geometry screen only; binary masks generated via rembg plus author manual verification, not individually verified instance masks. No training, no distribution of images."
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "chromium",
+    "status": "passed",
+    "viewport": "390x844",
+    "errors": [],
+    "outside": [],
+    "details": [
+      {
+        "scene": "previous:apple_79.jpg",
+        "max": 8.463859558105469e-06,
+        "ms": 28.399999998509884,
+        "decodeMs": 16.200000002980232,
+        "n": 8,
+        "expected": 8,
+        "minimumIoU": 0.999998032765785
+      },
+      {
+        "scene": "previous:banana_4.jpg",
+        "max": 1.3232231140136719e-05,
+        "ms": 21.400000005960464,
+        "decodeMs": 3.100000001490116,
+        "n": 8,
+        "expected": 8,
+        "minimumIoU": 0.9999965330467364
+      },
+      {
+        "scene": "previous:banana_3.jpg",
+        "max": 9.655952453613281e-06,
+        "ms": 28.299999997019768,
+        "decodeMs": 1.5999999940395355,
+        "n": 8,
+        "expected": 8,
+        "minimumIoU": 0.9999963978544253
+      },
+      {
+        "scene": "previous:orange_8.jpg",
+        "max": 8.761882781982422e-06,
+        "ms": 44.600000001490116,
+        "decodeMs": 7.700000002980232,
+        "n": 8,
+        "expected": 8,
+        "minimumIoU": 0.9999972581900989
+      }
+    ]
+  },
+  {
+    "kind": "webkit",
+    "status": "not-passed",
+    "error": "WebKit executable not installed; no WebKit/Safari test."
+  }
+]

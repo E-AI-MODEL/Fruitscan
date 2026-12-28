@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {bindTileProposal,mergeCurrentFrameProposals,cropRequest} from './frame-proposals.mjs';
+const F={generation:4,sequence:8,seenAt:32,width:1000,height:500};
+test('normalized tile coordinates map to one native frame',()=>{let p=bindTileProposal([.25,.25,.75,.75],.8,[0,0,620,500],F);assert.deepEqual(p.bbox,[155,125,465,375]);assert.deepEqual(cropRequest(p,F).box,[117,95,502,405]);assert(cropRequest(p,F).needsCurrentContour);});
+test('internal tile cut is rejected, physical frame edge is allowed',()=>{assert.equal(bindTileProposal([.1,.1,.999,.9],.8,[0,0,620,500],F),null);assert(bindTileProposal([0,.1,.4,.9],.8,[0,0,620,500],F));});
+test('duplicate and stale proposals do not seed new identity or anchors',()=>{let p=bindTileProposal([.2,.2,.6,.6],.9,[0,0,1000,500],F);let q={...p,score:.8};let stale={...p,frame:{...F,sequence:7}};assert.equal(mergeCurrentFrameProposals([[p],[q,stale]],F).length,1);assert.equal(cropRequest(stale,F),null);assert.equal(cropRequest(p,{...F,generation:5}),null);});

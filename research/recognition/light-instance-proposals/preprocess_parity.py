@@ -1,0 +1,8 @@
+"""Compare byte-identical actual detector crops across previous batch composition."""
+import json,pathlib,numpy as np,hashlib
+V=pathlib.Path('/tmp/eai-identity-vnext');R=pathlib.Path('/tmp/eai-light-proposals');C=pathlib.Path('/tmp/eai-light-cache/downstream');m=json.load(open(V/'eval-meta.json'));n=json.load(open(C/'previous-meta.json'));oldmask=json.load(open(V/'eval-mask-receipts.json'));newmask=json.load(open(C/'previous-mask-receipts.json'));idx={(r['scene'],tuple(r['bbox'])):r['index'] for r in m if r['dataset']=='phone-fresh'};ix=[(r['index'],idx[(r['scene'],tuple(r['bbox']))]) for r in n if (r['scene'],tuple(r['bbox']))in idx];report={'matching_crops':len(ix),'rgb_byte_equal':{},'roi_valid_equal':sum(oldmask[j]['valid']==newmask[i]['valid'] for i,j in ix),'feature_max_abs':{}}
+for dim in [160,224]:
+ x=np.memmap(V/f'eval-{dim}.rgb',dtype=np.uint8,mode='r',shape=(len(m),dim*dim*3));y=np.memmap(C/f'previous-{dim}.rgb',dtype=np.uint8,mode='r',shape=(len(n),dim*dim*3));report['rgb_byte_equal'][str(dim)]=sum(np.array_equal(x[j],y[i]) for i,j in ix)
+for name,dim in [('clip',512),('mobile',1280),('geom',39)]:
+ x=np.fromfile(V/f'eval-{name}.f32',dtype='<f4').reshape(-1,dim);y=np.fromfile(C/f'previous-{name}.f32',dtype='<f4').reshape(-1,dim);z=[float(np.max(np.abs(x[j]-y[i]))) for i,j in ix if oldmask[j]['valid'] and newmask[i]['valid']];report['feature_max_abs'][name]={'max':max(z),'median':float(np.median(z)),'compared_valid':len(z)}
+assert report['rgb_byte_equal']=={'160':105,'224':105} and report['roi_valid_equal']==105;(R/'preprocess-parity.json').write_text(json.dumps(report,indent=2));print(report)

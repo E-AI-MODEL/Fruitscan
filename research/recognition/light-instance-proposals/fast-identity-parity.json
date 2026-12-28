@@ -1,0 +1,26 @@
+[
+  {
+    "index": 0,
+    "max_abs_logits_error": 4.947185516357422e-06,
+    "input_sha256": "f6f75fe4fee259e2ccea22ffad673d149d11aac1047cd740a1aeeec129206147",
+    "max_class_equal": true
+  },
+  {
+    "index": 1,
+    "max_abs_logits_error": 1.9073486328125e-06,
+    "input_sha256": "ac513645f8a6d2ff7328b4e40e5c9d22592266077edd3868035515663f12b41e",
+    "max_class_equal": true
+  },
+  {
+    "index": 2,
+    "max_abs_logits_error": 3.5762786865234375e-06,
+    "input_sha256": "6eb90dfe863091bba79a6f9c6625d95146380543b2d69e5353bec6a5844104f7",
+    "max_class_equal": true
+  },
+  {
+    "index": 3,
+    "max_abs_logits_error": 4.76837158203125e-06,
+    "input_sha256": "fb175bcd3e7c29162f8e3e0bc4f5602727129bcc4793b8d4cd334d6ca935c166",
+    "max_class_equal": true
+  }
+]

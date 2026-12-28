@@ -1,0 +1,38 @@
+[
+  {
+    "scene": "previous:apple_79.jpg",
+    "max_abs_error": 0.000008463859558105469,
+    "python": 8,
+    "wasm": 8,
+    "min_box_iou": 0.999998032765785,
+    "ms": 18.66812200000004,
+    "post": 22.428442000000018
+  },
+  {
+    "scene": "previous:banana_4.jpg",
+    "max_abs_error": 0.000013232231140136719,
+    "python": 8,
+    "wasm": 8,
+    "min_box_iou": 0.9999965330467364,
+    "ms": 19.726799000000028,
+    "post": 2.3957080000000133
+  },
+  {
+    "scene": "previous:banana_3.jpg",
+    "max_abs_error": 0.000009655952453613281,
+    "python": 8,
+    "wasm": 8,
+    "min_box_iou": 0.9999963978544253,
+    "ms": 18.52304700000002,
+    "post": 1.3763380000000325
+  },
+  {
+    "scene": "previous:orange_8.jpg",
+    "max_abs_error": 0.000008761882781982422,
+    "python": 8,
+    "wasm": 8,
+    "min_box_iou": 0.9999972581900989,
+    "ms": 19.14925400000004,
+    "post": 2.005211000000031
+  }
+]

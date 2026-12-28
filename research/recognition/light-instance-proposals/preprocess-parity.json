@@ -1,0 +1,25 @@
+{
+  "matching_crops": 105,
+  "rgb_byte_equal": {
+    "160": 105,
+    "224": 105
+  },
+  "roi_valid_equal": 105,
+  "feature_max_abs": {
+    "clip": {
+      "max": 0.08182843774557114,
+      "median": 0.025327757000923157,
+      "compared_valid": 100
+    },
+    "mobile": {
+      "max": 0.017541423439979553,
+      "median": 0.007057070732116699,
+      "compared_valid": 100
+    },
+    "geom": {
+      "max": 0.0,
+      "median": 0.0,
+      "compared_valid": 100
+    }
+  }
+}

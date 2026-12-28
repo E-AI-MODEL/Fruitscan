@@ -1,0 +1,17 @@
+{
+  "name": "fresh",
+  "count": 671,
+  "validCount": 656,
+  "skippedInvalid": 15,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "timings": {
+    "roi": 13708.642779999973,
+    "clip": 158389.15724999996,
+    "mobile": 36810.69018400011,
+    "registration": 2917.278021000085
+  }
+}

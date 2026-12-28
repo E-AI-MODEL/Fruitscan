@@ -1,0 +1,17 @@
+{
+  "name": "actual-train",
+  "count": 607,
+  "validCount": 604,
+  "skippedInvalid": 3,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "timings": {
+    "roi": 11618.307893000334,
+    "clip": 134470.33483699968,
+    "mobile": 32043.246883000003,
+    "registration": 2629.7380469998593
+  }
+}

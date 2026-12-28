@@ -1,0 +1,102 @@
+{
+  "center": {
+    "selected_gate": {
+      "cut": 0.65,
+      "cap": 8,
+      "hits": 5,
+      "targets": 85,
+      "known_negative": 0,
+      "unknown": 24,
+      "duplicates": 0,
+      "small_hits": 2,
+      "small_targets": 28,
+      "median_ms": 4.8104273755598115
+    },
+    "score": {
+      "previous": {
+        "images": 23,
+        "proposals": 10,
+        "supported": 64,
+        "unknown_proposals": 6,
+        "supported_matched": 3,
+        "negative": 26,
+        "negative_matched": 1,
+        "median_inference_ms": 7.800433995726053,
+        "median_decode_ms": 0.34031399991363287
+      },
+      "fresh": {
+        "images": 21,
+        "proposals": 22,
+        "supported": 125,
+        "supported_matched": 4,
+        "unknown_proposals": 17,
+        "negative": 61,
+        "negative_matched": 1,
+        "median_inference_ms": 10.24585599952843,
+        "median_decode_ms": 0.3715900020324625
+      },
+      "oi": {
+        "images": 47,
+        "proposals": 28,
+        "supported": 63,
+        "unknown_proposals": 28,
+        "small_supported": 13,
+        "small_matched": 0,
+        "negative": 109,
+        "median_inference_ms": 7.963115000165999,
+        "median_decode_ms": 0.34936799784190953
+      }
+    }
+  },
+  "votes": {
+    "selected_gate": {
+      "cut": 0.65,
+      "cap": 8,
+      "hits": 38,
+      "targets": 85,
+      "known_negative": 3,
+      "unknown": 200,
+      "duplicates": 16,
+      "small_hits": 8,
+      "small_targets": 28,
+      "median_ms": 4.163589750532992
+    },
+    "score": {
+      "previous": {
+        "images": 23,
+        "proposals": 152,
+        "supported": 64,
+        "supported_matched": 15,
+        "unknown_proposals": 132,
+        "negative": 26,
+        "negative_matched": 5,
+        "median_inference_ms": 13.549278999562375,
+        "median_decode_ms": 2.290582997375168
+      },
+      "fresh": {
+        "images": 21,
+        "proposals": 148,
+        "supported": 125,
+        "supported_matched": 47,
+        "unknown_proposals": 89,
+        "negative": 61,
+        "negative_matched": 12,
+        "median_inference_ms": 14.307112003734801,
+        "median_decode_ms": 2.768030004517641
+      },
+      "oi": {
+        "images": 47,
+        "proposals": 230,
+        "supported": 63,
+        "supported_matched": 30,
+        "unknown_proposals": 184,
+        "small_supported": 13,
+        "small_matched": 2,
+        "negative": 109,
+        "negative_matched": 16,
+        "median_inference_ms": 13.033385002927389,
+        "median_decode_ms": 2.5431269968976267
+      }
+    }
+  }
+}

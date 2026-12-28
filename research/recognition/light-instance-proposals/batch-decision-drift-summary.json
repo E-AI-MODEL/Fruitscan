@@ -1,0 +1,12 @@
+{
+  "strongest": {
+    "same_crop_pairs": 105,
+    "decision_changed_when_only_clip_changed": 6,
+    "decision_changed_with_both": 7
+  },
+  "clip_geometry": {
+    "same_crop_pairs": 105,
+    "decision_changed_when_only_clip_changed": 11,
+    "decision_changed_with_both": 11
+  }
+}

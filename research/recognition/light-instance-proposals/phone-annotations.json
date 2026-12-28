@@ -1,0 +1,1328 @@
+[
+  {
+    "file": "apple_162.JPG",
+    "group": "apple",
+    "source_blob": "1741bc754ab0fbd8b2f5400277d223de220edd8e",
+    "sha256": "09dd48b30e4e88da6c2cd352090fe2358be86b5b770f7c6f90936b3044c158ad",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "apple-0",
+        "label": "apple",
+        "u": 0.08,
+        "v": 0.32
+      },
+      {
+        "id": "apple-1",
+        "label": "apple",
+        "u": 0.26,
+        "v": 0.39
+      },
+      {
+        "id": "apple-2",
+        "label": "apple",
+        "u": 0.45,
+        "v": 0.58
+      },
+      {
+        "id": "apple-3",
+        "label": "apple",
+        "u": 0.7,
+        "v": 0.76
+      }
+    ]
+  },
+  {
+    "file": "banana_2.jpg",
+    "group": "banana",
+    "source_blob": "6be4cf11ea46cb9a1ed908ab97d55dba3731e65d",
+    "sha256": "993a2739175ca0b7f54ec74cc0e5b42eed4b89a9339cd7d964d8b5adc8e43b4f",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "banana-0",
+        "label": "banana",
+        "u": 0.3,
+        "v": 0.66
+      },
+      {
+        "id": "banana-1",
+        "label": "banana",
+        "u": 0.43,
+        "v": 0.58
+      },
+      {
+        "id": "banana-2",
+        "label": "banana",
+        "u": 0.57,
+        "v": 0.53
+      },
+      {
+        "id": "banana-3",
+        "label": "banana",
+        "u": 0.67,
+        "v": 0.28
+      }
+    ]
+  },
+  {
+    "file": "orange_2.jpg",
+    "group": "orange",
+    "source_blob": "51dae111cc1ef29d850c357cf17922f36cedc72d",
+    "sha256": "f97401819aeab6caeb186f5f3347fb70771e6a6aa0feaf7bbdf2584f59f73bfb",
+    "width": 2584,
+    "height": 3352,
+    "points": [
+      {
+        "id": "orange-0",
+        "label": "orange",
+        "u": 0.28,
+        "v": 0.08
+      },
+      {
+        "id": "orange-1",
+        "label": "orange",
+        "u": 0.51,
+        "v": 0.09
+      },
+      {
+        "id": "orange-2",
+        "label": "orange",
+        "u": 0.85,
+        "v": 0.08
+      },
+      {
+        "id": "orange-3",
+        "label": "orange",
+        "u": 0.14,
+        "v": 0.2
+      },
+      {
+        "id": "orange-4",
+        "label": "orange",
+        "u": 0.35,
+        "v": 0.25
+      },
+      {
+        "id": "orange-5",
+        "label": "orange",
+        "u": 0.52,
+        "v": 0.22
+      },
+      {
+        "id": "orange-6",
+        "label": "orange",
+        "u": 0.72,
+        "v": 0.23
+      },
+      {
+        "id": "orange-7",
+        "label": "orange",
+        "u": 0.9,
+        "v": 0.23
+      },
+      {
+        "id": "orange-8",
+        "label": "orange",
+        "u": 0.18,
+        "v": 0.4
+      },
+      {
+        "id": "orange-9",
+        "label": "orange",
+        "u": 0.79,
+        "v": 0.4
+      },
+      {
+        "id": "orange-10",
+        "label": "orange",
+        "u": 0.12,
+        "v": 0.59
+      },
+      {
+        "id": "orange-11",
+        "label": "orange",
+        "u": 0.39,
+        "v": 0.62
+      },
+      {
+        "id": "orange-12",
+        "label": "orange",
+        "u": 0.59,
+        "v": 0.52
+      },
+      {
+        "id": "orange-13",
+        "label": "orange",
+        "u": 0.82,
+        "v": 0.59
+      },
+      {
+        "id": "orange-14",
+        "label": "orange",
+        "u": 0.63,
+        "v": 0.68
+      },
+      {
+        "id": "orange-15",
+        "label": "orange",
+        "u": 0.34,
+        "v": 0.79
+      },
+      {
+        "id": "orange-16",
+        "label": "orange",
+        "u": 0.52,
+        "v": 0.82
+      },
+      {
+        "id": "orange-17",
+        "label": "orange",
+        "u": 0.77,
+        "v": 0.81
+      },
+      {
+        "id": "orange-18",
+        "label": "orange",
+        "u": 0.31,
+        "v": 0.96
+      },
+      {
+        "id": "orange-19",
+        "label": "orange",
+        "u": 0.81,
+        "v": 0.95
+      }
+    ]
+  },
+  {
+    "file": "pear_47.JPG",
+    "group": "pear",
+    "source_blob": "bac4699ac195173021891cf08f4317d6ff88de9e",
+    "sha256": "25384073938dca988057a6f1e387c2b69a5fc54ac21b867c0e2cc06721ad47d6",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "pear-0",
+        "label": "pear",
+        "u": 0.73,
+        "v": 0.32
+      },
+      {
+        "id": "pear-1",
+        "label": "pear",
+        "u": 0.3,
+        "v": 0.58
+      },
+      {
+        "id": "pear-2",
+        "label": "pear",
+        "u": 0.34,
+        "v": 0.83
+      }
+    ]
+  },
+  {
+    "file": "lemon_5.jpg",
+    "group": "lemon",
+    "source_blob": "c10f24f1bab97925cc1daa9af1334cdb00eb0704",
+    "sha256": "b64e897042fab6b064dddef0a749f9da135d9c44e1e2bf3c16a878aabe95d0f0",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "lemon-0",
+        "label": "lemon",
+        "u": 0.37,
+        "v": 0.11
+      },
+      {
+        "id": "lemon-1",
+        "label": "lemon",
+        "u": 0.25,
+        "v": 0.22
+      },
+      {
+        "id": "lemon-2",
+        "label": "lemon",
+        "u": 0.54,
+        "v": 0.22
+      },
+      {
+        "id": "lemon-3",
+        "label": "lemon",
+        "u": 0.83,
+        "v": 0.22
+      },
+      {
+        "id": "lemon-4",
+        "label": "lemon",
+        "u": 0.36,
+        "v": 0.31
+      },
+      {
+        "id": "lemon-5",
+        "label": "lemon",
+        "u": 0.68,
+        "v": 0.3
+      },
+      {
+        "id": "lemon-6",
+        "label": "lemon",
+        "u": 0.21,
+        "v": 0.41
+      },
+      {
+        "id": "lemon-7",
+        "label": "lemon",
+        "u": 0.49,
+        "v": 0.39
+      },
+      {
+        "id": "lemon-8",
+        "label": "lemon",
+        "u": 0.84,
+        "v": 0.43
+      },
+      {
+        "id": "lemon-9",
+        "label": "lemon",
+        "u": 0.2,
+        "v": 0.56
+      },
+      {
+        "id": "lemon-10",
+        "label": "lemon",
+        "u": 0.4,
+        "v": 0.55
+      },
+      {
+        "id": "lemon-11",
+        "label": "lemon",
+        "u": 0.65,
+        "v": 0.55
+      },
+      {
+        "id": "lemon-12",
+        "label": "lemon",
+        "u": 0.81,
+        "v": 0.62
+      },
+      {
+        "id": "lemon-13",
+        "label": "lemon",
+        "u": 0.33,
+        "v": 0.73
+      },
+      {
+        "id": "lemon-14",
+        "label": "lemon",
+        "u": 0.54,
+        "v": 0.7
+      },
+      {
+        "id": "lemon-15",
+        "label": "lemon",
+        "u": 0.73,
+        "v": 0.79
+      },
+      {
+        "id": "lemon-16",
+        "label": "lemon",
+        "u": 0.18,
+        "v": 0.82
+      },
+      {
+        "id": "lemon-17",
+        "label": "lemon",
+        "u": 0.51,
+        "v": 0.87
+      },
+      {
+        "id": "lemon-18",
+        "label": "lemon",
+        "u": 0.84,
+        "v": 0.85
+      }
+    ]
+  },
+  {
+    "file": "carrot_13.jpg",
+    "group": "carrot",
+    "source_blob": "3c32e75b65d26f8d53896f79e3c509955b34de8b",
+    "sha256": "34888334952ef80f9955332b8b913fb4dc0b91fa60e1e81deb807f78072bc171",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "carrot-0",
+        "label": "carrot",
+        "u": 0.14,
+        "v": 0.11
+      },
+      {
+        "id": "carrot-1",
+        "label": "carrot",
+        "u": 0.29,
+        "v": 0.12
+      },
+      {
+        "id": "carrot-2",
+        "label": "carrot",
+        "u": 0.46,
+        "v": 0.13
+      },
+      {
+        "id": "carrot-3",
+        "label": "carrot",
+        "u": 0.67,
+        "v": 0.09
+      },
+      {
+        "id": "carrot-4",
+        "label": "carrot",
+        "u": 0.84,
+        "v": 0.18
+      },
+      {
+        "id": "carrot-5",
+        "label": "carrot",
+        "u": 0.17,
+        "v": 0.24
+      },
+      {
+        "id": "carrot-6",
+        "label": "carrot",
+        "u": 0.4,
+        "v": 0.22
+      },
+      {
+        "id": "carrot-7",
+        "label": "carrot",
+        "u": 0.53,
+        "v": 0.3
+      },
+      {
+        "id": "carrot-8",
+        "label": "carrot",
+        "u": 0.76,
+        "v": 0.33
+      },
+      {
+        "id": "carrot-9",
+        "label": "carrot",
+        "u": 0.16,
+        "v": 0.62
+      },
+      {
+        "id": "carrot-10",
+        "label": "carrot",
+        "u": 0.23,
+        "v": 0.75
+      },
+      {
+        "id": "carrot-11",
+        "label": "carrot",
+        "u": 0.34,
+        "v": 0.61
+      },
+      {
+        "id": "carrot-12",
+        "label": "carrot",
+        "u": 0.47,
+        "v": 0.67
+      },
+      {
+        "id": "carrot-13",
+        "label": "carrot",
+        "u": 0.6,
+        "v": 0.74
+      },
+      {
+        "id": "carrot-14",
+        "label": "carrot",
+        "u": 0.79,
+        "v": 0.68
+      },
+      {
+        "id": "carrot-15",
+        "label": "carrot",
+        "u": 0.68,
+        "v": 0.86
+      },
+      {
+        "id": "carrot-16",
+        "label": "carrot",
+        "u": 0.48,
+        "v": 0.89
+      },
+      {
+        "id": "carrot-17",
+        "label": "carrot",
+        "u": 0.3,
+        "v": 0.89
+      }
+    ]
+  },
+  {
+    "file": "pepper_71.jpg",
+    "group": "pepper",
+    "source_blob": "50257444bf92936db18894a6993635ea34492924",
+    "sha256": "0bb0efc565370f11a733e7e700da4111be723af92e6b3e60ae4bfcce1b761c4a",
+    "width": 4032,
+    "height": 3024,
+    "points": [
+      {
+        "id": "longpepper-0",
+        "label": "longpepper",
+        "u": 0.28,
+        "v": 0.19
+      },
+      {
+        "id": "longpepper-1",
+        "label": "longpepper",
+        "u": 0.46,
+        "v": 0.31
+      },
+      {
+        "id": "longpepper-2",
+        "label": "longpepper",
+        "u": 0.31,
+        "v": 0.44
+      },
+      {
+        "id": "longpepper-3",
+        "label": "longpepper",
+        "u": 0.59,
+        "v": 0.2
+      },
+      {
+        "id": "longpepper-4",
+        "label": "longpepper",
+        "u": 0.64,
+        "v": 0.62
+      },
+      {
+        "id": "longpepper-5",
+        "label": "longpepper",
+        "u": 0.44,
+        "v": 0.67
+      },
+      {
+        "id": "longpepper-6",
+        "label": "longpepper",
+        "u": 0.32,
+        "v": 0.85
+      }
+    ]
+  },
+  {
+    "file": "tomato_39.jpg",
+    "group": "tomato",
+    "source_blob": "27c2ac3cf8c9ef6af6630b676fed0e9109573aa9",
+    "sha256": "4824522e80a3bf85ebd2a0da4abe016472ffc9428e6d9c2d6cbeb0fbf08609eb",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "grape-0",
+        "label": "grape",
+        "u": 0.22,
+        "v": 0.47
+      },
+      {
+        "id": "grape-1",
+        "label": "grape",
+        "u": 0.39,
+        "v": 0.33
+      },
+      {
+        "id": "grape-2",
+        "label": "grape",
+        "u": 0.57,
+        "v": 0.23
+      },
+      {
+        "id": "grape-3",
+        "label": "grape",
+        "u": 0.61,
+        "v": 0.39
+      },
+      {
+        "id": "grape-4",
+        "label": "grape",
+        "u": 0.47,
+        "v": 0.53
+      }
+    ]
+  },
+  {
+    "file": "cucumber_3.jpg",
+    "group": "cucumber",
+    "source_blob": "6a969065e24f28042ffe4493f59609c66696cc55",
+    "sha256": "f311ed82f9bd1964ab987a968b83b996b8867847fbe131904f1a61a16384f5e1",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "cucumber-0",
+        "label": "cucumber",
+        "u": 0.49,
+        "v": 0.16
+      },
+      {
+        "id": "cucumber-1",
+        "label": "cucumber",
+        "u": 0.61,
+        "v": 0.24
+      },
+      {
+        "id": "cucumber-2",
+        "label": "cucumber",
+        "u": 0.26,
+        "v": 0.37
+      },
+      {
+        "id": "cucumber-3",
+        "label": "cucumber",
+        "u": 0.32,
+        "v": 0.65
+      },
+      {
+        "id": "cucumber-4",
+        "label": "cucumber",
+        "u": 0.53,
+        "v": 0.69
+      },
+      {
+        "id": "cucumber-5",
+        "label": "cucumber",
+        "u": 0.73,
+        "v": 0.52
+      },
+      {
+        "id": "cucumber-6",
+        "label": "cucumber",
+        "u": 0.79,
+        "v": 0.36
+      },
+      {
+        "id": "cucumber-7",
+        "label": "cucumber",
+        "u": 0.69,
+        "v": 0.85
+      }
+    ]
+  },
+  {
+    "file": "apple_banana_lemon_1.jpg",
+    "group": "apple_banana_lemon",
+    "source_blob": "f3d3f73d274689624d1d3a5ec18d96c0b4457784",
+    "sha256": "504baa04364f33607bbf5c979938f935beb769fe8326c99ea5da6f7a8aa7ea8e",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "banana-0",
+        "label": "banana",
+        "u": 0.23,
+        "v": 0.29
+      },
+      {
+        "id": "banana-1",
+        "label": "banana",
+        "u": 0.34,
+        "v": 0.3
+      },
+      {
+        "id": "banana-2",
+        "label": "banana",
+        "u": 0.45,
+        "v": 0.37
+      },
+      {
+        "id": "banana-3",
+        "label": "banana",
+        "u": 0.57,
+        "v": 0.56
+      },
+      {
+        "id": "banana-4",
+        "label": "banana",
+        "u": 0.68,
+        "v": 0.68
+      },
+      {
+        "id": "banana-5",
+        "label": "banana",
+        "u": 0.82,
+        "v": 0.67
+      },
+      {
+        "id": "banana-6",
+        "label": "banana",
+        "u": 0.91,
+        "v": 0.7
+      }
+    ]
+  },
+  {
+    "file": "apple_orange_3.jpg",
+    "group": "apple_orange",
+    "source_blob": "441f19e09c482e9026e71e7e1b4a208718bebf0e",
+    "sha256": "0b064ec617ffec755e7a0e2509594eeb2bce7689f2201e61d51d57614b10ab35",
+    "width": 2962,
+    "height": 3512,
+    "points": [
+      {
+        "id": "orange-0",
+        "label": "orange",
+        "u": 0.27,
+        "v": 0.14
+      },
+      {
+        "id": "apple-0",
+        "label": "apple",
+        "u": 0.61,
+        "v": 0.12
+      },
+      {
+        "id": "apple-1",
+        "label": "apple",
+        "u": 0.31,
+        "v": 0.42
+      },
+      {
+        "id": "apple-2",
+        "label": "apple",
+        "u": 0.63,
+        "v": 0.49
+      },
+      {
+        "id": "apple-3",
+        "label": "apple",
+        "u": 0.35,
+        "v": 0.82
+      },
+      {
+        "id": "apple-4",
+        "label": "apple",
+        "u": 0.66,
+        "v": 0.79
+      },
+      {
+        "id": "apple-5",
+        "label": "apple",
+        "u": 0.89,
+        "v": 0.82
+      }
+    ]
+  },
+  {
+    "file": "apple_pear_pumpkin.jpg",
+    "group": "apple_pear_pumpkin",
+    "source_blob": "089257c06867718be0b8865d558acfdad685529c",
+    "sha256": "ebdff34b6e492832f84b2bbf5fd86c9617da8305735900107b1732b5d2dd8c96",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "pear-0",
+        "label": "pear",
+        "u": 0.51,
+        "v": 0.18
+      },
+      {
+        "id": "pear-1",
+        "label": "pear",
+        "u": 0.39,
+        "v": 0.34
+      },
+      {
+        "id": "pear-2",
+        "label": "pear",
+        "u": 0.18,
+        "v": 0.75
+      },
+      {
+        "id": "pear-3",
+        "label": "pear",
+        "u": 0.63,
+        "v": 0.72
+      },
+      {
+        "id": "apple-0",
+        "label": "apple",
+        "u": 0.21,
+        "v": 0.55
+      },
+      {
+        "id": "apple-1",
+        "label": "apple",
+        "u": 0.48,
+        "v": 0.54
+      },
+      {
+        "id": "apple-2",
+        "label": "apple",
+        "u": 0.75,
+        "v": 0.53
+      },
+      {
+        "id": "apple-3",
+        "label": "apple",
+        "u": 0.37,
+        "v": 0.69
+      },
+      {
+        "id": "apple-4",
+        "label": "apple",
+        "u": 0.72,
+        "v": 0.89
+      }
+    ]
+  },
+  {
+    "file": "apple_pepper_grapefruit_1.jpg",
+    "group": "apple_pepper_grapefruit",
+    "source_blob": "2799bebb7e40fc9372166a8fd8ca9dc1143d1465",
+    "sha256": "ff7797594ec4a2ba96e4a9dd9eb4327536ac4f9c9d2d8b430425d2f6a32bc808",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "bellpepper-0",
+        "label": "bellpepper",
+        "u": 0.18,
+        "v": 0.52
+      },
+      {
+        "id": "bellpepper-1",
+        "label": "bellpepper",
+        "u": 0.39,
+        "v": 0.5
+      },
+      {
+        "id": "bellpepper-2",
+        "label": "bellpepper",
+        "u": 0.73,
+        "v": 0.54
+      },
+      {
+        "id": "bellpepper-3",
+        "label": "bellpepper",
+        "u": 0.53,
+        "v": 0.2
+      },
+      {
+        "id": "grapefruit-0",
+        "label": "grapefruit",
+        "u": 0.38,
+        "v": 0.71
+      }
+    ]
+  },
+  {
+    "file": "banana_orange.jpg",
+    "group": "banana_orange",
+    "source_blob": "1ae00c163a675b894c608bf1e09aad5170caff1c",
+    "sha256": "f42e2fb4de120c9970c1acfe22743b02a5c2bda79610a2ceb8818d76108956a3",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "banana-0",
+        "label": "banana",
+        "u": 0.16,
+        "v": 0.41
+      },
+      {
+        "id": "banana-1",
+        "label": "banana",
+        "u": 0.24,
+        "v": 0.38
+      },
+      {
+        "id": "banana-2",
+        "label": "banana",
+        "u": 0.39,
+        "v": 0.39
+      },
+      {
+        "id": "banana-3",
+        "label": "banana",
+        "u": 0.51,
+        "v": 0.44
+      },
+      {
+        "id": "banana-4",
+        "label": "banana",
+        "u": 0.68,
+        "v": 0.41
+      },
+      {
+        "id": "banana-5",
+        "label": "banana",
+        "u": 0.8,
+        "v": 0.51
+      },
+      {
+        "id": "banana-6",
+        "label": "banana",
+        "u": 0.77,
+        "v": 0.72
+      },
+      {
+        "id": "banana-7",
+        "label": "banana",
+        "u": 0.68,
+        "v": 0.89
+      },
+      {
+        "id": "orange-0",
+        "label": "orange",
+        "u": 0.25,
+        "v": 0.78
+      }
+    ]
+  },
+  {
+    "file": "banana_pepper_tomato_1.jpg",
+    "group": "banana_pepper_tomato",
+    "source_blob": "19c0beb949026e92b0026f11f4200704b018c5cb",
+    "sha256": "d45cbdbce9fba2ced6729fc87fa4d6e9ed2cf8b9e3465ced463468ac0ed0f5b8",
+    "width": 4032,
+    "height": 3024,
+    "points": [
+      {
+        "id": "banana-0",
+        "label": "banana",
+        "u": 0.68,
+        "v": 0.56
+      },
+      {
+        "id": "banana-1",
+        "label": "banana",
+        "u": 0.79,
+        "v": 0.63
+      },
+      {
+        "id": "banana-2",
+        "label": "banana",
+        "u": 0.89,
+        "v": 0.6
+      },
+      {
+        "id": "banana-3",
+        "label": "banana",
+        "u": 0.95,
+        "v": 0.5
+      },
+      {
+        "id": "tomato-0",
+        "label": "tomato",
+        "u": 0.09,
+        "v": 0.22
+      },
+      {
+        "id": "tomato-1",
+        "label": "tomato",
+        "u": 0.26,
+        "v": 0.21
+      },
+      {
+        "id": "tomato-2",
+        "label": "tomato",
+        "u": 0.13,
+        "v": 0.41
+      },
+      {
+        "id": "tomato-3",
+        "label": "tomato",
+        "u": 0.29,
+        "v": 0.39
+      },
+      {
+        "id": "tomato-4",
+        "label": "tomato",
+        "u": 0.5,
+        "v": 0.4
+      },
+      {
+        "id": "tomato-5",
+        "label": "tomato",
+        "u": 0.11,
+        "v": 0.7
+      },
+      {
+        "id": "tomato-6",
+        "label": "tomato",
+        "u": 0.33,
+        "v": 0.73
+      },
+      {
+        "id": "tomato-7",
+        "label": "tomato",
+        "u": 0.53,
+        "v": 0.85
+      }
+    ]
+  },
+  {
+    "file": "cabbage_carrot_cucumber_onion_1.jpg",
+    "group": "cabbage_carrot_cucumber_onion",
+    "source_blob": "b13001bbbecbe38953da4274015db661d1f740be",
+    "sha256": "84f5ca848e1951ff1bb980fdf8198d028bc15726c2470454d40d6ea6bb4f7656",
+    "width": 2640,
+    "height": 4032,
+    "points": [
+      {
+        "id": "cabbage-0",
+        "label": "cabbage",
+        "u": 0.4,
+        "v": 0.17
+      },
+      {
+        "id": "cabbage-1",
+        "label": "cabbage",
+        "u": 0.61,
+        "v": 0.31
+      },
+      {
+        "id": "cabbage-2",
+        "label": "cabbage",
+        "u": 0.23,
+        "v": 0.38
+      },
+      {
+        "id": "cabbage-3",
+        "label": "cabbage",
+        "u": 0.5,
+        "v": 0.5
+      },
+      {
+        "id": "cabbage-4",
+        "label": "cabbage",
+        "u": 0.25,
+        "v": 0.57
+      },
+      {
+        "id": "cabbage-5",
+        "label": "cabbage",
+        "u": 0.38,
+        "v": 0.72
+      },
+      {
+        "id": "cabbage-6",
+        "label": "cabbage",
+        "u": 0.7,
+        "v": 0.72
+      }
+    ]
+  },
+  {
+    "file": "cucumber_pear_tomato.jpg",
+    "group": "cucumber_pear_tomato",
+    "source_blob": "9e9905a6195902a542b3fed38f98fe4698c39e97",
+    "sha256": "cb77e04266c6c6979f93483486ab615618dfd3923765d3c39f924583066279c6",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "tomato-0",
+        "label": "tomato",
+        "u": 0.18,
+        "v": 0.4
+      },
+      {
+        "id": "tomato-1",
+        "label": "tomato",
+        "u": 0.37,
+        "v": 0.27
+      },
+      {
+        "id": "tomato-2",
+        "label": "tomato",
+        "u": 0.57,
+        "v": 0.3
+      },
+      {
+        "id": "tomato-3",
+        "label": "tomato",
+        "u": 0.72,
+        "v": 0.4
+      },
+      {
+        "id": "tomato-4",
+        "label": "tomato",
+        "u": 0.65,
+        "v": 0.5
+      },
+      {
+        "id": "tomato-5",
+        "label": "tomato",
+        "u": 0.42,
+        "v": 0.85
+      },
+      {
+        "id": "tomato-6",
+        "label": "tomato",
+        "u": 0.6,
+        "v": 0.92
+      }
+    ]
+  },
+  {
+    "file": "garlic_lemon_nectarine_orange_tomato_1.jpg",
+    "group": "garlic_lemon_nectarine_orange_tomato",
+    "source_blob": "dd0d3afb182a1cabd899ccfad7afee6f194bcc5f",
+    "sha256": "c28d5dda6aa862053344dec8d7e23887597cd90a99b581357086de209477faa6",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "lemon-0",
+        "label": "lemon",
+        "u": 0.2,
+        "v": 0.27
+      },
+      {
+        "id": "lemon-1",
+        "label": "lemon",
+        "u": 0.5,
+        "v": 0.58
+      },
+      {
+        "id": "orange-0",
+        "label": "orange",
+        "u": 0.43,
+        "v": 0.17
+      },
+      {
+        "id": "garlic-0",
+        "label": "garlic",
+        "u": 0.65,
+        "v": 0.21
+      },
+      {
+        "id": "garlic-1",
+        "label": "garlic",
+        "u": 0.73,
+        "v": 0.3
+      },
+      {
+        "id": "tomato-0",
+        "label": "tomato",
+        "u": 0.76,
+        "v": 0.44
+      },
+      {
+        "id": "tomato-1",
+        "label": "tomato",
+        "u": 0.77,
+        "v": 0.63
+      },
+      {
+        "id": "tomato-2",
+        "label": "tomato",
+        "u": 0.25,
+        "v": 0.73
+      },
+      {
+        "id": "tomato-3",
+        "label": "tomato",
+        "u": 0.39,
+        "v": 0.85
+      },
+      {
+        "id": "tomato-4",
+        "label": "tomato",
+        "u": 0.72,
+        "v": 0.81
+      },
+      {
+        "id": "tomato-5",
+        "label": "tomato",
+        "u": 0.87,
+        "v": 0.75
+      }
+    ]
+  },
+  {
+    "file": "orange_watermelon_cantaloupe_1.jpg",
+    "group": "orange_watermelon_cantaloupe",
+    "source_blob": "763d72559c355a3f2f58431b5155117e49f49102",
+    "sha256": "2b5f115cdc2202b2bab3c5c8b9647bd09b59cab908adb67a712baeafe3eebce7",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": "orange-0",
+        "label": "orange",
+        "u": 0.17,
+        "v": 0.41
+      },
+      {
+        "id": "orange-1",
+        "label": "orange",
+        "u": 0.36,
+        "v": 0.35
+      },
+      {
+        "id": "orange-2",
+        "label": "orange",
+        "u": 0.55,
+        "v": 0.38
+      },
+      {
+        "id": "orange-3",
+        "label": "orange",
+        "u": 0.77,
+        "v": 0.36
+      },
+      {
+        "id": "orange-4",
+        "label": "orange",
+        "u": 0.16,
+        "v": 0.55
+      },
+      {
+        "id": "orange-5",
+        "label": "orange",
+        "u": 0.34,
+        "v": 0.49
+      },
+      {
+        "id": "orange-6",
+        "label": "orange",
+        "u": 0.52,
+        "v": 0.57
+      },
+      {
+        "id": "orange-7",
+        "label": "orange",
+        "u": 0.69,
+        "v": 0.56
+      },
+      {
+        "id": "orange-8",
+        "label": "orange",
+        "u": 0.85,
+        "v": 0.49
+      },
+      {
+        "id": "watermelon-0",
+        "label": "watermelon",
+        "u": 0.72,
+        "v": 0.88
+      }
+    ]
+  },
+  {
+    "file": "pear_plum_2.jpg",
+    "group": "pear_plum",
+    "source_blob": "d5ffa5449c6dae737c13969842d0510a26c3c374",
+    "sha256": "854abec05882e6443e81ff6413785b22073eebf7f2f216c8331837e6a1ccffeb",
+    "width": 4032,
+    "height": 3024,
+    "points": [
+      {
+        "id": "pear-0",
+        "label": "pear",
+        "u": 0.24,
+        "v": 0.19
+      },
+      {
+        "id": "pear-1",
+        "label": "pear",
+        "u": 0.61,
+        "v": 0.19
+      },
+      {
+        "id": "plum-0",
+        "label": "plum",
+        "u": 0.33,
+        "v": 0.43
+      },
+      {
+        "id": "plum-1",
+        "label": "plum",
+        "u": 0.52,
+        "v": 0.4
+      },
+      {
+        "id": "plum-2",
+        "label": "plum",
+        "u": 0.75,
+        "v": 0.42
+      },
+      {
+        "id": "plum-3",
+        "label": "plum",
+        "u": 0.37,
+        "v": 0.67
+      },
+      {
+        "id": "plum-4",
+        "label": "plum",
+        "u": 0.7,
+        "v": 0.67
+      }
+    ]
+  },
+  {
+    "file": "pepper_zucchini.jpg",
+    "group": "pepper_zucchini",
+    "source_blob": "741c203ae4049e0cfc2d5ee919ae6c96ccecaf1d",
+    "sha256": "e6c5eb412676a7a060120dd8d077f0c2d4c4e0a4bbb43fc55de0671c6b7e1b66",
+    "width": 2805,
+    "height": 3558,
+    "points": [
+      {
+        "id": "zucchini-0",
+        "label": "zucchini",
+        "u": 0.58,
+        "v": 0.18
+      },
+      {
+        "id": "zucchini-1",
+        "label": "zucchini",
+        "u": 0.45,
+        "v": 0.37
+      },
+      {
+        "id": "zucchini-2",
+        "label": "zucchini",
+        "u": 0.42,
+        "v": 0.49
+      },
+      {
+        "id": "zucchini-3",
+        "label": "zucchini",
+        "u": 0.65,
+        "v": 0.56
+      },
+      {
+        "id": "zucchini-4",
+        "label": "zucchini",
+        "u": 0.57,
+        "v": 0.67
+      },
+      {
+        "id": "zucchini-5",
+        "label": "zucchini",
+        "u": 0.49,
+        "v": 0.78
+      },
+      {
+        "id": "zucchini-6",
+        "label": "zucchini",
+        "u": 0.48,
+        "v": 0.9
+      }
+    ]
+  }
+]

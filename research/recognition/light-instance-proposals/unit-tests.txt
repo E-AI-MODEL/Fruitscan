@@ -1,0 +1,18 @@
+✔ normalized tile coordinates map to one native frame (1.752496ms)
+✔ internal tile cut is rejected, physical frame edge is allowed (0.265714ms)
+✔ duplicate and stale proposals do not seed new identity or anchors (0.542453ms)
+✔ all five negative subtype probabilities aggregate before product admission (2.29565ms)
+✔ exactly one crop per model call and normalized feature (1.823131ms)
+✔ refuses batch or malformed model feature (0.521502ms)
+✔ no observed votes results in no proposal (11.807141ms)
+✔ separate observed centers remain separate, not a whole-bowl box (3.104179ms)
+✔ frame coordinate conversion and generation isolation (3.30738ms)
+✔ invalid shape and invalid frame metadata are rejected (0.289879ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.887378

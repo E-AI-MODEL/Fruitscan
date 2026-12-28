@@ -1,0 +1,15 @@
+{
+  "name": "train",
+  "count": 771,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "cachedChecks": [],
+  "timings": {
+    "roi": 18312.701468999898,
+    "clip": 208974.13185999927,
+    "mobile": 46563.05395899958
+  }
+}

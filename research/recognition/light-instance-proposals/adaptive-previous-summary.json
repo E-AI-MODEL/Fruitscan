@@ -1,0 +1,11 @@
+{
+  "images": 23,
+  "supported": 64,
+  "negative": 26,
+  "proposals": 272,
+  "supported_matched": 32,
+  "unknown_proposals": 224,
+  "negative_matched": 16,
+  "median_ms": 1150.2594909984655,
+  "tiles_requested": 18
+}
