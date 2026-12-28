@@ -8,10 +8,11 @@ try{await waitReady();let options={headless:true,args:['--use-fake-ui-for-media-
 // and continue to support the photo route if the model fails.
 const blocked=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,permissions:['camera']});
 await blocked.addInitScript(()=>{try{localStorage.removeItem('eai-fruitscan-intro')}catch{}});
-let held=false,release;const gate=new Promise(r=>release=r);await blocked.route('**/model/model.json',async r=>{held=true;await gate;await r.abort('failed');});
+let release,markStarted;const gate=new Promise(r=>release=r),started=new Promise(r=>markStarted=r);await blocked.route('**/model/model.json',async r=>{markStarted();await gate;await r.abort('failed');});
 await blocked.goto(url);await blocked.locator('#about').waitFor({state:'visible'});await blocked.locator('#close-about').click();await blocked.locator('#start').click();
 await blocked.waitForFunction(()=>document.querySelector('#camera').readyState>=2 && !document.querySelector('#feed-canvas').hidden);
-assert(held);assert.equal(await blocked.locator('#camera').evaluate(v=>v.srcObject?.getVideoTracks().length),1);
+let modelTimeout;try{await Promise.race([started,new Promise((_,reject)=>{modelTimeout=setTimeout(()=>reject(Error('Model request did not start')),30000)})]);}finally{clearTimeout(modelTimeout);}
+assert.equal(await blocked.locator('#camera').evaluate(v=>v.srcObject?.getVideoTracks().length),1);
 await blocked.locator('#stage').click({position:{x:190,y:280}});
 await blocked.locator('[data-manual=banana]').click();assert.match(await blocked.locator('#fruit-science').textContent(),/zelf gekozen/);assert.equal(await blocked.locator('#camera').evaluate(v=>v.paused),true);
 await blocked.getByRole('button',{name:'Moleculen',exact:true}).click();await blocked.getByRole('button',{name:'Fructose',exact:true}).click();assert.match(await blocked.locator('#molecule-quantity').textContent(),/6.09 g/);
