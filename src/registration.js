@@ -8,7 +8,7 @@ const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 const inMask=(mask,p)=>{const x=Math.floor(p[0]*mask.width),y=Math.floor(p[1]*mask.height);return x>=0&&y>=0&&x<mask.width&&y<mask.height&&!!mask.mask[y*mask.width+x];};
 function ray(mask,center,normal,direction,aspect){let hit=center;
  const step=.65/Math.max(mask.width,mask.height);
- for(let d=step;d<=.5;d+=step){const q=[center[0]+normal[0]*direction*d/aspect,center[1]+normal[1]*direction*d];if(!inMask(mask,q))break;hit=q;}
+ for(let d=step;d<=Math.hypot(aspect,1);d+=step){const q=[center[0]+normal[0]*direction*d/aspect,center[1]+normal[1]*direction*d];if(!inMask(mask,q))break;hit=q;}
  return hit;
 }
 const fail=reason=>({valid:false,reason,points:[],anchors:{}});
@@ -56,4 +56,77 @@ export function filterBananaFrame(current,previous,mask,time,box,previousTime,pr
  // Fit trumps smoothing: do not let an attractive previous state float away.
  if(adjusted.some(p=>!inMask(mask,p.center)||!inMask(mask,p.left)||!inMask(mask,p.right)))return current;
  return build(adjusted,current.length,current.aspect);
+}
+
+// Radial micro-landmarks for other visible fruit shapes. Round objects do not
+// expose unique rotation from a silhouette; we align the visible contour only.
+export function registerSurface(mask,shape,aspect,kind='fruit'){
+ if(!shape?.anchor||!mask||!Number.isFinite(aspect)||aspect<=0||shape.count<100)return fail('insufficient-silhouette');
+ const center=shape.anchor;if(!inMask(mask,center))return fail('center-outside-mask');
+ const boundary=[];const radii=[];const n=48;
+ for(let i=0;i<n;i++){
+  const t=2*Math.PI*i/n,normal=[Math.cos(t),Math.sin(t)],p=ray(mask,center,normal,1,aspect);
+  if(!inMask(mask,p))return fail('boundary-outside-mask');
+  boundary.push(p);radii.push(Math.hypot((p[0]-center[0])*aspect,p[1]-center[1]));
+ }
+ const median=[...radii].sort((a,b)=>a-b)[Math.floor(n/2)],min=Math.min(...radii),max=Math.max(...radii);
+ if(median<.045||min<median*.12||max>median*4.5)return fail('radial-fit-incoherent');
+ let area=0,jumps=0;for(let i=0;i<n;i++){const a=boundary[i],b=boundary[(i+1)%n];area+=a[0]*b[1]-a[1]*b[0];if(Math.abs(radii[i]-radii[(i+1)%n])>median*.38)jumps++;}
+ const areaRatio=Math.abs(area)/2/(shape.count/(mask.width*mask.height));
+ const round=kind==='apple'||kind==='orange',elongated=kind==='pear'||kind==='lemon';
+ if(areaRatio<(round?.84:elongated?.78:.72)||areaRatio>1.22||jumps>(round?4:6)||round&&(shape.elongation>1.7||max/min>2.65)||elongated&&max/min>3.7)return fail('compound-or-irregular-contour');
+ const ring=boundary.map(p=>lerp(center,p,.58));
+ return {valid:true,kind:'radial',aspect,center,boundary,ring,anchors:{center,whole:center,pulp:ring[7],edge:boundary[31]},points:boundary.map((p,i)=>({center,left:ring[i],right:p})),endpoints:[boundary[0],boundary[24]]};
+}
+// Smooth inverse radial warp of the real reference, without triangle seams.
+// Map reference alpha contour to the registered visible contour. This is a
+// display deformation of a known model, not recovered tissue.
+const textureCache=new WeakMap();
+function texture(img){
+ const cache=textureCache.get(img);if(cache&&img.tagName!=='CANVAS')return cache;
+ const c=document.createElement('canvas'),sw=Math.min(280,img.width),sh=Math.min(280,img.height);c.width=sw;c.height=sh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,sw,sh);
+ const raw=x.getImageData(0,0,sw,sh).data;let minX=sw,minY=sh,maxX=0,maxY=0,count=0;
+ for(let j=0;j<sh;j++)for(let i=0;i<sw;i++)if(raw[(j*sw+i)*4+3]>35){minX=Math.min(minX,i);minY=Math.min(minY,j);maxX=Math.max(maxX,i);maxY=Math.max(maxY,j);count++;}
+ if(!count)return null;
+ const center=[(minX+maxX)/2,(minY+maxY)/2],radii=[];
+ for(let i=0;i<48;i++){const a=i*2*Math.PI/48,dx=Math.cos(a),dy=Math.sin(a);let radius=0;
+  for(let r=1;r<=Math.hypot(sw,sh);r++){const u=Math.round(center[0]+r*dx),v=Math.round(center[1]+r*dy);if(u<0||u>=sw||v<0||v>=sh)break;if(raw[(v*sw+u)*4+3]>35)radius=r;}
+  radii.push(radius);
+ }
+ const t={raw,sw,sh,center,radii};if(img.tagName!=='CANVAS')textureCache.set(img,t);return t;
+}
+export function warpReference(g,img,fit,w,h){
+ if(!fit?.valid||fit.kind!=='radial'||!img?.width||!img?.height)return false;
+ const src=texture(img);if(!src)return false;
+ const {raw,sw,sh,center,radii}=src,n=fit.boundary.length,dc=[fit.center[0]*w,fit.center[1]*h];
+ const output=g.createImageData(w,h),data=output.data;
+ // The fit angles were estimated in source-pixel aspect; compensate for any
+ // bounded drawing-canvas aspect change before sampling neighbouring rays.
+ const aspect=fit.aspect||w/h;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const nx=(x+.5)/w-fit.center[0],ny=(y+.5)/h-fit.center[1];
+  let a=Math.atan2(ny,nx*aspect);if(a<0)a+=Math.PI*2;
+  const u=a*n/(2*Math.PI),i=Math.floor(u)%n,j=(i+1)%n,f=u-Math.floor(u);
+  const boundary=lerp(fit.boundary[i],fit.boundary[j],f),den=Math.hypot((boundary[0]-fit.center[0])*aspect,boundary[1]-fit.center[1]);
+  if(den<.002)continue;const rho=Math.hypot(nx*aspect,ny)/den;if(rho>1)continue;
+  const r=(radii[i]*(1-f)+radii[j]*f)*rho;
+  const sx=clamp(center[0]+Math.cos(a)*r,0,sw-1),sy=clamp(center[1]+Math.sin(a)*r,0,sh-1);
+  const ix=Math.floor(sx),iy=Math.floor(sy),jx=Math.min(sw-1,ix+1),jy=Math.min(sh-1,iy+1),u1=sx-ix,v1=sy-iy,di=(y*w+x)*4;
+  for(let k=0;k<4;k++){const a0=raw[(iy*sw+ix)*4+k],b0=raw[(iy*sw+jx)*4+k],a1=raw[(jy*sw+ix)*4+k],b1=raw[(jy*sw+jx)*4+k];data[di+k]=(a0*(1-u1)+b0*u1)*(1-v1)+(a1*(1-u1)+b1*u1)*v1;}
+  data[di+3]*=.88;
+ }
+ g.putImageData(output,0,0);return true;
+}
+export function filterSurfaceFrame(current,previous,mask,time,box,previousTime,previousBox){
+ if(!current?.valid||!previous?.valid||current.kind!=='radial'||previous.kind!=='radial'||time<=previousTime||time-previousTime>250||!previousBox)return current;
+ const image=(p,b)=>[b[0]+p[0]*b[2],b[1]+p[1]*b[3]];
+ const velocity=Math.max(...current.boundary.map((p,i)=>dist(image(p,box),image(previous.boundary[i],previousBox))))/Math.max(1,time-previousTime)/Math.max(box[2],box[3]);
+ const gain=.25+.65*Math.min(1,velocity/.0011);
+ const smooth=(p,q)=>{const a=lerp(image(q,previousBox),image(p,box),gain);return [(a[0]-box[0])/box[2],(a[1]-box[1])/box[3]]};
+ const c=smooth(current.center,previous.center),boundary=current.boundary.map((p,i)=>smooth(p,previous.boundary[i]));
+ if(!inMask(mask,c)||boundary.some(p=>!inMask(mask,p)))return current;
+ // Filtering is allowed only if radial angles remain aligned to screen-space
+ // directions; otherwise use the exact current fit (better than temporal drift).
+ for(let i=0;i<boundary.length;i++){const a=i*2*Math.PI/boundary.length,dx=(boundary[i][0]-c[0])*current.aspect,dy=boundary[i][1]-c[1],d=Math.hypot(dx,dy);if(!d||(dx*Math.cos(a)+dy*Math.sin(a))/d<.985)return current;}
+ const ring=boundary.map(p=>lerp(c,p,.58));return {...current,center:c,boundary,ring,anchors:{center:c,whole:c,pulp:ring[7],edge:boundary[31]},points:boundary.map((p,i)=>({center:c,left:ring[i],right:p})),endpoints:[boundary[0],boundary[24]]};
 }

@@ -77,3 +77,8 @@ dialog .primary{background:#efe5cf;color:#1d1a13;border-radius:14px}
 .property-label small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 #photo{object-fit:contain}
+#view-dock{height:100%;display:flex;align-items:center;gap:8px;padding:5px 62px 5px 5px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#rail #view-dock #view-back{flex:0 0 27px;min-width:0;font-size:24px;padding:4px}
+#view-dock label{display:grid;gap:5px;flex:1;min-width:0;color:var(--ink);font-size:10px;font-weight:650}#view-dock input{width:100%;min-width:0;accent-color:#efe5cf}
+[data-menu-hidden=true] #view-dock{visibility:hidden;pointer-events:none}
+#photo,#feed-canvas,#overlay,#targets,#property-labels,#product-tag{transition:opacity 140ms linear}

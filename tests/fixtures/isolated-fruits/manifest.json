@@ -1,0 +1,57 @@
+[
+  {
+    "class": "apple",
+    "file": "apple.jpg",
+    "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/0_100.jpg",
+    "gitBlob": "6bda3c1cbe3879e84ca0ac59809902338e8a94a2",
+    "sha256": "5a6c4e59aadfcb22546793ca5e01b4485d2b98cb27bb4b092e66637b8ea77458",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset 2017–",
+    "sourceRevision": "9d540929a958d919fc839cc9bbdc448d6cf34d5b",
+    "change": "None, exact source JPEG"
+  },
+  {
+    "class": "orange",
+    "file": "orange.jpg",
+    "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/0_100.jpg",
+    "gitBlob": "7bb83cb553dfc71cadca918fc4fc4f5a9e3531d2",
+    "sha256": "26102bdce04d0976993078463e5b43fb1b02b4001ce0ef65a077c33b2137050a",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset 2017–",
+    "sourceRevision": "9d540929a958d919fc839cc9bbdc448d6cf34d5b",
+    "change": "None, exact source JPEG"
+  },
+  {
+    "class": "avocado",
+    "file": "avocado.jpg",
+    "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/0_100.jpg",
+    "gitBlob": "45ae23930b69c2dcd49a53d94a94305dea03dc31",
+    "sha256": "5702f67bc177f50dfa0411d996d424fb2eec67b9d7162a31eab2201bcb2b62c7",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset 2017–",
+    "sourceRevision": "9d540929a958d919fc839cc9bbdc448d6cf34d5b",
+    "change": "None, exact source JPEG"
+  },
+  {
+    "class": "pear",
+    "file": "pear.jpg",
+    "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/0_100.jpg",
+    "gitBlob": "ec3810ebfe14a2b3d300be847c44c6716e06b6cb",
+    "sha256": "ed6b4e43bdf4e48707047dda3b0ea0c0913dce30c6826138d3cbd1582b948c57",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset 2017–",
+    "sourceRevision": "9d540929a958d919fc839cc9bbdc448d6cf34d5b",
+    "change": "None, exact source JPEG"
+  },
+  {
+    "class": "lemon",
+    "file": "lemon.jpg",
+    "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/0_100.jpg",
+    "gitBlob": "752aece48f5a9cb0cb26a01b65dd5102df5237a8",
+    "sha256": "b7e67265dd10e2edb86787a62d895d9a2b651321f1dfb1233efabb13c5928369",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Mihai Oltean, Fruits-360 dataset 2017–",
+    "sourceRevision": "9d540929a958d919fc839cc9bbdc448d6cf34d5b",
+    "change": "None, exact source JPEG"
+  }
+]
