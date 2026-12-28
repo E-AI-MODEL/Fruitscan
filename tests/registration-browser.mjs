@@ -5,7 +5,7 @@ const port=process.env.FRUITSCAN_MOTION_PORT||'8773',server=spawn('python',['-m'
  const url='http://127.0.0.1:'+port+'/';for(let i=0;i<30;i++){try{if((await fetch(url)).ok)break}catch{}await new Promise(r=>setTimeout(r,150));}
  const opt={headless:true,args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture='+cam,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']};if(process.env.FRUITSCAN_CHROMIUM_BIN)opt.executablePath=process.env.FRUITSCAN_CHROMIUM_BIN;
  browser=await chromium.launch(opt);const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true,permissions:['camera']});
- await p.goto(url);await p.locator('#close-about').click();await p.locator('#start').click();await p.locator('.target[data-registration=registered]').waitFor({timeout:120000});
+ await p.goto(url);await p.locator('#start').click();await p.locator('.target[data-registration=registered]').waitFor({timeout:120000});
  const readings=[];for(let i=0;i<25;i++){
   const r=await p.evaluate(()=>{const t=document.querySelector('.target[data-registration=registered]'),v=document.querySelector('#feed-canvas');if(!t||!t.dataset.anchor||v.hidden)return null;
    const a=JSON.parse(t.dataset.anchor),points=JSON.parse(t.dataset.endpoints),[x,y]=a,w=v.clientWidth,h=v.clientHeight,xx=Math.round(x*v.width/w),yy=Math.round(y*v.height/h);
