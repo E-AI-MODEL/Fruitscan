@@ -97,7 +97,7 @@ function drawOverlay(time){
   const surf=t.surface,active=t.id===selected,[x,y,bw,bh]=surf?.box||t.bbox,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
   if(fw<14||fh<14||!surf?.mask||!surf.shape)continue;
   const ew=Math.round(Math.max(28,Math.min(280,fw))),eh=Math.round(Math.max(28,Math.min(280,fh)));
-  const inset=[cap((0-left)/fw,0,1),cap((50-top)/fh,0,1),cap((w-left)/fw,0,1),cap((h-80-top)/fh,0,1)];
+  const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)];
   const sectionKey=[ew,eh,active,part,...inset.map(v=>v.toFixed(2))].join(':');
   if(surf.sectionKey!==sectionKey){
    const shape=maskGeometry(surf.mask,fw/fh,inset);if(!shape)continue;

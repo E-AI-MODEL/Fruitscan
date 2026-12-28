@@ -20,8 +20,15 @@ export function maskGeometry(surface,aspect=1,bounds=[0,0,1,1]){
  if(count<12)return null;
  for(let y=1;y<h;y++)for(let x=1;x<w;x++){let k=y*w+x;if(d[k])d[k]=Math.min(d[k],d[k-1]+1,d[k-w]+1,d[k-w-1]+1.414,x<w-1?d[k-w+1]+1.414:limit);}
  for(let y=h-2;y>=0;y--)for(let x=w-2;x>=0;x--){let k=y*w+x;if(d[k])d[k]=Math.min(d[k],d[k+1]+1,d[k+w]+1,d[k+w+1]+1.414,x?d[k+w-1]+1.414:limit);}
- const cx=xsum/count,cy=ysum/count;let xx=0,yy=0,xy=0,peak=0,anchor=0;for(let i=0;i<d.length;i++){if(!mask[i])continue;let x=(i%w-cx)*aspect,y=Math.floor(i/w)-cy;xx+=x*x;yy+=y*y;xy+=x*y;if(d[i]>peak&&(i%w+.5)/w>=bounds[0]&&(i%w+.5)/w<=bounds[2]&&(Math.floor(i/w)+.5)/h>=bounds[1]&&(Math.floor(i/w)+.5)/h<=bounds[3]){peak=d[i];anchor=i}}
- if(!peak)return null;const angle=.5*Math.atan2(2*xy,xx-yy),ax=Math.cos(angle),ay=Math.sin(angle);const tr=xx+yy,delta=Math.hypot(xx-yy,2*xy),elongation=Math.sqrt((tr+delta)/Math.max(1,tr-delta));let lo=Infinity,hi=-Infinity;
+ const cx=xsum/count,cy=ysum/count;let xx=0,yy=0,xy=0,peak=0,anchor=0;const eligible=i=>(i%w+.5)/w>=bounds[0]&&(i%w+.5)/w<=bounds[2]&&(Math.floor(i/w)+.5)/h>=bounds[1]&&(Math.floor(i/w)+.5)/h<=bounds[3];
+ for(let i=0;i<d.length;i++){if(!mask[i])continue;let x=(i%w-cx)*aspect,y=Math.floor(i/w)-cy;xx+=x*x;yy+=y*y;xy+=x*y;if(d[i]>peak&&eligible(i)){peak=d[i];anchor=i}}
+ if(!peak)return null;
+ // Prefer a sufficiently thick point near the visible part's center, so
+ // a large partly cropped object does not leave its cutaway offscreen.
+ const maxPeak=peak,vx=clamp(cx/w,bounds[0]+(bounds[2]-bounds[0])*.25,bounds[2]-(bounds[2]-bounds[0])*.25),vy=clamp(cy/h,bounds[1]+(bounds[3]-bounds[1])*.25,bounds[3]-(bounds[3]-bounds[1])*.25);
+ let best=-Infinity;
+ for(let i=0;i<d.length;i++)if(d[i]>=maxPeak*.53&&eligible(i)){const x=(i%w+.5)/w,y=(Math.floor(i/w)+.5)/h,dx=(x-vx)/Math.max(.05,bounds[2]-bounds[0]),dy=(y-vy)/Math.max(.05,bounds[3]-bounds[1]),score=d[i]/maxPeak-1.6*Math.hypot(dx,dy);if(score>best){best=score;anchor=i;peak=d[i]}}
+ const angle=.5*Math.atan2(2*xy,xx-yy),ax=Math.cos(angle),ay=Math.sin(angle);const tr=xx+yy,delta=Math.hypot(xx-yy,2*xy),elongation=Math.sqrt((tr+delta)/Math.max(1,tr-delta));let lo=Infinity,hi=-Infinity;
  for(let i=0;i<mask.length;i++)if(mask[i]){let u=(i%w-cx)*aspect*ax+(Math.floor(i/w)-cy)*ay;lo=Math.min(lo,u);hi=Math.max(hi,u)}
  const bins=Array.from({length:18},()=>[0,0,0]);
  for(let i=0;i<mask.length;i++)if(mask[i]){const x=i%w,y=Math.floor(i/w),u=(x-cx)*aspect*ax+(y-cy)*ay,j=clamp(Math.floor((u-lo)/Math.max(1,hi-lo)*bins.length),0,bins.length-1);bins[j][0]+=x;bins[j][1]+=y;bins[j][2]++}
@@ -64,6 +71,7 @@ export function renderSection(g,maskCanvas,surface,shape,kind,w,h,active=false,p
   // and scattered vascular bundles. The number/location is schematic.
   const cut=g.createRadialGradient(cx-R*.2,cy-R*.25,R*.12,cx,cy,R*1.12);cut.addColorStop(0,'#e0eac4e8');cut.addColorStop(.7,'#90bdb5de');cut.addColorStop(1,'#2d667dcd');
   g.beginPath();g.ellipse(cx,cy,R,R*.88,.06,0,Math.PI*2);g.fillStyle=cut;g.fill();g.strokeStyle='#d9f9e3ed';g.lineWidth=Math.max(1.5,R*.08);g.stroke();
+  for(let i=0;i<34;i++){const a=i*2.399963,rr=R*.78*Math.sqrt((i+.5)/34);g.beginPath();g.ellipse(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.84,Math.max(.6,R*.018),Math.max(.4,R*.012),a,0,Math.PI*2);g.fillStyle='#f0f8e547';g.fill()}
   g.lineWidth=Math.max(.9,R*.028);
   for(let i=0;i<3;i++){const a=i*2*Math.PI/3-Math.PI/2;g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(R*.26,-R*.43,R*.73,-R*.26,R*.76,0);g.bezierCurveTo(R*.73,R*.26,R*.26,R*.43,0,0);g.fillStyle='#386a7fa6';g.fill();g.strokeStyle='#d7eee0b0';g.stroke();g.restore()}
   for(let i=0;i<14;i++){const a=i*2.399963,rr=R*(.36+.44*((i*.618)%1)),x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.85;g.fillStyle='#f0f9cbdf';g.beginPath();g.ellipse(x,y,Math.max(1,R*.035),Math.max(.7,R*.024),a,0,Math.PI*2);g.fill()}
