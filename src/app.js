@@ -89,7 +89,7 @@ function updateProperties(items){
  const old=new Map([...propertyRoot.children].map(el=>[el.dataset.key,el]));const present=new Set();
  for(const item of items){
   let b=old.get(item.key);if(!b){b=document.createElement('button');b.type='button';b.className='property-label';b.dataset.key=item.key;b.append(document.createElement('span'),document.createElement('small'));propertyRoot.append(b);}
-  present.add(item.key);b.dataset.track=String(item.track??'product');b.style.setProperty('--property',item.colour);b.style.left=item.point[0]+'px';b.style.top=item.point[1]+'px';b.firstChild.textContent=item.name;b.lastChild.textContent=item.detail;b.onclick=item.onClick;b.setAttribute('aria-label',item.name+', '+item.detail);
+  present.add(item.key);b.dataset.track=String(item.track??'product');b.style.setProperty('--property',item.colour);b.style.left=item.point[0]+'px';b.style.top=item.point[1]+'px';b.firstChild.textContent=item.name;b.lastChild.textContent=item.detail;b.lastChild.hidden=!item.detail;b.onclick=item.onClick;b.setAttribute('aria-label',item.name+(item.detail?', '+item.detail:''));
  }
  for(const [key,b] of old)if(!present.has(key))b.remove();
  propertyRoot.hidden=!scanOn;
