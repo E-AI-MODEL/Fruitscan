@@ -27,7 +27,7 @@ npm run build
 npm run dev
 ```
 
-The build fetches six pinned COCO-SSD model files from Google's published model distribution, verifies SHA-256 and exact sizes, and ships them with the app. No runtime external API calls or photo uploads are needed. The browser requires HTTPS (or localhost during development) and camera permission. Use a photo if the camera is unavailable. The photo fixture is a real attributed Fruits-360 image, not a mock detection. The condition strip is a visible chromatic observation, not a calibrated classification or an edibility claim. In dense or occluded scenes not every fruit is detected; the first scope is apple, banana, orange.
+The build fetches six pinned COCO-SSD model files from Google's published model distribution, verifies SHA-256 and exact sizes, and ships them with the app. No runtime external API calls or photo uploads are needed. The browser requires HTTPS (or localhost during development) and camera permission. Use a photo if the camera is unavailable. The photo fixture is a real attributed Fruits-360 image, not a mock detection. The peel-colour strip measures the same connected surface as the displayed scan layer, and abstains when no reliable surface is available. It is a visible chromatic observation, not a calibrated classification or an edibility claim. In dense or occluded scenes not every fruit is detected; the first scope is apple, banana, orange.
 
 `npm run test:browser` exercises the model, real photos, a simulated live camera stream, pause/resume, the layers and the molecule selection. Install Chromium with `npx playwright install --with-deps chromium` and ensure ffmpeg is available. The simulated stream does not certify performance on a physical phone.
 

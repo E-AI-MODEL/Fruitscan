@@ -4,7 +4,26 @@ export function coverRect(vw,vh,w,h){if(![vw,vh,w,h].every(n=>Number.isFinite(n)
 export function iou(a,b){const x=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]));const y=Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));const total=a[2]*a[3]+b[2]*b[3]-x*y;return total?x*y/total:0;}
 let idCounter=0;
 export function track(previous,predictions,time,threshold=.58){const taken=new Set();return predictions.filter(p=>FRUITS.has(p.class)&&Number.isFinite(p.score)&&p.score>=threshold&&p.bbox?.length===4&&p.bbox.every(Number.isFinite)&&p.bbox[2]>0&&p.bbox[3]>0).map(p=>{const best=previous.filter(t=>t.class===p.class&&!taken.has(t.id)&&time-t.seen<1100).sort((a,b)=>iou(b.bbox,p.bbox)-iou(a.bbox,p.bbox))[0];const keep=best&&iou(best.bbox,p.bbox)>.24;if(keep)taken.add(best.id);return {...p,id:keep?best.id:++idCounter,seen:time,bbox:keep?best.bbox.map((n,i)=>n*.36+p.bbox[i]*.64):p.bbox};});}
-export function visibleSurface(data,w,h,kind){if(!data||w<12||h<12||!FRUITS.has(kind))return{state:'unknown',reason:'onvoldoende beeld'};let green=0,yellow=0,brown=0,other=0,used=0,invalid=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let dx=(x+.5-w/2)/(w*.31),dy=(y+.5-h/2)/(h*.31);if(dx*dx+dy*dy>1)continue;const i=(y*w+x)*4,r=data[i],g=data[i+1],b=data[i+2];const m=Math.max(r,g,b),n=Math.min(r,g,b),d=m-n;if(m<35||m>247&&d<14||d<18){invalid++;continue;}const sat=d/m;let hue=d===0?0:m===r?60*((g-b)/d%6):m===g?60*((b-r)/d+2):60*((r-g)/d+4);if(hue<0)hue+=360;if(sat<.23){invalid++;continue;}used++;if(hue>=65&&hue<=165&&m>65)green++;else if(hue>=32&&hue<65&&m>=105)yellow++;else if(hue>=12&&hue<58&&m<135)brown++;else other++;}if(used<70||used/(used+invalid)<.52)return{state:'unknown',reason:'licht of oppervlak onzeker'};let parts=[green,yellow,brown,other].map(n=>n/used);if(kind!=='banana')return{state:'observed',label:'Kleurbeeld',parts,reason:'kleur is geen rijpheidsmaat voor deze soort'};if(parts[3]>.35)return{state:'unknown',reason:'schilkleur niet duidelijk'};let largest=parts.indexOf(Math.max(...parts));return{state:'observed',label:['Overwegend groen','Overwegend geel','Overwegend bruin','Gemengd'][largest],parts,reason:'Zichtbare kleuren in het geselecteerde beeldvlak'};}
+// Use exactly the connected mask that the renderer displays. Never fall back to
+// the centre of the detection box: neighbouring fruit or background can dominate it.
+export function visibleSurface(data,w,h,kind,surface){
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<12||h<12||data?.length!==w*h*4||!FRUITS.has(kind)||surface?.width!==w||surface?.height!==h||surface.mask?.length!==w*h)return{state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};
+ let green=0,yellow=0,brown=0,other=0,used=0,invalid=0;
+ for(let k=0;k<surface.mask.length;k++){
+  if(!surface.mask[k])continue;
+  const i=k*4,r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+  const m=Math.max(r,g,b),n=Math.min(r,g,b),d=m-n;
+  if(a<128||m<35||m>247&&d<14||d<18){invalid++;continue;}
+  const sat=d/m;let hue=d===0?0:m===r?60*((g-b)/d%6):m===g?60*((b-r)/d+2):60*((r-g)/d+4);if(hue<0)hue+=360;
+  if(sat<.23){invalid++;continue;}
+  used++;if(hue>=65&&hue<=165&&m>65)green++;else if(hue>=32&&hue<65&&m>=105)yellow++;else if(hue>=12&&hue<58&&m<135)brown++;else other++;
+ }
+ if(used<70||used/(used+invalid)<.52)return{state:'unknown',reason:'licht of oppervlak onzeker'};
+ const parts=[green,yellow,brown,other].map(n=>n/used);
+ if(kind!=='banana')return{state:'observed',label:'Kleurbeeld',parts,reason:'kleur is geen rijpheidsmaat voor deze soort'};
+ if(parts[3]>.35)return{state:'unknown',reason:'schilkleur niet duidelijk'};
+ const largest=parts.indexOf(Math.max(...parts));return{state:'observed',label:['Overwegend groen','Overwegend geel','Overwegend bruin','Gemengd'][largest],parts,reason:'Kleuren binnen de zichtbare scanlaag'};
+}
 export function resolveSelection(previous,tracks){return tracks.find(t=>t.id===previous)||tracks[0]||null;}
 // A conservative mask selects visible coloured pixels inside the detection. It is
 // deliberately not a depth map or inferred internal geometry. If the central
