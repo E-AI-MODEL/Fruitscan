@@ -8,3 +8,37 @@
 - [FoodMem](https://github.com/GCVCG/FoodMem) ([paper](https://doi.org/10.1016/j.patrec.2025.03.014)): most relevant live tracking lead: separate initial segmentation and XMem2 temporal mask propagation, but mask presence is not exact food identity. Inspect code, checkpoint and data rights; benchmark and browser port separately. [BenchSeg](https://github.com/GCVCG/BenchSeg): real food video segmentation benchmark; investigate temporal flicker/drift metrics and dataset access. Do not confuse same scene across frames with independent validation.
 
 Priority: distinguish identity, observed object geometry, temporally stable registration, actual reference availability, and estimated portions. Full reconstruction optional after recording. Do not replace existing browser pipeline without measured gains.
+
+## Source decisions and next bounded experiments
+
+Date: 2026-12-28. All six links supplied by Hans were reviewed alongside the existing Fruitscan/Anatomiespiegel architecture. The following is a research plan, not a production model or a claim that new foods are already recognized.
+
+| Source | Decision | Own implementation target |
+| --- | --- | --- |
+| [FoodSeg103](https://github.com/LARC-CMU-SMU/FoodSeg103-Benchmark-v1) ([paper](https://arxiv.org/abs/2105.05409)) | First priority: 7,118 photos with pixel labels (4,983 train / 2,135 validation); 103 ingredient categories include all nine current produce categories. Code Apache-2.0; verify dataset/underlying image rights and each checkpoint separately. Semantic segmentation alone does not distinguish touching instances of the same class. | Detect ingredient class and visible contours; candidate comparison against existing classifier. Evaluate lightweight candidate [MobileNetV2 DeepLabV3+](https://huggingface.co/mawiie/food-segmentation-mobilenet) only with verified model terms, size, class mapping and local measurements. |
+| FoodMem / BenchSeg | First priority: FoodMem uses FoodSeg103-trained SETR for semantic mask and XMem2 for temporal propagation; research pipeline GPU-based, not a demonstrated mobile runtime. BenchSeg release provides reproducibility CSVs; raw data access not established. | Own temporal tracking, instance IDs, reseeding on new objects, loss handling and overlay anchoring, `src/registration.js` and `src/engine.js`. Measure drift, flicker, reacquisition and false accepts. |
+| [Fruits-360 Multi](https://github.com/fruits-360/fruits-360-multi) | Real multi-fruit photo holdout (CC BY-SA 4.0); pinned tree `0e643ac3c54da713c2bce0307d6e725f35e821e2`. Check overlap with training specimens before claiming independent generalization. | Annotate expected visible objects before testing the frozen candidate on full-frame photos: apple_banana_lemon_1.jpg, apple_carrot_lemon_watermelon_1.jpg, apple_pear_pumpkin.jpg, avocado_1.jpg, banana_orange.jpg, banana_pepper_tomato_1.jpg, cabbage_carrot_pepper_1.jpg, cauliflower_pumpkin_1.jpg (all under test-multiple_fruits/). |
+| [Nutrition5k](https://github.com/google-research-datasets/Nutrition5k) | High priority data: source CSVs retrieved and parsed; real measured meals and ingredient quantities. Dataset CC BY 4.0. Not a complete product catalog or live portion estimator. | Build offline, source-linked ingredient/meal reference and eventually validate portion estimates. Retain primary USDA/Open Food Facts identity and chemical facts; no mixing reference nutrient values with measured specimen values. |
+| [Klagenfurt Vegetables & Fruits](https://www.aau.at/en/smart-systems-technologies/control-of-networked-systems/datasets/volumeestimation/) ([paper](https://doi.org/10.1016/j.heliyon.2023.e14722)) | 55 specimens, 11 classes, 24 360-degree smartphone recordings each with RGB, IMU and measured volume; 27GB full dataset. Verify terms and bounded subset access before acquiring. | Real multiview validation of scale, registration and optional separate capture/portion mode. |
+| [Food_MODEL](https://github.com/Shubin123/Food_MODEL) | At commit d1d21c617cc6d16293e3c228e08ab769e303d760: catalog with 101 dish classes and USDA FDC identifiers, reference mass/density; no root licence found. Training defaults to synthetic fixtures, no validated browser regressor established. | Use identifiers as leads to primary USDA records; audit composite dish estimates. Do not copy catalog/code or integrate single-dish classifier. |
+| [Nutrilio](https://github.com/Priyansh6747/Nutrilio) | At commit d681b61c5054a1d656bb535d7b4ce79bb91e95e7: single-class food classifier, FastAPI/Gemini weighted matching; duplicates our source lookup and no validated confidence calibration. | Do not import; retain existing local browser execution, exact barcode lookup and own uncertainty logic. |
+| NutritionVerse-Synth | Useful augmentation architecture, not evidence on real phone images. | Render our licensed reference meshes in independently varied scenes with known masks/poses. Keep synthetic training separate from real evaluation. |
+| MFP3D, VolETA-MetaFood, VolETA++ | Later; use RGB+geometry and multiview scale ideas after stable live segmentation. GPU/offline reconstruction is not an instant tracking replacement; licensing constraints above apply. | Separate calibrated recording/portion experiment, no rewrite of live scanner. |
+
+### Nutrition5k metadata retrieval receipt
+
+Public source prefix: `https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/metadata/`. Retrieved two CSVs and parsed as 6 fixed fields plus repeating groups of 7 ingredient fields, with no incomplete ingredient groups.
+
+| File | Records | SHA-256 |
+| --- | ---: | --- |
+| dish_metadata_cafe1.csv | 4,768 | 881df31f27c2343d0ce219964527e0796f6ddadd60701ce6840fa801e8c2a960 |
+| dish_metadata_cafe2.csv | 238 | ef9f800d7b9c2e7e9a9e7cda5cbb4cfe51c760a8c1af4c05786ccf051bf5d77d |
+
+Combined: 5,006 unique dish IDs, 256 unique ingredient IDs, 250 distinct ingredient name strings. 4,766 dish records have positive total energy; 240 zero-energy totals require data-quality review before use as nutrition targets. No sensor/3D assets acquired here. Source data licensed CC BY 4.0 according to upstream README; retain attribution to Google Research Nutrition5k and its dataset authors when deriving records. Do not publish a large raw archive or treat dataset label availability as recognition.
+
+### Order of work
+
+1. Freeze the current implementation and compare real-image segmentation/recognition candidates against the same independently annotated scenes. Separate recognized identity, contour, persistent object ID and unknown/ambiguous state; record per-class accuracy, false accepts, latency and temporal drift. Never revive stale labels or transfer an overlay to a different object.
+2. Connect ingredient references using stable source-specific IDs. Preserve measured vs reference quantities and uncertainty. Extend product classes only when recognition and usable source coverage both exist.
+3. Extend internal references through actual CT/cut models where available; outside meshes are not internal volumes. Keep existing color/opacity/layer language, using the Anatomiespiegel registration concepts and EAI source/uncertainty logic rather than copying whole apps.
+4. Only after the above, evaluate a separate recorded multiview reconstruction/portion mode. No production or Anatomiespiegel changes in this research branch.
