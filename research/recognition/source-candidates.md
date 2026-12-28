@@ -42,3 +42,7 @@ Combined: 5,006 unique dish IDs, 256 unique ingredient IDs, 250 distinct ingredi
 2. Connect ingredient references using stable source-specific IDs. Preserve measured vs reference quantities and uncertainty. Extend product classes only when recognition and usable source coverage both exist.
 3. Extend internal references through actual CT/cut models where available; outside meshes are not internal volumes. Keep existing color/opacity/layer language, using the Anatomiespiegel registration concepts and EAI source/uncertainty logic rather than copying whole apps.
 4. Only after the above, evaluate a separate recorded multiview reconstruction/portion mode. No production or Anatomiespiegel changes in this research branch.
+
+### Follow-up: checkpoint admission result
+
+The compact FoodSeg103 MobileNetV2/DeepLabV3+ candidate was acquired (MIT model-card declaration, exact 17.9 MB checkpoint verified), loaded and tested on eight real EXIF-oriented Fruits-360 Multi photographs. Under the standard FoodSeg103 class order (checkpoint mapping not explicitly supplied), only 2/39 supported-class reference points were correctly accepted at the preselected 0.60 confidence threshold, with four wrong accepts and median 347 ms local CPU inference. Reject the checkpoint for production. The source and detection/temporal tracking architecture remain useful; results, limitations, annotated points, and reproducible script are in [foodseg103-mobile](foodseg103-mobile/README.md).
