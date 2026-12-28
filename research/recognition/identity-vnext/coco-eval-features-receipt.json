@@ -1,0 +1,15 @@
+{
+  "name": "coco-eval",
+  "count": 77,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "cachedChecks": [],
+  "timings": {
+    "roi": 1747.4511359999976,
+    "clip": 16991.736865999996,
+    "mobile": 4120.237499
+  }
+}

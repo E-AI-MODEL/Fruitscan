@@ -1,0 +1,855 @@
+[
+  {
+    "file": "apple_224.jpg",
+    "group": "apple",
+    "source_blob": "5d4e5263d9875e0c853908b5904773bd8e817fec",
+    "sha256": "61d53347034622db3825a578d49bb38d057a0d273f0050bdfded35b3151e809d",
+    "width": 4032,
+    "height": 3024,
+    "points": [],
+    "excluded": "tiny fallen fruit; no robust individual point"
+  },
+  {
+    "file": "apple_79.jpg",
+    "group": "apple",
+    "source_blob": "6678fb3f11c9f49c113682c52d933c7576952b84",
+    "sha256": "bc782d7d56efee75d997920c16bfc64e07ab3b5f1c17bb28a3e5ef4cf760b66d",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.37209,
+        "v": 0.27907,
+        "label": "apple"
+      },
+      {
+        "id": 1,
+        "u": 0.65891,
+        "v": 0.80233,
+        "label": "apple"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "banana_4.jpg",
+    "group": "banana",
+    "source_blob": "c1e9c6e1fd5d15524e71a98c906a34eb5ba80153",
+    "sha256": "e66b9e8b8aece0f159d2fda2bbb4ef597e0a28d259dda2692539bee75c001267",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.44961,
+        "v": 0.63372,
+        "label": "banana"
+      },
+      {
+        "id": 1,
+        "u": 0.17829,
+        "v": 0.5814,
+        "label": "banana"
+      },
+      {
+        "id": 2,
+        "u": 0.5969,
+        "v": 0.8314,
+        "label": "banana"
+      },
+      {
+        "id": 3,
+        "u": 0.78295,
+        "v": 0.46512,
+        "label": "banana"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "banana_3.jpg",
+    "group": "banana",
+    "source_blob": "c1d3e18885097df75fbbef14c20081050400fa5b",
+    "sha256": "229f3ae9e4d47101bc7d8c92b33dfb86847ab51ad28c859f30cb04e4280947c5",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.20155,
+        "v": 0.25581,
+        "label": "banana"
+      },
+      {
+        "id": 1,
+        "u": 0.72093,
+        "v": 0.44186,
+        "label": "banana"
+      },
+      {
+        "id": 2,
+        "u": 0.34109,
+        "v": 0.59884,
+        "label": "banana"
+      },
+      {
+        "id": 3,
+        "u": 0.55039,
+        "v": 0.20349,
+        "label": "banana"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "orange_8.jpg",
+    "group": "orange",
+    "source_blob": "71179bd2dd4ad997648daf910d1838deeded31db",
+    "sha256": "df91d8389b782cc9c68fdf3398d2838f08c07555a70cbaef75035f777ad3496a",
+    "width": 3522,
+    "height": 3015,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.22388,
+        "v": 0.21512,
+        "label": "orange"
+      },
+      {
+        "id": 1,
+        "u": 0.61692,
+        "v": 0.14535,
+        "label": "orange"
+      },
+      {
+        "id": 2,
+        "u": 0.80597,
+        "v": 0.50581,
+        "label": "orange"
+      },
+      {
+        "id": 3,
+        "u": 0.48259,
+        "v": 0.73837,
+        "label": "orange"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "orange_4.jpg",
+    "group": "orange",
+    "source_blob": "9e07623f40de3ff05b7e7209eaf12fd32951ffc8",
+    "sha256": "c579359bd0da7ee82bef07fdd8025555db66b05515114ede1463fefcd00f8690",
+    "width": 4032,
+    "height": 2874,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.36515,
+        "v": 0.19767,
+        "label": "orange"
+      },
+      {
+        "id": 1,
+        "u": 0.70124,
+        "v": 0.3314,
+        "label": "orange"
+      },
+      {
+        "id": 2,
+        "u": 0.23651,
+        "v": 0.71512,
+        "label": "orange"
+      },
+      {
+        "id": 3,
+        "u": 0.65975,
+        "v": 0.82558,
+        "label": "orange"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "pear_75.jpg",
+    "group": "pear",
+    "source_blob": "fcc2ebae6e628311bdae7857f77b1a5f9accbe1b",
+    "sha256": "113d43d7d97bb806a215df81387024fd9052709ea9d6d7f4192f8a127820cdf2",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.20155,
+        "v": 0.22674,
+        "label": "pear"
+      },
+      {
+        "id": 1,
+        "u": 0.66667,
+        "v": 0.27907,
+        "label": "pear"
+      },
+      {
+        "id": 2,
+        "u": 0.49612,
+        "v": 0.58721,
+        "label": "pear"
+      },
+      {
+        "id": 3,
+        "u": 0.78295,
+        "v": 0.83721,
+        "label": "pear"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "pear_39.JPG",
+    "group": "pear",
+    "source_blob": "f096a94b09156ae050fd1745723e62260f1e34ed",
+    "sha256": "c7cd6374134b11fa3f2687dc47b76b499c32e66ec96fa50717613be813b25774",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.24806,
+        "v": 0.31977,
+        "label": "pear"
+      },
+      {
+        "id": 1,
+        "u": 0.72868,
+        "v": 0.23837,
+        "label": "pear"
+      },
+      {
+        "id": 2,
+        "u": 0.35659,
+        "v": 0.59884,
+        "label": "pear"
+      },
+      {
+        "id": 3,
+        "u": 0.83721,
+        "v": 0.83721,
+        "label": "pear"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "lemon_3.jpg",
+    "group": "lemon",
+    "source_blob": "a3acdea0b140c7d9f80f9e86b06eaa28ab914dc3",
+    "sha256": "5880737b7de833374ad21660caeb1887864d87f39b71856d6ea7205d77d1ed80",
+    "width": 4032,
+    "height": 3024,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.17031,
+        "v": 0.37209,
+        "label": "lemon"
+      },
+      {
+        "id": 1,
+        "u": 0.44541,
+        "v": 0.26163,
+        "label": "lemon"
+      },
+      {
+        "id": 2,
+        "u": 0.73799,
+        "v": 0.44767,
+        "label": "lemon"
+      },
+      {
+        "id": 3,
+        "u": 0.55459,
+        "v": 0.73256,
+        "label": "lemon"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "lemon_6.jpg",
+    "group": "lemon",
+    "source_blob": "54b5fecb54d4b224dc9cc63ca5e10c476d751326",
+    "sha256": "6784cc71bbdeffe5c5a15de3b6c7bcea6ab76ae57c14aa1f3ebf7caaf4efac66",
+    "width": 2382,
+    "height": 2616,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.21019,
+        "v": 0.23837,
+        "label": "lemon"
+      },
+      {
+        "id": 1,
+        "u": 0.61783,
+        "v": 0.28488,
+        "label": "lemon"
+      },
+      {
+        "id": 2,
+        "u": 0.78344,
+        "v": 0.47674,
+        "label": "lemon"
+      },
+      {
+        "id": 3,
+        "u": 0.2293,
+        "v": 0.77326,
+        "label": "lemon"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "avocado_1.jpg",
+    "group": "avocado",
+    "source_blob": "5ae1c014e929df5a0b98b776bae41a08b7d6e243",
+    "sha256": "bd21345b7f91f9666f12bd71d7f53e77933052e8e7200780c92614fc8c9f34e1",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.26357,
+        "v": 0.13953,
+        "label": "avocado"
+      },
+      {
+        "id": 1,
+        "u": 0.76744,
+        "v": 0.5,
+        "label": "avocado"
+      },
+      {
+        "id": 2,
+        "u": 0.39535,
+        "v": 0.64535,
+        "label": "avocado"
+      },
+      {
+        "id": 3,
+        "u": 0.7907,
+        "v": 0.87209,
+        "label": "avocado"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "carrot_12.jpg",
+    "group": "carrot",
+    "source_blob": "e4bb6036ef6d5197e891eee5d567b0e9828974f6",
+    "sha256": "fc2447478150dc4245119c1a3ecbc325450bfd0d8d95d7c5b53b95bc02168b9b",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.21705,
+        "v": 0.51744,
+        "label": "carrot"
+      },
+      {
+        "id": 1,
+        "u": 0.42636,
+        "v": 0.68605,
+        "label": "carrot"
+      },
+      {
+        "id": 2,
+        "u": 0.68217,
+        "v": 0.79651,
+        "label": "carrot"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "carrot_4.jpg",
+    "group": "carrot",
+    "source_blob": "6732b1318198d08043171fb48f8ea29477414eeb",
+    "sha256": "902b23e9891299eb0d79e722bdabfb8fcd14bcbdda8575110b85eb9be230e7a7",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.17054,
+        "v": 0.55814,
+        "label": "carrot"
+      },
+      {
+        "id": 1,
+        "u": 0.54264,
+        "v": 0.56977,
+        "label": "carrot"
+      },
+      {
+        "id": 2,
+        "u": 0.77519,
+        "v": 0.59884,
+        "label": "carrot"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "pepper_81.jpg",
+    "group": "pepper",
+    "source_blob": "a3ecc27efdc42443430f17adb552b0022333f4d2",
+    "sha256": "e4e4617889ddc017a7f622995f403f8ea24c647034c794a47f63f951955111e6",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.27132,
+        "v": 0.31395,
+        "label": "longpepper"
+      },
+      {
+        "id": 1,
+        "u": 0.68992,
+        "v": 0.31977,
+        "label": "longpepper"
+      },
+      {
+        "id": 2,
+        "u": 0.17054,
+        "v": 0.80814,
+        "label": "longpepper"
+      },
+      {
+        "id": 3,
+        "u": 0.72868,
+        "v": 0.80814,
+        "label": "longpepper"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "pepper_73.jpg",
+    "group": "pepper",
+    "source_blob": "4285f56a620995f2c28f5904dcb67a10c2f4bf57",
+    "sha256": "4de58be18e93418aef79bfaae4763487bf67afee4ad138d7bb03f5fed6a7d2fe",
+    "width": 3024,
+    "height": 4032,
+    "points": [],
+    "excluded": "composite/collage not single scene"
+  },
+  {
+    "file": "pumpkin_3.jpg",
+    "group": "pumpkin",
+    "source_blob": "1818cd45382ce3923944e299de13e0f9f0daea8f",
+    "sha256": "338551b2b97da1306a61954dc4f65796ccf3a10ea5321b305ff3fccb27b232bf",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.51163,
+        "v": 0.32558,
+        "label": "pumpkin"
+      },
+      {
+        "id": 1,
+        "u": 0.72868,
+        "v": 0.61628,
+        "label": "pumpkin"
+      },
+      {
+        "id": 2,
+        "u": 0.24031,
+        "v": 0.83721,
+        "label": "pumpkin"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "pumpkin_1.jpg",
+    "group": "pumpkin",
+    "source_blob": "229d5e26b40a5bf1ca60c6ed03d5cc13cfff4df5",
+    "sha256": "67c9de919e4d662becbf28f9d9a99873ee8fb53a7da004a45449787ff26b78c9",
+    "width": 2208,
+    "height": 1261,
+    "points": [],
+    "excluded": "ambiguous squash/zucchini appearance despite pumpkin filename"
+  },
+  {
+    "file": "zucchini_4.jpg",
+    "group": "zucchini",
+    "source_blob": "92b8436288a5af62807d753a1fcd6851ebd12e22",
+    "sha256": "c8d62d86fc147415177c4e75c3baa15ef425d8bffe19867fd63d8b9dcb8b64b6",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.43411,
+        "v": 0.11628,
+        "label": "zucchini"
+      },
+      {
+        "id": 1,
+        "u": 0.51938,
+        "v": 0.36628,
+        "label": "zucchini"
+      },
+      {
+        "id": 2,
+        "u": 0.41085,
+        "v": 0.51744,
+        "label": "zucchini"
+      },
+      {
+        "id": 3,
+        "u": 0.53488,
+        "v": 0.90116,
+        "label": "zucchini"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "zucchini_8.jpg",
+    "group": "zucchini",
+    "source_blob": "401ef14415857e9a6864d3c985e32fe79d75cfa6",
+    "sha256": "4ca97d2c87398a8af02cf7f992d67e98f19542f8eaaa6eef28005afe71e9de8c",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.51938,
+        "v": 0.13372,
+        "label": "zucchini"
+      },
+      {
+        "id": 1,
+        "u": 0.65891,
+        "v": 0.34302,
+        "label": "zucchini"
+      },
+      {
+        "id": 2,
+        "u": 0.35659,
+        "v": 0.5814,
+        "label": "zucchini"
+      },
+      {
+        "id": 3,
+        "u": 0.63566,
+        "v": 0.8314,
+        "label": "zucchini"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "cucumber_5.jpg",
+    "group": "cucumber",
+    "source_blob": "e3a4dfefd649dcc5492f20cd72394777b71f53c3",
+    "sha256": "4daf7930f53dc04109ea50bf1ec71987725d8a329c94887c2650a61d151b04fb",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.17829,
+        "v": 0.13953,
+        "label": "cucumber"
+      },
+      {
+        "id": 1,
+        "u": 0.66667,
+        "v": 0.31977,
+        "label": "cucumber"
+      },
+      {
+        "id": 2,
+        "u": 0.37209,
+        "v": 0.59884,
+        "label": "cucumber"
+      },
+      {
+        "id": 3,
+        "u": 0.8062,
+        "v": 0.7907,
+        "label": "cucumber"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "cucumber_4.jpg",
+    "group": "cucumber",
+    "source_blob": "99b99bb47e8d2b6bea2adb945b602573c9ba1c5e",
+    "sha256": "50708499659372e75c75e99f0f8f0ae8128f96dfd0209ca5d777e0cccdeeebf6",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.18605,
+        "v": 0.26163,
+        "label": "cucumber"
+      },
+      {
+        "id": 1,
+        "u": 0.69767,
+        "v": 0.25581,
+        "label": "cucumber"
+      },
+      {
+        "id": 2,
+        "u": 0.28682,
+        "v": 0.56395,
+        "label": "cucumber"
+      },
+      {
+        "id": 3,
+        "u": 0.71318,
+        "v": 0.79651,
+        "label": "cucumber"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "tomato_6.jpg",
+    "group": "tomato",
+    "source_blob": "56d470bc564e9335ff2c20c9b7e74bd8d81094df",
+    "sha256": "fa407cbce1fad237a8c2f68d4a80a201728d5c1a5afa1ff37746015bee37f5be",
+    "width": 2649,
+    "height": 3887,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.50427,
+        "v": 0.1686,
+        "label": "tomato"
+      },
+      {
+        "id": 1,
+        "u": 0.32479,
+        "v": 0.49419,
+        "label": "tomato"
+      },
+      {
+        "id": 2,
+        "u": 0.7094,
+        "v": 0.62791,
+        "label": "tomato"
+      },
+      {
+        "id": 3,
+        "u": 0.4188,
+        "v": 0.82558,
+        "label": "tomato"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "tomato_33.jpg",
+    "group": "tomato",
+    "source_blob": "7401608c594531e49041157a9e74b9e134c4502e",
+    "sha256": "dd9602a32078146e60747b0087b88e7ec95fc3fd8c3243c3f4cecf4327f678cc",
+    "width": 3024,
+    "height": 4032,
+    "points": [],
+    "excluded": "small dried plant fruit difficult to resolve"
+  },
+  {
+    "file": "potato_1.jpg",
+    "group": "potato",
+    "source_blob": "8d8685d95bcb92a214b33cc1996c7ecbb328cf2a",
+    "sha256": "1da0b3d0242970215d78222e9483e41c3ce3e9b545be1d76fa7fc30c89a234d9",
+    "width": 3024,
+    "height": 3648,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.23776,
+        "v": 0.40698,
+        "label": "potato"
+      },
+      {
+        "id": 1,
+        "u": 0.57343,
+        "v": 0.38953,
+        "label": "potato"
+      },
+      {
+        "id": 2,
+        "u": 0.34266,
+        "v": 0.72674,
+        "label": "potato"
+      },
+      {
+        "id": 3,
+        "u": 0.81818,
+        "v": 0.82558,
+        "label": "potato"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "potato_4.jpg",
+    "group": "potato",
+    "source_blob": "768b62b04d4add8de13f1f8113dc5dd447b8ae77",
+    "sha256": "bfee2ee6de7aa417b058eeb63f39675d2e8d375866b953a202655b20643196f7",
+    "width": 3024,
+    "height": 4032,
+    "points": [],
+    "excluded": "soil and roots obscure individual potato boundaries; points removed during pre-inference annotation audit"
+  },
+  {
+    "file": "apple_pear_zucchini_1.jpg",
+    "group": "apple_pear_zucchini",
+    "source_blob": "e7e0e3486dbf45a9aeebecdfbc0c739b43f69c07",
+    "sha256": "bf0d3f41c599ddc6e1a943a464ba401e194330ccef5148251f035eeb98830e3d",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.29457,
+        "v": 0.24419,
+        "label": "pear"
+      },
+      {
+        "id": 1,
+        "u": 0.71318,
+        "v": 0.15698,
+        "label": "pear"
+      },
+      {
+        "id": 2,
+        "u": 0.26357,
+        "v": 0.7907,
+        "label": "apple"
+      },
+      {
+        "id": 3,
+        "u": 0.66667,
+        "v": 0.7093,
+        "label": "apple"
+      },
+      {
+        "id": 4,
+        "u": 0.90698,
+        "v": 0.53488,
+        "label": "zucchini"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "apple_carrot_lemon_watermelon_1.jpg",
+    "group": "apple_carrot_lemon_watermelon",
+    "source_blob": "d1a1a410f5a2bbc94d38e4c97e3c627d5d632afc",
+    "sha256": "c05644fdaf348c3c49d220fa3049d34f665dc514b86d0ade1d0eb8481e9c4b37",
+    "width": 3024,
+    "height": 3772,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.15217,
+        "v": 0.17442,
+        "label": "watermelon"
+      },
+      {
+        "id": 1,
+        "u": 0.67391,
+        "v": 0.19186,
+        "label": "lemon"
+      },
+      {
+        "id": 2,
+        "u": 0.7971,
+        "v": 0.3314,
+        "label": "lemon"
+      },
+      {
+        "id": 3,
+        "u": 0.26812,
+        "v": 0.62791,
+        "label": "apple"
+      },
+      {
+        "id": 4,
+        "u": 0.63768,
+        "v": 0.68023,
+        "label": "apple"
+      },
+      {
+        "id": 5,
+        "u": 0.44928,
+        "v": 0.87209,
+        "label": "apple"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "banana_pear_1.jpg",
+    "group": "banana_pear",
+    "source_blob": "33419cb13da0ac1253f2a63dacd94aa280607205",
+    "sha256": "4e368d6c87867de66a465e0381a271f66b003c81e1ed155d22003ab8a1b6903f",
+    "width": 3024,
+    "height": 4032,
+    "points": [
+      {
+        "id": 0,
+        "u": 0.25581,
+        "v": 0.22674,
+        "label": "banana"
+      },
+      {
+        "id": 1,
+        "u": 0.71318,
+        "v": 0.27326,
+        "label": "banana"
+      },
+      {
+        "id": 2,
+        "u": 0.28682,
+        "v": 0.68023,
+        "label": "pear"
+      },
+      {
+        "id": 3,
+        "u": 0.74419,
+        "v": 0.81977,
+        "label": "pear"
+      }
+    ],
+    "excluded": null
+  },
+  {
+    "file": "lemon_pear.jpg",
+    "group": "lemon_pear",
+    "source_blob": "5b33f345cbf7ad9a7aa6dc5a20a68e5f1aa8fb68",
+    "sha256": "3ce5d547680a4888adf0705e274def691fb00b426a5d22c65251c93cb05b109a",
+    "width": 2206,
+    "height": 3164,
+    "points": [],
+    "excluded": "ambiguous specimens in mixed source photo"
+  }
+]

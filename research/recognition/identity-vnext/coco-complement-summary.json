@@ -1,0 +1,707 @@
+{
+  "direct": {
+    "summary": {
+      "pear-diag": {
+        "images_or_groups": 16,
+        "supported_targets": 16,
+        "negative_targets": 0,
+        "correct": 4,
+        "wrong_accepted": 0,
+        "positive_unknown": 12,
+        "negative_accepted": 0,
+        "correct_registered": 4,
+        "matched_precision": 1.0,
+        "target_recall": 0.25,
+        "unmatched_accepted": 0,
+        "scene_correct": 4,
+        "class": {
+          "apple": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 2
+          },
+          "avocado": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "registered_correct": 0
+          },
+          "banana": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 2
+          },
+          "carrot": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "registered_correct": 0
+          },
+          "lemon": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "registered_correct": 0
+          },
+          "longpepper": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "registered_correct": 0
+          },
+          "pear": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "registered_correct": 0
+          },
+          "pumpkin": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "registered_correct": 0
+          }
+        }
+      },
+      "oi-fresh": {
+        "images_or_groups": 47,
+        "supported_targets": 63,
+        "negative_targets": 109,
+        "correct": 7,
+        "wrong_accepted": 8,
+        "positive_unknown": 51,
+        "negative_accepted": 3,
+        "correct_registered": 6,
+        "matched_precision": 0.4666666666666667,
+        "target_recall": 0.1111111111111111,
+        "unmatched_accepted": 5,
+        "scene_correct": 6,
+        "class": {
+          "apple": {
+            "n": 14,
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 10,
+            "registered_correct": 4
+          },
+          "lemon": {
+            "n": 32,
+            "correct": 0,
+            "wrong": 5,
+            "unknown": 27,
+            "registered_correct": 0
+          },
+          "negative": {
+            "n": 109,
+            "correct": 0,
+            "wrong": 3,
+            "unknown": 106,
+            "registered_correct": 0
+          },
+          "orange": {
+            "n": 17,
+            "correct": 3,
+            "wrong": 0,
+            "unknown": 14,
+            "registered_correct": 2
+          }
+        }
+      },
+      "phone-fresh": {
+        "images_or_groups": 23,
+        "supported_targets": 64,
+        "negative_targets": 26,
+        "correct": 4,
+        "wrong_accepted": 3,
+        "positive_unknown": 60,
+        "negative_accepted": 3,
+        "correct_registered": 2,
+        "matched_precision": 0.5714285714285714,
+        "target_recall": 0.0625,
+        "unmatched_accepted": 2,
+        "scene_correct": 4,
+        "class": {
+          "apple": {
+            "n": 7,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 5,
+            "registered_correct": 2
+          },
+          "avocado": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "banana": {
+            "n": 10,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 9,
+            "registered_correct": 0
+          },
+          "carrot": {
+            "n": 6,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 6,
+            "registered_correct": 0
+          },
+          "cucumber": {
+            "n": 8,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 8,
+            "registered_correct": 0
+          },
+          "lemon": {
+            "n": 10,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 10,
+            "registered_correct": 0
+          },
+          "longpepper": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "orange": {
+            "n": 8,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 7,
+            "registered_correct": 0
+          },
+          "pear": {
+            "n": 12,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 12,
+            "registered_correct": 0
+          },
+          "potato": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "pumpkin": {
+            "n": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "registered_correct": 0
+          },
+          "tomato": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 3,
+            "unknown": 1,
+            "registered_correct": 0
+          },
+          "watermelon": {
+            "n": 1,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 0
+          },
+          "zucchini": {
+            "n": 9,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 9,
+            "registered_correct": 0
+          }
+        }
+      }
+    },
+    "added_proposals": 33
+  },
+  "strongest": {
+    "summary": {
+      "pear-diag": {
+        "images_or_groups": 16,
+        "supported_targets": 16,
+        "negative_targets": 0,
+        "correct": 11,
+        "wrong_accepted": 1,
+        "positive_unknown": 4,
+        "negative_accepted": 0,
+        "correct_registered": 9,
+        "matched_precision": 0.9166666666666666,
+        "target_recall": 0.6875,
+        "unmatched_accepted": 0,
+        "scene_correct": 11,
+        "class": {
+          "apple": {
+            "n": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 1
+          },
+          "avocado": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 2
+          },
+          "banana": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 2
+          },
+          "carrot": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 1
+          },
+          "lemon": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 1,
+            "unknown": 1,
+            "registered_correct": 0
+          },
+          "longpepper": {
+            "n": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 0
+          },
+          "pear": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 2
+          },
+          "pumpkin": {
+            "n": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 1
+          }
+        }
+      },
+      "oi-fresh": {
+        "images_or_groups": 47,
+        "supported_targets": 63,
+        "negative_targets": 109,
+        "correct": 31,
+        "wrong_accepted": 3,
+        "positive_unknown": 29,
+        "negative_accepted": 0,
+        "correct_registered": 28,
+        "matched_precision": 0.9117647058823529,
+        "target_recall": 0.49206349206349204,
+        "unmatched_accepted": 13,
+        "scene_correct": 19,
+        "class": {
+          "apple": {
+            "n": 14,
+            "correct": 8,
+            "wrong": 0,
+            "unknown": 6,
+            "registered_correct": 7
+          },
+          "lemon": {
+            "n": 32,
+            "correct": 18,
+            "wrong": 2,
+            "unknown": 12,
+            "registered_correct": 18
+          },
+          "negative": {
+            "n": 109,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 109,
+            "registered_correct": 0
+          },
+          "orange": {
+            "n": 17,
+            "correct": 5,
+            "wrong": 1,
+            "unknown": 11,
+            "registered_correct": 3
+          }
+        }
+      },
+      "phone-fresh": {
+        "images_or_groups": 23,
+        "supported_targets": 64,
+        "negative_targets": 26,
+        "correct": 13,
+        "wrong_accepted": 5,
+        "positive_unknown": 50,
+        "negative_accepted": 4,
+        "correct_registered": 8,
+        "matched_precision": 0.7222222222222222,
+        "target_recall": 0.203125,
+        "unmatched_accepted": 40,
+        "scene_correct": 8,
+        "class": {
+          "apple": {
+            "n": 7,
+            "correct": 3,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 3
+          },
+          "avocado": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "banana": {
+            "n": 10,
+            "correct": 3,
+            "wrong": 0,
+            "unknown": 7,
+            "registered_correct": 1
+          },
+          "carrot": {
+            "n": 6,
+            "correct": 5,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 2
+          },
+          "cucumber": {
+            "n": 8,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 8,
+            "registered_correct": 0
+          },
+          "lemon": {
+            "n": 10,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 9,
+            "registered_correct": 1
+          },
+          "longpepper": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "orange": {
+            "n": 8,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 7,
+            "registered_correct": 1
+          },
+          "pear": {
+            "n": 12,
+            "correct": 0,
+            "wrong": 1,
+            "unknown": 11,
+            "registered_correct": 0
+          },
+          "potato": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "pumpkin": {
+            "n": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "registered_correct": 0
+          },
+          "tomato": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 4,
+            "unknown": 0,
+            "registered_correct": 0
+          },
+          "watermelon": {
+            "n": 1,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 0
+          },
+          "zucchini": {
+            "n": 9,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 9,
+            "registered_correct": 0
+          }
+        }
+      }
+    },
+    "added_proposals": 14
+  },
+  "clip_geometry": {
+    "summary": {
+      "pear-diag": {
+        "images_or_groups": 16,
+        "supported_targets": 16,
+        "negative_targets": 0,
+        "correct": 11,
+        "wrong_accepted": 1,
+        "positive_unknown": 4,
+        "negative_accepted": 0,
+        "correct_registered": 9,
+        "matched_precision": 0.9166666666666666,
+        "target_recall": 0.6875,
+        "unmatched_accepted": 0,
+        "scene_correct": 11,
+        "class": {
+          "apple": {
+            "n": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 1
+          },
+          "avocado": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 2
+          },
+          "banana": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 2
+          },
+          "carrot": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 1
+          },
+          "lemon": {
+            "n": 2,
+            "correct": 0,
+            "wrong": 1,
+            "unknown": 1,
+            "registered_correct": 0
+          },
+          "longpepper": {
+            "n": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "registered_correct": 1
+          },
+          "pear": {
+            "n": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 1
+          },
+          "pumpkin": {
+            "n": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 1
+          }
+        }
+      },
+      "oi-fresh": {
+        "images_or_groups": 47,
+        "supported_targets": 63,
+        "negative_targets": 109,
+        "correct": 26,
+        "wrong_accepted": 5,
+        "positive_unknown": 33,
+        "negative_accepted": 1,
+        "correct_registered": 25,
+        "matched_precision": 0.8387096774193549,
+        "target_recall": 0.4126984126984127,
+        "unmatched_accepted": 9,
+        "scene_correct": 15,
+        "class": {
+          "apple": {
+            "n": 14,
+            "correct": 8,
+            "wrong": 0,
+            "unknown": 6,
+            "registered_correct": 7
+          },
+          "lemon": {
+            "n": 32,
+            "correct": 16,
+            "wrong": 3,
+            "unknown": 13,
+            "registered_correct": 16
+          },
+          "negative": {
+            "n": 109,
+            "correct": 0,
+            "wrong": 1,
+            "unknown": 108,
+            "registered_correct": 0
+          },
+          "orange": {
+            "n": 17,
+            "correct": 2,
+            "wrong": 1,
+            "unknown": 14,
+            "registered_correct": 2
+          }
+        }
+      },
+      "phone-fresh": {
+        "images_or_groups": 23,
+        "supported_targets": 64,
+        "negative_targets": 26,
+        "correct": 10,
+        "wrong_accepted": 3,
+        "positive_unknown": 53,
+        "negative_accepted": 2,
+        "correct_registered": 7,
+        "matched_precision": 0.7692307692307693,
+        "target_recall": 0.15625,
+        "unmatched_accepted": 37,
+        "scene_correct": 8,
+        "class": {
+          "apple": {
+            "n": 7,
+            "correct": 3,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 3
+          },
+          "avocado": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "banana": {
+            "n": 10,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 8,
+            "registered_correct": 1
+          },
+          "carrot": {
+            "n": 6,
+            "correct": 3,
+            "wrong": 0,
+            "unknown": 3,
+            "registered_correct": 1
+          },
+          "cucumber": {
+            "n": 8,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 8,
+            "registered_correct": 0
+          },
+          "lemon": {
+            "n": 10,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 9,
+            "registered_correct": 1
+          },
+          "longpepper": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "orange": {
+            "n": 8,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 7,
+            "registered_correct": 1
+          },
+          "pear": {
+            "n": 12,
+            "correct": 0,
+            "wrong": 1,
+            "unknown": 11,
+            "registered_correct": 0
+          },
+          "potato": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "registered_correct": 0
+          },
+          "pumpkin": {
+            "n": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "registered_correct": 0
+          },
+          "tomato": {
+            "n": 4,
+            "correct": 0,
+            "wrong": 2,
+            "unknown": 2,
+            "registered_correct": 0
+          },
+          "watermelon": {
+            "n": 1,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 1,
+            "registered_correct": 0
+          },
+          "zucchini": {
+            "n": 9,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 9,
+            "registered_correct": 0
+          }
+        }
+      }
+    },
+    "added_proposals": 11
+  }
+}

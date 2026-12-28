@@ -1,0 +1,9 @@
+{
+  "training_source_images": 349,
+  "prior_phone_images": 10,
+  "fresh_source_images": 71,
+  "near_duplicate_threshold": 4,
+  "cross_suspects": [],
+  "within_fresh_pairs": [],
+  "excluded_fresh_groups": []
+}

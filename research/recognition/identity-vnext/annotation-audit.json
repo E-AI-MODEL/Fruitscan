@@ -1,0 +1,6 @@
+{
+  "draft_sha256": "9f6a935182914ad682cb3958f6ca25b2cf35ff731fab13049db654f02eba589c",
+  "audited_sha256": "bd5f9d4a88710da99691a7e7b7598cbdc77c8fb2a02fc061464e4622fac2e166",
+  "changes": "exclude soil-obscured potato_4 and reposition first potato_1 point inside visible specimen; no class prediction inspected",
+  "phase": "before candidate fit/evaluation"
+}

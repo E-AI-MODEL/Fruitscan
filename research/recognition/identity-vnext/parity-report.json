@@ -1,0 +1,20 @@
+[
+  {
+    "role": "strongest",
+    "vectors": 25,
+    "max_abs_probability_error": 1.2212453270876722e-15,
+    "passed": true
+  },
+  {
+    "role": "clip_geometry",
+    "vectors": 25,
+    "max_abs_probability_error": 1.609823385706477e-15,
+    "passed": true
+  },
+  {
+    "role": "lightweight",
+    "vectors": 25,
+    "max_abs_probability_error": 1.7763568394002505e-15,
+    "passed": true
+  }
+]

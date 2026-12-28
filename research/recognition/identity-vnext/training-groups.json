@@ -1,0 +1,1909 @@
+[
+  {
+    "group": "Fruits360:Apple Golden 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "apple": 6
+    }
+  },
+  {
+    "group": "Fruits360:Apple Red 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "apple": 6
+    }
+  },
+  {
+    "group": "Fruits360:Avocado 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "avocado": 6
+    }
+  },
+  {
+    "group": "Fruits360:Avocado Black 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "avocado": 6
+    }
+  },
+  {
+    "group": "Fruits360:Banana 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "banana": 6
+    }
+  },
+  {
+    "group": "Fruits360:Banana Red 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "banana": 6
+    }
+  },
+  {
+    "group": "Fruits360:Carrot 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "carrot": 6
+    }
+  },
+  {
+    "group": "Fruits360:Cucumber 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "negative": 6
+    }
+  },
+  {
+    "group": "Fruits360:Lemon 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "lemon": 6
+    }
+  },
+  {
+    "group": "Fruits360:Lemon Meyer 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "lemon": 6
+    }
+  },
+  {
+    "group": "Fruits360:Orange 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "orange": 6
+    }
+  },
+  {
+    "group": "Fruits360:Orange 2",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "orange": 6
+    }
+  },
+  {
+    "group": "Fruits360:Orange 3",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "orange": 6
+    }
+  },
+  {
+    "group": "Fruits360:Pear 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "pear": 6
+    }
+  },
+  {
+    "group": "Fruits360:Pear Red 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "pear": 6
+    }
+  },
+  {
+    "group": "Fruits360:Pepper 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "longpepper": 6
+    }
+  },
+  {
+    "group": "Fruits360:Pepper 2",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "longpepper": 6
+    }
+  },
+  {
+    "group": "Fruits360:Potato Red 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "negative": 6
+    }
+  },
+  {
+    "group": "Fruits360:Tomato Cherry Red 1",
+    "source": [
+      "Fruits360"
+    ],
+    "labels": {
+      "negative": 6
+    }
+  },
+  {
+    "group": "Open Images:009dfe7e81b732cb",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:078821d86db99fc9",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:08270efc890d8968",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 2
+    }
+  },
+  {
+    "group": "Open Images:083d27e452b0b113",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:08cd15d3912ca157",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 4
+    }
+  },
+  {
+    "group": "Open Images:0c1574422512912a",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:0e9135fa9d27282f",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 4
+    }
+  },
+  {
+    "group": "Open Images:0f55bd0ec2cae4df",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:148dd42e9c031846",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 4
+    }
+  },
+  {
+    "group": "Open Images:164800c3e0049465",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:19bcf0cb834a7c54",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:1a0759d1daa54a9c",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 4
+    }
+  },
+  {
+    "group": "Open Images:1bea26c3c656a0aa",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:1dad771aeed1ded2",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:1e6efc60e52f7919",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 9
+    }
+  },
+  {
+    "group": "Open Images:1eb23c0cbf0c2ca3",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:1ec9c56575adf1c5",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "orange": 3
+    }
+  },
+  {
+    "group": "Open Images:21c4ea545cc662f1",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 2
+    }
+  },
+  {
+    "group": "Open Images:2601272daf82eec5",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "carrot": 1
+    }
+  },
+  {
+    "group": "Open Images:2699aeff9eb68538",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pear": 2
+    }
+  },
+  {
+    "group": "Open Images:275f429194a6683a",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:298483ba292d13b2",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 3
+    }
+  },
+  {
+    "group": "Open Images:2afd33acdae1db65",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:2b8a97d8d8075d4c",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:2c57bb12d39094f5",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:2d3bf81d68393650",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pear": 1
+    }
+  },
+  {
+    "group": "Open Images:2d3f93fc7f01d7de",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 14
+    }
+  },
+  {
+    "group": "Open Images:2fe4f21e409f0a56",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "apple": 1
+    }
+  },
+  {
+    "group": "Open Images:3185c3e8c9966a0c",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 3
+    }
+  },
+  {
+    "group": "Open Images:32fca57f422476e1",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 10
+    }
+  },
+  {
+    "group": "Open Images:3301dbb40e74046c",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:3347db81246e7dfc",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 11
+    }
+  },
+  {
+    "group": "Open Images:3441aa8c50df6992",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:35ea339c169f30cf",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 9
+    }
+  },
+  {
+    "group": "Open Images:3675c866682c18f6",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 6
+    }
+  },
+  {
+    "group": "Open Images:3c973c21ab2e05e9",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 1
+    }
+  },
+  {
+    "group": "Open Images:3dcc6dffc449c96a",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 17
+    }
+  },
+  {
+    "group": "Open Images:3e73afaaaca25592",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:3ecc559c0226cd9e",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 3
+    }
+  },
+  {
+    "group": "Open Images:40fbc3abe221f821",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 2
+    }
+  },
+  {
+    "group": "Open Images:416fbffd3f0c8726",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 4
+    }
+  },
+  {
+    "group": "Open Images:418cdb0197426a92",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 6
+    }
+  },
+  {
+    "group": "Open Images:4324a0d324ef6a2a",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 1
+    }
+  },
+  {
+    "group": "Open Images:4363fb9fe61a1676",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:43af5611777d4f1c",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:486d21c5a6df0224",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 2
+    }
+  },
+  {
+    "group": "Open Images:48f8204c97eb3f60",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:494e6920449b08bb",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "carrot": 17
+    }
+  },
+  {
+    "group": "Open Images:4e67aea79a236b7d",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 2
+    }
+  },
+  {
+    "group": "Open Images:5384a150e18efbb5",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 3,
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:53912158f0b7dfce",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:542668e4fe44ad3e",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pear": 2
+    }
+  },
+  {
+    "group": "Open Images:54b350d746851197",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 4
+    }
+  },
+  {
+    "group": "Open Images:5611b201a7e56931",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:562ed1cbbcd50f38",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:58bc2baa1a5ccdfb",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 3
+    }
+  },
+  {
+    "group": "Open Images:598ab2035a9a7f53",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 3
+    }
+  },
+  {
+    "group": "Open Images:617d55931556e852",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 2
+    }
+  },
+  {
+    "group": "Open Images:621d666570933209",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pear": 1
+    }
+  },
+  {
+    "group": "Open Images:62bcb7870dfccd1e",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 4
+    }
+  },
+  {
+    "group": "Open Images:635ac16656fe05fb",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:65e94c9d38c2bd5b",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:66907d825ff624cb",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:6708c917862153ec",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 4
+    }
+  },
+  {
+    "group": "Open Images:67d08e779e785435",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 4
+    }
+  },
+  {
+    "group": "Open Images:69974d01b659acfe",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 4
+    }
+  },
+  {
+    "group": "Open Images:6ab02586d473f610",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 3
+    }
+  },
+  {
+    "group": "Open Images:6af540003063344f",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:6bc56f8366132974",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:6e9f89a2758892d3",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 1
+    }
+  },
+  {
+    "group": "Open Images:6f5f56c01df801c7",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 13
+    }
+  },
+  {
+    "group": "Open Images:7000732d55384f88",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 2,
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:7134f49468f253eb",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 22
+    }
+  },
+  {
+    "group": "Open Images:7165a3fc38272a39",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:730020d358ea3d82",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:74a44994e3d6b962",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "banana": 4
+    }
+  },
+  {
+    "group": "Open Images:792b04d9fcbdc030",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 1
+    }
+  },
+  {
+    "group": "Open Images:79f629405dd16464",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 4
+    }
+  },
+  {
+    "group": "Open Images:7a9bf369bbbbe699",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:7b1eec52a7a1797b",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:7d0547e6a6460c40",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:8087e2ef3f19aaf6",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:8120a85e31ebaea4",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 2
+    }
+  },
+  {
+    "group": "Open Images:819cd5c367e55d96",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:86d9831d371c89c3",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 5
+    }
+  },
+  {
+    "group": "Open Images:882ff0a1c2e525a9",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:89f81119b54c2448",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 3,
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:8c3a108e102e3414",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 4
+    }
+  },
+  {
+    "group": "Open Images:8c5c8e7a603fac3e",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:8c7d69610416a787",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 2
+    }
+  },
+  {
+    "group": "Open Images:8dc34209dd8832bb",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:8f459c989ec5bfa6",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "carrot": 3
+    }
+  },
+  {
+    "group": "Open Images:90db59b8a1a14834",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 3
+    }
+  },
+  {
+    "group": "Open Images:93a65ad209801d34",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:94de58da0f25a821",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 3
+    }
+  },
+  {
+    "group": "Open Images:9d00f2d303c4ec5d",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 2
+    }
+  },
+  {
+    "group": "Open Images:9f3a9b367e2bec6e",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:a0c7bb3a01ecc4b9",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:a18f3669c64970b1",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 2
+    }
+  },
+  {
+    "group": "Open Images:a4af703fab3b7e24",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 1
+    }
+  },
+  {
+    "group": "Open Images:a4dd75d633c1d657",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:a5faa97e5e82262d",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 2
+    }
+  },
+  {
+    "group": "Open Images:a6fa6e875d6ae7fd",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:a7764d775577ad20",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 5
+    }
+  },
+  {
+    "group": "Open Images:a9eaae4555ad0a96",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 3,
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:aa41598448363fd5",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "orange": 4,
+      "lemon": 4
+    }
+  },
+  {
+    "group": "Open Images:ab3ec6f1f4f6b3d3",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:ae4b5f936328666c",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:b070680d412fd643",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:b0cb42035e02323c",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:b12fbfc70ffe8f56",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 10
+    }
+  },
+  {
+    "group": "Open Images:b1b63f852606ef7c",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 1
+    }
+  },
+  {
+    "group": "Open Images:b1c300ae9f37a903",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 17
+    }
+  },
+  {
+    "group": "Open Images:b1c485d8b49064b8",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:b27f1918b00501fd",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 3
+    }
+  },
+  {
+    "group": "Open Images:b2d9f62471971548",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 3
+    }
+  },
+  {
+    "group": "Open Images:b4cb895b4eb903a4",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 1
+    }
+  },
+  {
+    "group": "Open Images:b541ad32e61692ec",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 3
+    }
+  },
+  {
+    "group": "Open Images:b5c57763b0dad42c",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 3
+    }
+  },
+  {
+    "group": "Open Images:b5fd88202b337194",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 16
+    }
+  },
+  {
+    "group": "Open Images:b6ad46fe8a277116",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 4
+    }
+  },
+  {
+    "group": "Open Images:b6fb83d9e81594cd",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 1
+    }
+  },
+  {
+    "group": "Open Images:b79e7e0d417f1f4c",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:ba67cd4669a926f5",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "carrot": 7
+    }
+  },
+  {
+    "group": "Open Images:c03c4dcf10be1a7a",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 2
+    }
+  },
+  {
+    "group": "Open Images:c0a32ea06e59d966",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 5
+    }
+  },
+  {
+    "group": "Open Images:c1fc5b4f5f75f945",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 4
+    }
+  },
+  {
+    "group": "Open Images:c2c19be58ed7280b",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pear": 2,
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:c3d45ce73c5622f9",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 1,
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:c45c6f5677bb523b",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 1
+    }
+  },
+  {
+    "group": "Open Images:c638bb6648f118cd",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:c914001730777e42",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 3
+    }
+  },
+  {
+    "group": "Open Images:c9ebd63bc789073a",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "orange": 6
+    }
+  },
+  {
+    "group": "Open Images:cad282b9edfa61d8",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:cb223ed3ab342d6b",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:cb5edca45155e5ba",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 1
+    }
+  },
+  {
+    "group": "Open Images:cda86ab0b6a6b053",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 11
+    }
+  },
+  {
+    "group": "Open Images:ce035835644de96d",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 2
+    }
+  },
+  {
+    "group": "Open Images:cf19f03814be8253",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:d2ca5b7c9cc20dcf",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 2
+    }
+  },
+  {
+    "group": "Open Images:d363afffa955a56b",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 4
+    }
+  },
+  {
+    "group": "Open Images:d4a83afb84b0f902",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 2
+    }
+  },
+  {
+    "group": "Open Images:d853167e41ec6b42",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 4
+    }
+  },
+  {
+    "group": "Open Images:d93a9ec22d44e493",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "carrot": 5
+    }
+  },
+  {
+    "group": "Open Images:da3235cd7afa51f7",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "banana": 1
+    }
+  },
+  {
+    "group": "Open Images:db0499337b67676d",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:db1af159a2c0fef4",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 9,
+      "negative": 5
+    }
+  },
+  {
+    "group": "Open Images:dcdd424743321b4d",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 15
+    }
+  },
+  {
+    "group": "Open Images:ddf37ca11aec712a",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 5
+    }
+  },
+  {
+    "group": "Open Images:de56f0f451dc1e23",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 7
+    }
+  },
+  {
+    "group": "Open Images:df7e68b25fe60ac2",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pear": 1
+    }
+  },
+  {
+    "group": "Open Images:e0c0a275bf9cdbff",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "carrot": 8
+    }
+  },
+  {
+    "group": "Open Images:e0c995e9359596dd",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:e238009ba714c2f8",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 3
+    }
+  },
+  {
+    "group": "Open Images:e2903d7029b5067d",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:ea06580e4ddcfcc5",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:ee57fdfbc53f6c86",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "lemon": 4
+    }
+  },
+  {
+    "group": "Open Images:ef8446acda8d1775",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "lemon": 1
+    }
+  },
+  {
+    "group": "Open Images:f04b1b8d0d4abb46",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "orange": 1
+    }
+  },
+  {
+    "group": "Open Images:f0656ef9af634733",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "pumpkin": 1
+    }
+  },
+  {
+    "group": "Open Images:f0f7bbb186ba2c15",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "banana": 3
+    }
+  },
+  {
+    "group": "Open Images:f6d564bd1a412584",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 2
+    }
+  },
+  {
+    "group": "Open Images:f7d38d020f1135bb",
+    "source": [
+      "Open Images New"
+    ],
+    "labels": {
+      "negative": 1
+    }
+  },
+  {
+    "group": "Open Images:faa0453ecfeb8ade",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "negative": 1,
+      "carrot": 5
+    }
+  },
+  {
+    "group": "Open Images:fab4600fdc2b48b7",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "longpepper": 2
+    }
+  },
+  {
+    "group": "Open Images:ff3e3f98de225575",
+    "source": [
+      "Open Images"
+    ],
+    "labels": {
+      "apple": 1
+    }
+  },
+  {
+    "group": "PEAR:apple1",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "apple": 3,
+      "negative": 2
+    }
+  },
+  {
+    "group": "PEAR:apple2",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "apple": 3,
+      "negative": 3
+    }
+  },
+  {
+    "group": "PEAR:apple3",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "apple": 3,
+      "negative": 2
+    }
+  },
+  {
+    "group": "PEAR:avocado1",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "avocado": 3,
+      "negative": 3
+    }
+  },
+  {
+    "group": "PEAR:avocado2",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "avocado": 3,
+      "negative": 1
+    }
+  },
+  {
+    "group": "PEAR:avocado3",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "avocado": 3,
+      "negative": 2
+    }
+  },
+  {
+    "group": "PEAR:banana1",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "banana": 3,
+      "negative": 2
+    }
+  },
+  {
+    "group": "PEAR:banana2",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "banana": 3,
+      "negative": 2
+    }
+  },
+  {
+    "group": "PEAR:banana3",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "banana": 3,
+      "negative": 2
+    }
+  },
+  {
+    "group": "PEAR:carrot1",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "carrot": 3
+    }
+  },
+  {
+    "group": "PEAR:carrot2",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "carrot": 3
+    }
+  },
+  {
+    "group": "PEAR:carrot3",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "carrot": 3
+    }
+  },
+  {
+    "group": "PEAR:lemon1",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "lemon": 3,
+      "negative": 3
+    }
+  },
+  {
+    "group": "PEAR:lemon2",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "lemon": 3,
+      "negative": 3
+    }
+  },
+  {
+    "group": "PEAR:lemon3",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "lemon": 3,
+      "negative": 3
+    }
+  },
+  {
+    "group": "PEAR:longpepper1",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "longpepper": 3
+    }
+  },
+  {
+    "group": "PEAR:longpepper2",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "longpepper": 3
+    }
+  },
+  {
+    "group": "PEAR:longpepper3",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "longpepper": 3
+    }
+  },
+  {
+    "group": "PEAR:pear2",
+    "source": [
+      "PEAR",
+      "PEAR background"
+    ],
+    "labels": {
+      "pear": 3,
+      "negative": 2
+    }
+  },
+  {
+    "group": "PEAR:pear3",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "pear": 3
+    }
+  },
+  {
+    "group": "PEAR:pump",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "pumpkin": 3
+    }
+  },
+  {
+    "group": "PEAR:pumpkin2",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "pumpkin": 3
+    }
+  },
+  {
+    "group": "PEAR:pumpkin3",
+    "source": [
+      "PEAR"
+    ],
+    "labels": {
+      "pumpkin": 3
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "tile-eval",
+  "count": 146,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "cachedChecks": [],
+  "timings": {
+    "roi": 4254.648626999997,
+    "clip": 32363.087904,
+    "mobile": 8661.541095000011
+  }
+}

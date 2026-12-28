@@ -1,0 +1,28 @@
+{
+  "pear-diag": {
+    "scenes": 16,
+    "supported": 16,
+    "supported_covered": 15
+  },
+  "market-diag": {
+    "scenes": 10,
+    "supported": 41,
+    "supported_covered": 15,
+    "negative": 27,
+    "negative_covered": 14
+  },
+  "phone-fresh": {
+    "scenes": 23,
+    "supported": 64,
+    "supported_covered": 23,
+    "negative": 26,
+    "negative_covered": 10
+  },
+  "oi-fresh": {
+    "scenes": 47,
+    "supported": 63,
+    "supported_covered": 56,
+    "negative": 109,
+    "negative_covered": 58
+  }
+}

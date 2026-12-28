@@ -1,0 +1,15 @@
+{
+  "name": "eval",
+  "count": 914,
+  "dimensions": {
+    "clip": 512,
+    "mobile": 1280,
+    "geom": 39
+  },
+  "cachedChecks": [],
+  "timings": {
+    "roi": 20890.112974000076,
+    "clip": 207907.95859499995,
+    "mobile": 49759.67919799992
+  }
+}

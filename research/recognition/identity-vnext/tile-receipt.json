@@ -1,0 +1,134 @@
+[
+  {
+    "file": "apple_79.jpg",
+    "full_proposals": 5,
+    "new_unique_tiles": 7,
+    "detector_ms": 4420.945471
+  },
+  {
+    "file": "banana_4.jpg",
+    "full_proposals": 10,
+    "new_unique_tiles": 7,
+    "detector_ms": 3852.668761
+  },
+  {
+    "file": "banana_3.jpg",
+    "full_proposals": 6,
+    "new_unique_tiles": 7,
+    "detector_ms": 3905.792943999997
+  },
+  {
+    "file": "orange_8.jpg",
+    "full_proposals": 2,
+    "new_unique_tiles": 10,
+    "detector_ms": 3636.425070999998
+  },
+  {
+    "file": "orange_4.jpg",
+    "full_proposals": 12,
+    "new_unique_tiles": 19,
+    "detector_ms": 3875.556107000004
+  },
+  {
+    "file": "pear_75.jpg",
+    "full_proposals": 0,
+    "new_unique_tiles": 2,
+    "detector_ms": 4216.770493999997
+  },
+  {
+    "file": "pear_39.JPG",
+    "full_proposals": 0,
+    "new_unique_tiles": 1,
+    "detector_ms": 4765.870690000003
+  },
+  {
+    "file": "lemon_3.jpg",
+    "full_proposals": 0,
+    "new_unique_tiles": 13,
+    "detector_ms": 4970.700304000002
+  },
+  {
+    "file": "lemon_6.jpg",
+    "full_proposals": 8,
+    "new_unique_tiles": 5,
+    "detector_ms": 4190.611702000002
+  },
+  {
+    "file": "avocado_1.jpg",
+    "full_proposals": 0,
+    "new_unique_tiles": 3,
+    "detector_ms": 3755.0294580000045
+  },
+  {
+    "file": "carrot_12.jpg",
+    "full_proposals": 12,
+    "new_unique_tiles": 6,
+    "detector_ms": 3897.8836510000037
+  },
+  {
+    "file": "carrot_4.jpg",
+    "full_proposals": 12,
+    "new_unique_tiles": 4,
+    "detector_ms": 4712.224290999991
+  },
+  {
+    "file": "pepper_81.jpg",
+    "full_proposals": 0,
+    "new_unique_tiles": 6,
+    "detector_ms": 4436.900407000001
+  },
+  {
+    "file": "pumpkin_3.jpg",
+    "full_proposals": 0,
+    "new_unique_tiles": 5,
+    "detector_ms": 5013.3479700000025
+  },
+  {
+    "file": "zucchini_4.jpg",
+    "full_proposals": 6,
+    "new_unique_tiles": 8,
+    "detector_ms": 4767.023710999987
+  },
+  {
+    "file": "zucchini_8.jpg",
+    "full_proposals": 0,
+    "new_unique_tiles": 3,
+    "detector_ms": 4291.486746999988
+  },
+  {
+    "file": "cucumber_5.jpg",
+    "full_proposals": 3,
+    "new_unique_tiles": 0,
+    "detector_ms": 4494.497693999991
+  },
+  {
+    "file": "cucumber_4.jpg",
+    "full_proposals": 1,
+    "new_unique_tiles": 3,
+    "detector_ms": 4951.623061999984
+  },
+  {
+    "file": "tomato_6.jpg",
+    "full_proposals": 7,
+    "new_unique_tiles": 0,
+    "detector_ms": 4269.380258000005
+  },
+  {
+    "file": "apple_pear_zucchini_1.jpg",
+    "full_proposals": 6,
+    "new_unique_tiles": 17,
+    "detector_ms": 4425.557233000014
+  },
+  {
+    "file": "apple_carrot_lemon_watermelon_1.jpg",
+    "full_proposals": 12,
+    "new_unique_tiles": 13,
+    "detector_ms": 4072.7994880000188
+  },
+  {
+    "file": "banana_pear_1.jpg",
+    "full_proposals": 3,
+    "new_unique_tiles": 7,
+    "detector_ms": 3710.6800879999937
+  }
+]

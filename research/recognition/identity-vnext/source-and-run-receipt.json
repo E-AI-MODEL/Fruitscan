@@ -1,0 +1,39 @@
+{
+  "source_phone": {
+    "repo": "fruits-360/fruits-360-multi",
+    "pin": "0e643ac3c54da713c2bce0307d6e725f35e821e2",
+    "license": "CC BY-SA 4.0",
+    "license_blob": "c09f53ff8d604252e1c7fb2cd13241871e02e0a5",
+    "readme_blob": "e857d5f316684e668d1b30eab2f44184c11b779f",
+    "credit": "Mihai Oltean, Fruits-360 dataset 2017\u2013",
+    "raw_images_not_distributed": true
+  },
+  "source_oi": {
+    "dataset": "Open Images validation segmentation",
+    "annotations_license": "CC BY 4.0",
+    "image_metadata_license_claim": "CC BY 2.0; individual image rights require verification before distribution",
+    "project_source": "https://storage.googleapis.com/openimages/web/factsfigures.html",
+    "raw_images_not_distributed": true
+  },
+  "models": {
+    "dfine_onnx_sha256": "6f4343599a65e57cc299980db0cca320d7fc27e92c57d682a12fe0d7daf891db",
+    "clip_onnx_sha256": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299",
+    "mobile_feature_onnx_sha256": "671b895a158d226a648091b733152fb13c61214657405ed2fe046e7609447c56",
+    "mobile_rights": "existing local diagnostic model; upstream google/mobilenet_v2_1.0_224 model card license other; distribution not authorized here",
+    "roi_onnx_sha256": "f0ea6110052330b31e91fd07884d0ea7fdf502554a99370d1d48f0d6946d1c72"
+  },
+  "hashes": {
+    "train-meta.json": "d6fa52512b8766dd5fa39688ca35bce53892e95d6fa7ab9295c907b74935eb96",
+    "eval-meta.json": "fbcd4ce8e86545d3997b821daaecc48860d24971c760f59a12f8e869c71bb661",
+    "eval-ground-truth.json": "10e8652ea521d508eac3eb9354087ca1dd38d02ac019b43943d02018945193b2",
+    "phone-annotations.json": "bd5f9d4a88710da99691a7e7b7598cbdc77c8fb2a02fc061464e4622fac2e166",
+    "oi-receipts.json": "65830bfed34ae02f8ba9ba34457cb6decc517b44f95753c1a4e159e2e66be9cd",
+    "train-head-results.json": "f28a4b163cbdacfe0482d5c5c05a2573d901741e8eca0295a42b6b3d52eaa286",
+    "evaluation-full.json": "8409637737bf76e3cc7129d968e8e0a2c8c02d1651f90a80726a2c64d20b1140",
+    "coco-complement-full.json": "ab0535ff0bba22bb5cebbf56e11234ec0bcf0da4c01b8fd549661ad2ecce3b58",
+    "tile-evaluation-full.json": "9125dfa799b3b34087f6a67c2a41b399a78e2590843253c9c5f8950a06fccee5",
+    "strongest-head.npz": "26638a278bdb4842827b61b423f9bf828400c74be131b75fb40367b9dd748970",
+    "clip_geometry-head.npz": "27942133d6c451e0b497becac7b09ec550046c144a5cfff6eeea19ef95be9fa5",
+    "lightweight-head.npz": "bc799eb97d6bf151cba157ff0572570840e92a12c837595905a0da82c81d6620"
+  }
+}
