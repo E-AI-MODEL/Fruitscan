@@ -1,0 +1,1439 @@
+{
+  "test": "78 fixed diagnostic raw ROI crops; 16 PEAR, 62 Open Images; previously used for comparisons; no training overlap; no raw pixels exported",
+  "models": [
+    {
+      "variant": "pear-fruits",
+      "parameter_count": 107614,
+      "pth_sha256": "3ddf945d521a04d18582a7db29555ff1e663d15126f5163300d0a687e2b38607",
+      "cases": [
+        {
+          "source": "PEAR",
+          "class": "banana",
+          "instance": "banana4",
+          "iou": 0.9313800101471335,
+          "old_raw_iou": 0.9090228378884313,
+          "latency_ms": 21.145
+        },
+        {
+          "source": "PEAR",
+          "class": "banana",
+          "instance": "banana5",
+          "iou": 0.9303565985979885,
+          "old_raw_iou": 0.9277252961463488,
+          "latency_ms": 4.996
+        },
+        {
+          "source": "PEAR",
+          "class": "apple",
+          "instance": "apple4",
+          "iou": 0.9631797303304194,
+          "old_raw_iou": 0.9737732020740963,
+          "latency_ms": 4.637
+        },
+        {
+          "source": "PEAR",
+          "class": "apple",
+          "instance": "apple5",
+          "iou": 0.9492327783219067,
+          "old_raw_iou": 0.9622132253711201,
+          "latency_ms": 4.79
+        },
+        {
+          "source": "PEAR",
+          "class": "pumpkin",
+          "instance": "pumpkin4",
+          "iou": 0.9465689540306462,
+          "old_raw_iou": 0.9721077219016213,
+          "latency_ms": 4.843
+        },
+        {
+          "source": "PEAR",
+          "class": "pumpkin",
+          "instance": "pumpkin5",
+          "iou": 0.943880351262349,
+          "old_raw_iou": 0.9725309734513274,
+          "latency_ms": 5.168
+        },
+        {
+          "source": "PEAR",
+          "class": "avocado",
+          "instance": "avocado4",
+          "iou": 0.9237275776578678,
+          "old_raw_iou": 0.9692788534837627,
+          "latency_ms": 5.095
+        },
+        {
+          "source": "PEAR",
+          "class": "avocado",
+          "instance": "avocado5",
+          "iou": 0.950519959745052,
+          "old_raw_iou": 0.9716088328075709,
+          "latency_ms": 4.974
+        },
+        {
+          "source": "PEAR",
+          "class": "lemon",
+          "instance": "lemon4",
+          "iou": 0.9099890230515917,
+          "old_raw_iou": 0.9742882634439127,
+          "latency_ms": 4.823
+        },
+        {
+          "source": "PEAR",
+          "class": "lemon",
+          "instance": "lemon5",
+          "iou": 0.9599636721410731,
+          "old_raw_iou": 0.9768571211776311,
+          "latency_ms": 4.44
+        },
+        {
+          "source": "PEAR",
+          "class": "pear",
+          "instance": "pear4",
+          "iou": 0.924981715599206,
+          "old_raw_iou": 0.9545894759496395,
+          "latency_ms": 4.956
+        },
+        {
+          "source": "PEAR",
+          "class": "pear",
+          "instance": "pear5",
+          "iou": 0.9726851851851852,
+          "old_raw_iou": 0.9596280335677024,
+          "latency_ms": 4.727
+        },
+        {
+          "source": "PEAR",
+          "class": "longpepper",
+          "instance": "longpepper4",
+          "iou": 0.8749614078419266,
+          "old_raw_iou": 0.9217592592592593,
+          "latency_ms": 4.629
+        },
+        {
+          "source": "PEAR",
+          "class": "longpepper",
+          "instance": "longpepper5",
+          "iou": 0.9199816260909508,
+          "old_raw_iou": 0.9488948988156299,
+          "latency_ms": 3.968
+        },
+        {
+          "source": "PEAR",
+          "class": "carrot",
+          "instance": "carrot4",
+          "iou": 0.9604466462215931,
+          "old_raw_iou": 0.9501155470555422,
+          "latency_ms": 4.209
+        },
+        {
+          "source": "PEAR",
+          "class": "carrot",
+          "instance": "carrot5",
+          "iou": 0.9277039303815626,
+          "old_raw_iou": 0.9695360256538731,
+          "latency_ms": 15.643
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__53bb6bb7.png",
+          "iou": 0.8646366597965561,
+          "old_raw_iou": 0.9319880961021993,
+          "latency_ms": 4.288
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__11ade336.png",
+          "iou": 0.19132360177136296,
+          "old_raw_iou": 0.502493564993565,
+          "latency_ms": 3.91
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__46671ece.png",
+          "iou": 0.7746873505091232,
+          "old_raw_iou": 0.9233112481913031,
+          "latency_ms": 3.713
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__935b6a7c.png",
+          "iou": 0.3668271579094271,
+          "old_raw_iou": 0.8987253765932792,
+          "latency_ms": 4.597
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__d419b954.png",
+          "iou": 0.3283623693379791,
+          "old_raw_iou": 0.4838932124913802,
+          "latency_ms": 3.644
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "1076753c4c6ddb22/1076753c4c6ddb22_m05zsy_d12737fc.png",
+          "iou": 0.5572650752035325,
+          "old_raw_iou": 0.8337895971842002,
+          "latency_ms": 4.325
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "12fda97ed0de705d/12fda97ed0de705d_m09k_b_8fb5b8b7.png",
+          "iou": 0.8586225819728358,
+          "old_raw_iou": 0.9596541786743515,
+          "latency_ms": 4.885
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "195157a8957c2b89/195157a8957c2b89_m0cyhj__72c17258.png",
+          "iou": 0.9060932664603564,
+          "old_raw_iou": 0.893581978535756,
+          "latency_ms": 4.855
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "195157a8957c2b89/195157a8957c2b89_m0cyhj__a31e2516.png",
+          "iou": 0.8968851320055581,
+          "old_raw_iou": 0.8864788036089483,
+          "latency_ms": 4.59
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "195157a8957c2b89/195157a8957c2b89_m0cyhj__a81bd5a5.png",
+          "iou": 0.3957291666666667,
+          "old_raw_iou": 0.8215353007097497,
+          "latency_ms": 5.065
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "34ab650dd6093346/34ab650dd6093346_m0cyhj__399c3e3f.png",
+          "iou": 0.8805331680099194,
+          "old_raw_iou": 0.959020254357042,
+          "latency_ms": 4.933
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "34ab650dd6093346/34ab650dd6093346_m0cyhj__3c07b61e.png",
+          "iou": 0.8368408465861533,
+          "old_raw_iou": 0.9220617202889034,
+          "latency_ms": 4.478
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "3a8ab5b4b3c45cc6/3a8ab5b4b3c45cc6_m0fj52s_62300ea7.png",
+          "iou": 0.1938459153619594,
+          "old_raw_iou": 0.6212877464437235,
+          "latency_ms": 4.762
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "3e4612ef2127de82/3e4612ef2127de82_m09k_b_aa73ccd7.png",
+          "iou": 0.45833779013798265,
+          "old_raw_iou": 0.8318259095545733,
+          "latency_ms": 5.185
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "3e4612ef2127de82/3e4612ef2127de82_m09k_b_7f8ceb81.png",
+          "iou": 0.4609407234218127,
+          "old_raw_iou": 0.7328891004283674,
+          "latency_ms": 5.215
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "3e810338e95a9cee/3e810338e95a9cee_m014j1m_570e1ed0.png",
+          "iou": 0.5709459459459459,
+          "old_raw_iou": 0.9615615615615616,
+          "latency_ms": 4.756
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__7f456ff6.png",
+          "iou": 0.2325097036826659,
+          "old_raw_iou": 0.3039012003693444,
+          "latency_ms": 5.81
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__a9edf48b.png",
+          "iou": 0.06458013890141608,
+          "old_raw_iou": 0.6485845767675359,
+          "latency_ms": 5.121
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__c40c5855.png",
+          "iou": 0.24074074074074073,
+          "old_raw_iou": 0.4649458054006641,
+          "latency_ms": 4.705
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__8508b177.png",
+          "iou": 0.1501105326962847,
+          "old_raw_iou": 0.5382305551486744,
+          "latency_ms": 4.98
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__19b88de2.png",
+          "iou": 0.25557075840500393,
+          "old_raw_iou": 0.35641804735423954,
+          "latency_ms": 4.833
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__a7727b9b.png",
+          "iou": 0.018099089989888777,
+          "old_raw_iou": 0.4036288297338021,
+          "latency_ms": 5.033
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__ad100b04.png",
+          "iou": 0.06582440721413531,
+          "old_raw_iou": 0.45465562512623714,
+          "latency_ms": 4.414
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__78985e2e.png",
+          "iou": 0.48014787805125086,
+          "old_raw_iou": 0.9165280088740987,
+          "latency_ms": 4.128
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__9107ee5d.png",
+          "iou": 0.29706320981989215,
+          "old_raw_iou": 0.8320717238417351,
+          "latency_ms": 4.114
+        },
+        {
+          "source": "Open Images",
+          "class": "pear",
+          "instance": "41e2356b97f775c4/41e2356b97f775c4_m061_f_cb146d0c.png",
+          "iou": 0.9423955613577023,
+          "old_raw_iou": 0.9609712376761997,
+          "latency_ms": 3.494
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "41e2356b97f775c4/41e2356b97f775c4_m014j1m_908c9ee4.png",
+          "iou": 0.9078714421898406,
+          "old_raw_iou": 0.9719673071408087,
+          "latency_ms": 4.352
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "41e2356b97f775c4/41e2356b97f775c4_m014j1m_662796c2.png",
+          "iou": 0.9132486388384755,
+          "old_raw_iou": 0.9727206946454414,
+          "latency_ms": 4.929
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "555dd47f517a7f16/555dd47f517a7f16_m09k_b_5ca90751.png",
+          "iou": 0.5692258271763572,
+          "old_raw_iou": 0.9579046571899787,
+          "latency_ms": 4.421
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "555dd47f517a7f16/555dd47f517a7f16_m09k_b_a5089581.png",
+          "iou": 0.5141279219111226,
+          "old_raw_iou": 0.9338772338772339,
+          "latency_ms": 5.435
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "58f684e2ce0d8b13/58f684e2ce0d8b13_m0jg57_61e43e9d.png",
+          "iou": 0.8614057849347477,
+          "old_raw_iou": 0.9089494800622288,
+          "latency_ms": 5.379
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "58f684e2ce0d8b13/58f684e2ce0d8b13_m0jg57_6be4143b.png",
+          "iou": 0.7435668600327234,
+          "old_raw_iou": 0.8682098765432099,
+          "latency_ms": 4.623
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "58f684e2ce0d8b13/58f684e2ce0d8b13_m0jg57_2ba93391.png",
+          "iou": 0.7090111642743222,
+          "old_raw_iou": 0.8742176458711892,
+          "latency_ms": 4.844
+        },
+        {
+          "source": "Open Images",
+          "class": "pear",
+          "instance": "6718bab57844b939/6718bab57844b939_m061_f_972c4a06.png",
+          "iou": 0.7981505477676993,
+          "old_raw_iou": 0.933090705487122,
+          "latency_ms": 4.797
+        },
+        {
+          "source": "Open Images",
+          "class": "pear",
+          "instance": "6718bab57844b939/6718bab57844b939_m061_f_ea26eb12.png",
+          "iou": 0.46787577050734946,
+          "old_raw_iou": 0.9027979274611398,
+          "latency_ms": 17.235
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "672649d03eb7248b/672649d03eb7248b_m0cyhj__dfa85023.png",
+          "iou": 0.8379224846665797,
+          "old_raw_iou": 0.9653503677893922,
+          "latency_ms": 5.494
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "69f3f3889793e68e/69f3f3889793e68e_m014j1m_ea552f9c.png",
+          "iou": 0.9675767918088737,
+          "old_raw_iou": 0.9725976533491757,
+          "latency_ms": 5.318
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "6e82322d9b1e2e47/6e82322d9b1e2e47_m0jg57_c546a3ab.png",
+          "iou": 0.47245542006250385,
+          "old_raw_iou": 0.6799143992662794,
+          "latency_ms": 7.18
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "8ce6d8afb2779d20/8ce6d8afb2779d20_m014j1m_dad9a17a.png",
+          "iou": 0.46039760176711897,
+          "old_raw_iou": 0.9515894904920889,
+          "latency_ms": 5.574
+        },
+        {
+          "source": "Open Images",
+          "class": "banana",
+          "instance": "b70a978ef4325508/b70a978ef4325508_m09qck_971b299f.png",
+          "iou": 0.3511943189154293,
+          "old_raw_iou": 0.8786661309762958,
+          "latency_ms": 7.923
+        },
+        {
+          "source": "Open Images",
+          "class": "banana",
+          "instance": "b70a978ef4325508/b70a978ef4325508_m09qck_c18ec16a.png",
+          "iou": 0.5180609113087274,
+          "old_raw_iou": 0.6908319676082136,
+          "latency_ms": 7.433
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "becc028793504bdc/becc028793504bdc_m014j1m_424d66c6.png",
+          "iou": 0.9247397462881848,
+          "old_raw_iou": 0.939052950248472,
+          "latency_ms": 7.209
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "c4df1772329019ee/c4df1772329019ee_m09k_b_d5f32524.png",
+          "iou": 0.47690724302071275,
+          "old_raw_iou": 0.9673103238558614,
+          "latency_ms": 5.497
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "c4df1772329019ee/c4df1772329019ee_m09k_b_5a38850c.png",
+          "iou": 0.5295374560080442,
+          "old_raw_iou": 0.9720544976002478,
+          "latency_ms": 4.225
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_d6e6f6da.png",
+          "iou": 0.40681075045856924,
+          "old_raw_iou": 0.7914272505118553,
+          "latency_ms": 3.711
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_89d9a456.png",
+          "iou": 0.41768686791878945,
+          "old_raw_iou": 0.8464308409235332,
+          "latency_ms": 5.408
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_65b6b222.png",
+          "iou": 0.6005009392611146,
+          "old_raw_iou": 0.6997223324077747,
+          "latency_ms": 4.059
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_0eadb624.png",
+          "iou": 0.4933041354333361,
+          "old_raw_iou": 0.7622617713004485,
+          "latency_ms": 5.836
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_1a0951bf.png",
+          "iou": 0.39284741762730324,
+          "old_raw_iou": 0.6939695500552863,
+          "latency_ms": 27.868
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_fdad6dcc.png",
+          "iou": 0.46125358763077495,
+          "old_raw_iou": 0.6987683886418063,
+          "latency_ms": 5.306
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "d5b47111f68a6846/d5b47111f68a6846_m09k_b_bccc0c53.png",
+          "iou": 0.7098269670257917,
+          "old_raw_iou": 0.8734230801794937,
+          "latency_ms": 5.9
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "dfec55965c1cdf19/dfec55965c1cdf19_m014j1m_ed23dbbd.png",
+          "iou": 0.3695931901415421,
+          "old_raw_iou": 0.9450011258725513,
+          "latency_ms": 6.555
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "e8e3d161445a72ee/e8e3d161445a72ee_m0fj52s_6d010ed5.png",
+          "iou": 0.386596144477695,
+          "old_raw_iou": 0.5923895517574976,
+          "latency_ms": 6.038
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "e8e3d161445a72ee/e8e3d161445a72ee_m0fj52s_1a12cf9d.png",
+          "iou": 0.38741171582883255,
+          "old_raw_iou": 0.6133099440850784,
+          "latency_ms": 5.325
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "e8e3d161445a72ee/e8e3d161445a72ee_m0fj52s_ea9808f9.png",
+          "iou": 0.39507221750212407,
+          "old_raw_iou": 0.592962592962593,
+          "latency_ms": 5.546
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "ee7a73a423732866/ee7a73a423732866_m0jg57_76b48851.png",
+          "iou": 0.4241227502265959,
+          "old_raw_iou": 0.9110272310595848,
+          "latency_ms": 6.67
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "ee7a73a423732866/ee7a73a423732866_m0jg57_a3eb799c.png",
+          "iou": 0.4542434924078091,
+          "old_raw_iou": 0.8085006273525721,
+          "latency_ms": 5.916
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "f27f0357d49fee41/f27f0357d49fee41_m05zsy_21d3441f.png",
+          "iou": 0.0015933325162397352,
+          "old_raw_iou": 0.9289159308451436,
+          "latency_ms": 5.805
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "f7b2f1929fed4ce5/f7b2f1929fed4ce5_m05zsy_eb0aafee.png",
+          "iou": 0.6734362307067425,
+          "old_raw_iou": 0.8425653294074347,
+          "latency_ms": 5.845
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "fa059e63d884acb2/fa059e63d884acb2_m05zsy_a8111908.png",
+          "iou": 0.30057687147840084,
+          "old_raw_iou": 0.9354073660714286,
+          "latency_ms": 21.553
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "fa059e63d884acb2/fa059e63d884acb2_m05zsy_ec46023e.png",
+          "iou": 0.24857919446503582,
+          "old_raw_iou": 0.930421259043884,
+          "latency_ms": 5.737
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "fc2d9704f65096f1/fc2d9704f65096f1_m09k_b_26eee3b1.png",
+          "iou": 0.3740599328936712,
+          "old_raw_iou": 0.8466575948290526,
+          "latency_ms": 5.555
+        }
+      ],
+      "aggregate": {
+        "PEAR": {
+          "n": 16,
+          "iou": 0.9368474479129032,
+          "old_raw_iou": 0.9571205980029668,
+          "matched_at_05": 16,
+          "warm_median_ms": 4.823
+        },
+        "Open Images": {
+          "n": 62,
+          "iou": 0.5130598458296022,
+          "old_raw_iou": 0.8015854570448844,
+          "matched_at_05": 26,
+          "warm_median_ms": 5.121
+        }
+      },
+      "export": {
+        "sha256": "e2cc32f4335cf99ece5c5a647c9c901acbdb9334a9b0357cd883de0b1899ef78",
+        "bytes": 453520,
+        "input_shape": [
+          1,
+          3,
+          160,
+          160
+        ],
+        "output_shape": [
+          1,
+          2,
+          160,
+          160
+        ],
+        "max_abs_error": 0.0000021457672119140625
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 0.3942471065123876,
+          "seconds": 9.97
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 0.2850348019599915,
+          "seconds": 9.57
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 0.2074897466103236,
+          "seconds": 9.11
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 0.20756468812624612,
+          "seconds": 9.33
+        },
+        {
+          "epoch": 5,
+          "mean_training_loss": 0.18218972464402516,
+          "seconds": 9.05
+        },
+        {
+          "epoch": 6,
+          "mean_training_loss": 0.15219689418872198,
+          "seconds": 8.64
+        },
+        {
+          "epoch": 7,
+          "mean_training_loss": 0.15014815350373586,
+          "seconds": 9.69
+        },
+        {
+          "epoch": 8,
+          "mean_training_loss": 0.13392693708340328,
+          "seconds": 9.53
+        },
+        {
+          "epoch": 9,
+          "mean_training_loss": 0.13049912790457407,
+          "seconds": 26.71
+        },
+        {
+          "epoch": 10,
+          "mean_training_loss": 0.12799692342678706,
+          "seconds": 25.67
+        }
+      ],
+      "admission": "rejected before browser/paint/motion testing: inferior same-diagnostic contour quality"
+    },
+    {
+      "variant": "pear-only",
+      "parameter_count": 107614,
+      "pth_sha256": "d7f63a1883a59f45b3350b0b077be00e4e07849d9b057fc14a0401e24a0d7044",
+      "cases": [
+        {
+          "source": "PEAR",
+          "class": "banana",
+          "instance": "banana4",
+          "iou": 0.9173469387755102,
+          "old_raw_iou": 0.9090228378884313,
+          "latency_ms": 15.925
+        },
+        {
+          "source": "PEAR",
+          "class": "banana",
+          "instance": "banana5",
+          "iou": 0.9319060362771335,
+          "old_raw_iou": 0.9277252961463488,
+          "latency_ms": 4.317
+        },
+        {
+          "source": "PEAR",
+          "class": "apple",
+          "instance": "apple4",
+          "iou": 0.9742353472954648,
+          "old_raw_iou": 0.9737732020740963,
+          "latency_ms": 4.129
+        },
+        {
+          "source": "PEAR",
+          "class": "apple",
+          "instance": "apple5",
+          "iou": 0.9358311081441922,
+          "old_raw_iou": 0.9622132253711201,
+          "latency_ms": 3.895
+        },
+        {
+          "source": "PEAR",
+          "class": "pumpkin",
+          "instance": "pumpkin4",
+          "iou": 0.9443447037701975,
+          "old_raw_iou": 0.9721077219016213,
+          "latency_ms": 4.72
+        },
+        {
+          "source": "PEAR",
+          "class": "pumpkin",
+          "instance": "pumpkin5",
+          "iou": 0.930355066019019,
+          "old_raw_iou": 0.9725309734513274,
+          "latency_ms": 8.939
+        },
+        {
+          "source": "PEAR",
+          "class": "avocado",
+          "instance": "avocado4",
+          "iou": 0.9335394126738794,
+          "old_raw_iou": 0.9692788534837627,
+          "latency_ms": 4.724
+        },
+        {
+          "source": "PEAR",
+          "class": "avocado",
+          "instance": "avocado5",
+          "iou": 0.952496041336778,
+          "old_raw_iou": 0.9716088328075709,
+          "latency_ms": 5.589
+        },
+        {
+          "source": "PEAR",
+          "class": "lemon",
+          "instance": "lemon4",
+          "iou": 0.9189020098537577,
+          "old_raw_iou": 0.9742882634439127,
+          "latency_ms": 4.22
+        },
+        {
+          "source": "PEAR",
+          "class": "lemon",
+          "instance": "lemon5",
+          "iou": 0.9660294005636377,
+          "old_raw_iou": 0.9768571211776311,
+          "latency_ms": 4.17
+        },
+        {
+          "source": "PEAR",
+          "class": "pear",
+          "instance": "pear4",
+          "iou": 0.9643318965517241,
+          "old_raw_iou": 0.9545894759496395,
+          "latency_ms": 4.673
+        },
+        {
+          "source": "PEAR",
+          "class": "pear",
+          "instance": "pear5",
+          "iou": 0.9760576476057647,
+          "old_raw_iou": 0.9596280335677024,
+          "latency_ms": 4.672
+        },
+        {
+          "source": "PEAR",
+          "class": "longpepper",
+          "instance": "longpepper4",
+          "iou": 0.9368471035137702,
+          "old_raw_iou": 0.9217592592592593,
+          "latency_ms": 3.829
+        },
+        {
+          "source": "PEAR",
+          "class": "longpepper",
+          "instance": "longpepper5",
+          "iou": 0.9056890492924304,
+          "old_raw_iou": 0.9488948988156299,
+          "latency_ms": 3.61
+        },
+        {
+          "source": "PEAR",
+          "class": "carrot",
+          "instance": "carrot4",
+          "iou": 0.9651553989106055,
+          "old_raw_iou": 0.9501155470555422,
+          "latency_ms": 4.358
+        },
+        {
+          "source": "PEAR",
+          "class": "carrot",
+          "instance": "carrot5",
+          "iou": 0.9673664312008755,
+          "old_raw_iou": 0.9695360256538731,
+          "latency_ms": 4.172
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__53bb6bb7.png",
+          "iou": 0.7064010853478047,
+          "old_raw_iou": 0.9319880961021993,
+          "latency_ms": 4.182
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__11ade336.png",
+          "iou": 0.27233133371682144,
+          "old_raw_iou": 0.502493564993565,
+          "latency_ms": 3.997
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__46671ece.png",
+          "iou": 0.7182195102871001,
+          "old_raw_iou": 0.9233112481913031,
+          "latency_ms": 3.343
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__935b6a7c.png",
+          "iou": 0.6105837992458718,
+          "old_raw_iou": 0.8987253765932792,
+          "latency_ms": 7.315
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "0471d3e80e3b5a37/0471d3e80e3b5a37_m0cyhj__d419b954.png",
+          "iou": 0.3541650185903014,
+          "old_raw_iou": 0.4838932124913802,
+          "latency_ms": 10.282
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "1076753c4c6ddb22/1076753c4c6ddb22_m05zsy_d12737fc.png",
+          "iou": 0.46043919664533217,
+          "old_raw_iou": 0.8337895971842002,
+          "latency_ms": 3.54
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "12fda97ed0de705d/12fda97ed0de705d_m09k_b_8fb5b8b7.png",
+          "iou": 0.8933232586893805,
+          "old_raw_iou": 0.9596541786743515,
+          "latency_ms": 3.683
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "195157a8957c2b89/195157a8957c2b89_m0cyhj__72c17258.png",
+          "iou": 0.915027119004573,
+          "old_raw_iou": 0.893581978535756,
+          "latency_ms": 4.322
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "195157a8957c2b89/195157a8957c2b89_m0cyhj__a31e2516.png",
+          "iou": 0.8948138609225006,
+          "old_raw_iou": 0.8864788036089483,
+          "latency_ms": 3.909
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "195157a8957c2b89/195157a8957c2b89_m0cyhj__a81bd5a5.png",
+          "iou": 0.3035429629248727,
+          "old_raw_iou": 0.8215353007097497,
+          "latency_ms": 4.075
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "34ab650dd6093346/34ab650dd6093346_m0cyhj__399c3e3f.png",
+          "iou": 0.7577741407528642,
+          "old_raw_iou": 0.959020254357042,
+          "latency_ms": 3.977
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "34ab650dd6093346/34ab650dd6093346_m0cyhj__3c07b61e.png",
+          "iou": 0.7180752263756676,
+          "old_raw_iou": 0.9220617202889034,
+          "latency_ms": 3.953
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "3a8ab5b4b3c45cc6/3a8ab5b4b3c45cc6_m0fj52s_62300ea7.png",
+          "iou": 0.11858273018010436,
+          "old_raw_iou": 0.6212877464437235,
+          "latency_ms": 3.963
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "3e4612ef2127de82/3e4612ef2127de82_m09k_b_aa73ccd7.png",
+          "iou": 0.47572025392002604,
+          "old_raw_iou": 0.8318259095545733,
+          "latency_ms": 3.826
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "3e4612ef2127de82/3e4612ef2127de82_m09k_b_7f8ceb81.png",
+          "iou": 0.44224943196162586,
+          "old_raw_iou": 0.7328891004283674,
+          "latency_ms": 3.888
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "3e810338e95a9cee/3e810338e95a9cee_m014j1m_570e1ed0.png",
+          "iou": 0.827693159789532,
+          "old_raw_iou": 0.9615615615615616,
+          "latency_ms": 4.339
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__7f456ff6.png",
+          "iou": 0.40927448435020913,
+          "old_raw_iou": 0.3039012003693444,
+          "latency_ms": 4.967
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__a9edf48b.png",
+          "iou": 0.11953984661553851,
+          "old_raw_iou": 0.6485845767675359,
+          "latency_ms": 5.059
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__c40c5855.png",
+          "iou": 0.344702216066482,
+          "old_raw_iou": 0.4649458054006641,
+          "latency_ms": 5.681
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__8508b177.png",
+          "iou": 0.37665321676754093,
+          "old_raw_iou": 0.5382305551486744,
+          "latency_ms": 5.593
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__19b88de2.png",
+          "iou": 0.30908779736436764,
+          "old_raw_iou": 0.35641804735423954,
+          "latency_ms": 6.351
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__a7727b9b.png",
+          "iou": 0.2400397644719737,
+          "old_raw_iou": 0.4036288297338021,
+          "latency_ms": 9.508
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__ad100b04.png",
+          "iou": 0.04296268703048364,
+          "old_raw_iou": 0.45465562512623714,
+          "latency_ms": 4.547
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__78985e2e.png",
+          "iou": 0.5182244509448856,
+          "old_raw_iou": 0.9165280088740987,
+          "latency_ms": 3.957
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "4163d30eba358af1/4163d30eba358af1_m0cyhj__9107ee5d.png",
+          "iou": 0.45474231268947596,
+          "old_raw_iou": 0.8320717238417351,
+          "latency_ms": 3.801
+        },
+        {
+          "source": "Open Images",
+          "class": "pear",
+          "instance": "41e2356b97f775c4/41e2356b97f775c4_m061_f_cb146d0c.png",
+          "iou": 0.9028323510150622,
+          "old_raw_iou": 0.9609712376761997,
+          "latency_ms": 3.315
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "41e2356b97f775c4/41e2356b97f775c4_m014j1m_908c9ee4.png",
+          "iou": 0.8990856986899564,
+          "old_raw_iou": 0.9719673071408087,
+          "latency_ms": 3.833
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "41e2356b97f775c4/41e2356b97f775c4_m014j1m_662796c2.png",
+          "iou": 0.8522710676208558,
+          "old_raw_iou": 0.9727206946454414,
+          "latency_ms": 5.315
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "555dd47f517a7f16/555dd47f517a7f16_m09k_b_5ca90751.png",
+          "iou": 0.43383594692400484,
+          "old_raw_iou": 0.9579046571899787,
+          "latency_ms": 4.506
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "555dd47f517a7f16/555dd47f517a7f16_m09k_b_a5089581.png",
+          "iou": 0.32741410687696465,
+          "old_raw_iou": 0.9338772338772339,
+          "latency_ms": 3.463
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "58f684e2ce0d8b13/58f684e2ce0d8b13_m0jg57_61e43e9d.png",
+          "iou": 0.8801527932516314,
+          "old_raw_iou": 0.9089494800622288,
+          "latency_ms": 3.935
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "58f684e2ce0d8b13/58f684e2ce0d8b13_m0jg57_6be4143b.png",
+          "iou": 0.12129974514801019,
+          "old_raw_iou": 0.8682098765432099,
+          "latency_ms": 3.833
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "58f684e2ce0d8b13/58f684e2ce0d8b13_m0jg57_2ba93391.png",
+          "iou": 0.4253184098803551,
+          "old_raw_iou": 0.8742176458711892,
+          "latency_ms": 5.109
+        },
+        {
+          "source": "Open Images",
+          "class": "pear",
+          "instance": "6718bab57844b939/6718bab57844b939_m061_f_972c4a06.png",
+          "iou": 0.8129972669298512,
+          "old_raw_iou": 0.933090705487122,
+          "latency_ms": 4.176
+        },
+        {
+          "source": "Open Images",
+          "class": "pear",
+          "instance": "6718bab57844b939/6718bab57844b939_m061_f_ea26eb12.png",
+          "iou": 0.40125950570342206,
+          "old_raw_iou": 0.9027979274611398,
+          "latency_ms": 3.578
+        },
+        {
+          "source": "Open Images",
+          "class": "orange",
+          "instance": "672649d03eb7248b/672649d03eb7248b_m0cyhj__dfa85023.png",
+          "iou": 0.20879006159306818,
+          "old_raw_iou": 0.9653503677893922,
+          "latency_ms": 3.429
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "69f3f3889793e68e/69f3f3889793e68e_m014j1m_ea552f9c.png",
+          "iou": 0.945144829656311,
+          "old_raw_iou": 0.9725976533491757,
+          "latency_ms": 5.905
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "6e82322d9b1e2e47/6e82322d9b1e2e47_m0jg57_c546a3ab.png",
+          "iou": 0.6911161452274536,
+          "old_raw_iou": 0.6799143992662794,
+          "latency_ms": 7.053
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "8ce6d8afb2779d20/8ce6d8afb2779d20_m014j1m_dad9a17a.png",
+          "iou": 0.3171930617549014,
+          "old_raw_iou": 0.9515894904920889,
+          "latency_ms": 3.861
+        },
+        {
+          "source": "Open Images",
+          "class": "banana",
+          "instance": "b70a978ef4325508/b70a978ef4325508_m09qck_971b299f.png",
+          "iou": 0.42724830971566174,
+          "old_raw_iou": 0.8786661309762958,
+          "latency_ms": 7.588
+        },
+        {
+          "source": "Open Images",
+          "class": "banana",
+          "instance": "b70a978ef4325508/b70a978ef4325508_m09qck_c18ec16a.png",
+          "iou": 0.5829573064908018,
+          "old_raw_iou": 0.6908319676082136,
+          "latency_ms": 4.503
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "becc028793504bdc/becc028793504bdc_m014j1m_424d66c6.png",
+          "iou": 0.9427450534455311,
+          "old_raw_iou": 0.939052950248472,
+          "latency_ms": 4.011
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "c4df1772329019ee/c4df1772329019ee_m09k_b_d5f32524.png",
+          "iou": 0.421198991140141,
+          "old_raw_iou": 0.9673103238558614,
+          "latency_ms": 3.927
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "c4df1772329019ee/c4df1772329019ee_m09k_b_5a38850c.png",
+          "iou": 0.8333852140077821,
+          "old_raw_iou": 0.9720544976002478,
+          "latency_ms": 4.338
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_d6e6f6da.png",
+          "iou": 0.226383069007585,
+          "old_raw_iou": 0.7914272505118553,
+          "latency_ms": 4.326
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_89d9a456.png",
+          "iou": 0.23505912432086928,
+          "old_raw_iou": 0.8464308409235332,
+          "latency_ms": 3.893
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_65b6b222.png",
+          "iou": 0.08187838651414811,
+          "old_raw_iou": 0.6997223324077747,
+          "latency_ms": 3.978
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_0eadb624.png",
+          "iou": 0.11345423871784058,
+          "old_raw_iou": 0.7622617713004485,
+          "latency_ms": 3.962
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_1a0951bf.png",
+          "iou": 0.13129895942943998,
+          "old_raw_iou": 0.6939695500552863,
+          "latency_ms": 3.819
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "c88f8f39fa7d5684/c88f8f39fa7d5684_m0jg57_fdad6dcc.png",
+          "iou": 0.12343347639484979,
+          "old_raw_iou": 0.6987683886418063,
+          "latency_ms": 5.795
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "d5b47111f68a6846/d5b47111f68a6846_m09k_b_bccc0c53.png",
+          "iou": 0.7284915448359496,
+          "old_raw_iou": 0.8734230801794937,
+          "latency_ms": 6.064
+        },
+        {
+          "source": "Open Images",
+          "class": "apple",
+          "instance": "dfec55965c1cdf19/dfec55965c1cdf19_m014j1m_ed23dbbd.png",
+          "iou": 0.22782162213558999,
+          "old_raw_iou": 0.9450011258725513,
+          "latency_ms": 3.627
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "e8e3d161445a72ee/e8e3d161445a72ee_m0fj52s_6d010ed5.png",
+          "iou": 0.36015695355718513,
+          "old_raw_iou": 0.5923895517574976,
+          "latency_ms": 3.512
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "e8e3d161445a72ee/e8e3d161445a72ee_m0fj52s_1a12cf9d.png",
+          "iou": 0.3621652860720478,
+          "old_raw_iou": 0.6133099440850784,
+          "latency_ms": 3.32
+        },
+        {
+          "source": "Open Images",
+          "class": "carrot",
+          "instance": "e8e3d161445a72ee/e8e3d161445a72ee_m0fj52s_ea9808f9.png",
+          "iou": 0.424852536374361,
+          "old_raw_iou": 0.592962592962593,
+          "latency_ms": 3.608
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "ee7a73a423732866/ee7a73a423732866_m0jg57_76b48851.png",
+          "iou": 0.06943899568458219,
+          "old_raw_iou": 0.9110272310595848,
+          "latency_ms": 3.801
+        },
+        {
+          "source": "Open Images",
+          "class": "longpepper",
+          "instance": "ee7a73a423732866/ee7a73a423732866_m0jg57_a3eb799c.png",
+          "iou": 0.5393069936946838,
+          "old_raw_iou": 0.8085006273525721,
+          "latency_ms": 8.602
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "f27f0357d49fee41/f27f0357d49fee41_m05zsy_21d3441f.png",
+          "iou": 0.0003354954148959964,
+          "old_raw_iou": 0.9289159308451436,
+          "latency_ms": 4.222
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "f7b2f1929fed4ce5/f7b2f1929fed4ce5_m05zsy_eb0aafee.png",
+          "iou": 0.8216313887454827,
+          "old_raw_iou": 0.8425653294074347,
+          "latency_ms": 3.752
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "fa059e63d884acb2/fa059e63d884acb2_m05zsy_a8111908.png",
+          "iou": 0.20853658536585365,
+          "old_raw_iou": 0.9354073660714286,
+          "latency_ms": 3.884
+        },
+        {
+          "source": "Open Images",
+          "class": "pumpkin",
+          "instance": "fa059e63d884acb2/fa059e63d884acb2_m05zsy_ec46023e.png",
+          "iou": 0.1558595229079894,
+          "old_raw_iou": 0.930421259043884,
+          "latency_ms": 5.338
+        },
+        {
+          "source": "Open Images",
+          "class": "lemon",
+          "instance": "fc2d9704f65096f1/fc2d9704f65096f1_m09k_b_26eee3b1.png",
+          "iou": 0.292125772641763,
+          "old_raw_iou": 0.8466575948290526,
+          "latency_ms": 4.286
+        }
+      ],
+      "aggregate": {
+        "PEAR": {
+          "n": 16,
+          "iou": 0.9450270994865464,
+          "old_raw_iou": 0.9571205980029668,
+          "matched_at_05": 16,
+          "warm_median_ms": 4.317
+        },
+        "Open Images": {
+          "n": 62,
+          "iou": 0.46472007550874544,
+          "old_raw_iou": 0.8015854570448844,
+          "matched_at_05": 23,
+          "warm_median_ms": 3.978
+        }
+      },
+      "export": {
+        "sha256": "9597ad2938fdcd19bebcdcbdd391d11e0d732693c13f43d80627c2fa0b0d0673",
+        "bytes": 453520,
+        "input_shape": [
+          1,
+          3,
+          160,
+          160
+        ],
+        "output_shape": [
+          1,
+          2,
+          160,
+          160
+        ],
+        "max_abs_error": 0.0000029802322387695312
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 0.38604978640874227,
+          "seconds": 20.3
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 0.2530658114949862,
+          "seconds": 24.62
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 0.19036920487880707,
+          "seconds": 12.91
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 0.16983398914337158,
+          "seconds": 13.11
+        },
+        {
+          "epoch": 5,
+          "mean_training_loss": 0.16133503178755443,
+          "seconds": 10.13
+        },
+        {
+          "epoch": 6,
+          "mean_training_loss": 0.14554674168427786,
+          "seconds": 9.42
+        },
+        {
+          "epoch": 7,
+          "mean_training_loss": 0.13005935341119768,
+          "seconds": 9.1
+        },
+        {
+          "epoch": 8,
+          "mean_training_loss": 0.11846993118524551,
+          "seconds": 10.13
+        },
+        {
+          "epoch": 9,
+          "mean_training_loss": 0.11054813837011655,
+          "seconds": 9.5
+        },
+        {
+          "epoch": 10,
+          "mean_training_loss": 0.11460574746131896,
+          "seconds": 10.14
+        }
+      ],
+      "admission": "rejected before browser/paint/motion testing: inferior same-diagnostic contour quality"
+    }
+  ]
+}
