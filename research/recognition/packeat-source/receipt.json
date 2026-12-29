@@ -1,0 +1,307 @@
+{
+  "scope": "frozen transfer test only; PR10 prior exact head 988864bb18d3e60c511da7b2d9aaffee6032a15c",
+  "source": {
+    "paper": "https://www.nature.com/articles/s41597-025-06298-6",
+    "dataset": "https://www.kaggle.com/datasets/sergeynesteruk/packed-fruits-and-vegetables-recognition-benchmark",
+    "version": 6,
+    "declared_license": "CC BY 4.0",
+    "zenodo_api_http": 403,
+    "classification_metadata_rows": 103412,
+    "classification_metadata_bytes": 16126567,
+    "classification_metadata_sha256": "11c581d27636e50207d553bb0a175b6669d88d826703b713217ec43e753418d8",
+    "file_list_entries": 1200,
+    "classification_segmentation_basename_join_valid": false,
+    "visual_species_assessed": 19,
+    "visual_species_disagrees": 17,
+    "count_disagrees": 21,
+    "capture_groups_verified": false
+  },
+  "source_counts": {
+    "photos": 26,
+    "masks": 94,
+    "known_target_masks": 26,
+    "whole_target_masks": 19,
+    "proposal_count": 189
+  },
+  "frozen_source_sha": "bb04acefa3f0780febf3d3682626ee2cd862045510e9b066510809f1d69bdb23",
+  "frozen_test_sha": "f5278b79744cafb7364c9f2c4b89a84bdeecba48c4f1b46f99df6957e060fc8c",
+  "test": {
+    "scope": "26 source-reviewed PackEat test photos (no verified specimen grouping), one-to-one at >=0.5 IoU; source ambiguity excluded from exact identity, all unknown retained separately. Raw proposals named independent of overlay. Whole-instance overlays scored separately.",
+    "photos": 26,
+    "raw_proposals": 189,
+    "localization": {
+      "outputs": 189,
+      "eligible": 26,
+      "correct": 23,
+      "wrong": 0,
+      "duplicate": 0,
+      "ambiguous": 15,
+      "unknown": 151,
+      "nonwhole": 0
+    },
+    "localization_all_mask_boxes": {
+      "targets": 94,
+      "proposals": 189,
+      "matched": 53
+    },
+    "name": {
+      "direct": {
+        "outputs": 19,
+        "eligible": 26,
+        "correct": 6,
+        "wrong": 3,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 9,
+        "nonwhole": 0
+      },
+      "oldConsensus": {
+        "outputs": 19,
+        "eligible": 26,
+        "correct": 6,
+        "wrong": 3,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 9,
+        "nonwhole": 0
+      },
+      "v2": {
+        "outputs": 35,
+        "eligible": 26,
+        "correct": 6,
+        "wrong": 12,
+        "duplicate": 0,
+        "ambiguous": 5,
+        "unknown": 12,
+        "nonwhole": 0
+      },
+      "v3": {
+        "outputs": 7,
+        "eligible": 26,
+        "correct": 0,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "unknown": 7,
+        "nonwhole": 0
+      },
+      "v4": {
+        "outputs": 19,
+        "eligible": 26,
+        "correct": 6,
+        "wrong": 3,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 9,
+        "nonwhole": 0
+      }
+    },
+    "whole_overlay": {
+      "direct": {
+        "outputs": 14,
+        "eligible": 19,
+        "correct": 6,
+        "wrong": 3,
+        "duplicate": 2,
+        "ambiguous": 1,
+        "unknown": 2,
+        "nonwhole": 0
+      },
+      "oldConsensus": {
+        "outputs": 0,
+        "eligible": 19,
+        "correct": 0,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v2": {
+        "outputs": 8,
+        "eligible": 19,
+        "correct": 4,
+        "wrong": 1,
+        "duplicate": 2,
+        "ambiguous": 1,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v3": {
+        "outputs": 0,
+        "eligible": 19,
+        "correct": 0,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v4": {
+        "outputs": 0,
+        "eligible": 19,
+        "correct": 0,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "nonwhole": 0
+      }
+    },
+    "latency_ms": {
+      "priorMs": 9.496268999999302,
+      "jointMs": 28.232781000000614,
+      "headMs": 9.83195700000033,
+      "roiMs": 23.421911999999793
+    },
+    "end_to_end": {
+      "baseline": {
+        "outputs": 13,
+        "eligible": 26,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "direct": {
+        "outputs": 22,
+        "eligible": 26,
+        "correct": 12,
+        "wrong": 3,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 1,
+        "nonwhole": 0
+      },
+      "oldConsensus": {
+        "outputs": 13,
+        "eligible": 26,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v2": {
+        "outputs": 17,
+        "eligible": 26,
+        "correct": 10,
+        "wrong": 1,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v3": {
+        "outputs": 13,
+        "eligible": 26,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v4": {
+        "outputs": 13,
+        "eligible": 26,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      }
+    },
+    "end_to_end_whole": {
+      "baseline": {
+        "outputs": 13,
+        "eligible": 19,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "direct": {
+        "outputs": 22,
+        "eligible": 19,
+        "correct": 12,
+        "wrong": 3,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 1,
+        "nonwhole": 0
+      },
+      "oldConsensus": {
+        "outputs": 13,
+        "eligible": 19,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v2": {
+        "outputs": 17,
+        "eligible": 19,
+        "correct": 10,
+        "wrong": 1,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v3": {
+        "outputs": 13,
+        "eligible": 19,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v4": {
+        "outputs": 13,
+        "eligible": 19,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 6,
+        "unknown": 0,
+        "nonwhole": 0
+      }
+    },
+    "baseline_ms_median": 1129.600000000326
+  },
+  "fruitdet": {
+    "pinned_commit": "b5afa33406bd3bab66ff8d0d31b9a70702e8f3de",
+    "declared_license": "cc-by-4.0",
+    "jpeg_files": 150,
+    "actual_classes": [
+      "apple",
+      "avocado",
+      "banana",
+      "blackberry",
+      "carrot"
+    ],
+    "used_for_training_or_test": false
+  },
+  "qualification": {
+    "decision": "no qualified policy",
+    "reasons": [
+      "No verified PackEat capture groups",
+      "No orange or carrot known positive masks in cohort",
+      "v2 explicit wrong name increase vs released baseline",
+      "No new policy selected or trained"
+    ],
+    "synthetic_guard_tests_passed": 11
+  },
+  "release_qualified": false
+}
