@@ -1,15 +1,22 @@
 import './style.css';
 import './interface.css';
 import data from '../data/fruit-knowledge.json';
-import {registerBanana,filterBananaFrame,cameraPoint,registerSurface,warpReference,filterSurfaceFrame} from './registration.js';
+import {registerBanana,cameraPoint,registerSurface,warpReference,stabilizeObservedFit} from './registration.js';
 import {coverRect,track,visibleSurface,surfaceMask} from './engine.js';
+import {appearanceSignature,appearanceDistance} from './identity-tracking.mjs';
+import {checkSurfaceContinuity,hasObservableContrast} from './surface-continuity.mjs';
+import {seedMotion,transportMotion} from './motion-registration.mjs';
 import {maskGeometry,renderSection,moleculeGlyph,peelMeter,peelColours} from './xray.js';
 import {references,exteriorReferences,referenceImage,referenceName,ReferenceViewer} from './references.js';
 import {layerNames,partColours,fruitLabels,anchorPoint,placeLabel} from './overlay-labels.js';
 import {validGTIN,lookupProduct,labelledCompounds,LocalBarcodeReader} from './products.js';
+import {RoiScheduler,ROI_SIDE} from './roi-scheduler.mjs';
+import {MotionRoiScheduler} from './motion-scheduler.mjs';
+import {researchRoiEnabled,makeRoiInfer} from './roi-client.js';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const propertyRoot=document.createElement('div');propertyRoot.id='property-labels';stage.append(propertyRoot);
 const detectCanvas=document.createElement('canvas'),detectCtx=detectCanvas.getContext('2d',{willReadFrequently:true});
+const appearanceCanvas=document.createElement('canvas'),appearanceCtx=appearanceCanvas.getContext('2d',{willReadFrequently:true});appearanceCanvas.width=appearanceCanvas.height=32;
 const crop=document.createElement('canvas'),cropCtx=crop.getContext('2d',{willReadFrequently:true});
 const maskCanvas=document.createElement('canvas');
 const refViewer=new ReferenceViewer($('reference-view'),$('reference-canvas'),$('reference-label'),$('ct-depth'),$('ct-projection'),$('reference-variant'));
@@ -30,6 +37,16 @@ let manualBox=null,manualActive=false,modelPromise=null,modelState='idle',modelP
 const setStatus=t=>{$('status').textContent=t;stage.dataset.statusAlert=String(t==='Camera niet beschikbaar'||t==='Foto maximaal 20 MB');};
 function modelStatus(){if(!productMode&&!manualActive&&!manualBox&&(mode==='idle'||waitingModel)){if(modelState==='loading')setStatus(modelProgress===0?'Herkenning voorbereiden…':modelProgress<100?'Herkenning laden '+modelProgress+'%…':'Herkenning starten…');else if(modelState==='ready'&&mode==='idle')setStatus('Klaar');else if(modelState==='failed')setStatus('Herkenning niet beschikbaar');}$('retry').hidden=modelState!=='failed';}
 const rel=p=>new URL(p,document.baseURI).href;
+const roiResearch=researchRoiEnabled();
+const motionResearch=roiResearch&&new URLSearchParams(location.search).get('research-motion')!=='0';
+const RoiClass=motionResearch?MotionRoiScheduler:RoiScheduler;
+const roiScheduler=roiResearch?new RoiClass({infer:makeRoiInfer(rel('research-weights/')),cadenceMs:100,maxAgeMs:200}):null;
+const roiFrame=document.createElement('canvas');let roiFrameGeneration=-1,roiFrameTimestamp=-1,roiFrameAt=-Infinity;
+const roiCrop=roiResearch?document.createElement('canvas'):null;
+const roiCtx=roiCrop?.getContext('2d',{willReadFrequently:true});
+if(roiCrop)roiCrop.width=roiCrop.height=ROI_SIDE;
+let roiCursor=0;
+if(roiResearch)stage.dataset.contourResearch='enabled';if(motionResearch)stage.dataset.motionResearch='enabled';
 const getSource=()=>mode==='live'||mode==='paused'?video:mode==='photo'?photo:null;
 const intrinsic=source=>source===video?[video.videoWidth,video.videoHeight]:[photo.naturalWidth,photo.naturalHeight];
 function sourceRect(source,w,h){const [iw,ih]=intrinsic(source);if(!iw||!ih||!w||!h)return null;if(source===video)return coverRect(iw,ih,w,h);const scale=Math.min(w/iw,h/ih);return {x:(w-iw*scale)/2,y:(h-ih*scale)/2,width:iw*scale,height:ih*scale};}
@@ -41,7 +58,12 @@ function show(){
  $('freeze').hidden=mode!=='live'&&mode!=='paused';$('freeze').disabled=false;$('freeze').querySelector('span').textContent=mode==='paused'?'Verder':'Pauze';$('freeze').setAttribute('aria-label',mode==='paused'?'Beeld hervatten':'Beeld pauzeren');
  $('freeze').setAttribute('aria-pressed',String(mode==='paused'));$('freeze').querySelector('path').setAttribute('d',mode==='paused'?'m8 5 12 7-12 7z':'M9 5v14M15 5v14');
 }
-function drawFeed(){if(video.hidden||video.readyState<2)return;const c=$('feed-canvas'),w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio||1,2),cw=Math.round(w*d),ch=Math.round(h*d);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}const r=coverRect(video.videoWidth,video.videoHeight,cw,ch);if(r)c.getContext('2d').drawImage(video,r.x,r.y,r.width,r.height);}
+function drawFeed(){if(video.hidden||video.readyState<2)return;const c=$('feed-canvas'),w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio||1,2),cw=Math.round(w*d),ch=Math.round(h*d);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}const r=coverRect(video.videoWidth,video.videoHeight,cw,ch);if(r){const changed=roiFrame.width!==video.videoWidth||roiFrame.height!==video.videoHeight;
+ if(changed){roiFrame.width=video.videoWidth;roiFrame.height=video.videoHeight;}
+ // A single native snapshot serves both the displayed frame and its measurements.
+ // Reuse it for repeated RAFs within one camera frame (including a freeze).
+ if(changed||roiFrameGeneration!==generation||roiFrameTimestamp!==video.currentTime){roiFrame.getContext('2d').drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();}
+ c.getContext('2d').drawImage(roiFrame,r.x,r.y,r.width,r.height);}}
 let realOpacity=1,xrayOpacity=1;function applyView(){
  const active=xrayOpacity>0;overlay.style.opacity=String(xrayOpacity);$('feed-canvas').style.opacity=String(realOpacity);photo.style.opacity=String(realOpacity);$('photo-matte').style.opacity=String(realOpacity);
  targetRoot.style.opacity=String(xrayOpacity);propertyRoot.style.opacity=String(xrayOpacity);productTag.style.opacity=String(xrayOpacity);
@@ -59,7 +81,7 @@ $('view-back').onclick=hideViewDock;$('source-switch').onclick=()=>openDock('sou
 function setMenu(closed){menuClosed=closed;stage.dataset.menuHidden=String(closed);$('panel-toggle').setAttribute('aria-expanded',String(!closed));$('panel-toggle').setAttribute('aria-label',closed?'Menu openen':'Menu verbergen');openDock();}
 $('panel-toggle').onclick=()=>setMenu(!menuClosed);
 function dismiss(){stage.dataset.inspectorTop='false';refViewer.hide();manualBox=null;$('manual-pane').hidden=true;selected=null;$('inspector').hidden=true;renderTargets();}
-function clear(){lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
+function clear(){roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
 function stopStream(){if(stream)for(const track of stream.getTracks())track.stop();stream=null;video.srcObject=null;}
 function model(){
  if(modelPromise)return modelPromise;
@@ -81,26 +103,89 @@ function retryModel(){modelError=false;lastScan=0;if(manualActive||manualBox)cle
 async function switchCamera(){const token=++generation;stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();await detect(token);}catch(e){if(token!==generation)return;stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}}
 function setPhotoMatte(){const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});try{g.drawImage(photo,0,0,12,12);const a=g.getImageData(0,0,12,12).data,tot=[0,0,0];let n=0;for(let y=0;y<12;y++)for(let x=0;x<12;x++)if(x===0||x===11||y===0||y===11){const i=(y*12+x)*4;if(a[i+3]<128)continue;for(let j=0;j<3;j++)tot[j]+=a[i+j];n++;}if(n)$('photo-matte').style.backgroundColor='rgb('+tot.map(v=>Math.round(v/n)).join(',')+')';}catch{$('photo-matte').style.backgroundColor='#222a2e';}}
 async function usePhoto(url,objectUrl=false){const token=++generation;stopStream();clear();if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=objectUrl?url:null;mode='photo';setMenu(false);show();setStatus('Foto openen…');try{await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;photo.src=url;if(photo.complete&&photo.naturalWidth)resolve();});if(generation!==token)return;setPhotoMatte();if(productMode){openProduct();await scanBarcode();}else{await discoverBarcode();if(!productMode)await detect(token);}}catch(e){if(generation===token){setStatus('Foto of model niet beschikbaar');console.warn(e)}}}
-async function detect(token=generation){if(productMode){scanBarcode();return;}if(busy||modelError||manualActive)return;const source=getSource();if(!source||token!==generation)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;busy=true;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||productMode)return;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));detectCtx.drawImage(source,0,0,detectCanvas.width,detectCanvas.height);const predictions=await m.detect(detectCanvas,20,.50);if(token!==generation||mode==='paused'||manualActive||productMode)return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
+// Crop from the exact immutable detector canvas that produced the observation.
+function detectionSource(source,iw,ih){return source===video&&roiFrameGeneration===generation&&roiFrame.width===iw&&roiFrame.height===ih?roiFrame:source;}
+function detectedAppearance(p){
+ if(!['apple','banana','orange','carrot'].includes(p.class)||!p.bbox?.every(Number.isFinite))return null;
+ const [x,y,w,h]=p.bbox;if(w<10||h<10)return null;
+ try{appearanceCtx.clearRect(0,0,32,32);appearanceCtx.drawImage(detectCanvas,x,y,w,h,0,0,32,32);
+ const pixels=appearanceCtx.getImageData(0,0,32,32).data,mask=surfaceMask(pixels,32,32,p.class);return appearanceSignature(pixels,32,32,mask);
+ }catch{return null;}
+}
+async function detect(token=generation){if(productMode){scanBarcode();return;}if(busy||modelError||manualActive)return;const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH)return;busy=true;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||productMode)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));let shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,detectCanvas.width,detectCanvas.height);let observedAt=shown===roiFrame?roiFrameAt:performance.now();const predictions=await m.detect(detectCanvas,20,.50);if(token!==generation||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
  // Only when the full frame has no confident supported fruit, try a bounded
  // central crop with the same model. Keep source-pixel coordinates; a cropped
  // visual prior never creates an identity without an actual model detection.
- if(!normalized.some(p=>['apple','banana','orange','carrot'].includes(p.class)&&p.score>=.58)&&Math.max(iw,ih)>=420&&(mode!=='live'||performance.now()-lastCropScan>=1000)){lastCropScan=performance.now();const cw=iw*.68,ch=ih*.68,cx=(iw-cw)/2,cy=(ih-ch)/2,k=Math.min(1,640/Math.max(cw,ch));detectCanvas.width=Math.round(cw*k);detectCanvas.height=Math.round(ch*k);detectCtx.drawImage(source,cx,cy,cw,ch,0,0,detectCanvas.width,detectCanvas.height);const cropped=await m.detect(detectCanvas,20,.50);if(token!==generation||mode==='paused'||manualActive||productMode)return;const rx=cw/detectCanvas.width,ry=ch/detectCanvas.height;normalized=cropped.filter(p=>p.bbox[0]>2&&p.bbox[1]>2&&p.bbox[0]+p.bbox[2]<detectCanvas.width-2&&p.bbox[1]+p.bbox[3]<detectCanvas.height-2).map(p=>({...p,bbox:[cx+p.bbox[0]*rx,cy+p.bbox[1]*ry,p.bbox[2]*rx,p.bbox[3]*ry]}));}
+ if(!normalized.some(p=>['apple','banana','orange','carrot'].includes(p.class)&&p.score>=.58)&&Math.max(iw,ih)>=420&&(mode!=='live'||performance.now()-lastCropScan>=1000)){lastCropScan=performance.now();const cw=iw*.68,ch=ih*.68,cx=(iw-cw)/2,cy=(ih-ch)/2,k=Math.min(1,640/Math.max(cw,ch));detectCanvas.width=Math.round(cw*k);detectCanvas.height=Math.round(ch*k);shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,cx,cy,cw,ch,0,0,detectCanvas.width,detectCanvas.height);observedAt=shown===roiFrame?roiFrameAt:performance.now();const cropped=await m.detect(detectCanvas,20,.50);if(token!==generation||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;const rx=cw/detectCanvas.width,ry=ch/detectCanvas.height;normalized=cropped.filter(p=>p.bbox[0]>2&&p.bbox[1]>2&&p.bbox[0]+p.bbox[2]<detectCanvas.width-2&&p.bbox[1]+p.bbox[3]<detectCanvas.height-2).map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:[cx+p.bbox[0]*rx,cy+p.bbox[1]*ry,p.bbox[2]*rx,p.bbox[3]*ry]}));}
  const prior=new Map(tracks.map(t=>[t.id,t.surface]));tracks=track(tracks,normalized,performance.now(),.58);for(const t of tracks){t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);}if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
  lastScan=performance.now();setStatus(tracks.length===1&&tracks[0].class==='banana'&&!tracks[0].surface?.registration?.valid?'Richt op één banaan':tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderTargets();
  }catch(e){if(token===generation){console.warn(e);if(!manualActive&&!manualBox)setStatus('Tik op een object of laad opnieuw');lastScan=performance.now()+4000;}}finally{waitingModel=false;busy=false;if(token!==generation&&mode!=='idle'&&mode!=='paused')queueMicrotask(()=>detect(generation));}}
 function extractSurface(source,t,previous=null){
+ if(!source||t.geometryAmbiguous||t.identityLostAt===t.seen)return null;
  const [iw,ih]=intrinsic(source);const [x,y,w,h]=t.bbox;
- // Pad the detection window so the temporal fit observes the tips, and can
- // follow short movements between detector updates. No new identity is inferred.
+ // The crop is fixed in source-pixel projection until another real detection.
+ // Preserve a small motion budget around banana tips and radial fruit contours.
  const pad=t.class==='banana'?.13:0;
  const x0=cap(x-w*pad,0,iw),y0=cap(y-h*pad,0,ih),x1=cap(x+w*(1+pad),0,iw),y1=cap(y+h*(1+pad),0,ih);
- if(x1-x0<12||y1-y0<12||w<12||h<12)return null;const side=128;
- crop.width=side;crop.height=side;cropCtx.drawImage(source,x0,y0,x1-x0,y1-y0,0,0,side,side);
- const pixels=cropCtx.getImageData(0,0,side,side).data,mask=surfaceMask(pixels,side,side,t.class),box=[x0,y0,x1-x0,y1-y0],shape=maskGeometry(mask,box[2]/box[3],[0,0,1,1],t.class==='banana'?42:18),fitTime=performance.now();
- let registration=t.class==='banana'?registerBanana(mask,shape,box[2]/box[3]):registerSurface(mask,shape,box[2]/box[3],t.class);
- if(registration?.valid&&previous?.registration?.valid)registration=(t.class==='banana'?filterBananaFrame:filterSurfaceFrame)(registration,previous.registration,mask,fitTime,box,previous.fitTime,previous.box);
- return {pixels,mask,side,box,shape,registration,fitTime};
+ if(x1-x0<12||y1-y0<12||w<12||h<12)return null;const side=ROI_SIDE;
+ const shown=source===video?roiFrameGeneration===generation&&roiFrame.width===iw&&roiFrame.height===ih?roiFrame:null:source;
+ if(!shown)return null;
+ crop.width=side;crop.height=side;cropCtx.drawImage(shown,x0,y0,x1-x0,y1-y0,0,0,side,side);
+ const pixels=cropCtx.getImageData(0,0,side,side).data,box=[x0,y0,x1-x0,y1-y0],fitTime=performance.now();
+ const makeFit=mask=>{const shape=maskGeometry(mask,box[2]/box[3],[0,0,1,1],t.class==='banana'?42:18),registration=t.class==='banana'?registerBanana(mask,shape,box[2]/box[3]):registerSurface(mask,shape,box[2]/box[3],t.class);return {shape,registration};};
+ let mask=surfaceMask(pixels,side,side,t.class),{shape,registration}=makeFit(mask),origin='colour',seed=null;
+ // Between detections: prefer the actual current fit; only recover a missing fit
+ // from a recent direct mask with observed, distributed pixel correspondences.
+ // Do not seed from a transported result or a differently observed detector box.
+ const key=JSON.stringify([generation,productGeneration,mode,t.id,t.class,t.seen,...box]),oldSeed=previous?.motionSeed;
+ // An observed replacement or gross visibility loss invalidates the current
+ // detector observation until a fresh recognition can assign a new track.
+ const signature=mask&&appearanceSignature(pixels,side,side,mask),appearance=appearanceDistance(t.signature,signature);
+ const continuity=previous?.identityKey===key&&fitTime-previous.fitTime<=200&&previous.origin==='colour'&&previous.mask&&mask?checkSurfaceContinuity(previous.pixels,previous.mask,pixels,mask):null;
+ if((mode==='live'||mode==='paused')&&!t.manual&&registration?.valid&&(continuity?.lost||appearance!==null&&appearance>.65)){
+  t.identityLostAt=t.seen;return null;
+ }
+ if(registration?.valid){
+  if(previous?.registration?.valid&&previous.origin==='colour')registration=stabilizeObservedFit(registration,previous.registration,mask,fitTime,box,previous.fitTime,previous.box);
+  if(mode==='live'&&!t.manual){const direct=seedMotion(pixels,mask);if(direct)seed={key,at:fitTime,direct};}
+ }else if(mode==='live'&&!t.manual&&oldSeed?.key===key&&fitTime-oldSeed.at<=200){
+  const moved=transportMotion(oldSeed.direct,pixels);
+  if(moved.valid){const fit=makeFit(moved.mask);if(fit.registration?.valid){mask=moved.mask;shape=fit.shape;registration=fit.registration;origin='colour-motion';seed=oldSeed;}}
+ }
+ return {pixels,mask,side,box,shape,registration,fitTime,origin,motionSeed:seed,identityKey:key};
+}
+// The optional learned contour is conditioned on an existing detector track only.
+// Pixel snapshots are recaptured before admission and before each overlay draw.
+function roiSnapshot(t,now=performance.now()){
+ if(!roiScheduler||productMode||manualActive||t?.manual||t?.geometryAmbiguous||t?.identityLostAt===t?.seen||!t||!['live','photo','paused'].includes(mode)||mode==='live'&&now-t.seen>1100)return null;
+ const source=getSource();if(!source)return null;const [iw,ih]=intrinsic(source);if(!iw||!ih)return null;
+ const [x,y,w,h]=t.bbox,pad=.12,x0=cap(x-w*pad,0,iw),y0=cap(y-h*pad,0,ih),x1=cap(x+w*(1+pad),0,iw),y1=cap(y+h*(1+pad),0,ih);
+ if(x1-x0<12||y1-y0<12||w<12||h<12)return null;const box=[x0,y0,x1-x0,y1-y0];
+ if(source===video&&(roiFrameGeneration!==generation||roiFrame.width!==iw||roiFrame.height!==ih))return null;
+ try{roiCtx.drawImage(source===video?roiFrame:source,...box,0,0,ROI_SIDE,ROI_SIDE);const pixels=roiCtx.getImageData(0,0,ROI_SIDE,ROI_SIDE).data;return {id:t.id,mode,box,pixels,key:JSON.stringify([generation,productGeneration,mode,t.id,t.class,t.seen,iw,ih,...box])};}catch{return null;}
+}
+function roiSurface(s,mask,kind,origin='roi',previous=null){if(!hasObservableContrast(s.pixels,mask))return {identityLost:true};const {box,pixels}=s,side=ROI_SIDE,shape=maskGeometry(mask,box[2]/box[3],[0,0,1,1],kind==='banana'?42:18),fitTime=performance.now();let registration=kind==='banana'?registerBanana(mask,shape,box[2]/box[3]):registerSurface(mask,shape,box[2]/box[3],kind);if(origin==='roi'&&previous?.origin==='roi'&&previous.identityKey===s.key&&registration?.valid){
+  if(s.mode==='live'&&fitTime-previous.fitTime<=200&&checkSurfaceContinuity(previous.pixels,previous.mask,pixels,mask).lost)return {identityLost:true};
+  registration=stabilizeObservedFit(registration,previous.registration,mask,fitTime,box,previous.fitTime,previous.box);
+ }return registration?.valid?{pixels,mask,side,box,shape,registration,fitTime,origin,identityKey:s.key}:null;}
+function resetResearchContour(){if(!roiScheduler)return;roiScheduler.invalidate();const source=getSource();let changed=false;for(const t of tracks){t.roiEntry=null;t.lastDirectRoi=null;if(['roi','motion'].includes(t.surface?.origin)){t.surface=source?extractSurface(source,t):null;t.condition=source?measureSurface(source,t):null;changed=true;}}if(changed)renderTargets();}
+function refreshResearchContours(time){
+ if(!roiScheduler)return;const source=getSource(),eligible=tracks.slice(0,3).filter(t=>source&&!productMode&&!manualActive&&!t.manual&&!t.geometryAmbiguous&&t.identityLostAt!==t.seen&&['live','photo','paused'].includes(mode)&&!(mode==='live'&&time-t.seen>1100));roiScheduler.prune(eligible.map(t=>t.id));
+ let changed=false;const requests=[];
+ for(const t of tracks){
+  const s=eligible.includes(t)?roiSnapshot(t,time):null,c=s?roiScheduler.observe(s):null;
+  if(['roi','motion'].includes(t.surface?.origin)&&(!c||t.roiEntry!==c)){t.surface=s?extractSurface(source,t):null;t.condition=s?measureSurface(source,t):null;t.roiEntry=null;changed=true;}
+  if(c&&c.mask&&(t.roiEntry!==c||!['roi','motion'].includes(t.surface?.origin)&&t.roiFitValid)){
+   const surf=roiSurface(c.snapshot,c.mask,t.class,c.origin||'roi',t.lastDirectRoi);t.roiEntry=c;t.roiFitValid=!!surf&&!surf.identityLost;
+   if(surf?.identityLost){t.identityLostAt=t.seen;t.surface=null;if(selected===t.id){selected=null;refViewer.hide();$('inspector').hidden=true;}t.condition={state:'unknown',reason:'waarneming veranderd'};changed=true;continue;}
+   if(surf){if(surf.origin==='roi')t.lastDirectRoi=surf;t.surface=surf;t.condition=measureSurface(source,t);changed=true;}
+  }else if(c&&!c.mask){t.roiEntry=c;t.roiFitValid=false;}
+  if(s&&(!c||c.origin==='motion'))requests.push(s);
+ }
+ // A single in-flight job; no queued frames. Round-robin among current eligible tracks.
+ if(requests.length){const s=requests[roiCursor%requests.length];if(roiScheduler.request(s,()=>{const t=tracks.find(t=>t.id===s.id);return roiSnapshot(t);}))roiCursor++;}
+ if(changed){const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}if(tracks.length===1&&['roi','motion'].includes(tracks[0].surface?.origin)&&$('status').textContent==='Richt op één banaan')setStatus('1 object');renderTargets();}
+ stage.dataset.roiStats=JSON.stringify(roiScheduler.stats);
 }
 function measureSurface(source,t){const surf=t.surface||extractSurface(source,t);if(!surf||!surf.mask||!surf.registration?.valid)return{state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};return visibleSurface(surf.pixels,surf.side,surf.side,t.class,surf.mask);}
 function pick(id){if(productMode)return;const t=tracks.find(x=>x.id===id);if(!t)return;$('manual-pane').hidden=true;$('product-pane').hidden=true;$('layer-tabs').hidden=false;selected=id;part=-1;const f=data.fruits[t.class];moleculeId=f.compounds[0].compound;lastCondition=t.condition||measureSurface(getSource(),t);$('inspector').hidden=false;const rect=stage.getBoundingClientRect();const tag=t.tag;stage.dataset.inspectorTop=String(!!tag&&tag[1]>rect.height*.52&&rect.width<850);$('fruit-label').textContent=f.label;$('fruit-science').textContent=f.scientific+(t.manual?' · zelf gekozen':'');setLayer(layer);renderTargets();}
@@ -118,7 +203,7 @@ function offerManual(e){if(productMode||!['live','paused','photo'].includes(mode
  const w=Math.min(iw,ih)*.53,h=w;manualBox=[cap(x-w/2,0,Math.max(0,iw-w)),cap(y-h/2,0,Math.max(0,ih-h)),w,h];
  $('inspector').hidden=false;$('fruit-label').textContent='Welk object?';$('fruit-science').textContent='Zelf kiezen';$('layer-tabs').hidden=true;for(const id of ['structure-pane','molecule-pane','condition-pane','nutrition-pane'])$(id).hidden=true;$('manual-pane').hidden=false;$('source-panel').hidden=true;
 }
-function chooseManual(kind){if(!manualBox||!data.fruits[kind])return;manualActive=true;const t={id:-1,class:kind,bbox:manualBox,manual:true,seen:performance.now()};t.surface=extractSurface(getSource(),t);t.condition=measureSurface(getSource(),t);tracks=[t];$('source-panel').hidden=false;setStatus('Zelf gekozen');pick(t.id);}
+function chooseManual(kind){if(!manualBox||!data.fruits[kind])return;roiScheduler?.invalidate();manualActive=true;const t={id:-1,class:kind,bbox:manualBox,manual:true,seen:performance.now()};t.surface=extractSurface(getSource(),t);t.condition=measureSurface(getSource(),t);tracks=[t];$('source-panel').hidden=false;setStatus('Zelf gekozen');pick(t.id);}
 stage.addEventListener('click',offerManual);for(const b of document.querySelectorAll('[data-manual]'))b.onclick=()=>chooseManual(b.dataset.manual);
 // The compact labels live above the camera and move with each tracked crop.
 // Selection is optional; the section and visible-condition indication are automatic.
@@ -174,6 +259,7 @@ function renderTargets(){
  const old=new Map([...targetRoot.children].map(b=>[Number(b.dataset.id),b])),present=new Set(),occupied=[];
  const sorted=[...tracks].sort((a,b)=>a.id===selected?-1:b.id===selected?1:b.bbox[2]*b.bbox[3]-a.bbox[2]*a.bbox[3]);
  for(const t of sorted){
+  if(t.identityLostAt===t.seen){t.tag=null;continue;}
   const [x,y,w,h]=t.surface?.box||t.bbox,s=projection.scale,left=r.x+x*s,top=r.y+y*s,fw=w*s,fh=h*s;
   t.tag=null;if(left+fw<0||left>vw||top+fh<0||top>vh)continue;
   const f=data.fruits[t.class],meter=peelMeter(t.condition,t.class);let el=old.get(t.id);
@@ -181,7 +267,7 @@ function renderTargets(){
    el=document.createElement('button');el.className='target';el.dataset.id=t.id;el.innerHTML='<span class="target-name"></span><span class="target-anatomy"></span><span class="target-compound"></span><span class="target-meter-title"><span>Versheid</span><strong></strong></span><span class="target-meter"><i></i><i></i><i></i><i></i></span>';
    el.onclick=()=>pick(t.id);targetRoot.append(el);
   }
-  present.add(t.id);el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);el.querySelector('.target-name').textContent=f.label+(t.manual?' · zelf':'');el.querySelector('.target-anatomy').textContent=anatomyText[t.class]||'Structuur';el.querySelector('.target-compound').textContent=(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water');
+  present.add(t.id);el.dataset.contourSource=t.surface?.origin||'none';el.dataset.identityAssociation=t.identityAssociation||'manual';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);el.querySelector('.target-name').textContent=f.label+(t.manual?' · zelf':'');el.querySelector('.target-anatomy').textContent=anatomyText[t.class]||'Structuur';el.querySelector('.target-compound').textContent=(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water');
   el.querySelector('.target-meter-title strong').textContent=meter.stage===null?'Onbekend':meter.label;el.querySelector('.target-meter').dataset.unknown=String(meter.stage===null);
   [...el.querySelectorAll('.target-meter i')].forEach((b,i)=>{b.style.flexBasis=meter.parts&&meter.stage!==null?meter.parts[i]*100+'%':'0%';b.style.background=peelColours[i]});
   el.setAttribute('aria-label',f.label+(t.manual?' zelf gekozen':'')+', versheidsindicatie: '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));
@@ -202,7 +288,7 @@ function renderTargets(){
 function drawOverlay(time){
  const {w,h}=size();ctx.clearRect(0,0,w,h);if(!scanOn)return;if(productMode){if(productBox)for(const v of productLines)leader(ctx,v.anchor,v.point,v.colour);return;}if(!projection)return;
  for(const t of tracks){
-  const tagElement=targetRoot.querySelector('[data-id="'+t.id+'"]');const stale=mode==='live'&&time-t.seen>1250;for(const b of propertyRoot.querySelectorAll('[data-track="'+t.id+'"]'))b.hidden=stale;if(stale){if(tagElement)tagElement.hidden=true;continue;}if(tagElement)tagElement.hidden=false;
+  const tagElement=targetRoot.querySelector('[data-id="'+t.id+'"]');const stale=t.identityLostAt===t.seen||mode==='live'&&time-t.seen>1250;for(const b of propertyRoot.querySelectorAll('[data-track="'+t.id+'"]'))b.hidden=stale;if(stale){if(tagElement)tagElement.hidden=true;continue;}if(tagElement)tagElement.hidden=false;
   const surf=t.surface,active=t.id===selected,[x,y,bw,bh]=surf?.box||t.bbox,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
   if(fw<14||fh<14||!surf?.mask||!surf.shape||!surf.registration?.valid)continue;
   const ew=Math.round(Math.max(28,Math.min(280,fw))),eh=Math.round(Math.max(28,Math.min(280,fh)));
@@ -231,7 +317,7 @@ function drawOverlay(time){
  }
 }
 function openProduct(){stage.dataset.inspectorTop='false';refViewer.hide();$('inspector').hidden=false;$('fruit-label').textContent=product?.name||'Product';$('fruit-science').textContent=product?.brand||'Barcode';$('manual-pane').hidden=true;$('layer-tabs').hidden=true;$('structure-pane').hidden=true;$('molecule-pane').hidden=true;$('condition-pane').hidden=true;$('nutrition-pane').hidden=true;$('product-pane').hidden=false;$('source-panel').hidden=true;$('product-status').textContent=product?'Bron: Open*Facts':'Richt de camera op de barcode of voer deze in.';if(!product)$('product-details').hidden=true;}
-function toggleProduct(auto=false){automaticProduct=auto===true&&!productMode;if(!automaticProduct)autoBarcodeDisabledUntil=performance.now()+2000;productMode=!productMode;productLines=[];propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';syncLayerRail();productGeneration++;productBusy=false;product=null;productCode=null;productBox=null;productTag.hidden=true;stage.classList.toggle('product-active',productMode);$('product-mode').setAttribute('aria-pressed',String(productMode));tracks=[];selected=null;targetRoot.replaceChildren();if(productMode){openProduct();setStatus('Productscan');if(!automaticProduct&&(mode==='photo'||mode==='live'))scanBarcode();}else{clear();setStatus(mode==='idle'?'Klaar':'Scannen…');if(mode==='paused')pause();if(mode==='live'||mode==='photo')detect(generation);}}
+function toggleProduct(auto=false){roiScheduler?.invalidate();automaticProduct=auto===true&&!productMode;if(!automaticProduct)autoBarcodeDisabledUntil=performance.now()+2000;productMode=!productMode;productLines=[];propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';syncLayerRail();productGeneration++;productBusy=false;product=null;productCode=null;productBox=null;productTag.hidden=true;stage.classList.toggle('product-active',productMode);$('product-mode').setAttribute('aria-pressed',String(productMode));tracks=[];selected=null;targetRoot.replaceChildren();if(productMode){openProduct();setStatus('Productscan');if(!automaticProduct&&(mode==='photo'||mode==='live'))scanBarcode();}else{clear();setStatus(mode==='idle'?'Klaar':'Scannen…');if(mode==='paused')pause();if(mode==='live'||mode==='photo')detect(generation);}}
 async function scanBarcode(){if(!productMode||productBusy||autoBarcodeBusy||mode==='idle'||mode==='paused')return;const source=getSource();if(!source)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;barcodeAt=performance.now();productBusy=true;const token=productGeneration;try{const scale=Math.min(1,1000/Math.max(iw,ih));barcodeCanvas.width=Math.round(iw*scale);barcodeCanvas.height=Math.round(ih*scale);barcodeCtx.drawImage(source,0,0,barcodeCanvas.width,barcodeCanvas.height);barcodeReader??=new LocalBarcodeReader();const result=await barcodeReader.read(barcodeCanvas);if(token!==productGeneration||!productMode||!result)return;const b=result.bbox,box=b?{x:(b.x+b.width/2)/scale,y:(b.y+b.height/2)/scale}:null;if(result.code===productCode&&product){productBox=box;productSeen=performance.now();positionProductTag();renderProductProperties();}else if(result.code!==productCode){await loadProduct(result.code,box);}}finally{if(token===productGeneration)productBusy=false;}}
 // Barcodes are read without a mode switch. A verified identity wins over a
 // generic produce detector; failed/unknown codes never invent product records.
@@ -263,7 +349,7 @@ function refreshGeometry(time){
  let touched=false;for(const t of tracks.slice(0,3)){
   if(time-t.seen>1100)continue;
   const prev=t.surface,newSurf=extractSurface(source,t,prev);
-  if(!newSurf)continue;
+  if(!newSurf){t.surface=null;t.condition={state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};if(t.identityLostAt===t.seen&&selected===t.id){selected=null;refViewer.hide();$('inspector').hidden=true;}touched=true;continue;}
   if(prev?.registration?.valid&&newSurf.registration?.valid){
    const image=(s,p)=>[s.box[0]+p[0]*s.box[2],s.box[1]+p[1]*s.box[3]];
    const a=image(prev,prev.registration.anchors.center),b=image(newSurf,newSurf.registration.anchors.center);
@@ -273,11 +359,13 @@ function refreshGeometry(time){
  }
  if(touched)renderTargets();
 }
-let lastOverlay=0;function loop(t){if(mode==='live'||mode==='paused')drawFeed();if(t-lastOverlay>=32){refreshGeometry(t);drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>650)discoverBarcode();if(!busy&&!modelError&&t-lastScan>260)detect(generation);}requestAnimationFrame(loop);}
-function pause(){if(mode==='paused'&&(manualActive||manualBox)){clear();}if(mode==='live'){mode='paused';video.pause();setStatus('Gepauzeerd');}else if(mode==='paused'){if(productMode)productBox=null;productLines=[];renderProductProperties();mode='live';video.play();lastScan=0;setStatus('Scannen…');}show();}
+let lastOverlay=0;function loop(t){if(mode==='live'||mode==='paused')drawFeed();if(t-lastOverlay>=32){refreshGeometry(t);refreshResearchContours(t);drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>650)discoverBarcode();if(!busy&&!modelError&&t-lastScan>260)detect(generation);}requestAnimationFrame(loop);}
+function pause(){resetResearchContour();for(const t of tracks){t.lastDirectRoi=null;if(t.surface)t.surface.motionSeed=null;}if(mode==='paused'&&(manualActive||manualBox)){clear();}if(mode==='live'){mode='paused';video.pause();drawFeed();
+ if(!productMode){for(const t of tracks){t.surface=extractSurface(video,t);t.condition=measureSurface(video,t);}if(selected&&!tracks.some(t=>t.id===selected&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}renderTargets();}
+ setStatus('Gepauzeerd');}else if(mode==='paused'){if(productMode)productBox=null;productLines=[];renderProductProperties();mode='live';video.play();lastScan=0;setStatus('Scannen…');}show();}
 $('product-mode').onclick=()=>toggleProduct(false); $('barcode-reset').onclick=resetProduct; $('barcode-form').onsubmit=e=>{e.preventDefault();const code=validGTIN($('barcode-input').value); if(!code){$('product-status').textContent='Controleer de barcode';return;}loadProduct(code,null);};
 $('retry').onclick=retryModel;$('start').onclick=()=>{if(modelError)modelError=false;switchCamera()};$('rail-camera').onclick=switchCamera;$('freeze').onclick=pause;$('sample').onclick=$('sample-scan').onclick=()=>usePhoto(rel('fixtures/banana-single.jpg'));$('upload').onclick=$('upload-start').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files?.[0];if(f){if(f.size>20*1024*1024){setStatus('Foto maximaal 20 MB');return;}usePhoto(URL.createObjectURL(f),true)}e.target.value=''};$('scan-layer').onclick=()=>openDock('view-dock');$('close-inspector').onclick=()=>{if(productMode){$('inspector').hidden=true;renderProductProperties();return;}dismiss()};for(const el of document.querySelectorAll('[data-layer]'))el.onclick=()=>setLayer(el.dataset.layer);$('info').onclick=$('start-info').onclick=()=>$('about').showModal();$('close-about').onclick=()=>{$('about').close();try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}};
-window.addEventListener('resize',()=>{if(productMode){positionProductTag();renderProductProperties()}else renderTargets()});window.addEventListener('pagehide',()=>{++generation;stopStream()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live')pause()});
+window.addEventListener('resize',()=>{if(productMode){positionProductTag();renderProductProperties()}else renderTargets()});window.addEventListener('pagehide',()=>{++generation;roiScheduler?.invalidate();stopStream()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live')pause()});
 $('home').onclick=()=>{automaticProduct=false;sessionProducts.clear();++generation;stopStream();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}productMode=false;stage.classList.remove('product-active');$('product-mode').setAttribute('aria-pressed','false');clear();mode='idle';photo.removeAttribute('src');realOpacity=xrayOpacity=1;$('real-opacity').value=$('xray-opacity').value='1';applyView();setMenu(false);show();setStatus('Klaar');modelStatus();};
 // Source and camera information remain available from the discreet info button.
 show();requestAnimationFrame(loop);setTimeout(warmModel,100);

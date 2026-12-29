@@ -6,3 +6,7 @@ __pycache__/
 data/raw/
 data/datasets/fruits-360-meta/annotations.json
 public/model/
+
+research-local-dist/
+research-local-assets/
+public/research-weights/

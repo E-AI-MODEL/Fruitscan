@@ -1,0 +1,7 @@
+import {roiFromLogits} from './roi-adapter.mjs';
+const SIZE=160,EXPECTED='f0ea6110052330b31e91fd07884d0ea7fdf502554a99370d1d48f0d6946d1c72';let sessionPromise=null;
+async function session(base){
+ if(!sessionPromise)sessionPromise=(async()=>{const url=new URL(base);if(url.origin!==self.location.origin||!['localhost','127.0.0.1','[::1]'].includes(url.hostname))throw Error('Local research only');const ort=await import(/* @vite-ignore */ new URL('ort.wasm.min.mjs',url).href);ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=url.href;const response=await fetch(new URL('roi.onnx',url));if(!response.ok)throw Error('Model unavailable');const bytes=await response.arrayBuffer();const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(v=>v.toString(16).padStart(2,'0')).join('');if(actual!==EXPECTED)throw Error('Model checksum mismatch');const s=await ort.InferenceSession.create(bytes,{executionProviders:['wasm']});return{ort,s};})();return sessionPromise;
+}
+function input(rgba){const n=SIZE*SIZE,x=new Float32Array(3*n),mean=[.485,.456,.406],sd=[.229,.224,.225];for(let c=0;c<3;c++)for(let i=0;i<n;i++)x[c*n+i]=(rgba[4*i+c]/255-mean[c])/sd[c];return x;}
+self.onmessage=async e=>{const {id,pixels,base}=e.data;try{const {ort,s}=await session(base);const out=await s.run({rgb:new ort.Tensor('float32',input(pixels),[1,3,SIZE,SIZE])});const mask=roiFromLogits(out.logits.data,SIZE,SIZE);self.postMessage({id,mask},mask?[mask.mask.buffer]:[]);}catch(e){self.postMessage({id,error:String(e)});}};
