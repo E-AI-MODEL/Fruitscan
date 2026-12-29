@@ -1,0 +1,43 @@
+{
+  "full": {
+    "method": "Phase1 mask proposals over fixed multiscale overlapping windows. Recenter and average phase1/phase2 crop-class predictions before ranking. No class or box annotation inputs; ground truth joins after inference. Offline CPU, not browser; fresh fixture now diagnostic.",
+    "mode": "full",
+    "weights": [
+      "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+      "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58"
+    ],
+    "source_receipt_sha256": "c958332a159d02a2e0ea7fe4115b4f8fca28ab7ed49bdff9376065a47f44142f",
+    "summary": {
+      "n": 16,
+      "top1_correct": 5,
+      "top1_location": 10,
+      "any_location": 14,
+      "any_correct": 6,
+      "median_cpu_ms": 544.7779769965564
+    },
+    "report_sha256": "2d9c09475e8b22ce61320a63f298d8e01b57019a5ecde8a76f86f2e9c9c34822",
+    "cases_sha256": "0d3fc29b7192cbbf7a763ed0e24165dc4061eb4b3da966fa72d6fe07c6c80d96",
+    "receipt": "region-proposals-full-cases.csv"
+  },
+  "coarse": {
+    "method": "Phase1 mask proposals over fixed multiscale overlapping windows. Recenter and average phase1/phase2 crop-class predictions before ranking. No class or box annotation inputs; ground truth joins after inference. Offline CPU, not browser; fresh fixture now diagnostic.",
+    "mode": "coarse",
+    "weights": [
+      "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+      "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58"
+    ],
+    "source_receipt_sha256": "c958332a159d02a2e0ea7fe4115b4f8fca28ab7ed49bdff9376065a47f44142f",
+    "summary": {
+      "n": 16,
+      "top1_correct": 6,
+      "top1_location": 12,
+      "any_location": 12,
+      "any_correct": 6,
+      "median_cpu_ms": 125.61733400070807
+    },
+    "report_sha256": "fef4eefb0155d812c4e993ef7e1e79d64d82de9ac38ad99a963f6e709e7d2999",
+    "cases_sha256": "4c90bffa37a76a14d58fcdc45652a9a0b4e57e943f1fdf46101bdff3326873ea",
+    "receipt": "region-proposals-coarse-cases.csv"
+  },
+  "decision": "Coarse proposal route more efficient and stronger top-ranked location on this reused diagnostic, but only 6/16 correctly named and located. Full search offers 14/16 candidate location recall at higher CPU cost. No model or proposal route production-enabled."
+}

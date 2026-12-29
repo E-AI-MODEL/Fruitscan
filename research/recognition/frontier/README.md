@@ -128,3 +128,15 @@ The fixed first-view box failed under the abrupt changes between indexed views: 
 The original mobile-shaped headless browser detector was then run on all sixteen **full**, uncropped RGB images without passing expected masks to it. Post-hoc scoring requires both correct top label and box IoU ≥ .5. Five of sixteen passed, five of the six images in supported categories (apple, banana, carrot); two incorrect labels and nine no-prediction outcomes. This shows directly why excellent oracle-centered contours do not yet justify automatic recognition or a mobile frontier claim. The actual detector test uses the same pinned local model and current threshold settings; browser software rendering is not a physical phone.
 
 To repeat the fresh source test, run `prepare-fresh-camera-pairs.py` with the pinned PEAR frame index and local destination; then rerun the `predict-trained-masks.py`/`evaluate-fresh-pairs.mjs` and geometry pair evaluators on each fixture. For full-frame detection, copy `fresh-detector-browser.mjs` as `actual.mjs` into a local test fixture directory, with existing pinned local TF.js/COCO model, HTML module entry, sixteen declared `cases.json` images and no network calls. `node run-fresh-detector-browser.mjs /path/to/fixture` collects detections. `evaluate-fresh-detection.py` then joins exclusively for scoring with original source-mask receipts. Do not distribute raw data as part of this PR.
+
+### Own full-frame region proposals (no new pretrained weights)
+
+Implemented and ran a multiscale localization prototype that uses phase 1 foreground masks as region proposals and scores recentered candidates using the two own class heads. Input is the full RGB image only; no annotation box enters inference. The same sixteen fresh PEAR views are now a reused diagnostic, not an independent holdout for this development iteration.
+
+| Method | Top candidate located | Any candidate located | Top candidate named & located | Median CPU time (own modes only) |
+|---|---:|---:|---:|---:|
+| Existing COCO detector | 7/16 | 7/16 | 5/16 | not comparable |
+| Own 107-window proposal search | 10/16 | 14/16 | 5/16 | 545 ms |
+| Own 19-window coarse search | 12/16 | 12/16 | 6/16 | 126 ms |
+
+Location means box IoU ≥ .5 regardless of label. Candidate recall does not account for false-positive background regions. The current model needs a separate accurate classifier and calibrated abstention; in particular a background prediction must never become a visible product label. The coarse search is a promising sparse detection clock, with the existing per-frame coordinate and contour registration running independently between detections. No mobile latency or improved end-to-end tracking is claimed. [Numeric receipts and reproduction parameters](region-proposal-results.json) retain the two variants. No model was shipped.

@@ -40,3 +40,7 @@ for reportname in ('trained-phase1-results.json','additional-round-results.json'
     for mode,t in s.items():
      xx=[x for x in a if x.get('test_kind')==group and x.get('mode')==mode];assert len(xx)==t['cases'],(filename,group,mode);assert sum(x['valid']=='True' for x in xx)==t['valid'];assert math.isclose(mean([float(x['iou']) for x in xx]),t['iouAll'],abs_tol=1e-8)
 print('Verified learned-phase and optical-flow numeric receipts.')
+r=json.loads((root/'region-proposal-results.json').read_text())
+for mode in ('full','coarse'):
+ v=r[mode];p=root/v['receipt'];assert hashlib.sha256(p.read_bytes()).hexdigest()==v['cases_sha256'];a=list(csv.DictReader(p.open()));s=v['summary'];assert len(a)==s['n'];assert sum(x['top_correct']=='True' for x in a)==s['top1_correct'];assert sum(float(x['top_iou'])>=.5 for x in a)==s['top1_location'];assert sum(x['any_location']=='True' for x in a)==s['any_location'];assert sum(x['any_correct']=='True' for x in a)==s['any_correct']
+print('Verified full-frame proposal numeric receipts.')
