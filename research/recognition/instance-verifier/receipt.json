@@ -1,0 +1,672 @@
+{
+  "scope": "separate isolated instance research on exact PR10 parent; no production modification",
+  "parent_commit": "dbd19681a9c1c012fe0cf1918ede8dfc4724f369",
+  "qualified_source": {
+    "initial_photos": 59,
+    "initial_train": 45,
+    "initial_validation": 14,
+    "extra_planned": 53,
+    "extra_acquired": 52,
+    "extra_excluded": 15,
+    "extra_qualified": 37,
+    "extra_train": 25,
+    "extra_validation": 12,
+    "actual_proposal_crops": 680,
+    "reference_crops": 201,
+    "test_planned": 39,
+    "test_acquired_valid_masks": 35,
+    "test_qualified": 34,
+    "test_masks": 100,
+    "test_eligible_target_masks": 61,
+    "test_whole_target_masks": 20
+  },
+  "frozen_models": {
+    "joint": "ee692ec7d5d628a50999da996a5f28d60bc8b4b1048df54b9c26568fa8bc5db1",
+    "previous_identity": "4786c8032c3e7c198b5be372313db4dda59bd5f2cd2519a91868e5088e543166",
+    "roi": "f0ea6110052330b31e91fd07884d0ea7fdf502554a99370d1d48f0d6946d1c72"
+  },
+  "private_heads_sha256": {
+    "private-heads.json": "986cc4afa5ea12789da5e60919b87795c6a75f0009beb18079d8869389735fb9",
+    "private-heads-v2.json": "fc76e5d9f177e056c7faf228db6712d94584442c3f4ac3acbbff80ffdb683c99",
+    "private-heads-v3.json": "a3b855dcf95815f36cceab61298a899f9ca3409be8cb9598dbf5ebb33ad5cfcb",
+    "private-heads-v4.json": "2ad841c116f6276e599eed9563fdd610a9ef3d2e75e7a4c2322bba9dda694703"
+  },
+  "data_pins": {
+    "test_freeze": "2cff42a03928633f900a34d04e2a340758d09d52439eae9186085a9191417829",
+    "test_instance_qualification": "51e8a10a44d47217e9756eb3d6a4e6f670a90b534b387ff4027359efedf51d20"
+  },
+  "v2": {
+    "chosen": "combined",
+    "validation": {
+      "cut": 0.65,
+      "margin": 0.15,
+      "wholecut": 0.55,
+      "trueWhole": 1,
+      "wrongOrNonWhole": 0,
+      "n": 1
+    }
+  },
+  "v3": {
+    "validation": {
+      "descriptor": "prior-only",
+      "fitnessDescriptor": "prior-only",
+      "cut": 0.9,
+      "margin": 0.25,
+      "wholecut": 0.85,
+      "trueWhole": 0,
+      "wrongOrNonWhole": 0,
+      "unverified": 0
+    },
+    "model_metrics": {
+      "joint-only": {
+        "identity": {
+          "nTrain": 340,
+          "nTrainScenes": 69,
+          "nValidation": 83,
+          "balancedAccuracy": 0.2656279069767442,
+          "validationCounts": {
+            "apple": 10,
+            "background": 43,
+            "banana": 4,
+            "orange": 1,
+            "other": 25
+          },
+          "validationConfusion": [
+            [
+              2,
+              0,
+              5,
+              0,
+              0,
+              3
+            ],
+            [
+              2,
+              24,
+              4,
+              1,
+              3,
+              9
+            ],
+            [
+              0,
+              2,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              9,
+              2,
+              3,
+              0,
+              3,
+              8
+            ]
+          ]
+        },
+        "fitness": {
+          "nTrain": 455,
+          "nTrainScenes": 69,
+          "nValidation": 175,
+          "balancedAccuracy": 0.807258064516129,
+          "validationCounts": {
+            "reject": 155,
+            "whole": 20
+          },
+          "validationConfusion": [
+            [
+              134,
+              21
+            ],
+            [
+              5,
+              15
+            ]
+          ]
+        }
+      },
+      "prior-only": {
+        "identity": {
+          "nTrain": 340,
+          "nTrainScenes": 69,
+          "nValidation": 83,
+          "balancedAccuracy": 0.693813953488372,
+          "validationCounts": {
+            "apple": 10,
+            "background": 43,
+            "banana": 4,
+            "orange": 1,
+            "other": 25
+          },
+          "validationConfusion": [
+            [
+              10,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              12,
+              9,
+              5,
+              1,
+              11
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              8,
+              0,
+              1,
+              3,
+              2,
+              11
+            ]
+          ]
+        },
+        "fitness": {
+          "nTrain": 455,
+          "nTrainScenes": 69,
+          "nValidation": 175,
+          "balancedAccuracy": 0.5741935483870968,
+          "validationCounts": {
+            "reject": 155,
+            "whole": 20
+          },
+          "validationConfusion": [
+            [
+              116,
+              39
+            ],
+            [
+              12,
+              8
+            ]
+          ]
+        }
+      },
+      "combined": {
+        "identity": {
+          "nTrain": 340,
+          "nTrainScenes": 69,
+          "nValidation": 83,
+          "balancedAccuracy": 0.5962790697674418,
+          "validationCounts": {
+            "apple": 10,
+            "background": 43,
+            "banana": 4,
+            "orange": 1,
+            "other": 25
+          },
+          "validationConfusion": [
+            [
+              5,
+              2,
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              25,
+              3,
+              2,
+              1,
+              10
+            ],
+            [
+              0,
+              2,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              8,
+              1,
+              3,
+              2,
+              1,
+              10
+            ]
+          ]
+        },
+        "fitness": {
+          "nTrain": 455,
+          "nTrainScenes": 69,
+          "nValidation": 175,
+          "balancedAccuracy": 0.7193548387096774,
+          "validationCounts": {
+            "reject": 155,
+            "whole": 20
+          },
+          "validationConfusion": [
+            [
+              130,
+              25
+            ],
+            [
+              8,
+              12
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "v4": {
+    "validation": {
+      "descriptor": "direct-prior",
+      "cut": 0.9,
+      "margin": 0.15,
+      "correct": 10,
+      "wrong": 9,
+      "unknown": 26,
+      "fitnessDescriptor": "joint-only",
+      "wholecut": 1.01,
+      "correctWhole": 0,
+      "wrongOrNonWhole": 0,
+      "unverified": 0
+    },
+    "prior_validation": {
+      "descriptor": "direct-prior",
+      "cut": 0.9,
+      "margin": 0.05,
+      "correct": 10,
+      "wrong": 9,
+      "unknown": 26
+    }
+  },
+  "test": {
+    "scope": "34 source-qualified frozen photos, one-to-one at >=0.5 IoU; source ambiguity excluded from exact identity, all unknown retained separately. Raw proposals named independent of overlay. Whole-instance overlays scored separately.",
+    "photos": 34,
+    "raw_proposals": 233,
+    "localization": {
+      "outputs": 233,
+      "eligible": 61,
+      "correct": 30,
+      "wrong": 0,
+      "duplicate": 0,
+      "ambiguous": 28,
+      "unknown": 175,
+      "nonwhole": 0
+    },
+    "name": {
+      "direct": {
+        "outputs": 53,
+        "eligible": 61,
+        "correct": 11,
+        "wrong": 0,
+        "duplicate": 5,
+        "ambiguous": 5,
+        "unknown": 32,
+        "nonwhole": 0
+      },
+      "oldConsensus": {
+        "outputs": 53,
+        "eligible": 61,
+        "correct": 11,
+        "wrong": 0,
+        "duplicate": 5,
+        "ambiguous": 5,
+        "unknown": 32,
+        "nonwhole": 0
+      },
+      "v2": {
+        "outputs": 85,
+        "eligible": 61,
+        "correct": 13,
+        "wrong": 4,
+        "duplicate": 3,
+        "ambiguous": 7,
+        "unknown": 58,
+        "nonwhole": 0
+      },
+      "v3": {
+        "outputs": 24,
+        "eligible": 61,
+        "correct": 3,
+        "wrong": 1,
+        "duplicate": 1,
+        "ambiguous": 0,
+        "unknown": 19,
+        "nonwhole": 0
+      },
+      "v4": {
+        "outputs": 53,
+        "eligible": 61,
+        "correct": 11,
+        "wrong": 0,
+        "duplicate": 5,
+        "ambiguous": 5,
+        "unknown": 32,
+        "nonwhole": 0
+      }
+    },
+    "whole_overlay": {
+      "direct": {
+        "outputs": 44,
+        "eligible": 20,
+        "correct": 6,
+        "wrong": 0,
+        "duplicate": 7,
+        "ambiguous": 5,
+        "unknown": 15,
+        "nonwhole": 11
+      },
+      "oldConsensus": {
+        "outputs": 0,
+        "eligible": 20,
+        "correct": 0,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v2": {
+        "outputs": 16,
+        "eligible": 20,
+        "correct": 4,
+        "wrong": 0,
+        "duplicate": 2,
+        "ambiguous": 0,
+        "unknown": 4,
+        "nonwhole": 6
+      },
+      "v3": {
+        "outputs": 0,
+        "eligible": 20,
+        "correct": 0,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "nonwhole": 0
+      },
+      "v4": {
+        "outputs": 0,
+        "eligible": 20,
+        "correct": 0,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 0,
+        "unknown": 0,
+        "nonwhole": 0
+      }
+    },
+    "latency_ms": {
+      "priorMs": 10.409127999999782,
+      "jointMs": 31.629227000001265,
+      "headMs": 11.177497999999105,
+      "roiMs": 25.608523999999306
+    },
+    "end_to_end": {
+      "baseline": {
+        "outputs": 16,
+        "eligible": 61,
+        "correct": 11,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 0
+      },
+      "direct": {
+        "outputs": 33,
+        "eligible": 61,
+        "correct": 15,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 5,
+        "unknown": 13,
+        "nonwhole": 0
+      },
+      "oldConsensus": {
+        "outputs": 16,
+        "eligible": 61,
+        "correct": 11,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 0
+      },
+      "v2": {
+        "outputs": 22,
+        "eligible": 61,
+        "correct": 15,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 6,
+        "nonwhole": 0
+      },
+      "v3": {
+        "outputs": 16,
+        "eligible": 61,
+        "correct": 11,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 0
+      },
+      "v4": {
+        "outputs": 16,
+        "eligible": 61,
+        "correct": 11,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 0
+      }
+    },
+    "end_to_end_whole": {
+      "baseline": {
+        "outputs": 16,
+        "eligible": 20,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 4
+      },
+      "direct": {
+        "outputs": 33,
+        "eligible": 20,
+        "correct": 10,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 5,
+        "unknown": 13,
+        "nonwhole": 5
+      },
+      "oldConsensus": {
+        "outputs": 16,
+        "eligible": 20,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 4
+      },
+      "v2": {
+        "outputs": 22,
+        "eligible": 20,
+        "correct": 8,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 6,
+        "nonwhole": 7
+      },
+      "v3": {
+        "outputs": 16,
+        "eligible": 20,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 4
+      },
+      "v4": {
+        "outputs": 16,
+        "eligible": 20,
+        "correct": 7,
+        "wrong": 0,
+        "duplicate": 0,
+        "ambiguous": 1,
+        "unknown": 4,
+        "nonwhole": 4
+      }
+    },
+    "baseline_ms_median": 1730.6500000000233
+  },
+  "source_mapping": {
+    "url": "https://storage.googleapis.com/openimages/v5/class-descriptions-boxable.csv",
+    "sha256": "2fa47fb1b87e71c90b9fbee2dc1184eb8c59601bb811ea4424b200653cedff8e",
+    "bytes": 12011,
+    "rows": [
+      {
+        "mid": "/m/014j1m",
+        "previousLocalName": "apple",
+        "officialName": "Apple",
+        "matches": true
+      },
+      {
+        "mid": "/m/09qck",
+        "previousLocalName": "banana",
+        "officialName": "Banana",
+        "matches": true
+      },
+      {
+        "mid": "/m/0cyhj_",
+        "previousLocalName": "orange",
+        "officialName": "Orange",
+        "matches": true
+      },
+      {
+        "mid": "/m/0fj52s",
+        "previousLocalName": "carrot",
+        "officialName": "Carrot",
+        "matches": true
+      },
+      {
+        "mid": "/m/015x4r",
+        "previousLocalName": "tomato",
+        "officialName": "Cucumber",
+        "matches": false
+      },
+      {
+        "mid": "/m/09k_b",
+        "previousLocalName": "lemon",
+        "officialName": "Lemon",
+        "matches": true
+      },
+      {
+        "mid": "/m/061_f",
+        "previousLocalName": "pear",
+        "officialName": "Pear",
+        "matches": true
+      },
+      {
+        "mid": "/m/05zsy",
+        "previousLocalName": "pumpkin",
+        "officialName": "Pumpkin",
+        "matches": true
+      }
+    ],
+    "actualTomatoMID": "/m/07j87"
+  },
+  "sensitivity": {
+    "target_matches_unchanged": true
+  },
+  "browser": {
+    "tests": 3,
+    "max_difference": 2.220446049250313e-16,
+    "min_ms": 92.5,
+    "max_ms": 148.80000000004657,
+    "outside_requests": 0,
+    "errors": 0
+  },
+  "new_tests": {
+    "js_passed": 3,
+    "python_passed": 4
+  },
+  "release_qualified": false,
+  "prior_regression": {
+    "initial_missing_vite_dependency": true,
+    "exact_parent_after_npm_ci_passed": 76,
+    "failed": 0
+  },
+  "shared_verifier_replay": {
+    "cases": 233,
+    "exact_decisions_and_polygons": true
+  }
+}

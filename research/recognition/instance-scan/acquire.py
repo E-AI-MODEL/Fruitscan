@@ -3,8 +3,11 @@ import csv, collections, hashlib, io, json, pathlib, urllib.request, zipfile, co
 from PIL import Image,ImageOps
 import numpy as np
 R=pathlib.Path(__file__).parent
-M={'/m/014j1m':'apple','/m/09qck':'banana','/m/0cyhj_':'orange','/m/0fj52s':'carrot'}
-negative={'/m/015x4r':'tomato','/m/09k_b':'lemon','/m/061_f':'pear','/m/05zsy':'pumpkin'}
+import sys
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"instance-verifier"))
+from official_labels import selected
+M=selected(['apple','banana','orange','carrot'])
+negative=selected(['cucumber','lemon','pear','pumpkin'])
 meta={x['ImageID']:x for x in csv.DictReader(open(R/'images.csv')) if x['License'].startswith('https://creativecommons.org/licenses/by/2.0')}
 rows=collections.defaultdict(list)
 for r in csv.DictReader(open(R/'annotations.csv')):

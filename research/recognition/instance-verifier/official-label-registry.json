@@ -1,0 +1,53 @@
+{
+  "source": "https://storage.googleapis.com/openimages/v5/class-descriptions-boxable.csv",
+  "source_sha256": "2fa47fb1b87e71c90b9fbee2dc1184eb8c59601bb811ea4424b200653cedff8e",
+  "source_bytes": 12011,
+  "classes": [
+    {
+      "mid": "/m/014j1m",
+      "name": "apple",
+      "official_name": "Apple"
+    },
+    {
+      "mid": "/m/09qck",
+      "name": "banana",
+      "official_name": "Banana"
+    },
+    {
+      "mid": "/m/0cyhj_",
+      "name": "orange",
+      "official_name": "Orange"
+    },
+    {
+      "mid": "/m/0fj52s",
+      "name": "carrot",
+      "official_name": "Carrot"
+    },
+    {
+      "mid": "/m/015x4r",
+      "name": "cucumber",
+      "official_name": "Cucumber"
+    },
+    {
+      "mid": "/m/09k_b",
+      "name": "lemon",
+      "official_name": "Lemon"
+    },
+    {
+      "mid": "/m/061_f",
+      "name": "pear",
+      "official_name": "Pear"
+    },
+    {
+      "mid": "/m/05zsy",
+      "name": "pumpkin",
+      "official_name": "Pumpkin"
+    },
+    {
+      "mid": "/m/07j87",
+      "name": "tomato",
+      "official_name": "Tomato"
+    }
+  ],
+  "correction": "/m/015x4r is Cucumber, not Tomato. /m/07j87 is Tomato. All four target classes retain exact same IDs. Historical selected cohort unchanged."
+}

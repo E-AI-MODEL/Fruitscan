@@ -6,7 +6,10 @@ import urllib.request,struct,json,pathlib,hashlib,collections,csv,io,concurrent.
 ROOT=pathlib.Path(__file__).parent
 BASE='https://storage.googleapis.com/openimages/'
 PREFIXES=('0','1','2','3')
-L={'m014j1m':'apple','m09qck':'banana','m0cyhj_':'orange','m0fj52s':'carrot','m015x4r':'tomato','m09k_b':'lemon','m061_f':'pear','m05zsy':'pumpkin'}
+import sys
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"instance-verifier"))
+from official_labels import selected
+L=selected(['apple','banana','orange','carrot','cucumber','lemon','pear','pumpkin'],bare=True)
 def request_range(url,start,end=None,limit=60_000_000):
  if end is None:spec=f'bytes=-{start}'
  else:spec=f'bytes={start}-{end}'

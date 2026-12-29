@@ -42,3 +42,7 @@ Actual Chromium browser parity was measured on three exact source frame tensors 
 ## Decision and next work
 
 Retain the verified current EAImodel.nl release. The evidence supports rebuilding the crop-level identity layer on independently annotated real actual proposal crops, including confusing whole versus prepared or other product cases. The new geometry network must be evaluated using a fresh independent cohort after further tuning. Do not promote the joint candidate, disclose private model weights, weaken alignment admission, or simply repeat wide tile searches. Source acquisition scripts, training code, decoder and unit tests are included, with numerical source and model pins in receipt.json. The owner-only evidence contains retained source files, exact private weights, full model outputs and evaluation scripts.
+
+## Follow-up: isolated object verification
+
+See [the per-object comparison](../instance-verifier/README.md). The official class registry also corrects the earlier local mapping /m/015x4r: cucumber, not tomato. The target identifiers and original historical measurements are unchanged. The earlier cohort remains available as recorded at this commit; future acquisition uses the verified registry.
