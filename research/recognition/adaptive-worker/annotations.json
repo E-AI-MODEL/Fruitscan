@@ -1,0 +1,118 @@
+{
+  "method": "Manually selected unambiguous visible instance points on EXIF-oriented previews before running scanner inference; not exhaustive masks or boxes, no claim of perfect scene independence. Four visually distinct scene groups, one photo of same blue crate and cat scene excluded. Only selected points scored, not all instances.",
+  "license": "CC BY-SA 4.0, derived point annotations to original photographs by Mihai Oltean, Fruits-360 dataset, 2017\u2013; https://creativecommons.org/licenses/by-sa/4.0/",
+  "source_revision": "0e643ac3c54da713c2bce0307d6e725f35e821e2",
+  "photos": {
+    "apple_banana_lemon_1.jpg": {
+      "group": "banana-crate",
+      "points": [
+        [
+          "banana",
+          82,
+          115
+        ],
+        [
+          "banana",
+          177,
+          166
+        ],
+        [
+          "banana",
+          132,
+          231
+        ]
+      ],
+      "view": [
+        240,
+        320
+      ]
+    },
+    "apple_carrot_lemon_watermelon_1.jpg": {
+      "group": "apple-citrus-stall",
+      "points": [
+        [
+          "apple",
+          49,
+          145
+        ],
+        [
+          "apple",
+          149,
+          196
+        ],
+        [
+          "apple",
+          200,
+          247
+        ],
+        [
+          "apple",
+          28,
+          254
+        ],
+        [
+          "lemon",
+          232,
+          89
+        ],
+        [
+          "lemon",
+          155,
+          75
+        ]
+      ],
+      "view": [
+        257,
+        320
+      ]
+    },
+    "apple_pear_pumpkin.jpg": {
+      "group": "same-blue-crate-as-zucchini",
+      "points": [
+        [
+          "pear",
+          119,
+          56
+        ],
+        [
+          "pear",
+          157,
+          85
+        ],
+        [
+          "apple",
+          205,
+          63
+        ],
+        [
+          "apple",
+          124,
+          162
+        ],
+        [
+          "apple",
+          172,
+          290
+        ]
+      ],
+      "view": [
+        240,
+        320
+      ]
+    },
+    "banana_tomato.jpg": {
+      "group": "tomato-crate",
+      "points": [
+        [
+          "banana",
+          220,
+          65
+        ]
+      ],
+      "view": [
+        240,
+        320
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title description">
+ <title id="title">Refining a known contour is not the same as locating a fruit</title>
+ <desc id="description">On 20 old detector crops average polygon IoU increases from .615 to .658. On four new crowded grocery photographs only nine of fifteen selected instance points lie in a correctly named detection box and zero have a registered overlay, in both modes. In simulated camera samples baseline registers 34 of 52 and adaptive 30 of 52, with zero adaptive visible samples.</desc>
+ <rect width="1000" height="450" rx="20" fill="#f3f6f3"/>
+ <g font-family="system-ui,sans-serif" fill="#18382f">
+ <text x="35" y="46" font-weight="700" font-size="24">EAI 3Dscan · adaptive contour experiment</text>
+ <text x="35" y="72" font-size="14">Different measurements, different bottlenecks · 29 December 2026</text>
+ <g transform="translate(35 102)">
+  <rect width="450" height="275" rx="14" fill="#fff"/><text x="18" y="32" font-weight="700" font-size="18">Known detector crops</text>
+  <text x="18" y="56" font-size="13">20 real consecutive crops · mean polygon IoU</text>
+  <text x="18" y="99" font-size="14">Baseline</text><rect x="18" y="110" width="414" height="24" rx="12" fill="#edf1ed"/><rect x="18" y="110" width="254.6" height="24" rx="12" fill="#90a69a"/><text x="283" y="128" font-size="14" font-weight="700">0.615</text>
+  <text x="18" y="161" font-size="14">Adaptive</text><rect x="18" y="172" width="414" height="24" rx="12" fill="#edf1ed"/><rect x="18" y="172" width="272.4" height="24" rx="12" fill="#208b78"/><text x="302" y="190" font-size="14" font-weight="700">0.658</text>
+  <text x="18" y="233" font-size="14">13 improved · 1 worse · 6 unchanged</text>
+  <text x="18" y="255" font-size="12">Known identity and crop; not independent detection.</text>
+ </g>
+ <g transform="translate(515 102)">
+  <rect width="450" height="275" rx="14" fill="#fff"/><text x="18" y="32" font-weight="700" font-size="18">New mixed-produce photos</text><text x="18" y="56" font-size="13">4 scenes · 15 manually selected instance points</text>
+  <text x="18" y="91" font-size="14">Inside any detector box</text><rect x="18" y="100" width="414" height="20" rx="10" fill="#edf1ed"/><rect x="18" y="100" width="303.6" height="20" rx="10" fill="#90a69a"/><text x="333" y="115" font-weight="700" font-size="13">11/15</text>
+  <text x="18" y="145" font-size="14">Correctly named box</text><rect x="18" y="154" width="414" height="20" rx="10" fill="#edf1ed"/><rect x="18" y="154" width="248.4" height="20" rx="10" fill="#90a69a"/><text x="278" y="169" font-weight="700" font-size="13">9/15</text>
+  <text x="18" y="199" font-size="14">Correct registered overlay</text><rect x="18" y="208" width="414" height="20" rx="10" fill="#edf1ed"/><text x="27" y="223" font-size="13" font-weight="700" fill="#ae5145">0/15</text>
+  <text x="18" y="254" font-size="12">Equal in both modes; worker never eligible.</text>
+ </g>
+ <text x="35" y="413" font-size="14" font-weight="700">Release gate: not met. Simulated live camera: 34/52 baseline vs 30/52 adaptive registrations; zero adaptive-source samples.</text>
+ <text x="35" y="433" font-size="12">Current source: manually reviewed partial points, not full instance recall or segmentation ground truth. No physical-phone performance claim.</text></g>
+</svg>
