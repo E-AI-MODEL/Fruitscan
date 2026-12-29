@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="t d">
+<title id="t">Individual produce recognition benchmark</title><desc id="d">Five measured strategies, 51 target instances in 17 Open Images test photographs. None met release criteria.</desc>
+<rect width="1000" height="420" rx="20" fill="#121c26"/>
+<g font-family="system-ui,sans-serif" fill="#f3f5f7"><text x="30" y="46" font-size="24" font-weight="650">Individual produce overlays</text><text x="30" y="72" font-size="14" fill="#b9c9d5">51 target masks • 17 held-out photographs • not mobile latency</text><text x="310" y="103" font-size="12" fill="#b9c9d5">Correct overlays (out of 51)</text><text x="670" y="103" font-size="12" fill="#b9c9d5">Conflicting class</text><text x="835" y="103" font-size="12" fill="#b9c9d5">Median compute</text>
+<text x="30" y="146" font-size="15">Released baseline</text>
+<rect x="310" y="131" width="306" height="22" rx="5" fill="#2f414e"/>
+<rect x="310" y="131" width="42" height="22" rx="5" fill="#83d8c5"/>
+<text x="364" y="147" font-size="15">7</text>
+<circle cx="683" cy="142" r="8" fill="#efb87a"/><text x="702" y="147" font-size="15">2</text>
+<text x="835" y="147" font-size="15">755 ms</text>
+<text x="30" y="192" font-size="15">Four-region scan</text>
+<rect x="310" y="177" width="306" height="22" rx="5" fill="#2f414e"/>
+<rect x="310" y="177" width="42" height="22" rx="5" fill="#83d8c5"/>
+<text x="364" y="193" font-size="15">7</text>
+<circle cx="683" cy="188" r="8" fill="#efb87a"/><text x="702" y="193" font-size="15">3</text>
+<text x="835" y="193" font-size="15">2,752 ms</text>
+<text x="30" y="238" font-size="15">Own voting + recognition</text>
+<rect x="310" y="223" width="306" height="22" rx="5" fill="#2f414e"/>
+<rect x="310" y="223" width="60" height="22" rx="5" fill="#83d8c5"/>
+<text x="382" y="239" font-size="15">10</text>
+<circle cx="683" cy="234" r="8" fill="#efb87a"/><text x="702" y="239" font-size="15">4</text>
+<text x="835" y="239" font-size="15">922 ms</text>
+<text x="30" y="284" font-size="15">Baseline corroboration*</text>
+<rect x="310" y="269" width="306" height="22" rx="5" fill="#2f414e"/>
+<rect x="310" y="269" width="48" height="22" rx="5" fill="#83d8c5"/>
+<text x="370" y="285" font-size="15">8</text>
+<circle cx="683" cy="280" r="8" fill="#efb87a"/><text x="702" y="285" font-size="15">2</text>
+<text x="835" y="285" font-size="15">922 ms</text>
+<text x="30" y="330" font-size="15">Observed ownership*</text>
+<rect x="310" y="315" width="306" height="22" rx="5" fill="#2f414e"/>
+<rect x="310" y="315" width="42" height="22" rx="5" fill="#83d8c5"/>
+<text x="364" y="331" font-size="15">7</text>
+<circle cx="683" cy="326" r="8" fill="#efb87a"/><text x="702" y="331" font-size="15">2</text>
+<text x="835" y="331" font-size="15">778 ms</text>
+<text x="30" y="391" font-size="13" fill="#b9c9d5">* Retrospective diagnostic variants. None cleared the release gate.</text></g></svg>

@@ -4,7 +4,7 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "readme_sha256": "bafa685ea8d40750e75f969772a858650dd2d81c357522d96ce59c843ebd3d32",
   "license_sha256": "4365d53bc0c029ce517f7b299b87fdb6271e1eec1fb8407ab539a1a8ccbd12c6",
-  "notes": "Pinned original images verified by exact Git blob SHA-1 and byte length. EXIF orientation/resize/JPEG re-encode for test; manual selected points on 320px previews, before detector outputs. Six acquired, four visually distinct scenes scored; no full annotation or session metadata, no proof all prior derived/training content excluded. Prior fixture manifest exact source blob comparison plus dHash vs four existing photo fixtures. Two files excluded prior to inference due same physical produce and uncertain partly hidden object. Rights-qualified bounded diagnostic only. No raw photos in GitHub or new public model weights.",
+  "notes": "Pinned original images verified by exact Git blob SHA-1 and byte length. EXIF orientation/resize/JPEG re-encode for test; manual selected points on 320px previews, before detector outputs. Six acquired, four visually distinct scenes scored; no full annotation or session metadata, no proof all prior derived/training content excluded. Prior fixture manifest exact source blob comparison plus dHash vs four existing photo fixtures. Two files excluded prior to inference due same physical produce and uncertain partly hidden object. Rights-qualified bounded diagnostic only. No raw photos in GitHub or new public model weights. CORRECTION: an expanded 29 December comparison with the previous phone receipt found two exact SHA-256 matches. One was scored and one excluded. The initial prior-fixture field covers only four original fixture files; this is reused diagnostic evidence, not an independent holdout.",
   "images": [
     {
       "path": "apple_banana_lemon_1.jpg",
@@ -75,6 +75,18 @@
       "minimum_dhash_distance_prior_fixture": 30,
       "status": "excluded-uncertain-partly-hidden-object",
       "dhash64": "39393939796d6321"
+    }
+  ],
+  "expanded_prior_receipt_exact_matches": [
+    {
+      "path": "apple_carrot_lemon_watermelon_1.jpg",
+      "sha256": "c05644fdaf348c3c49d220fa3049d34f665dc514b86d0ade1d0eb8481e9c4b37",
+      "scored": true
+    },
+    {
+      "path": "apple_pear_zucchini_1.jpg",
+      "sha256": "bf0d3f41c599ddc6e1a943a464ba401e194330ccef5148251f035eeb98830e3d",
+      "scored": false
     }
   ]
 }
