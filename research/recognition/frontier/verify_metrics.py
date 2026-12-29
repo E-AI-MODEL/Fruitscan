@@ -53,3 +53,13 @@ for m in ('diagnostics','coarse'):
  else:
   assert len(a)==s['n'];assert sum(x['top_correct']=='True' for x in a)==s['top1_correct'];assert sum(float(x['top_iou'])>=.5 for x in a)==s['top1_location'];assert sum(x['any_location']=='True' for x in a)==s['any_location'];assert sum(x['any_correct']=='True' for x in a)==s['any_correct']
 print('Verified foreground-only identity numeric receipts.')
+r=json.loads((root/'grocery-domain-results.json').read_text());rec=r['numeric_receipt'];p=root/rec['path'];assert hashlib.sha256(p.read_bytes()).hexdigest()==rec['sha256'];a=list(csv.DictReader(p.open()));v=rec['vocabulary'];u=str(v.index('unknown'));assert len(a)==2485 and len({x['case_id'] for x in a})==len(a)
+for name,pred,acc in [('scene-prior','scene_pred','scene_accept'),('frozen-prior','frozen_pred','frozen_accept')]:
+ s=r['models'][name]['summary'];groups={'known':[x for x in a if x['class']!=u],'unknown':[x for x in a if x['class']==u],'all':a}
+ for k,q in groups.items():
+  t=s[k];assert len(q)==t['n'];assert sum(x[pred]==x['class'] for x in q)==t['prediction_correct' if name=='scene-prior' else 'correct'];assert sum(int(x[acc]) for x in q)==t['accepted'];assert sum(int(x[acc]) and x[pred]==x['class'] for x in q)==t['accepted_correct']
+  if name=='scene-prior':
+   for b in ('phase1','phase2','foreground'):assert sum(x[b]==x['class'] for x in q)==t[b+'_correct']
+ for cls,t in s['by_class'].items():
+  q=[x for x in a if x['class']==str(v.index(cls))];assert len(q)==t['n'];assert sum(x[pred]==x['class'] for x in q)==t['prediction_correct' if name=='scene-prior' else 'correct']
+print('Verified independent grocery-domain numeric receipts.')
