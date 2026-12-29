@@ -1,0 +1,1556 @@
+{
+  "seed": 92031,
+  "variant": "pear-fruits",
+  "model": "ScratchROI; random initialization; no pretrained weights or earlier checkpoint imported",
+  "training_sources": [
+    {
+      "source": "PEAR",
+      "instance": "banana1",
+      "category": "banana",
+      "rgb_sha256": "3b05aaa55ccdf5ed71d00dee3a15bd2127ee623f4f9191af4397f1911ef4f3e9",
+      "mask_sha256": "2aa6185ad33885fdc107a5881e356d22d90d18981e1133ad489d484ddeba6c14",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana1",
+      "category": "banana",
+      "rgb_sha256": "58d0a7fc2849b2c46299312319e82d297c2aa34c8742accff5b24b66368f5558",
+      "mask_sha256": "4eb3d52644df88aa262b80715e812e3a57aec5423fcee74a73a1a6ea1658962e",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana1",
+      "category": "banana",
+      "rgb_sha256": "fd313f901db09f863fd1694bd9acc7f2dfdda28bf17ff934b3f245a30e66ee9a",
+      "mask_sha256": "efde42223872ffb00986b4b6ea92ad1cefb2e508964dd394a8a22b8367aabcbc",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_003_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana2",
+      "category": "banana",
+      "rgb_sha256": "e5c9f65b916429dba968a9b5ec1dfb44611809170cbe21d14bd1b6cd345298ca",
+      "mask_sha256": "b24ef9578c83af6c99080514588a75116f34d7c01eadcfe1f210e310ffd221dc",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana2",
+      "category": "banana",
+      "rgb_sha256": "3cc5ccf8992203adb58854041de53f5fe8c75b8016b60c14f5748db60ab9bc74",
+      "mask_sha256": "922449362f7ed0275b6225f72f574c432bad655afb705d0bd7b25f4092ede7a7",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana2",
+      "category": "banana",
+      "rgb_sha256": "1a1af3a70112c92bdcd3c70ea3f85977bbc5813efd38632a8431cdb8c274a6c6",
+      "mask_sha256": "dbd4bcc5b340c695bf2d69c02bd54c590c2c5a240e0eaabe2712b71303edef8e",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_004_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana3",
+      "category": "banana",
+      "rgb_sha256": "45b93e7814b27cbb0a14005fff8caa644776d3fcff0e6b826d38fc3f21afcd0a",
+      "mask_sha256": "542c76f617ac12f7ce50b98ad865c7152d376944aa97e2e13cb32ed50cf55b18",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana3",
+      "category": "banana",
+      "rgb_sha256": "62e1a03f4e0fa068e60b7612996ad8af1912c516dd3f6c38ce1533e3ed46323e",
+      "mask_sha256": "9d7fdf88338631e6f12b2a1ffff0a738e5718b8974c84f6d546a2f1442f49ac4",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "banana3",
+      "category": "banana",
+      "rgb_sha256": "0a2f9b828b2ac45d39126f0aaaf62136a4e49b35ef0078cdf71945f56becf4c2",
+      "mask_sha256": "3f4fcfccb01e0348aca724fa35e557367f64e4f4fe62f1435d5c35abdf8c4841",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_005_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple2",
+      "category": "apple",
+      "rgb_sha256": "0e05c6aba2331f3c558fcbce18d264cf0ed38fc752fec1f515425edbde38291c",
+      "mask_sha256": "8a676518a2ad005edf823da11c5689f07951f09bef327e3ad24d481b16b4f3d0",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/rgb/frame_00001.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/masks/frame_00001.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple2",
+      "category": "apple",
+      "rgb_sha256": "04f95364de4bc2e142f8bf1a6d6d7c22613287a71c188f45a58137f179199447",
+      "mask_sha256": "968416f93750cf96f271dcc0a9fd5e3f9940119a9f28587d321dba76bcb974d5",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple2",
+      "category": "apple",
+      "rgb_sha256": "0823df177c89d7c55f52ff4b640672fa43fba22a0d3449344fd03b3b4efc21b0",
+      "mask_sha256": "e9956c54884468ecee3869166f25c3e73fb1a3d668d4f7d1f9498b299907dba3",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_011_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple1",
+      "category": "apple",
+      "rgb_sha256": "28b1ffebd63940a5414cb1c993c32a7987c9156bff84e1aacfc9259a2b47a6ac",
+      "mask_sha256": "a70e62064ab7eec3ae9ceb9f43bab0654a6ac0291383b5cdad3b835ab5a5906b",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/rgb/frame_00001.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/masks/frame_00001.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple1",
+      "category": "apple",
+      "rgb_sha256": "36cd5804fb05b9976a9dfa4ea47bcf82e392492d3eb812b02e2f290a39d74ef6",
+      "mask_sha256": "2f9cd95e811833c681456f3e09a33b9fabf308c2a8573c63c5325ede34d7d80c",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/rgb/frame_00047.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/masks/frame_00047.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple1",
+      "category": "apple",
+      "rgb_sha256": "034d4edcb476fde7d30938f264a593c1670248e051fb4c344ea0c14273b96a07",
+      "mask_sha256": "4837ef9fe611cf910781960ae3cd63920c6fb0d4e341bf5eb6676c61a2297228",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/rgb/frame_00077.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_013_0/masks/frame_00077.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple3",
+      "category": "apple",
+      "rgb_sha256": "a22de88b927a6ccd4cdf1d362a268888eb2cddca25b2df88214a98e9a72e4875",
+      "mask_sha256": "8851eeace3f6c659b4246ff1c835b3990d3ec9bbc2a35d71d9ee3cde31f3e807",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/rgb/frame_00002.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/masks/frame_00002.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple3",
+      "category": "apple",
+      "rgb_sha256": "fd6ac3906ff2bc3a37ec6e31a90c0c83341a12b8dafe8229f7ffc7d9c0e0036a",
+      "mask_sha256": "989670363dbc502ba190995cd7f6451e77547581428290189f9fc254e0bbbff4",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/rgb/frame_00049.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/masks/frame_00049.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "apple3",
+      "category": "apple",
+      "rgb_sha256": "7380299d1abe5ff254b7462e94beb2d7c81a03841dab56f3ee428497a2577e3b",
+      "mask_sha256": "004d6c9c0f7479b8016491bf031a4035875a234200802bc31f1fd03121b895c3",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_019_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pump",
+      "category": "pumpkin",
+      "rgb_sha256": "e598bbf5b592d37a38cfc9e6af32fe53e589f92db6ca3a1e65df56c104e72c74",
+      "mask_sha256": "4f46e11df833f5873da322a3b64b9b265203e71cefd1a95f70eeadd92af2a133",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/rgb/frame_00001.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/masks/frame_00001.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pump",
+      "category": "pumpkin",
+      "rgb_sha256": "0346b70f54ef285d1b841bffb8d58a2ac6e4347dd58e84a67457271772e6a6d5",
+      "mask_sha256": "f8ec8685e90877a98dfa5fb383aea4f8bfef67ba0951c08c68838fbf1d29010d",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pump",
+      "category": "pumpkin",
+      "rgb_sha256": "80f2ab17a4940e1c729063c3174c5a1c257d5d520c4891de41927a86d2178c90",
+      "mask_sha256": "07ba54dd89474e26ade376ec473b1a471d367077dfafc28787356f8c44fd9844",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_012_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pumpkin2",
+      "category": "pumpkin",
+      "rgb_sha256": "43512f7e49be2ba97f35e8aab33624f5c9fc325e9774196caedba3793623b5f9",
+      "mask_sha256": "81cb14f425e7638813b666763b0f4d8486db0ba4bd2a7dcea84b6f04ee47677a",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pumpkin2",
+      "category": "pumpkin",
+      "rgb_sha256": "3089b9d13cb084e5a6f9673a4e1d3d027969ec12d82273f1dc92f8631cac1a73",
+      "mask_sha256": "ea74cacbf76ef2f1e226e70b8c64fc33ee78875b2b088ec684372eda913756ab",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pumpkin2",
+      "category": "pumpkin",
+      "rgb_sha256": "f021c14f7069a62d0300b17cb9377ce1d037626586e1fa7de346191335ab4348",
+      "mask_sha256": "ed0089aeed25734c9e7fc399a841a2defc9671e5f0adda5fabf805ad0fcd0ba5",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_049_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pumpkin3",
+      "category": "pumpkin",
+      "rgb_sha256": "e01a577745fc96916b859ed5592a4699cda07f83c2f3b18dd501802c86cc272d",
+      "mask_sha256": "5a56283fbb8c979a62db9eeb7a1e53d593721f1338fc6b392c01966fb9122508",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pumpkin3",
+      "category": "pumpkin",
+      "rgb_sha256": "5fd9d7b95c818158a803f0b097d9ccc8edf22241da6005c04c0124b2614ffb34",
+      "mask_sha256": "35aa992767b56e93d711c98f13fd9cb7abc7c1183e702bc16b2c15c1e2b30ce6",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pumpkin3",
+      "category": "pumpkin",
+      "rgb_sha256": "fc1bdd277af7a84ea449db545c10469be78b7aa094750052ad4a605bac80f9ee",
+      "mask_sha256": "11dedab42d6c057cdbcf3f738f27b57f28cea6f51797c37dbd94dd9c53a0eb67",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_050_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado1",
+      "category": "avocado",
+      "rgb_sha256": "2f807c2f48502b3705e95c94ed3482f833cfc31012493605686beb334f3b3604",
+      "mask_sha256": "d9da9c748f2d6b187485be5cc0577bcb7599c22210941c23532c01f8375141b7",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado1",
+      "category": "avocado",
+      "rgb_sha256": "3926b480d4b9931ff8e70dfda9793f486f7a85e23f4d137e557edf2e1e3bd8c7",
+      "mask_sha256": "107e60def303773a3ca87f32a7a866da710c2c1ed8c0dc0fb3935d362dba5f3f",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado1",
+      "category": "avocado",
+      "rgb_sha256": "967106e2e7cbdf2723cf1e2aa8a4f03f8eb47952f812887ee1d4a9c4fb958d8b",
+      "mask_sha256": "e82780915c65b67ff6e9fbf8cead570579276de33199a740ace7e941ed0bc759",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_014_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado2",
+      "category": "avocado",
+      "rgb_sha256": "24ef2f3539bf3dfe66c1a7df928e699630b8bc5ea752249ca5c60b2794e8ea71",
+      "mask_sha256": "ccb01195db10a7198f26edef87aeb4b000fe3e24e6bc6f39ecccd2ba9b03dbc0",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado2",
+      "category": "avocado",
+      "rgb_sha256": "6c8a239e621b925b0acd9c3caf90d12f6c33bf54eb240fce75bd4a2279147a14",
+      "mask_sha256": "2af089c21aedb9511a5e4b75b55421b41abcb785a48a51e52ae86393150874ca",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/rgb/frame_00043.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/masks/frame_00043.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado2",
+      "category": "avocado",
+      "rgb_sha256": "083719d19909b4096f2b2428deeded5ebe8d0f91af48face5083295d80219fbb",
+      "mask_sha256": "98687e8a21cfda53ae7baa14ec75d20f1dac7309ce388b04388b7f7b0854b149",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/rgb/frame_00076.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_015_0/masks/frame_00076.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado3",
+      "category": "avocado",
+      "rgb_sha256": "8f81d7d5848903711408c11ca2db007e339477a9d6c0abac767108cb319ea7e4",
+      "mask_sha256": "93b8d2b973ba613abc4218035b5fe6bb3777b551f0a78ed7a72c48ebe22ec034",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado3",
+      "category": "avocado",
+      "rgb_sha256": "0d986b6f17988156c4e9b863ecc10deebeb794f9be9d2f92ebe1df10378a1e19",
+      "mask_sha256": "5ccf2d1f3f0b53d79ab35aad65d10b3d16b745590549658dded5eb12cacdeed6",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/rgb/frame_00040.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/masks/frame_00040.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "avocado3",
+      "category": "avocado",
+      "rgb_sha256": "216788c5ace71a34999ed2512ca3b6aec3947153b220df1e9b5222dff5165c25",
+      "mask_sha256": "9c0e8bde54bc9bb087cf3b97cd3e7b6b10c7344ea708ada523e602792e9a4ba7",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/rgb/frame_00071.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_038_0/masks/frame_00071.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon1",
+      "category": "lemon",
+      "rgb_sha256": "9cf2bd323a97f097025591a79756459e0303f471d30e1fb4d10228d4f0759a21",
+      "mask_sha256": "277aebaad5133e91aa7ff42fb335e5a5bb056fb6090d7ee04156c49540aa99cf",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon1",
+      "category": "lemon",
+      "rgb_sha256": "019b8f724334aed001babbbe367f0644f5cbbd76f08d34db84acbe3d551d107c",
+      "mask_sha256": "04a989b24f7185c7b49984afb6fe46575057e90ab59ba4ce2cba8796a6295c72",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon1",
+      "category": "lemon",
+      "rgb_sha256": "0a50448cdfa93822f8d5160491acbe87ded29c14a53d5c7b556a52bc43914215",
+      "mask_sha256": "b087e7f1144a209312a3337f6f81c3e0fa89275b523f60e1ebf6c50ece1169ca",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_021_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon2",
+      "category": "lemon",
+      "rgb_sha256": "2d5faf09274a0a7ec9d27b853117fe22c94e480ecc1b54e969a93e22f1d964a5",
+      "mask_sha256": "53140efbd7416003b094acfa2b66ac5c13c13032d67698d2ed769806054f9569",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon2",
+      "category": "lemon",
+      "rgb_sha256": "318e72796c64ec81a634b128a05c3aa0fda52f29d35dbf4a26eb4b292d01be24",
+      "mask_sha256": "c3b9a6dc496b24a5b83d165692db86be54ff0a5db7fbbc32ea870f1d1b0150b9",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon2",
+      "category": "lemon",
+      "rgb_sha256": "83e651804ad3092d63ebca515eae11b61eec355505cf3822a44480950e9823a7",
+      "mask_sha256": "e766a9e1fbf1360bf494b5a5e360163ab15eeaae1118dbd7c106dc7f356b1ad5",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_022_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon3",
+      "category": "lemon",
+      "rgb_sha256": "2a64a86778a703d206a3a3abb708655fb4ca517fc0efc94bb473ee46bf5ee53d",
+      "mask_sha256": "3c6f32a7621616bf61b17b68da44774d0f316e9bafe37f6e1f257572716c4792",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon3",
+      "category": "lemon",
+      "rgb_sha256": "4abd1a87be0c1fdd58291914969f2bc3e3e1cd4b1e1224f597a24d607c7dbca0",
+      "mask_sha256": "0adc6961140a6e77727b13ea9f9974de303de7c5c3df0436b83637f16dbab1dc",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "lemon3",
+      "category": "lemon",
+      "rgb_sha256": "e4e9ff90d9c56f6da5b682673e86b9890316fa9b9a67dd3e451836403d53af53",
+      "mask_sha256": "449d22fff807e4e699b923fb360c3b23f2eaa03b15f3ce7664572448ddc7df81",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_023_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pear2",
+      "category": "pear",
+      "rgb_sha256": "7763588577ba913b3b42aee25d5e27a7c7df9746ea02d453e18c8c274443e9ca",
+      "mask_sha256": "62f3988872aa07c857f4140e5f362bb9915afd4d6f946e0a2260d1d53fd158ea",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pear2",
+      "category": "pear",
+      "rgb_sha256": "fa6e054826e13897546804d708b95a184289aefd0196b55f6b834d99e9af08fb",
+      "mask_sha256": "e62ef44e5dc098e7faba148cf40ddb885fbb68d7469e77b11ae64d06d6956258",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/rgb/frame_00039.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/masks/frame_00039.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pear2",
+      "category": "pear",
+      "rgb_sha256": "7064c431306e0e6f3fd6bd3027c42f3d67932c09cbf6a0f8c5baccebb6e8dd61",
+      "mask_sha256": "534c31a799df93ebef24821b55d9dc53587342a9c49650cd7126e839e4e00246",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/rgb/frame_00074.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_024_0/masks/frame_00074.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pear3",
+      "category": "pear",
+      "rgb_sha256": "6add3a038ecae069b5d37d74917bb7ffc915af3267afb8a8684343d6cd607e2b",
+      "mask_sha256": "93ad0094b6b3514b835ab34d5d62e664e15e5233160679de0e810498985b1256",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pear3",
+      "category": "pear",
+      "rgb_sha256": "724fbf4962422479af485255d97ef29e0f8f9972efd564cc8bd6d454103ddc38",
+      "mask_sha256": "87a2c4ea03b89338b1fe0240e604b3e52ebe48b01b5845878e7a9b07c0fcd0ee",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/rgb/frame_00047.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/masks/frame_00047.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "pear3",
+      "category": "pear",
+      "rgb_sha256": "8ce42128d81f02d2bf1390354e9401fa5d462afaf26ce5c8bd94c9cec32c51c3",
+      "mask_sha256": "affff37306c08c5b173a418b0c2a5051538fd062e6b50c437dd7737d2643d1c7",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_025_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper1",
+      "category": "longpepper",
+      "rgb_sha256": "dacb630ed5fae46f9a9a242740830f3366ec03ff97cd440c0c63538a5e5cfbb7",
+      "mask_sha256": "fe7afd95a6fe5fbb96faec5ec55e76e7e74f518d7271b74e0d22f6c59ee5af3b",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper1",
+      "category": "longpepper",
+      "rgb_sha256": "48496e34d99636f0f616aba18512c08664a6989e0e67f6cb0e30372b3edb1fb5",
+      "mask_sha256": "291df9e53219102096185c33283930312b8883be7052c64f52a43953d6e8a49b",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/rgb/frame_00041.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/masks/frame_00041.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper1",
+      "category": "longpepper",
+      "rgb_sha256": "2e0ffa2a4ab1ca3dd207f30b62f413fbb87a79ba228c6dd7df3535d396d20292",
+      "mask_sha256": "8fe3c66f1b09105f8c930d9af91ac293032d92a46cd453e8022743b20b967970",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/rgb/frame_00078.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_026_0/masks/frame_00078.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper2",
+      "category": "longpepper",
+      "rgb_sha256": "5a8ce77069e7e0778e18496822d1f9df3516ae6405f0dbdff5ab847a5d2bb46d",
+      "mask_sha256": "ec98b42bc008917765577462617b17258cdf0df6d0569bb76c3fa825a266ac43",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper2",
+      "category": "longpepper",
+      "rgb_sha256": "3cd29f1297f05bd2a7912b74d5e1e72f053d437ea3d16e4ea0065ead95307fbb",
+      "mask_sha256": "ebae7faedcb346e5d41d040d72b215465e427862ff3630ff5a4008b25a83c8b9",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper2",
+      "category": "longpepper",
+      "rgb_sha256": "fcf56e8812fa2eb628dc5a6bdf0bb0c4508fcc784d783427b6cbf02541c1b0ea",
+      "mask_sha256": "bf519d995ac798c0e1c3c2352c594d9f81a49d5543facd54542e0e78d1fc5214",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_027_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper3",
+      "category": "longpepper",
+      "rgb_sha256": "c547ee6c0f166704e8bfc5e9efc7a518e49ca0ed25274d48ff68f93c01d1dcac",
+      "mask_sha256": "35aa2c854fd822c89e62b80642ac7d57214914e48c94fca5ccd1d405b9518d28",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper3",
+      "category": "longpepper",
+      "rgb_sha256": "c1abf36539ee6b0ec0235ba949599fa7e872c8988cbd0689254400f257a63082",
+      "mask_sha256": "97aff8c7dba0294df76ac4e8be7c06a237a37d1844a12aa28da74f848b3be2ff",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "longpepper3",
+      "category": "longpepper",
+      "rgb_sha256": "3ed446ee83311e07e83b0bf26585792415cef8371b397f4945e3df0007923c70",
+      "mask_sha256": "c9207434ed51cebc4243a63368cc5832a73915cae7a946cd5ada3a78aa76a4ce",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_032_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot1",
+      "category": "carrot",
+      "rgb_sha256": "2c691eeb3759c7bb07011cbce2cb4e9f5fd867055e52eb0605fa535c08a44605",
+      "mask_sha256": "47db2549bebe27ae00c533d27352ba2480175b240cf8d61242585c65facccfe2",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot1",
+      "category": "carrot",
+      "rgb_sha256": "4ff5a3fa80c20fe6698ad43b3b10c8108ab778b8b6fc7a0cd43a3594538c8cc6",
+      "mask_sha256": "438544ce2537c5831181ed8ef0f5fa4b7aa2f41a9f2c0000eb050c3ca4fc1a3b",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/rgb/frame_00046.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/masks/frame_00046.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot1",
+      "category": "carrot",
+      "rgb_sha256": "6b0c511c897ed4c92939787db6a6901e1e6782834b5138dabda7ead0006abb19",
+      "mask_sha256": "ea1865d992bbf0e4373fc0ce70c8d19347ef4f9fd0543d90a76db31b57aeb4eb",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/rgb/frame_00079.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_029_0/masks/frame_00079.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot2",
+      "category": "carrot",
+      "rgb_sha256": "611e45b52b7c8eecc4b0d4dd570597000e95a702417bdfc3a04a7441798e70dc",
+      "mask_sha256": "7e7a0685e290873112f5f5ce6ad124a763f91bcfc226a8db5bd71822aa06e319",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot2",
+      "category": "carrot",
+      "rgb_sha256": "2954f5e780d535a5dd7f89bae6e8452f07fec9d6b04208741937e3464af2012a",
+      "mask_sha256": "4d2231a7e65091bac3c6a634ae044a7caef6b1961ed1f0caac7ff085309046c6",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot2",
+      "category": "carrot",
+      "rgb_sha256": "1ed94c922151a6b7ec9b6da8ec077ef2a4d47405eff1e8962b43829c6d857d33",
+      "mask_sha256": "20ce2a4233df34e0782e151d4144225c79975fa3be0104e70c7aac606281dca1",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_030_0/masks/frame_00080.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot3",
+      "category": "carrot",
+      "rgb_sha256": "f000c715829c588ce432fb69f4b6fd5441416ad88a27ca17a35b81a100ef3e42",
+      "mask_sha256": "ec9d98ea35592f8356d35e8180324c9e8d0893d7310a47eb98a883ac656ed740",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/rgb/frame_00000.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/masks/frame_00000.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot3",
+      "category": "carrot",
+      "rgb_sha256": "b21ebf143888e5bbd67f29ff2ba01d9207ac8eddf933b6479476829467f58b55",
+      "mask_sha256": "e3421952f1f5e8fff87958d72136591abc8c5af0bd6ce83ecfd61ff36f397488",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/rgb/frame_00045.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/masks/frame_00045.png"
+    },
+    {
+      "source": "PEAR",
+      "instance": "carrot3",
+      "category": "carrot",
+      "rgb_sha256": "fe017c269f38ec124b5bcd9698f0cc0dd1cbb2363f31da20fbd978d1aa37f2d0",
+      "mask_sha256": "469790bd5e54c85609ad1b9f5bac9ecccd77f500096308fad74b0e606e7e22c6",
+      "rgb_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/rgb/frame_00080.png",
+      "mask_url": "https://huggingface.co/datasets/enci2/PEAR/resolve/40e34aa3bb680157a713c92da74d7f7a7b77fe55/scenes/scene_045_0/masks/frame_00080.png"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Golden 1",
+      "category": "apple",
+      "rgb_sha256": "5a6c4e59aadfcb22546793ca5e01b4485d2b98cb27bb4b092e66637b8ea77458",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Golden 1",
+      "category": "apple",
+      "rgb_sha256": "fbc190b1c462ffeff1236d8ee5c27804044e16f59f2e33b9945e8e5bd9b8ca60",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/230_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Golden 1",
+      "category": "apple",
+      "rgb_sha256": "497622e9390e65cd09e533cf5a50aa65802f35557f8477da9282fc535f2c3161",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/36_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Golden 1",
+      "category": "apple",
+      "rgb_sha256": "7ac98e254d6724cb5539cec38fff1ad9b58bc5a4ad1d933114c981fa3b9d0f88",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/r_148_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Golden 1",
+      "category": "apple",
+      "rgb_sha256": "cbb190ae60246532a4238ddaac7d9b328e2df3efc1bcac56b2ddc2378d5c4d17",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/r_234_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Golden 1",
+      "category": "apple",
+      "rgb_sha256": "5d2874d2c7609cfae3573ee5b88504a5dffc4abad157400a1b98faa65f9487d7",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Golden%201/r_320_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Red 1",
+      "category": "apple",
+      "rgb_sha256": "a4e5ebf0f3f677513e73ce80b1fab344237964769fc97ce8aedad9e89f25ec67",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Red 1",
+      "category": "apple",
+      "rgb_sha256": "0537d9eb79d2ba7f7f61313b659cb9285b0c2b7d080a1cd1a1c6be0564b6d360",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/189_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Red 1",
+      "category": "apple",
+      "rgb_sha256": "3d0b5e0923423c118fcc9c234aba93afc6913fce2da36e2d6eec8bc08509c680",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/277_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Red 1",
+      "category": "apple",
+      "rgb_sha256": "cd6f3b067a7d8f549403ce3ef6a20664c3c3b653c92881ae59c65efbc272de35",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/r_144_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Red 1",
+      "category": "apple",
+      "rgb_sha256": "18405be830744908ee5337680b406237f0eae503a1f54a12bc3607a718ba6518",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/r_232_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Apple Red 1",
+      "category": "apple",
+      "rgb_sha256": "f2128ac5c4e52e814bdf365f8d7e74198a196781f3e794b3183b1127bbb2bba7",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Apple%20Red%201/r_320_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana 1",
+      "category": "banana",
+      "rgb_sha256": "b01131974412e89a7ebc337924f5473a5d8dc28af6713205bbda23ae661ab540",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana 1",
+      "category": "banana",
+      "rgb_sha256": "9070082e39b4cc4ed2ce86a9853a4c9cd6b2f070d4eb828e70bfa8dc0e5d7b65",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/220_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana 1",
+      "category": "banana",
+      "rgb_sha256": "47b6c471f8d443b572ea85a6f899739639a2473a369c85717e83faaf8da405ed",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/52_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana 1",
+      "category": "banana",
+      "rgb_sha256": "afcb27343fbb33e2384eba8c0a4394b15b30b99f07b3c34ab1ed6d76a10e020d",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/r_144_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana 1",
+      "category": "banana",
+      "rgb_sha256": "1af57f4befeef66fceaaa13434721a643454acf8da9f597249b686ec04758072",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/r_263_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana 1",
+      "category": "banana",
+      "rgb_sha256": "f89c9aac9ccda409ea53431ffd8af649cc3db4b54c884d15aac14b41995cc657",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%201/r_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana Red 1",
+      "category": "banana",
+      "rgb_sha256": "3ccadce3e3ba45916aa63eaa07ac7afaf483f80d793ffcdc1587f034400a797a",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana Red 1",
+      "category": "banana",
+      "rgb_sha256": "9d1c7876208edad49a0e94e66130a458291a24e0f22de55cdd3c83563ae7a9ff",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/222_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana Red 1",
+      "category": "banana",
+      "rgb_sha256": "f2c1c38a02198beca2066b10d908ce6e108042a4f2e01d5bd3acd559c139a269",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/37_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana Red 1",
+      "category": "banana",
+      "rgb_sha256": "36c2be514d99237e17b1d51a8f90bb8f9c5bdacdc12841cdbcfa333a2c901d1e",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/r_206_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana Red 1",
+      "category": "banana",
+      "rgb_sha256": "4309bb21261ee09233e5d17e1fa81a62b9961a17202b8a52850d42e50a78596e",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/r_302_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Banana Red 1",
+      "category": "banana",
+      "rgb_sha256": "20d3b2b30278f0aba928a8bdab1ba78ffb55a98f44e50186e2ebc78b916c0ba4",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Banana%20Red%201/r_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 1",
+      "category": "orange",
+      "rgb_sha256": "26102bdce04d0976993078463e5b43fb1b02b4001ce0ef65a077c33b2137050a",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 1",
+      "category": "orange",
+      "rgb_sha256": "37be06484f63b16574a1252c6dd74f5afc802e1b3da93e6ed8b7c6bafd53d0a6",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/187_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 1",
+      "category": "orange",
+      "rgb_sha256": "31b2e0d19c7e1896be915ffa5396b70d763bc2bfa15d2ea2d6eaf079a0f84e87",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/272_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 1",
+      "category": "orange",
+      "rgb_sha256": "b0ee3b39463498cea6f886e901df4bd6ecec4b4b097ae64b1e0a4869f595d6d6",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/r_149_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 1",
+      "category": "orange",
+      "rgb_sha256": "4481f360294f043444660d5e9d450a11e87fd6cde52235ea3aad793c735587c1",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/r_234_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 1",
+      "category": "orange",
+      "rgb_sha256": "41641b2012cb326fc16006520201f6a101bd9cce7e757be01ccfc3d47116e94f",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%201/r_320_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 2",
+      "category": "orange",
+      "rgb_sha256": "89346fd9ea3fcdc185068febc79d01d8c9ea2bbbfee85bc9f8a758ce4671a882",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r0_0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 2",
+      "category": "orange",
+      "rgb_sha256": "25b11bacc8dcbb25506e33b0c5fbe6b0da732ac3180c650336db12e184ed515c",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r0_268_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 2",
+      "category": "orange",
+      "rgb_sha256": "29957ca6521f5a2f36dc7e16e2c9c4c13b7978a99126bc1896d095edebc0e633",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r1_154_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 2",
+      "category": "orange",
+      "rgb_sha256": "c8f9c800b427f0733b9950ab83fa99bcff40360e4b00b653c095c83bbef8e56a",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r1_44_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 2",
+      "category": "orange",
+      "rgb_sha256": "909c475dd93f9b8d9cf093e862ddada3d41fe8621ebcfbae766ea833197515bc",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r2_210_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 2",
+      "category": "orange",
+      "rgb_sha256": "c8d67b95bde1f142d0296906968f40da15a1f75aa455d125c110a452477d4b28",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%202/r2_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 3",
+      "category": "orange",
+      "rgb_sha256": "fcc8cd9e8c30aed1e0ea0741cc6b70da6487ece3b668aee89374c739f14f93dc",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r0_0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 3",
+      "category": "orange",
+      "rgb_sha256": "c6bd3e5ed11b11dec51387f6fa2f1b059ee50a22d7906acfb6da2ea52c45d90c",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r0_270_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 3",
+      "category": "orange",
+      "rgb_sha256": "909e4706664732ce4b46052a1805070ef80a5eba5ca5109f3f31188f0f18e784",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r1_156_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 3",
+      "category": "orange",
+      "rgb_sha256": "cfedf829855efb154b7c230668db872460e77cb5f0a77068c9129dae5d4b5d9d",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r1_41_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 3",
+      "category": "orange",
+      "rgb_sha256": "e16b97e6348ddbd27c4fa78991f586aeb9c552b3dd84eb3b7fb4cdc4a27794cc",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r2_212_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Orange 3",
+      "category": "orange",
+      "rgb_sha256": "5b56a79c708cf6f6955512b9b4a57f1df60c6dc7e809d0d7023880ef45b0e372",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Orange%203/r2_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon 1",
+      "category": "lemon",
+      "rgb_sha256": "b7e67265dd10e2edb86787a62d895d9a2b651321f1dfb1233efabb13c5928369",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon 1",
+      "category": "lemon",
+      "rgb_sha256": "7574f369ee81b524003decfe730748be950c8c13dc3b50ed8eda8d2ba7260657",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/189_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon 1",
+      "category": "lemon",
+      "rgb_sha256": "ff0465e7253230caa3dab8ff3a7c99b5db5089a120b5c195c147297dbc3677c6",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/277_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon 1",
+      "category": "lemon",
+      "rgb_sha256": "404c63954bd33ffae7bf98260b1ee18c0a78f851d46d2e3f6293e4bb15f017fe",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/r_148_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon 1",
+      "category": "lemon",
+      "rgb_sha256": "1f790a234aa91d004b09cafcd7d5f6d168a64add0c1e54522700666036f2651b",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/r_285_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon 1",
+      "category": "lemon",
+      "rgb_sha256": "384d93019184c655fa7a3cd461d5c888dc5f9c6423557d4d881f5caf4f492a54",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%201/r_99_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon Meyer 1",
+      "category": "lemon",
+      "rgb_sha256": "43f7568ad97577e60ad5e3ecb556356c1e0783de8f7b1b287e6c3d79d4a76291",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon Meyer 1",
+      "category": "lemon",
+      "rgb_sha256": "e3ca06b070ee4b479222573f7be547d37434183830a79b43a817dc5faa80fdd5",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/233_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon Meyer 1",
+      "category": "lemon",
+      "rgb_sha256": "b6ac19a773d7ec41d3af7980ff2a2eb2ccf3e60108be53fd0e1a4a2e02b13304",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/33_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon Meyer 1",
+      "category": "lemon",
+      "rgb_sha256": "1e7740cef8c0a41de2016a599feb808f2bc72aaf6a90344981c0db31eece1896",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/r_148_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon Meyer 1",
+      "category": "lemon",
+      "rgb_sha256": "e78c745d8f5d6c8c336c380013665531c1a5116f7b2687f19618a0a86e79be20",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/r_267_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Lemon Meyer 1",
+      "category": "lemon",
+      "rgb_sha256": "a25939700425513dce717e234ffca85090de53764b31d2d6504b97bd1edbd292",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Lemon%20Meyer%201/r_99_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado 1",
+      "category": "avocado",
+      "rgb_sha256": "5702f67bc177f50dfa0411d996d424fb2eec67b9d7162a31eab2201bcb2b62c7",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado 1",
+      "category": "avocado",
+      "rgb_sha256": "c6c4ef68598eed5028b6a1e6837d48d249c6a26481e63e3d98ee2b94e95a79be",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/177_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado 1",
+      "category": "avocado",
+      "rgb_sha256": "4a8205ea07fe1e2d6b9b5733abc0916db36d0775cfb6f91601f05d65ca618102",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/35_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado 1",
+      "category": "avocado",
+      "rgb_sha256": "674bccdc373fea328150c19f87160a4110f9a7ba5dbe74a3907bf525d2fb7c44",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/r_168_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado 1",
+      "category": "avocado",
+      "rgb_sha256": "afe200304288f6670e42d8ec3d1b1489312c9dc1d5c1e34a3a9efca0a86143e6",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/r_244_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado 1",
+      "category": "avocado",
+      "rgb_sha256": "c787e8b5fdef0574aa68560932ce2d82b48f2007e0ffb6945b0aaf7ac35f48ec",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%201/r_320_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado Black 1",
+      "category": "avocado",
+      "rgb_sha256": "80758a2a50bce829eb3ceee1ff167dcb403984b191069b5875c08e6703edcb18",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r0_0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado Black 1",
+      "category": "avocado",
+      "rgb_sha256": "885a99f1bb2dfd3a2e125da99decc90df498a4f5c9ee78aec3f0d61fea29a4c9",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r0_268_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado Black 1",
+      "category": "avocado",
+      "rgb_sha256": "78516e62ffab153df7426750aca353a8ced005f6d1e38c0369aff0d1a62e8b7c",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r1_154_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado Black 1",
+      "category": "avocado",
+      "rgb_sha256": "ae9931fbef9457511bc3fdaa2f1663b9bc316689714702e65d383ac4e3d5d0a8",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r1_44_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado Black 1",
+      "category": "avocado",
+      "rgb_sha256": "f8144269df6bd469ab4bca3cb661f4983cc8a90053e9de229ca49c86d3aa44b1",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r2_210_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Avocado Black 1",
+      "category": "avocado",
+      "rgb_sha256": "1dfff59366b1fad9347bde052f0aae60bfee8736de23cc8edb5e3d8962b8fb39",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Avocado%20Black%201/r2_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear 1",
+      "category": "pear",
+      "rgb_sha256": "ed6b4e43bdf4e48707047dda3b0ea0c0913dce30c6826138d3cbd1582b948c57",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear 1",
+      "category": "pear",
+      "rgb_sha256": "3ef7e1f060c60190368fb2083ceb0d8376ffbc32a5c17e8dae650bb121851e37",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/189_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear 1",
+      "category": "pear",
+      "rgb_sha256": "bc1b7d89a891e7307e2dc7b350bcdf92439e1877226ed830b0a323ccd8d66195",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/277_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear 1",
+      "category": "pear",
+      "rgb_sha256": "4a0eed61d6fc6f5ca3d2e1ea82ba9561e53fa46b29e94c2e34fd2842377f11dd",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/r_144_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear 1",
+      "category": "pear",
+      "rgb_sha256": "378c0905266b99a9ac943c7046710d2d908aada6431621cddaa32615b6013c7d",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/r_232_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear 1",
+      "category": "pear",
+      "rgb_sha256": "f5f68e1fb1e23fe996ca7543a557f58b11c7fc083a35a1bf7828e609c4bb1346",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%201/r_320_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear Red 1",
+      "category": "pear",
+      "rgb_sha256": "806556b2a082f5f07bbfe5ab19e715f3ef6b9ac54fd2bb658f81df9bff77c8bf",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear Red 1",
+      "category": "pear",
+      "rgb_sha256": "12e6424cdcba0d2e438e3ab523425f60f21e7dda00d098bd2206884fab5ee2e0",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/287_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear Red 1",
+      "category": "pear",
+      "rgb_sha256": "d4f8c2d0e1c35c03ec0ef36a69bdcafd4853c478fd9c76fb8bac96ca1fdbb362",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r2_184_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear Red 1",
+      "category": "pear",
+      "rgb_sha256": "e3f62ea543c164286f7b3152d8da70af2603a01a75aa14c1d1d460c15fd68d05",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r2_47_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear Red 1",
+      "category": "pear",
+      "rgb_sha256": "87c188699c0ab87bdd25a366293afc1d5497d755654a9c1d7fb57e51c7793535",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r_219_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pear Red 1",
+      "category": "pear",
+      "rgb_sha256": "a7c724bea1758c8556a123dc05f1fc5c368ce84d3b8fec053fbc0f66fd458ea1",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pear%20Red%201/r_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Carrot 1",
+      "category": "carrot",
+      "rgb_sha256": "478ee814961314fa4c31f664cd864b666582878d8a09c53d233e831c63c8f04e",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Carrot 1",
+      "category": "carrot",
+      "rgb_sha256": "fea18b2e32b2466e24abf42c5b2492c86b6bbe00029ce95dbbbdde9b4d05802c",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_136_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Carrot 1",
+      "category": "carrot",
+      "rgb_sha256": "9a68271774e58e052281daa141dcaa7b92cf757397877cd38b63ea47df1fa3a8",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_172_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Carrot 1",
+      "category": "carrot",
+      "rgb_sha256": "b9fb76ffcc4c352087b78d65925a0ce55a457582edca6635efb170f65c07404b",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_26_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Carrot 1",
+      "category": "carrot",
+      "rgb_sha256": "b7ba000827faec5c2bd04514dab2d32c116eb05535c95d7e884d43352cd8cddb",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_62_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Carrot 1",
+      "category": "carrot",
+      "rgb_sha256": "09291b9f765516edede1457640533683ec9cf8d2b2fe28920954b0e2234f1ae1",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Carrot%201/r0_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 1",
+      "category": "longpepper",
+      "rgb_sha256": "38f77467da1cc4c46256f5083f43acf014e8dfc1a408d0a14b5d0e4c5e181299",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r0_0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 1",
+      "category": "longpepper",
+      "rgb_sha256": "d940f012ed31af540e3f81817ad367f5791af80457d0b1ded73cafa2b2ca26ab",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r0_264_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 1",
+      "category": "longpepper",
+      "rgb_sha256": "d414502188f7888f2d63e316d623542ce09d3530e91d03d35acb697bb341b0bf",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r1_154_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 1",
+      "category": "longpepper",
+      "rgb_sha256": "aa8459198e7205fa321b43510e90e10b985252e5f9d7dfdb89b7eae839b7d41c",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r1_45_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 1",
+      "category": "longpepper",
+      "rgb_sha256": "811e168cc790e8b4331744c75c6a52bede1233fc7e546f990ca49f87af1177fb",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r2_209_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 1",
+      "category": "longpepper",
+      "rgb_sha256": "edfe77a91cc18cf11ddbf48be974491ad52305eb6c1c7a0dcff1b7bf761d98f4",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%201/r2_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 2",
+      "category": "longpepper",
+      "rgb_sha256": "9400a938648f6fcb20b1620dba61a6cf1850c0b66e891d65970a77414b716bfe",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r0_0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 2",
+      "category": "longpepper",
+      "rgb_sha256": "14227e0a38544bf197028cdae76b46bbe088e6a7728b9022adc840bf74de7626",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r0_214_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 2",
+      "category": "longpepper",
+      "rgb_sha256": "4ced38d74b158793da81aade745cd99c12cf6122ff3f9b6d2c9916d0e26d7b7a",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r0_42_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 2",
+      "category": "longpepper",
+      "rgb_sha256": "bff2d6e364337275bc04cd71720b0793ca9383d6434c4f86f429f9ebb3de55b3",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r1_156_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 2",
+      "category": "longpepper",
+      "rgb_sha256": "aa373dcb694ab82fff3fb25e789fddf2f6a8c7639a78adef65cc4d86a8911e66",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r1_270_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Pepper 2",
+      "category": "longpepper",
+      "rgb_sha256": "6ccdb602adc5b7a6f0a23bf11789f5cab35878ff60fb03c0a420bd557e1fd293",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Pepper%202/r1_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Tomato Cherry Red 1",
+      "category": "negative",
+      "rgb_sha256": "3e4271734124c32c791fde99fa5d4e136a14392713ac2851b03dd5fc81a4187d",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Tomato Cherry Red 1",
+      "category": "negative",
+      "rgb_sha256": "c9d1deed29fa593718b42d4a19f720096d932d6044c087435c83d4a756a38502",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/189_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Tomato Cherry Red 1",
+      "category": "negative",
+      "rgb_sha256": "47030480589e68f6a313b0991b28ed4a1419214384df48cc1a3a81bde0b44dd8",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/322_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Tomato Cherry Red 1",
+      "category": "negative",
+      "rgb_sha256": "794774e3184486c647d89a20f460dd4c0f5599f74d0dd8561da8e2e1f9a9a6a7",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/r_145_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Tomato Cherry Red 1",
+      "category": "negative",
+      "rgb_sha256": "af71c23190fe26aa54e687618f0d3b03105444273ca8d4c61ca5c0c37b5a3c11",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/r_269_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Tomato Cherry Red 1",
+      "category": "negative",
+      "rgb_sha256": "3dfba03a315f120616c675b2bb670b85460e915ad120fc47ded760a2a00414ea",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Tomato%20Cherry%20Red%201/r_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Potato Red 1",
+      "category": "negative",
+      "rgb_sha256": "02e9b25dcdce2bbd7aaf0c7ad3fa65e531f5f4b8cb77cf0380429320b08fb26d",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Potato Red 1",
+      "category": "negative",
+      "rgb_sha256": "c87087e3e1fdb79dfd90837b7f3e732b53728d7d55c128cea94f6ffd0422012d",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/181_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Potato Red 1",
+      "category": "negative",
+      "rgb_sha256": "5db9b7c4f95c575abb122ff4acc2c31e7622cdf5d18eca2c2101d350399848e7",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r2_150_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Potato Red 1",
+      "category": "negative",
+      "rgb_sha256": "78d4d8d03aadcc38a61cd2e55c1217154ed8dda3d6b62ced3dff6dd598201015",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r2_62_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Potato Red 1",
+      "category": "negative",
+      "rgb_sha256": "78a65bf0d0bbdada248c2bfdc8d80523567c82aeb3765f0cac65c57adeadeb4a",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r_154_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Potato Red 1",
+      "category": "negative",
+      "rgb_sha256": "7a764d5c40163e5e9799b24a841c7243e29844d618248d088582497fc1e3a6ff",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Potato%20Red%201/r_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Cucumber 1",
+      "category": "negative",
+      "rgb_sha256": "a2734532699387f846731dea104a7e72c8030e3bc128486748ee7a731bc75afd",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_0_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Cucumber 1",
+      "category": "negative",
+      "rgb_sha256": "9f875f0d0e9e8973694a7af54c34f8b50be7705727e773bec6b7b19c12ede5ac",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_136_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Cucumber 1",
+      "category": "negative",
+      "rgb_sha256": "d286b4844e1ee76247f8f6ba65b9cc418573c4e27ccdc532f54aadba8d453c3c",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_172_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Cucumber 1",
+      "category": "negative",
+      "rgb_sha256": "566fab2eedaa1e24025079a988731a6e9c8ecbb2682af6292689ffad6f8058ba",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_26_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Cucumber 1",
+      "category": "negative",
+      "rgb_sha256": "355b57bcc90ae456040dbe25585374bde27487f460bc8bea0360545ada41e179",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_62_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    },
+    {
+      "source": "Fruits-360",
+      "instance": "Cucumber 1",
+      "category": "negative",
+      "rgb_sha256": "96a8d33e6799d7a5a36a41079e7b93351d294d7022ab91010cd86657145f0504",
+      "rgb_url": "https://raw.githubusercontent.com/fruits-360/fruits-360-100x100/9d540929a958d919fc839cc9bbdc448d6cf34d5b/Training/Cucumber%201/r0_9_100.jpg",
+      "mask_method": "white-field threshold + largest connected component + hole fill; not manual annotation"
+    }
+  ],
+  "fixed_epochs": 10,
+  "steps_per_epoch": 75,
+  "batch_size": 12,
+  "gate": {
+    "PEAR_iou": 0.85,
+    "OI_iou": 0.7,
+    "PEAR_match": 14,
+    "OI_match": 45,
+    "raw_contour_test_only": true
+  },
+  "source_images_redistributed": false,
+  "license_notes": {
+    "PEAR": "CC BY 4.0; dataset author citation in README; mask-guided crop, resizing, color augmentation and compositing",
+    "Fruits-360": "CC BY-SA 4.0; Mihai Oltean; generated foreground threshold masks; crop, rotation, resize and compositing",
+    "Open Images": "No samples included in either scratch training set"
+  }
+}
