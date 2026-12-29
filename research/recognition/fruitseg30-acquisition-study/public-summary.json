@@ -1,0 +1,1346 @@
+{
+  "release_status": "rejected_for_production",
+  "source": {
+    "rows": 1969,
+    "geometry_screen": 1917,
+    "within_near_pairs": 266,
+    "near_groups": 1828,
+    "acquisition_groups_all_classes": 24,
+    "cross_suspect_rows_against_prior": 0,
+    "prior_files_screened": 491,
+    "visual_reviewed": 292,
+    "visual_rejected": 3,
+    "frozen_plan_sha256": "f62704dbcf8bf393b120bc49ef568424000d1b51807a7df1b1defbc6870be0d1",
+    "training_rows": 213,
+    "training_groups": 9,
+    "holdout_rows": 76,
+    "holdout_groups": 3,
+    "selected_class_counts": {
+      "train Apple_Golden Delicious": 25,
+      "train Avocado": 30,
+      "train Banana": 34,
+      "train Mango_Alphonso": 14,
+      "train Mango_Bari": 14,
+      "train Mango_Himsagar": 13,
+      "train Kiwi": 18,
+      "train Palm": 14,
+      "train Hog Plum": 18,
+      "train Dragon": 9,
+      "train Persimmon": 12,
+      "train Grape": 12,
+      "validation Apple_Gala": 32,
+      "validation Pomegranate": 24,
+      "validation Carambola": 20
+    },
+    "excluded_taxonomy": {
+      "Orange": "source-labeled Orange but images flattened and mandarin-like; no verified mapping to existing sweet-orange reference",
+      "Malta": "unresolved cultivar/source mapping",
+      "White Pear": "round Asian pear appearance, existing pear geometry not verified"
+    },
+    "grouping": "All numbered photos of a variety are treated as one acquisition family, all mango classes united, pHash <=4 links across classes united. No physical independence claims. Holdout entire Gala variety and non-target carambola/pomegranate groups. No new-source holdout for banana or avocado; evaluate existing independent diagnostics separately."
+  },
+  "training": {
+    "prior_original": 771,
+    "prior_matched_actual": 604,
+    "new_source_training": 213,
+    "new_source_groups": 9,
+    "groups": 217,
+    "fold_seed": 2026,
+    "selected": {
+      "precision": 0.9787234042553191,
+      "recall": 0.6264591439688716,
+      "negative_fpr": 0.022222222222222223,
+      "accepted": 329,
+      "true": 322,
+      "false": 7,
+      "classes_with_correct": 9,
+      "cut": 0.75,
+      "margin": 0.05,
+      "variant": "clip-geometry",
+      "boost": 1,
+      "fruit_boost": 3,
+      "C": 30,
+      "qualified": true,
+      "oracle_oof": {
+        "precision": 0.8625954198473282,
+        "recall": 0.44227005870841485,
+        "negative_fpr": 0.03076923076923077,
+        "accepted": 262,
+        "true": 226,
+        "false": 36,
+        "classes_with_correct": 9
+      },
+      "new_source_grouped_oof": {
+        "precision": 0.8392857142857143,
+        "recall": 0.5280898876404494,
+        "negative_fpr": 0.07258064516129033,
+        "accepted": 56,
+        "true": 47,
+        "false": 9,
+        "classes_with_correct": 3
+      },
+      "elapsed_s": 0.3994613549875794
+    },
+    "previous_selected": {
+      "precision": 0.9771986970684039,
+      "recall": 0.5836575875486382,
+      "negative_fpr": 0.022222222222222223,
+      "accepted": 307,
+      "true": 300,
+      "false": 7,
+      "classes_with_correct": 9,
+      "cut": 0.75,
+      "margin": 0.05,
+      "variant": "fusion-geometry",
+      "boost": 3,
+      "C": 30,
+      "qualified": true,
+      "oracle_oof": {
+        "precision": 0.9113924050632911,
+        "recall": 0.4227005870841487,
+        "negative_fpr": 0.0038461538461538464,
+        "accepted": 237,
+        "true": 216,
+        "false": 21,
+        "classes_with_correct": 9
+      },
+      "elapsed_s": 1.2767807790005463
+    }
+  },
+  "tests": {
+    "source_audit_passed": 6,
+    "motion_and_roi_regression_passed": 22,
+    "javascript_probability_parity": {
+      "vectors": 26,
+      "max_abs_probability_error": 1.9984014443252818e-15,
+      "requires_mobile_features": false,
+      "invalid_contour_rejected": true
+    }
+  },
+  "evaluations": {
+    "frozen_source_oracle": {
+      "previous_actual_aligned": {
+        "all": {
+          "rows": 76,
+          "valid_foreground": 76,
+          "accepted": 22,
+          "correct_supported": 20,
+          "wrong_accepted": 2,
+          "negative_accepted": 1,
+          "supported_unaccepted": 11
+        },
+        "groups": {
+          "Apple_Gala": {
+            "rows": 32,
+            "valid_foreground": 32,
+            "accepted": 21,
+            "correct_supported": 20,
+            "wrong_accepted": 1,
+            "negative_accepted": 0,
+            "supported_unaccepted": 11
+          },
+          "Carambola": {
+            "rows": 20,
+            "valid_foreground": 20,
+            "accepted": 1,
+            "correct_supported": 0,
+            "wrong_accepted": 1,
+            "negative_accepted": 1,
+            "supported_unaccepted": 0
+          },
+          "Pomegranate": {
+            "rows": 24,
+            "valid_foreground": 24,
+            "accepted": 0,
+            "correct_supported": 0,
+            "wrong_accepted": 0,
+            "negative_accepted": 0,
+            "supported_unaccepted": 0
+          }
+        }
+      },
+      "new_actual_aligned": {
+        "all": {
+          "rows": 76,
+          "valid_foreground": 76,
+          "accepted": 30,
+          "correct_supported": 29,
+          "wrong_accepted": 1,
+          "negative_accepted": 1,
+          "supported_unaccepted": 3
+        },
+        "groups": {
+          "Apple_Gala": {
+            "rows": 32,
+            "valid_foreground": 32,
+            "accepted": 29,
+            "correct_supported": 29,
+            "wrong_accepted": 0,
+            "negative_accepted": 0,
+            "supported_unaccepted": 3
+          },
+          "Carambola": {
+            "rows": 20,
+            "valid_foreground": 20,
+            "accepted": 1,
+            "correct_supported": 0,
+            "wrong_accepted": 1,
+            "negative_accepted": 1,
+            "supported_unaccepted": 0
+          },
+          "Pomegranate": {
+            "rows": 24,
+            "valid_foreground": 24,
+            "accepted": 0,
+            "correct_supported": 0,
+            "wrong_accepted": 0,
+            "negative_accepted": 0,
+            "supported_unaccepted": 0
+          }
+        }
+      }
+    },
+    "frozen_source_actual": {
+      "previous_actual_aligned": {
+        "all": {
+          "images": 76,
+          "raw_box_coverage": 76,
+          "correct": 20,
+          "registered": 20,
+          "wrong_matched": 3,
+          "unmatched_accepted": 0,
+          "mean_matched_correct_mask_iou": 0.971417747094464,
+          "median_component_ms": 847.8452885000015
+        },
+        "groups": {
+          "Apple_Gala": {
+            "images": 32,
+            "raw_box_coverage": 32,
+            "correct": 20,
+            "registered": 20,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.971417747094464,
+            "median_component_ms": 796.7981169999985
+          },
+          "Carambola": {
+            "images": 20,
+            "raw_box_coverage": 20,
+            "correct": 0,
+            "registered": 0,
+            "wrong_matched": 3,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": null,
+            "median_component_ms": 1015.9294880000016
+          },
+          "Pomegranate": {
+            "images": 24,
+            "raw_box_coverage": 24,
+            "correct": 0,
+            "registered": 0,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": null,
+            "median_component_ms": 842.0997719999987
+          }
+        }
+      },
+      "new_actual_aligned": {
+        "all": {
+          "images": 76,
+          "raw_box_coverage": 76,
+          "correct": 30,
+          "registered": 30,
+          "wrong_matched": 0,
+          "unmatched_accepted": 2,
+          "mean_matched_correct_mask_iou": 0.9704754793731463,
+          "median_component_ms": 801.352731500001
+        },
+        "groups": {
+          "Apple_Gala": {
+            "images": 32,
+            "raw_box_coverage": 32,
+            "correct": 30,
+            "registered": 30,
+            "wrong_matched": 0,
+            "unmatched_accepted": 2,
+            "mean_matched_correct_mask_iou": 0.9704754793731463,
+            "median_component_ms": 748.4542094999993
+          },
+          "Carambola": {
+            "images": 20,
+            "raw_box_coverage": 20,
+            "correct": 0,
+            "registered": 0,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": null,
+            "median_component_ms": 932.1495855000012
+          },
+          "Pomegranate": {
+            "images": 24,
+            "raw_box_coverage": 24,
+            "correct": 0,
+            "registered": 0,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": null,
+            "median_component_ms": 796.1367814999976
+          }
+        }
+      }
+    },
+    "original_16_pear_diagnostic": {
+      "previous_actual_aligned": {
+        "all": {
+          "images": 16,
+          "raw_box_coverage": 15,
+          "correct": 10,
+          "registered": 8,
+          "wrong_matched": 1,
+          "unmatched_accepted": 1,
+          "mean_matched_correct_mask_iou": 0.9519844789318197,
+          "median_component_ms": 3022.967992999942
+        },
+        "groups": {
+          "apple": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 1,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.9754074291587138,
+            "median_component_ms": 3176.646279498666
+          },
+          "avocado": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 2,
+            "registered": 2,
+            "wrong_matched": 0,
+            "unmatched_accepted": 1,
+            "mean_matched_correct_mask_iou": 0.966097839578209,
+            "median_component_ms": 3022.967992999942
+          },
+          "banana": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 2,
+            "registered": 2,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.9225266220471264,
+            "median_component_ms": 3490.249077002751
+          },
+          "carrot": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 2,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.959202455923656,
+            "median_component_ms": 2842.8535710034594
+          },
+          "lemon": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 0,
+            "registered": 0,
+            "wrong_matched": 1,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": null,
+            "median_component_ms": 3025.745415000456
+          },
+          "longpepper": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 1,
+            "registered": 0,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.9282829347100762,
+            "median_component_ms": 2928.4682529969614
+          },
+          "pear": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 1,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.953641735496719,
+            "median_component_ms": 2940.2978069977216
+          },
+          "pumpkin": {
+            "images": 2,
+            "raw_box_coverage": 1,
+            "correct": 1,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.9668588548547066,
+            "median_component_ms": 2443.462924499505
+          }
+        }
+      },
+      "new_actual_aligned": {
+        "all": {
+          "images": 16,
+          "raw_box_coverage": 15,
+          "correct": 10,
+          "registered": 8,
+          "wrong_matched": 1,
+          "unmatched_accepted": 3,
+          "mean_matched_correct_mask_iou": 0.9519844789318197,
+          "median_component_ms": 2535.8474404963163
+        },
+        "groups": {
+          "apple": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 1,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 1,
+            "mean_matched_correct_mask_iou": 0.9754074291587138,
+            "median_component_ms": 2674.335690498667
+          },
+          "avocado": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 2,
+            "registered": 2,
+            "wrong_matched": 0,
+            "unmatched_accepted": 1,
+            "mean_matched_correct_mask_iou": 0.966097839578209,
+            "median_component_ms": 2545.298662499945
+          },
+          "banana": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 2,
+            "registered": 2,
+            "wrong_matched": 0,
+            "unmatched_accepted": 1,
+            "mean_matched_correct_mask_iou": 0.9225266220471264,
+            "median_component_ms": 2969.36957550275
+          },
+          "carrot": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 2,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.959202455923656,
+            "median_component_ms": 2397.0981255034603
+          },
+          "lemon": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 0,
+            "registered": 0,
+            "wrong_matched": 1,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": null,
+            "median_component_ms": 2536.4552075004576
+          },
+          "longpepper": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 1,
+            "registered": 0,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.9282829347100762,
+            "median_component_ms": 2452.8662669969526
+          },
+          "pear": {
+            "images": 2,
+            "raw_box_coverage": 2,
+            "correct": 1,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.953641735496719,
+            "median_component_ms": 2454.991433497731
+          },
+          "pumpkin": {
+            "images": 2,
+            "raw_box_coverage": 1,
+            "correct": 1,
+            "registered": 1,
+            "wrong_matched": 0,
+            "unmatched_accepted": 0,
+            "mean_matched_correct_mask_iou": 0.9668588548547066,
+            "median_component_ms": 2048.157898499503
+          }
+        }
+      }
+    },
+    "fresh_diagnostic": {
+      "strategies": {
+        "previous_actual_aligned": {
+          "full640": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 39,
+            "unmatched_accepted": 8,
+            "supported": 125,
+            "correct": 30,
+            "correct_registered": 27,
+            "wrong_matched": 1,
+            "negative_accepted": 1,
+            "supported_unknown": 95,
+            "negative": 61,
+            "matched_precision": 0.967741935483871,
+            "supported_recall": 0.24
+          },
+          "full480": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 50,
+            "unmatched_accepted": 11,
+            "supported": 125,
+            "correct": 39,
+            "correct_registered": 31,
+            "wrong_matched": 0,
+            "negative_accepted": 0,
+            "supported_unknown": 86,
+            "negative": 61,
+            "matched_precision": 1.0,
+            "supported_recall": 0.312
+          },
+          "full480+votes": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 74,
+            "unmatched_accepted": 27,
+            "supported": 125,
+            "correct": 47,
+            "correct_registered": 37,
+            "wrong_matched": 0,
+            "negative_accepted": 0,
+            "supported_unknown": 78,
+            "negative": 61,
+            "matched_precision": 1.0,
+            "supported_recall": 0.376
+          },
+          "halves480+votes": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 91,
+            "unmatched_accepted": 37,
+            "supported": 125,
+            "correct": 52,
+            "correct_registered": 47,
+            "wrong_matched": 2,
+            "negative_accepted": 2,
+            "supported_unknown": 73,
+            "negative": 61,
+            "matched_precision": 0.9629629629629629,
+            "supported_recall": 0.416
+          }
+        },
+        "new_actual_aligned": {
+          "full640": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 48,
+            "unmatched_accepted": 11,
+            "supported": 125,
+            "correct": 33,
+            "correct_registered": 29,
+            "wrong_matched": 4,
+            "negative_accepted": 3,
+            "supported_unknown": 91,
+            "negative": 61,
+            "matched_precision": 0.8918918918918919,
+            "supported_recall": 0.264
+          },
+          "full480": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 57,
+            "unmatched_accepted": 14,
+            "supported": 125,
+            "correct": 41,
+            "correct_registered": 31,
+            "wrong_matched": 2,
+            "negative_accepted": 2,
+            "supported_unknown": 84,
+            "negative": 61,
+            "matched_precision": 0.9534883720930233,
+            "supported_recall": 0.328
+          },
+          "full480+votes": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 85,
+            "unmatched_accepted": 32,
+            "supported": 125,
+            "correct": 51,
+            "correct_registered": 39,
+            "wrong_matched": 2,
+            "negative_accepted": 2,
+            "supported_unknown": 74,
+            "negative": 61,
+            "matched_precision": 0.9622641509433962,
+            "supported_recall": 0.408
+          },
+          "halves480+votes": {
+            "images": 21,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 93,
+            "unmatched_accepted": 40,
+            "supported": 125,
+            "correct": 49,
+            "correct_registered": 44,
+            "wrong_matched": 4,
+            "negative_accepted": 3,
+            "supported_unknown": 75,
+            "negative": 61,
+            "matched_precision": 0.9245283018867925,
+            "supported_recall": 0.392
+          }
+        }
+      },
+      "full480_plus_votes_by_class": {
+        "previous_actual_aligned": {
+          "apple": {
+            "n": 15,
+            "correct": 8,
+            "registered": 8,
+            "wrong": 0
+          },
+          "banana": {
+            "n": 23,
+            "correct": 4,
+            "registered": 0,
+            "wrong": 0
+          },
+          "orange": {
+            "n": 32,
+            "correct": 16,
+            "registered": 13,
+            "wrong": 0
+          },
+          "pear": {
+            "n": 9,
+            "correct": 3,
+            "registered": 3,
+            "wrong": 0
+          },
+          "lemon": {
+            "n": 21,
+            "correct": 11,
+            "registered": 10,
+            "wrong": 0
+          },
+          "carrot": {
+            "n": 18,
+            "correct": 5,
+            "registered": 3,
+            "wrong": 0
+          },
+          "longpepper": {
+            "n": 7,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "grape": {
+            "n": 5,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "cucumber": {
+            "n": 8,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "bellpepper": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "grapefruit": {
+            "n": 1,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "tomato": {
+            "n": 21,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "cabbage": {
+            "n": 7,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "garlic": {
+            "n": 2,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "watermelon": {
+            "n": 1,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "plum": {
+            "n": 5,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "zucchini": {
+            "n": 7,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          }
+        },
+        "new_actual_aligned": {
+          "apple": {
+            "n": 15,
+            "correct": 10,
+            "registered": 10,
+            "wrong": 0
+          },
+          "banana": {
+            "n": 23,
+            "correct": 6,
+            "registered": 1,
+            "wrong": 0
+          },
+          "orange": {
+            "n": 32,
+            "correct": 15,
+            "registered": 12,
+            "wrong": 0
+          },
+          "pear": {
+            "n": 9,
+            "correct": 3,
+            "registered": 3,
+            "wrong": 0
+          },
+          "lemon": {
+            "n": 21,
+            "correct": 11,
+            "registered": 10,
+            "wrong": 0
+          },
+          "carrot": {
+            "n": 18,
+            "correct": 6,
+            "registered": 3,
+            "wrong": 0
+          },
+          "longpepper": {
+            "n": 7,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "grape": {
+            "n": 5,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "cucumber": {
+            "n": 8,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "bellpepper": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "grapefruit": {
+            "n": 1,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "tomato": {
+            "n": 21,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 2
+          },
+          "cabbage": {
+            "n": 7,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "garlic": {
+            "n": 2,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "watermelon": {
+            "n": 1,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "plum": {
+            "n": 5,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "zucchini": {
+            "n": 7,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "previous_diagnostic": {
+      "strategies": {
+        "previous_actual_aligned": {
+          "full640": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 57,
+            "unmatched_accepted": 42,
+            "supported": 64,
+            "correct": 12,
+            "correct_registered": 8,
+            "wrong_matched": 3,
+            "negative_accepted": 2,
+            "supported_unknown": 51,
+            "negative": 26,
+            "matched_precision": 0.8,
+            "supported_recall": 0.1875
+          },
+          "full480": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 43,
+            "unmatched_accepted": 30,
+            "supported": 64,
+            "correct": 10,
+            "correct_registered": 7,
+            "wrong_matched": 3,
+            "negative_accepted": 2,
+            "supported_unknown": 53,
+            "negative": 26,
+            "matched_precision": 0.7692307692307693,
+            "supported_recall": 0.15625
+          },
+          "full480+votes": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 71,
+            "unmatched_accepted": 56,
+            "supported": 64,
+            "correct": 11,
+            "correct_registered": 8,
+            "wrong_matched": 4,
+            "negative_accepted": 3,
+            "supported_unknown": 52,
+            "negative": 26,
+            "matched_precision": 0.7333333333333333,
+            "supported_recall": 0.171875
+          },
+          "halves480+votes": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 99,
+            "unmatched_accepted": 77,
+            "supported": 64,
+            "correct": 16,
+            "correct_registered": 11,
+            "wrong_matched": 6,
+            "negative_accepted": 4,
+            "supported_unknown": 46,
+            "negative": 26,
+            "matched_precision": 0.7272727272727273,
+            "supported_recall": 0.25
+          }
+        },
+        "new_actual_aligned": {
+          "full640": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 57,
+            "unmatched_accepted": 44,
+            "supported": 64,
+            "correct": 9,
+            "correct_registered": 7,
+            "wrong_matched": 4,
+            "negative_accepted": 3,
+            "supported_unknown": 54,
+            "negative": 26,
+            "matched_precision": 0.6923076923076923,
+            "supported_recall": 0.140625
+          },
+          "full480": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 48,
+            "unmatched_accepted": 37,
+            "supported": 64,
+            "correct": 9,
+            "correct_registered": 6,
+            "wrong_matched": 2,
+            "negative_accepted": 1,
+            "supported_unknown": 54,
+            "negative": 26,
+            "matched_precision": 0.8181818181818182,
+            "supported_recall": 0.140625
+          },
+          "full480+votes": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 77,
+            "unmatched_accepted": 63,
+            "supported": 64,
+            "correct": 10,
+            "correct_registered": 7,
+            "wrong_matched": 4,
+            "negative_accepted": 3,
+            "supported_unknown": 53,
+            "negative": 26,
+            "matched_precision": 0.7142857142857143,
+            "supported_recall": 0.15625
+          },
+          "halves480+votes": {
+            "images": 23,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 107,
+            "unmatched_accepted": 86,
+            "supported": 64,
+            "correct": 15,
+            "correct_registered": 10,
+            "wrong_matched": 6,
+            "negative_accepted": 4,
+            "supported_unknown": 47,
+            "negative": 26,
+            "matched_precision": 0.7142857142857143,
+            "supported_recall": 0.234375
+          }
+        }
+      },
+      "full480_plus_votes_by_class": {
+        "previous_actual_aligned": {
+          "apple": {
+            "n": 7,
+            "correct": 2,
+            "registered": 2,
+            "wrong": 0
+          },
+          "banana": {
+            "n": 10,
+            "correct": 2,
+            "registered": 1,
+            "wrong": 0
+          },
+          "orange": {
+            "n": 8,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "pear": {
+            "n": 12,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 1
+          },
+          "lemon": {
+            "n": 10,
+            "correct": 3,
+            "registered": 3,
+            "wrong": 0
+          },
+          "avocado": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "carrot": {
+            "n": 6,
+            "correct": 4,
+            "registered": 2,
+            "wrong": 0
+          },
+          "longpepper": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "pumpkin": {
+            "n": 3,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "zucchini": {
+            "n": 9,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "cucumber": {
+            "n": 8,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "tomato": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 3
+          },
+          "potato": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "watermelon": {
+            "n": 1,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          }
+        },
+        "new_actual_aligned": {
+          "apple": {
+            "n": 7,
+            "correct": 1,
+            "registered": 1,
+            "wrong": 0
+          },
+          "banana": {
+            "n": 10,
+            "correct": 2,
+            "registered": 1,
+            "wrong": 0
+          },
+          "orange": {
+            "n": 8,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "pear": {
+            "n": 12,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 1
+          },
+          "lemon": {
+            "n": 10,
+            "correct": 3,
+            "registered": 3,
+            "wrong": 0
+          },
+          "avocado": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "carrot": {
+            "n": 6,
+            "correct": 4,
+            "registered": 2,
+            "wrong": 0
+          },
+          "longpepper": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "pumpkin": {
+            "n": 3,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "zucchini": {
+            "n": 9,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "cucumber": {
+            "n": 8,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "tomato": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 3
+          },
+          "potato": {
+            "n": 4,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          },
+          "watermelon": {
+            "n": 1,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "oi_diagnostic": {
+      "strategies": {
+        "previous_actual_aligned": {
+          "full640": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 46,
+            "unmatched_accepted": 10,
+            "supported": 63,
+            "correct": 31,
+            "correct_registered": 28,
+            "wrong_matched": 5,
+            "negative_accepted": 2,
+            "supported_unknown": 29,
+            "negative": 109,
+            "matched_precision": 0.8611111111111112,
+            "supported_recall": 0.49206349206349204
+          },
+          "full480": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 40,
+            "unmatched_accepted": 8,
+            "supported": 63,
+            "correct": 28,
+            "correct_registered": 27,
+            "wrong_matched": 4,
+            "negative_accepted": 2,
+            "supported_unknown": 33,
+            "negative": 109,
+            "matched_precision": 0.875,
+            "supported_recall": 0.4444444444444444
+          },
+          "full480+votes": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 49,
+            "unmatched_accepted": 16,
+            "supported": 63,
+            "correct": 30,
+            "correct_registered": 28,
+            "wrong_matched": 3,
+            "negative_accepted": 2,
+            "supported_unknown": 32,
+            "negative": 109,
+            "matched_precision": 0.9090909090909091,
+            "supported_recall": 0.47619047619047616
+          },
+          "votes": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 34,
+            "unmatched_accepted": 12,
+            "supported": 63,
+            "correct": 19,
+            "correct_registered": 17,
+            "wrong_matched": 3,
+            "negative_accepted": 1,
+            "supported_unknown": 42,
+            "negative": 109,
+            "matched_precision": 0.8636363636363636,
+            "supported_recall": 0.30158730158730157
+          }
+        },
+        "new_actual_aligned": {
+          "full640": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 44,
+            "unmatched_accepted": 11,
+            "supported": 63,
+            "correct": 28,
+            "correct_registered": 26,
+            "wrong_matched": 5,
+            "negative_accepted": 3,
+            "supported_unknown": 33,
+            "negative": 109,
+            "matched_precision": 0.8484848484848485,
+            "supported_recall": 0.4444444444444444
+          },
+          "full480": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 47,
+            "unmatched_accepted": 12,
+            "supported": 63,
+            "correct": 30,
+            "correct_registered": 29,
+            "wrong_matched": 5,
+            "negative_accepted": 2,
+            "supported_unknown": 30,
+            "negative": 109,
+            "matched_precision": 0.8571428571428571,
+            "supported_recall": 0.47619047619047616
+          },
+          "full480+votes": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 59,
+            "unmatched_accepted": 23,
+            "supported": 63,
+            "correct": 32,
+            "correct_registered": 31,
+            "wrong_matched": 4,
+            "negative_accepted": 2,
+            "supported_unknown": 29,
+            "negative": 109,
+            "matched_precision": 0.8888888888888888,
+            "supported_recall": 0.5079365079365079
+          },
+          "votes": {
+            "images": 47,
+            "fast_negative_vetoes": 0,
+            "accepted_proposals": 39,
+            "unmatched_accepted": 15,
+            "supported": 63,
+            "correct": 19,
+            "correct_registered": 19,
+            "wrong_matched": 5,
+            "negative_accepted": 3,
+            "supported_unknown": 42,
+            "negative": 109,
+            "matched_precision": 0.7916666666666666,
+            "supported_recall": 0.30158730158730157
+          }
+        }
+      },
+      "full480_plus_votes_by_class": {
+        "previous_actual_aligned": {
+          "lemon": {
+            "n": 32,
+            "correct": 16,
+            "registered": 16,
+            "wrong": 1
+          },
+          "negative": {
+            "n": 109,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 2
+          },
+          "apple": {
+            "n": 14,
+            "correct": 9,
+            "registered": 9,
+            "wrong": 0
+          },
+          "orange": {
+            "n": 17,
+            "correct": 5,
+            "registered": 3,
+            "wrong": 0
+          }
+        },
+        "new_actual_aligned": {
+          "lemon": {
+            "n": 32,
+            "correct": 17,
+            "registered": 17,
+            "wrong": 1
+          },
+          "negative": {
+            "n": 109,
+            "correct": 0,
+            "registered": 0,
+            "wrong": 2
+          },
+          "apple": {
+            "n": 14,
+            "correct": 10,
+            "registered": 10,
+            "wrong": 0
+          },
+          "orange": {
+            "n": 17,
+            "correct": 5,
+            "registered": 4,
+            "wrong": 1
+          }
+        }
+      }
+    }
+  },
+  "measured_component_timing": {
+    "scope": "sum of measured local inference/postprocess times, not end-to-end UI or physical-phone latency",
+    "fresh_crowd_full480_plus_votes": {
+      "median": {
+        "detector_ms": 598.7180390004796,
+        "roi_registration_ms": 353.50023999996483,
+        "clip_ms": 3380.135070999997,
+        "mobile_ms": 767.3811899999928,
+        "full_fusion_compute_ms": 5053.541400996917,
+        "clip_geometry_compute_ms": 4286.160210996924,
+        "proposals": 14,
+        "valid_roi": 13,
+        "fast_identity_ms": 65.0043870000004,
+        "fast_compute_ms": 1027.3173469945282
+      },
+      "p95_full_fusion_compute_ms": 7230.954057994328,
+      "scenes": 21
+    },
+    "fresh_crowd_full640": {
+      "median": {
+        "detector_ms": 989.1744529999996,
+        "roi_registration_ms": 182.66937699999835,
+        "clip_ms": 1505.0937849999973,
+        "mobile_ms": 335.06868399999803,
+        "full_fusion_compute_ms": 3005.5466480000014,
+        "clip_geometry_compute_ms": 2670.4779640000033,
+        "proposals": 7,
+        "valid_roi": 7,
+        "fast_identity_ms": 30.546576999999616,
+        "fast_compute_ms": 1182.9941330000065
+      },
+      "p95_full_fusion_compute_ms": 4481.088080000005,
+      "scenes": 21
+    },
+    "new_source_actual": {
+      "previous_actual_aligned": 847.8452885000015,
+      "new_actual_aligned": 801.352731500001
+    }
+  },
+  "qualification": "No physical specimen independence guaranteed. Source holdout has three entire acquisition families, not 76 independently sampled specimens. Prior phone and PEAR repeatedly inspected diagnostics, not untouched test data. Registration validity is algorithmic and mask IoU measured on matched correct subset only. No physical iPhone or live publishing. No changed registration, UI or tracking code. Unmatched predictions unknown, not counted as true or false. No new source admitted as dense scene corpus."
+}

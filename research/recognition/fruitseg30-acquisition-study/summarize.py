@@ -1,0 +1,18 @@
+"""Public numerical projection: no images, private model weights, feature vectors or row IDs."""
+import pathlib,json,collections,hashlib
+R=pathlib.Path('/tmp/eai-fruitseg-vnext');W=pathlib.Path('/tmp/eai-light-cache/fruitseg-vnext')
+def load(p):return json.loads(p.read_text())
+p=load(R/'frozen-source-plan.json');tr=load(R/'training-results.json');report={'release_status':'rejected_for_production','source':{'rows':p['source_rows'],'geometry_screen':1917,'within_near_pairs':len(p['within_near_pairs']),'near_groups':p['near_groups'],'acquisition_groups_all_classes':p['all_source_group_count'],'cross_suspect_rows_against_prior':0,'prior_files_screened':491,'visual_reviewed':292,'visual_rejected':len(p['visual_rejected']),'frozen_plan_sha256':tr['frozen_plan_sha256'],'training_rows':tr['new_source_training'],'training_groups':tr['new_source_groups'],'holdout_rows':sum(q['split']=='validation' for q in p['selected']),'holdout_groups':len({q['group'] for q in p['selected'] if q['split']=='validation'}),'selected_class_counts':dict(collections.Counter(q['split']+' '+q['source_class'] for q in p['selected'])),'excluded_taxonomy':p['excluded_taxonomy'],'grouping':p['grouping']},'training':{'prior_original':tr['training_original'],'prior_matched_actual':tr['training_matched_actual'],'new_source_training':tr['new_source_training'],'new_source_groups':tr['new_source_groups'],'groups':tr['group_count'],'fold_seed':tr['fold_seed'],'selected':tr['selected'],'previous_selected':load(pathlib.Path('/tmp/eai-light-cache/single-train/actual-aligned-results.json'))['selected']},'tests':{'source_audit_passed':6,'motion_and_roi_regression_passed':22,'javascript_probability_parity':load(R/'parity-report.json')},'evaluations':{}}
+for name,filename in [('frozen_source_oracle','validation-results.json'),('frozen_source_actual','new-actual-validation-results.json'),('original_16_pear_diagnostic','pear-diagnostic-results.json')]:
+ report['evaluations'][name]={key:{k:v for k,v in row.items() if k!='rows'} for key,row in load(R/filename).items()}
+for s in ('fresh','previous','oi'):
+ d=load(R/f'source-vnext-{s}-results.json');byclass={}
+ for key,r in d.items():
+  c=collections.defaultdict(collections.Counter)
+  for scene in r['full480+votes']['details']:
+   for q in scene['targets']:
+    z=c[q['expected']];z['n']+=1;z['correct']+=q['predicted']==q['expected'];z['registered']+=q['predicted']==q['expected'] and q['registered'];z['wrong']+=q['predicted'] is not None and q['predicted']!=q['expected']
+  byclass[key]={k:dict(v) for k,v in c.items()}
+ report['evaluations'][s+'_diagnostic']={'strategies':load(R/f'source-vnext-{s}-summary.json'),'full480_plus_votes_by_class':byclass}
+l=load(pathlib.Path('/tmp/eai-light-proposals/singleton-latency-summary.json'));report['measured_component_timing']={'scope':l['scope'],'fresh_crowd_full480_plus_votes':l['splits']['fresh']['full480+votes'],'fresh_crowd_full640':l['splits']['fresh']['full640'],'new_source_actual':{k:v['all']['median_component_ms'] for k,v in report['evaluations']['frozen_source_actual'].items()}};report['qualification']='No physical specimen independence guaranteed. Source holdout has three entire acquisition families, not 76 independently sampled specimens. Prior phone and PEAR repeatedly inspected diagnostics, not untouched test data. Registration validity is algorithmic and mask IoU measured on matched correct subset only. No physical iPhone or live publishing. No changed registration, UI or tracking code. Unmatched predictions unknown, not counted as true or false. No new source admitted as dense scene corpus.'
+(R/'public-summary.json').write_text(json.dumps(report,indent=2));print('public projection bytes',(R/'public-summary.json').stat().st_size)
