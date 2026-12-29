@@ -1,0 +1,594 @@
+{
+  "schema": "kitchen-external-test-v1",
+  "source": "https://huggingface.co/datasets/omorros/kitchen-fruit-vegetable-detection",
+  "source_revision": "cadb8d3cfa5d5ee46875ba9084f3eb55cee740b2",
+  "license": "CC-BY-4.0",
+  "source_full_photos": 120,
+  "source_full_boxes": 585,
+  "source_classes": 14,
+  "test_capture_groups": 1,
+  "test_only_never_train": true,
+  "source_qualified_photos": 27,
+  "source_qualified_boxes": {
+    "apple": 19,
+    "tomato": 14,
+    "orange": 24,
+    "carrot": 14,
+    "potato": 9,
+    "bell_pepper_red": 7,
+    "peach": 11,
+    "grape": 9,
+    "lemon": 15,
+    "strawberry": 7,
+    "banana": 11,
+    "cucumber": 7,
+    "bell_pepper_green": 8,
+    "onion": 8
+  },
+  "prior_dhash_images": 257,
+  "dedup_exclusions": 0,
+  "artifact_hashes": {
+    "kitchen-classes.txt": "eb4d4539385dc32ce08dc9601152165b36e5cfd14ef29cf089e7a7f33c6c93d0",
+    "kitchen-annotations.json": "d2ba8cfd2d09e4c9522abbaf43e39cec06968a61510e68f4b65c981ebbb5f126",
+    "kitchen-metadata.jsonl": "31f21edfe3381f0d2c1ccde01576953bd0bec1c688443ad1a181389a3ba281d2",
+    "kitchen-frozen-plan.json": "28f266adb1547ed2cd71cd82df0b36833e5472986a3436fc2937a89978df2f80",
+    "kitchen-qualified.json": "2ace695fd883ec3be1b36ef0e969d3ce3b2551db25f9bba4cc7c820bcc5821b4",
+    "kitchen-score.json": "2eebdbe37df4767f845495c9b9c71dcf1d4e832ab3f15d0fab08049c5bc798cd",
+    "kitchen_acquire.py": "8cd92a663fc4127e6885d0a5cd22b97675f5e1b43fb929818db26d504c6a39a3",
+    "kitchen_qualify.py": "22d047a1a681d921c7d56df9506cf8c343f6fd40a45543aa296f4e3ceef35063",
+    "kitchen_score.py": "79e34587238bca6dbe7a9f074b8294bd995ae80f41f7548bce5dff95d0a313b6"
+  },
+  "result": {
+    "scope": "one original external kitchen source capture group, 27 planned, no source masks. Registered bbox metrics are not polygon alignment metrics. No policy trained or selected.",
+    "photos": 27,
+    "raw_proposals": 209,
+    "geometry_all_boxes": {
+      "outputs": 209,
+      "eligible": 163,
+      "correct": 100,
+      "wrong": 0,
+      "duplicates": 1,
+      "unknown": 108,
+      "per_class": {
+        "apple": {
+          "eligible": 19,
+          "correct": 15
+        },
+        "banana": {
+          "eligible": 11,
+          "correct": 3
+        },
+        "carrot": {
+          "eligible": 14,
+          "correct": 2
+        },
+        "orange": {
+          "eligible": 24,
+          "correct": 24
+        }
+      },
+      "wrong_pairs": {}
+    },
+    "name": {
+      "direct": {
+        "outputs": 35,
+        "eligible": 68,
+        "correct": 12,
+        "wrong": 3,
+        "duplicates": 0,
+        "unknown": 20,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 6
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 4
+          }
+        },
+        "wrong_pairs": {
+          "orange <- banana": 1,
+          "apple <- onion": 1,
+          "apple <- tomato": 1
+        }
+      },
+      "oldConsensus": {
+        "outputs": 35,
+        "eligible": 68,
+        "correct": 12,
+        "wrong": 3,
+        "duplicates": 0,
+        "unknown": 20,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 6
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 4
+          }
+        },
+        "wrong_pairs": {
+          "orange <- banana": 1,
+          "apple <- onion": 1,
+          "apple <- tomato": 1
+        }
+      },
+      "v2": {
+        "outputs": 75,
+        "eligible": 68,
+        "correct": 27,
+        "wrong": 20,
+        "duplicates": 0,
+        "unknown": 28,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 12
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 1
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 1
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 13
+          }
+        },
+        "wrong_pairs": {
+          "apple <- peach": 3,
+          "banana <- lemon": 5,
+          "banana <- carrot": 2,
+          "orange <- peach": 1,
+          "banana <- orange": 1,
+          "carrot <- apple": 1,
+          "carrot <- bell_pepper_red": 3,
+          "apple <- potato": 2,
+          "banana <- grape": 1,
+          "banana <- potato": 1
+        }
+      },
+      "v3": {
+        "outputs": 17,
+        "eligible": 68,
+        "correct": 6,
+        "wrong": 4,
+        "duplicates": 0,
+        "unknown": 7,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 1
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 0
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 5
+          }
+        },
+        "wrong_pairs": {
+          "carrot <- tomato": 1,
+          "carrot <- bell_pepper_red": 1,
+          "carrot <- strawberry": 1,
+          "banana <- grape": 1
+        }
+      },
+      "v4": {
+        "outputs": 35,
+        "eligible": 68,
+        "correct": 12,
+        "wrong": 3,
+        "duplicates": 0,
+        "unknown": 20,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 6
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 4
+          }
+        },
+        "wrong_pairs": {
+          "orange <- banana": 1,
+          "apple <- onion": 1,
+          "apple <- tomato": 1
+        }
+      }
+    },
+    "registered_roi_box": {
+      "direct": {
+        "outputs": 23,
+        "eligible": 68,
+        "correct": 14,
+        "wrong": 3,
+        "duplicates": 2,
+        "unknown": 4,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 8
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 1
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 5
+          }
+        },
+        "wrong_pairs": {
+          "orange <- potato": 1,
+          "apple <- onion": 1,
+          "apple <- tomato": 1
+        }
+      },
+      "oldConsensus": {
+        "outputs": 0,
+        "eligible": 68,
+        "correct": 0,
+        "wrong": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 0
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 0
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 0
+          }
+        },
+        "wrong_pairs": {}
+      },
+      "v2": {
+        "outputs": 30,
+        "eligible": 68,
+        "correct": 23,
+        "wrong": 6,
+        "duplicates": 1,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 11
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 0
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 12
+          }
+        },
+        "wrong_pairs": {
+          "apple <- peach": 3,
+          "orange <- peach": 1,
+          "apple <- potato": 2
+        }
+      },
+      "v3": {
+        "outputs": 0,
+        "eligible": 68,
+        "correct": 0,
+        "wrong": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 0
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 0
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 0
+          }
+        },
+        "wrong_pairs": {}
+      },
+      "v4": {
+        "outputs": 0,
+        "eligible": 68,
+        "correct": 0,
+        "wrong": 0,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 0
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 0
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 0
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 0
+          }
+        },
+        "wrong_pairs": {}
+      }
+    },
+    "latency_ms": {
+      "priorMs": 9.62664500000028,
+      "jointMs": 30.132053999999698,
+      "headMs": 10.83231700000033,
+      "roiMs": 23.53669600000012
+    },
+    "end_to_end_registered_bbox": {
+      "baseline": {
+        "outputs": 32,
+        "eligible": 68,
+        "correct": 29,
+        "wrong": 3,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 5
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 4
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 18
+          }
+        },
+        "wrong_pairs": {
+          "apple <- tomato": 1,
+          "orange <- lemon": 1,
+          "apple <- peach": 1
+        }
+      },
+      "direct": {
+        "outputs": 45,
+        "eligible": 68,
+        "correct": 36,
+        "wrong": 6,
+        "duplicates": 0,
+        "unknown": 3,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 11
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 4
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 3
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 18
+          }
+        },
+        "wrong_pairs": {
+          "apple <- tomato": 2,
+          "orange <- potato": 1,
+          "orange <- lemon": 1,
+          "apple <- onion": 1,
+          "apple <- peach": 1
+        }
+      },
+      "oldConsensus": {
+        "outputs": 32,
+        "eligible": 68,
+        "correct": 29,
+        "wrong": 3,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 5
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 4
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 18
+          }
+        },
+        "wrong_pairs": {
+          "apple <- tomato": 1,
+          "orange <- lemon": 1,
+          "apple <- peach": 1
+        }
+      },
+      "v2": {
+        "outputs": 50,
+        "eligible": 68,
+        "correct": 41,
+        "wrong": 9,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 14
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 4
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 21
+          }
+        },
+        "wrong_pairs": {
+          "apple <- tomato": 1,
+          "apple <- peach": 4,
+          "orange <- peach": 1,
+          "orange <- lemon": 1,
+          "apple <- potato": 2
+        }
+      },
+      "v3": {
+        "outputs": 32,
+        "eligible": 68,
+        "correct": 29,
+        "wrong": 3,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 5
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 4
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 18
+          }
+        },
+        "wrong_pairs": {
+          "apple <- tomato": 1,
+          "orange <- lemon": 1,
+          "apple <- peach": 1
+        }
+      },
+      "v4": {
+        "outputs": 32,
+        "eligible": 68,
+        "correct": 29,
+        "wrong": 3,
+        "duplicates": 0,
+        "unknown": 0,
+        "per_class": {
+          "apple": {
+            "eligible": 19,
+            "correct": 5
+          },
+          "banana": {
+            "eligible": 11,
+            "correct": 4
+          },
+          "carrot": {
+            "eligible": 14,
+            "correct": 2
+          },
+          "orange": {
+            "eligible": 24,
+            "correct": 18
+          }
+        },
+        "wrong_pairs": {
+          "apple <- tomato": 1,
+          "orange <- lemon": 1,
+          "apple <- peach": 1
+        }
+      }
+    },
+    "baseline_ms_median": 699.0
+  },
+  "browser": {
+    "viewport": [
+      390,
+      844
+    ],
+    "outside_requests": 0,
+    "runtime_errors": 0,
+    "photos": 27,
+    "software_renderer": true
+  },
+  "release_decision": "do not promote: wrong registrations increased, carrot/banana proposal recall remains low, one source group, boxes not masks, static photos only; no training or threshold selection from this cohort",
+  "evidence_retention": "Exact frozen model/policy identities and execution receipts preserved in owner-restricted evidence. No private model metadata in public receipt."
+}
