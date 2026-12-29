@@ -150,3 +150,59 @@ export function filterSurfaceFrame(current,previous,mask,time,box,previousTime,p
  for(let i=0;i<boundary.length;i++){const a=i*2*Math.PI/boundary.length,dx=(boundary[i][0]-c[0])*current.aspect,dy=boundary[i][1]-c[1],d=Math.hypot(dx,dy);if(!d||(dx*Math.cos(a)+dy*Math.sin(a))/d<.985)return current;}
  const ring=boundary.map(p=>lerp(c,p,.58));return {...current,center:c,boundary,ring,anchors:{center:c,whole:c,pulp:ring[7],edge:boundary[31]},points:boundary.map((p,i)=>({center:c,left:ring[i],right:p})),endpoints:[boundary[0],boundary[24]]};
 }
+
+// Current-mask-constrained stabilization: preserve the important lesson of
+// the Anatomiespiegel head/arm methods (locally observed anchors), not their
+// face or limb-specific geometry. A previous frame can stabilize internal
+// anchors; all boundary points are re-observed from the current mask.
+function observedPolygonScore(fit,mask){
+ const poly=fit.kind==='radial'?fit.boundary:[...fit.points.map(p=>p.left),...fit.points.map(p=>p.right).reverse()];
+ let hits=0,painted=0,observed=0;const {width:w,height:h}=mask;
+ for(let y=0;y<h;y++){const yy=(y+.5)/h,xs=[];
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>yy)!==(b[1]>yy))xs.push((b[0]-a[0])*(yy-a[1])/(b[1]-a[1])+a[0]);}
+  xs.sort((a,b)=>a-b);
+  for(let i=0;i<xs.length-1;i+=2){for(let x=Math.max(0,Math.ceil(xs[i]*w-.5));x<Math.min(w,Math.ceil(xs[i+1]*w-.5));x++){painted++;hits+=!!mask.mask[y*w+x];}}
+ }
+ for(const v of mask.mask)observed+=!!v;
+ return painted+observed-hits?hits/(painted+observed-hits):0;
+}
+export function stabilizeObservedFit(current,previous,mask,time,box,previousTime,previousBox){
+ if(!current?.valid||!previous?.valid||!mask||!Number.isFinite(time)||!Number.isFinite(previousTime)||time<=previousTime||time-previousTime>250||!Array.isArray(box)||!Array.isArray(previousBox)||box.some(v=>!Number.isFinite(v))||previousBox.some(v=>!Number.isFinite(v))||box[2]<=0||box[3]<=0||previousBox[2]<=0||previousBox[3]<=0||current.kind!==previous.kind||current.points.length!==previous.points.length)return current;
+ const aspect=current.aspect,physical=p=>[p[0]*aspect,p[1]];
+ const image=(p,b)=>[b[0]+p[0]*b[2],b[1]+p[1]*b[3]];
+ const local=q=>[(q[0]-box[0])/box[2],(q[1]-box[1])/box[3]];
+ const pull=(p,q,limit)=>{const a=image(p,box),b=image(q,previousBox),d=dist(a,b);if(!d)return p;
+  const velocity=d/Math.max(1,time-previousTime)/Math.max(box[2],box[3]),gain=.25+.65*Math.min(1,velocity/.0011);
+  const c=local(lerp(a,b,1-gain)),step=dist(physical(p),physical(c));return step>limit?lerp(p,c,limit/step):c;
+ };
+ let fit;
+ if(current.kind==='radial'){
+  const c=pull(current.center,previous.center,.025);
+  if(!inMask(mask,c)||dist(physical(c),physical(current.center))<.002)return current;
+  const boundary=current.boundary.map((_,i)=>ray(mask,c,[Math.cos(2*Math.PI*i/current.boundary.length),Math.sin(2*Math.PI*i/current.boundary.length)],1,aspect));
+  if(boundary.some(p=>!inMask(mask,p)))return current;
+  const radii=boundary.map(p=>dist(physical(p),physical(c))),median=[...radii].sort((a,b)=>a-b)[Math.floor(radii.length/2)];
+  if(median<.045||Math.min(...radii)<median*.12||Math.max(...radii)>median*4.5)return current;
+  const ring=boundary.map(p=>lerp(c,p,.58));
+  fit={...current,center:c,boundary,ring,anchors:{center:c,whole:c,pulp:ring[7],edge:boundary[31]},points:boundary.map((p,i)=>({center:c,left:ring[i],right:p})),endpoints:[boundary[0],boundary[24]]};
+ }else{
+  const cur=current.points,old=previous.points,order=(p,q)=>dist(image(p[0].center,box),image(q[0].center,previousBox))+dist(image(p.at(-1).center,box),image(q.at(-1).center,previousBox));
+  const reversed=[...old].reverse(),prior=order(cur,reversed)<order(cur,old)?reversed:old;
+  const centers=cur.map((p,i)=>i===0||i===cur.length-1?p.center:pull(p.center,prior[i].center,Math.min(.025,p.width*.14)*Math.sin(Math.PI*i/(cur.length-1))));
+  if(centers.some(p=>!inMask(mask,p))||!centers.some((p,i)=>dist(physical(p),physical(cur[i].center))>=.002))return current;
+  let length=0;const points=[];
+  for(let i=0;i<centers.length;i++){
+   const a=physical(centers[Math.max(0,i-1)]),b=physical(centers[Math.min(centers.length-1,i+1)]),d=dist(a,b);
+   if(d<.003)return current;const normal=[-(b[1]-a[1])/d,(b[0]-a[0])/d],center=centers[i],left=ray(mask,center,normal,-1,aspect),right=ray(mask,center,normal,1,aspect),width=dist(physical(left),physical(right));
+   if(!inMask(mask,left)||!inMask(mask,right)||width<.55*cur[i].width||width>1.45*cur[i].width)return current;
+   if(i)length+=dist(physical(centers[i-1]),physical(center));points.push({center,left,right,width});
+  }
+  fit=build(points,length,aspect);
+ }
+ // Fit and visibility trump apparent jitter reduction. No global anchor lock,
+ // no shifted boundary: retain the new candidate only if its visible polygon
+ // is at least as well supported by the current measured mask.
+ const observed=observedPolygonScore(current,mask),candidate=observedPolygonScore(fit,mask);
+ if(candidate+1e-12<observed)return current;
+ return {...fit,stabilized:true,observedMaskIoU:candidate,rawMaskIoU:observed};
+}

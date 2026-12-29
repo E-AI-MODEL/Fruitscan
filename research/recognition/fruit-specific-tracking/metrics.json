@@ -1,0 +1,273 @@
+{
+  "scope": "development diagnostics; no new independent physical phone or real crossing test",
+  "association": {
+    "sourceHash": "bda0be6ca96c2df69d2bed1480cce9b95c60dc2d1f2f6c29fb2719a44fc0ab41",
+    "method": "Actual annotation boxes from preexisting Open Images holdout (recognized classes only), 5 synthetic two-observation movements per pair, both detection permutations. Exact existing Fruitscan IoU tracking vs exact Anatomiespiegel pairHands arithmetic with fruit-centre and sqrt(area) proxy for palm scale. Withheld means old identity not assigned; not necessarily invisible fruit. No model predictions or real object identity traces; order permutations dependent. Candidate applied to source feature branch, no production deployment.",
+    "sourceImages": 7,
+    "sourcePairs": 55,
+    "summary": {
+      "still": {
+        "cases": 110,
+        "assignments": 220,
+        "baseline": {
+          "correct": 220,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "handRule": {
+          "correct": 206,
+          "wrong": 0,
+          "withheld": 14
+        },
+        "candidate": {
+          "correct": 208,
+          "wrong": 0,
+          "withheld": 12
+        }
+      },
+      "approach": {
+        "cases": 110,
+        "assignments": 220,
+        "baseline": {
+          "correct": 181,
+          "wrong": 0,
+          "withheld": 39
+        },
+        "handRule": {
+          "correct": 170,
+          "wrong": 0,
+          "withheld": 50
+        },
+        "candidate": {
+          "correct": 202,
+          "wrong": 0,
+          "withheld": 18
+        }
+      },
+      "near-overlap": {
+        "cases": 110,
+        "assignments": 220,
+        "baseline": {
+          "correct": 172,
+          "wrong": 1,
+          "withheld": 47
+        },
+        "handRule": {
+          "correct": 20,
+          "wrong": 0,
+          "withheld": 200
+        },
+        "candidate": {
+          "correct": 80,
+          "wrong": 0,
+          "withheld": 140
+        }
+      },
+      "coincident": {
+        "cases": 110,
+        "assignments": 220,
+        "baseline": {
+          "correct": 220,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "handRule": {
+          "correct": 0,
+          "wrong": 0,
+          "withheld": 220
+        },
+        "candidate": {
+          "correct": 0,
+          "wrong": 0,
+          "withheld": 220
+        }
+      },
+      "crossing": {
+        "cases": 110,
+        "assignments": 220,
+        "baseline": {
+          "correct": 150,
+          "wrong": 46,
+          "withheld": 24
+        },
+        "handRule": {
+          "correct": 0,
+          "wrong": 86,
+          "withheld": 134
+        },
+        "candidate": {
+          "correct": 130,
+          "wrong": 0,
+          "withheld": 90
+        }
+      }
+    }
+  },
+  "contours": {
+    "method": "Development diagnostic: same pinned real PEAR consecutive detector crops and synthetic transformations of real annotated Open Images as prior calculations; given true class/crop. Current versus stabilized fit; motion fallback only when direct colour fit fails. No new identity or live-phone claim. Coverage and common-fit IoU separated. Detector-snapshot appearance descriptor gate is not reproduced by fixed-crop fixtures. Negative transform cases are synthetic occlusion/replacements, not independent samples.",
+    "sourcePins": {
+      "fruit": "6870ca2835dadad83252359f9c8007970743498c",
+      "roi": "f0ea6110052330b31e91fd07884d0ea7fdf502554a99370d1d48f0d6946d1c72",
+      "input": [
+        {
+          "kind": "PEAR real consecutive actual detector crops",
+          "sha": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758"
+        },
+        {
+          "kind": "Open Images annotated actual images, synthetic positive transforms",
+          "sha": "ae196f026049ce8a7d15a041bf0976aa34895494481c48c9e6b4a1b0bd518dfc"
+        }
+      ]
+    },
+    "results": {
+      "PEAR real consecutive actual detector crops": {
+        "production-colour": {
+          "positive": {
+            "cases": 20,
+            "currentValid": 15,
+            "candidateValid": 16,
+            "common": 15,
+            "rawIoU": 0.571294,
+            "candidateIoU": 0.615118,
+            "continuityRejected": 0,
+            "noContrastRejected": 0,
+            "commonRawIoU": 0.761725,
+            "commonCandidateIoU": 0.762529,
+            "recoveredIoU": 0.864426,
+            "stabilized": 4,
+            "recovered": 1,
+            "motionAttempts": 2,
+            "meanObservedMaskGain": 0.017253
+          }
+        },
+        "research-ROI": {
+          "positive": {
+            "cases": 20,
+            "currentValid": 20,
+            "candidateValid": 19,
+            "common": 19,
+            "rawIoU": 0.89503,
+            "candidateIoU": 0.895353,
+            "continuityRejected": 1,
+            "noContrastRejected": 0,
+            "commonRawIoU": 0.942137,
+            "commonCandidateIoU": 0.942477,
+            "recoveredIoU": null,
+            "stabilized": 9,
+            "recovered": 0,
+            "motionAttempts": 0,
+            "meanObservedMaskGain": 0.001219
+          }
+        }
+      },
+      "Open Images annotated actual images, synthetic positive transforms": {
+        "production-colour": {
+          "positive": {
+            "cases": 124,
+            "currentValid": 61,
+            "candidateValid": 61,
+            "common": 61,
+            "rawIoU": 0.314455,
+            "candidateIoU": 0.315144,
+            "continuityRejected": 0,
+            "noContrastRejected": 0,
+            "commonRawIoU": 0.639219,
+            "commonCandidateIoU": 0.640621,
+            "recoveredIoU": null,
+            "stabilized": 22,
+            "recovered": 0,
+            "motionAttempts": 1,
+            "meanObservedMaskGain": 0.008472
+          },
+          "negative": {
+            "cases": 124,
+            "currentValid": 37,
+            "candidateValid": 19,
+            "common": 19,
+            "rawIoU": 0,
+            "candidateIoU": 0,
+            "continuityRejected": 18,
+            "noContrastRejected": 0,
+            "commonRawIoU": 0,
+            "commonCandidateIoU": 0,
+            "recoveredIoU": null,
+            "stabilized": 5,
+            "recovered": 0,
+            "motionAttempts": 30,
+            "meanObservedMaskGain": 0.016263
+          }
+        },
+        "research-ROI": {
+          "positive": {
+            "cases": 124,
+            "currentValid": 94,
+            "candidateValid": 94,
+            "common": 94,
+            "rawIoU": 0.629998,
+            "candidateIoU": 0.630905,
+            "continuityRejected": 0,
+            "noContrastRejected": 0,
+            "commonRawIoU": 0.831061,
+            "commonCandidateIoU": 0.832257,
+            "recoveredIoU": null,
+            "stabilized": 47,
+            "recovered": 0,
+            "motionAttempts": 0,
+            "meanObservedMaskGain": 0.004155
+          },
+          "negative": {
+            "cases": 124,
+            "currentValid": 72,
+            "candidateValid": 27,
+            "common": 27,
+            "rawIoU": 0,
+            "candidateIoU": 0,
+            "continuityRejected": 45,
+            "noContrastRejected": 0,
+            "commonRawIoU": 0,
+            "commonCandidateIoU": 0,
+            "recoveredIoU": null,
+            "stabilized": 8,
+            "recovered": 0,
+            "motionAttempts": 0,
+            "meanObservedMaskGain": 0.004331
+          }
+        }
+      }
+    }
+  },
+  "synthetic_negative_breakdown": {
+    "production-colour": {
+      "occluded": {
+        "cases": 62,
+        "currentValid": 13,
+        "candidateValid": 10,
+        "newMotionAdmissions": 0
+      },
+      "replaced": {
+        "cases": 62,
+        "currentValid": 24,
+        "candidateValid": 9,
+        "newMotionAdmissions": 0
+      }
+    },
+    "research-ROI": {
+      "occluded": {
+        "cases": 62,
+        "currentValid": 22,
+        "candidateValid": 15,
+        "newMotionAdmissions": 0
+      },
+      "replaced": {
+        "cases": 62,
+        "currentValid": 50,
+        "candidateValid": 12,
+        "newMotionAdmissions": 0
+      }
+    }
+  },
+  "numeric_receipts": {
+    "association-cases.csv": "d641d3bb209ee03c320071164226b5f923b258a17a5aacdc721bf6d3badfd8bf",
+    "contour-cases.csv": "61389796ab6252c1ce30dd76ccb7f6f99fb9bc67b3c62b3863aa859f1d4b4265"
+  }
+}

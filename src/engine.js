@@ -1,10 +1,9 @@
 export const FRUITS=new Set(['apple','banana','orange','pear','lemon','avocado','carrot','longpepper','pumpkin']);
-const RECOGNIZED=new Set(['apple','banana','orange','carrot']);
+import {matchFruitDetections,iou} from './identity-tracking.mjs';
+export {iou};
 // Camera registration uses the same cover-coordinate relation as our Anatomiespiegel.
 export function coverRect(vw,vh,w,h){if(![vw,vh,w,h].every(n=>Number.isFinite(n)&&n>0))return null;const ratio=Math.max(w/vw,h/vh);return{x:(w-vw*ratio)/2,y:(h-vh*ratio)/2,width:vw*ratio,height:vh*ratio};}
-export function iou(a,b){const x=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]));const y=Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));const total=a[2]*a[3]+b[2]*b[3]-x*y;return total?x*y/total:0;}
-let idCounter=0;
-export function track(previous,predictions,time,threshold=.58){const taken=new Set();return predictions.filter(p=>RECOGNIZED.has(p.class)&&Number.isFinite(p.score)&&p.score>=threshold&&p.bbox?.length===4&&p.bbox.every(Number.isFinite)&&p.bbox[2]>0&&p.bbox[3]>0).map(p=>{const best=previous.filter(t=>t.class===p.class&&!taken.has(t.id)&&time-t.seen<1100).sort((a,b)=>iou(b.bbox,p.bbox)-iou(a.bbox,p.bbox))[0];const keep=best&&iou(best.bbox,p.bbox)>.24;if(keep)taken.add(best.id);return {...p,id:keep?best.id:++idCounter,seen:time,bbox:keep?best.bbox.map((n,i)=>n*.36+p.bbox[i]*.64):p.bbox};});}
+export function track(previous,predictions,time,threshold=.58){return matchFruitDetections(previous,predictions,time,threshold);}
 // Use exactly the connected mask that the renderer displays. Never fall back to
 // the centre of the detection box: neighbouring fruit or background can dominate it.
 export function visibleSurface(data,w,h,kind,surface){
