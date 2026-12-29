@@ -1,0 +1,217 @@
+{
+  "release": "rejected",
+  "sources": {
+    "selected": 84,
+    "qualified": 62,
+    "train": 44,
+    "heldout": 18,
+    "visual_excluded": 21,
+    "retrieval_failed": 1,
+    "prior_available_hashes": 662,
+    "mask_counts": {
+      "heldout": {
+        "peach": 4,
+        "potato": 4,
+        "tomato": 14,
+        "cucumber": 3,
+        "apple": 3,
+        "orange": 6,
+        "carrot": 4,
+        "lemon": 1
+      },
+      "train": {
+        "peach": 10,
+        "potato": 10,
+        "tomato": 40,
+        "lemon": 14,
+        "cucumber": 8,
+        "apple": 10,
+        "banana": 4,
+        "orange": 5,
+        "carrot": 4
+      }
+    },
+    "archive_prefixes": "0\u20137",
+    "license": "CC BY 2.0 image metadata; Open Images source annotations"
+  },
+  "fit": {
+    "train_scenes": 89,
+    "train_counts": {
+      "peach": 11,
+      "potato": 15,
+      "tomato": 56,
+      "lemon": 41,
+      "cucumber": 9,
+      "apple": 49,
+      "banana": 36,
+      "orange": 68,
+      "carrot": 23,
+      "pear": 4,
+      "pumpkin": 20
+    },
+    "fitness_scenes": 41,
+    "fitness_counts": {
+      "whole": 44,
+      "partial": 29
+    },
+    "heldout_scenes": 18,
+    "score": {
+      "targets": 13,
+      "annotated_others": 26,
+      "proposals": 123,
+      "localized": 7,
+      "baseline": {
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 12,
+        "unknown_admitted": 0,
+        "oracle_top_correct": 0,
+        "oracle_total": 39,
+        "oracle_per_class": {
+          "apple": {
+            "n": 3,
+            "correct": 0
+          },
+          "banana": {
+            "n": 0,
+            "correct": 0
+          },
+          "orange": {
+            "n": 6,
+            "correct": 0
+          },
+          "carrot": {
+            "n": 4,
+            "correct": 0
+          },
+          "peach": {
+            "n": 4,
+            "correct": 0
+          },
+          "potato": {
+            "n": 4,
+            "correct": 0
+          },
+          "tomato": {
+            "n": 14,
+            "correct": 0
+          },
+          "lemon": {
+            "n": 1,
+            "correct": 0
+          },
+          "cucumber": {
+            "n": 3,
+            "correct": 0
+          }
+        }
+      },
+      "candidate": {
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 12,
+        "unknown_admitted": 16,
+        "oracle_top_correct": 16,
+        "oracle_total": 39,
+        "oracle_per_class": {
+          "apple": {
+            "n": 3,
+            "correct": 0
+          },
+          "banana": {
+            "n": 0,
+            "correct": 0
+          },
+          "orange": {
+            "n": 6,
+            "correct": 2
+          },
+          "carrot": {
+            "n": 4,
+            "correct": 1
+          },
+          "peach": {
+            "n": 4,
+            "correct": 2
+          },
+          "potato": {
+            "n": 4,
+            "correct": 1
+          },
+          "tomato": {
+            "n": 14,
+            "correct": 8
+          },
+          "lemon": {
+            "n": 1,
+            "correct": 1
+          },
+          "cucumber": {
+            "n": 3,
+            "correct": 1
+          }
+        }
+      }
+    },
+    "seconds": 28.07661509513855,
+    "scope": "Same proposal geometry. Named accepted candidate boxes are not registered overlays. Oracle reference diagnostic does not establish automatic recognition. Unknown admission not counted as wrong; coarse source form not freshness."
+  },
+  "regression": {
+    "scenes": 20,
+    "score": {
+      "targets": 69,
+      "annotated_others": 19,
+      "proposals": 131,
+      "localized": 28,
+      "baseline": {
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 39,
+        "unknown_admitted": 0
+      },
+      "candidate": {
+        "correct": 0,
+        "wrong": 2,
+        "abstained": 37,
+        "unknown_admitted": 8
+      }
+    }
+  },
+  "browser": {
+    "ok": true,
+    "results": [
+      {
+        "ms": 113.90000000037253,
+        "decodeMs": 39.90000000037253,
+        "featureMaxAbs": 3.1087403984386697e-07,
+        "scoreMaxAbs": 2.6615668748120047e-07,
+        "wholeAbs": 1.704195118357177e-08,
+        "same": true
+      },
+      {
+        "ms": 30,
+        "decodeMs": 35.5,
+        "featureMaxAbs": 5.886074228023119e-07,
+        "scoreMaxAbs": 2.1013112602719097e-07,
+        "wholeAbs": 1.7716758926589193e-07,
+        "same": true
+      },
+      {
+        "ms": 43.19999999925494,
+        "decodeMs": 52.80000000074506,
+        "featureMaxAbs": 7.458174560159847e-07,
+        "scoreMaxAbs": 3.6766683474132034e-07,
+        "wholeAbs": 1.110225239298046e-06,
+        "same": true
+      }
+    ],
+    "outside": [],
+    "errors": [],
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  "unit_tests_passed": 6,
+  "scope": "Research only; no live changes or production ROI/identity registration verification."
+}
