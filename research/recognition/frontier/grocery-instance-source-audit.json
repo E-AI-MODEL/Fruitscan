@@ -1,0 +1,46 @@
+{
+  "checked": "2026-12-29",
+  "fruits360_multi": {
+    "source": "https://github.com/fruits-360/fruits-360-multi/tree/0e643ac3c54da713c2bce0307d6e725f35e821e2",
+    "author": "Mihai Oltean, Fruits-360 dataset, 2017–",
+    "revision": "0e643ac3c54da713c2bce0307d6e725f35e821e2",
+    "license": "CC BY-SA 4.0",
+    "license_sha256": "4365d53bc0c029ce517f7b299b87fdb6271e1eec1fb8407ab539a1a8ccbd12c6",
+    "readme_sha256": "bafa685ea8d40750e75f969772a858650dd2d81c357522d96ce59c843ebd3d32",
+    "tree_response_sha256": "eda22862fe03ab84f8ffa139961a52930e5b7b5fe3094bdd42dc7595875ff042",
+    "readme_photo_count": 1259,
+    "tree_jpeg_paths": 1305,
+    "unique_jpeg_blobs": 1302,
+    "duplicate_jpeg_paths": 3,
+    "previous_fixture_manifests_inspected": 10,
+    "previous_fixture_known_source_blobs": 3,
+    "remaining_unique_blobs_not_in_those_manifests": 1299,
+    "caveat": "The unmatched count is not evidence of independence: previous derived crops, perceptual repeats, same physical object and photographic sessions need separate exclusion. README count differs from actual pinned file tree. File names may suggest classes but are not per-instance ground truth.",
+    "camera_provenance": "Authors report Nexus 5X, iPhone 11 and iPhone 14 original photographs.",
+    "annotation": "Only JPEG, README and LICENSE blobs; no instance label/mask files or recording-group metadata.",
+    "decision": "No new images or labels admitted this round. Candidate for deliberately hand-annotated, group-separated independent camera benchmark; inspect EXIF/visual near-duplicate clusters, freeze normalization and grouping, manually annotate every supported visible instance before any detector predictions; publish derived annotations only with appropriate CC BY-SA terms."
+  },
+  "other_sources": [
+    {
+      "source": "https://huggingface.co/datasets/LivingOptics/hyperspectral-fruit/blob/main/README.md",
+      "evidence": "Author reports 100 training and 11 validation scene images with RGB, spectral samples and instance masks, 19 categories including plastic fruit, under controlled lighting; license labeled other, access via vendor portal.",
+      "decision": "Hold: explicit data-use rights and downloadable RGB/mask/group partitions required; no account or access request made."
+    },
+    {
+      "source": "https://data.mendeley.com/datasets/d7t99ykjkx/1",
+      "evidence": "CC BY 4.0; apple, mango, banana and grape, described as classification and detection.",
+      "decision": "Hold: original capture provenance, actual per-instance annotations and grouping not established in published description."
+    },
+    {
+      "source": "https://www.mvtec.com/research-teaching/datasets/mvtec-d2s",
+      "evidence": "Original controlled checkout scenes with pixel masks; official form and CC BY-NC-SA; test labels unavailable.",
+      "decision": "Hold: no access form submitted or restrictions bypassed."
+    },
+    {
+      "source": "https://www.sciencedirect.com/science/article/pii/S2352340922007594",
+      "evidence": "Authors collected actual fresh and rotten fruit images at stores/fields under specialist supervision (DOI 10.17632/bdd69gyhv8.1). Image-level condition/class, not verified per-instance bounding-box annotations.",
+      "decision": "Separate visible-condition source candidate; not an instance detector benchmark."
+    }
+  ],
+  "admitted_new_instance_cases": 0
+}

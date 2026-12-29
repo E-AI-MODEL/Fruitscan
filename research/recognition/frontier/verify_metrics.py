@@ -63,3 +63,33 @@ for name,pred,acc in [('scene-prior','scene_pred','scene_accept'),('frozen-prior
  for cls,t in s['by_class'].items():
   q=[x for x in a if x['class']==str(v.index(cls))];assert len(q)==t['n'];assert sum(x[pred]==x['class'] for x in q)==t['prediction_correct' if name=='scene-prior' else 'correct']
 print('Verified independent grocery-domain numeric receipts.')
+# Validation-only scene calibration. The previous test set is a repeat diagnostic.
+r=json.loads((root/'grocery-consensus-results.json').read_text())
+contract=root/'grocery-consensus-contract.json';assert hashlib.sha256(contract.read_bytes()).hexdigest()==r['contract_sha256']
+cfg=json.loads(contract.read_text());gridfile=root/'grocery-consensus-val-grid.json';assert hashlib.sha256(gridfile.read_bytes()).hexdigest()==r['validation_grid_sha256'];grid=json.loads(gridfile.read_text())
+assert len(grid)==len(cfg['candidate_modes'])*len(cfg['prior_exponents'])*len(cfg['thresholds'])==r['searched_candidates']
+assert len({(x['mode'],x['exponent'],x['threshold']) for x in grid})==len(grid)
+for x in grid:
+ assert x['n']==296 and x['known']==76 and x['unknown']==220
+ assert 0<=x['accepted_correct']<=min(x['accepted'],x['known'])
+ assert 0<=x['accepted_unknown']<=min(x['accepted'],x['unknown'])
+ assert x['accepted_correct']+x['accepted_unknown']<=x['accepted']
+ assert x['precision']==(x['accepted_correct']/x['accepted'] if x['accepted'] else None)
+ assert x['unknown_acceptance']==x['accepted_unknown']/x['unknown']
+ok=[x for x in grid if x['accepted']>=cfg['minimum_accepted'] and x['precision']>=cfg['min_precision'] and x['unknown_acceptance']<=cfg['max_unknown_acceptance']]
+assert len(ok)==r['eligible_candidates']
+assert r['chosen']==(max(ok,key=lambda x:(x['accepted_correct'],x['precision'],-x['unknown_acceptance'],-x['accepted'])) if ok else None)
+p=root/r['receipt'];assert hashlib.sha256(p.read_bytes()).hexdigest()==r['receipt_sha256']
+rr=list(csv.DictReader(p.open()));assert len(rr)==2781 and len({x['case_id'] for x in rr})==len(rr)
+u=str(r['vocabulary'].index('unknown'))
+def recompute(q,pred,accept,t):
+ assert len(q)==t['n'];assert sum(x['target']!=u for x in q)==t['known'];assert sum(x['target']==u for x in q)==t['unknown']
+ accepted=[x for x in q if accept(x)];good=sum(x[pred]==x['target']!=u for x in accepted);bad=sum(x['target']==u for x in accepted)
+ assert len(accepted)==t['accepted'] and good==t['accepted_correct'] and bad==t['accepted_unknown']
+ assert (good/len(accepted) if accepted else None)==t['precision']
+ assert math.isclose(good/max(1,t['known']),t['known_correct_coverage']) and math.isclose(bad/max(1,t['unknown']),t['unknown_acceptance'])
+for split in ('validation','known_test_diagnostic'):
+ q=[x for x in rr if x['split']==split];recompute(q,'prediction',lambda x:x['accepted']=='1',r[split])
+q=[x for x in rr if x['split']=='known_test_diagnostic']
+for name in ('scene','frozen'):recompute(q,name,lambda x:x[name]!=u,r['raw_baselines'][name])
+print('Verified scene-confidence selection, 132-candidate validation grid and repeated test diagnostic receipts.')

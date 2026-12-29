@@ -1,0 +1,86 @@
+{
+  "contract_sha256": "3b6378bcc08be68c7040a98cbdd0659eca09a2a1da239c9e014cceaeb6164b41",
+  "prior": [
+    0.1053030303030303,
+    0.01553030303030303,
+    0.017045454545454544,
+    0.01628787878787879,
+    0.017424242424242425,
+    0.015909090909090907,
+    0.012121212121212121,
+    0.02159090909090909,
+    0.04393939393939394,
+    0.009848484848484848,
+    0.009848484848484848,
+    0.6977272727272728,
+    0.017424242424242425
+  ],
+  "vocabulary": [
+    "apple",
+    "avocado",
+    "banana",
+    "carrot",
+    "kiwi",
+    "lemon",
+    "mango",
+    "orange",
+    "pear",
+    "pineapple",
+    "pomegranate",
+    "unknown",
+    "watermelon"
+  ],
+  "eligible_candidates": 0,
+  "searched_candidates": 132,
+  "chosen": null,
+  "validation": {
+    "n": 296,
+    "known": 76,
+    "unknown": 220,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "accepted_unknown": 0,
+    "precision": null,
+    "known_correct_coverage": 0.0,
+    "unknown_acceptance": 0.0
+  },
+  "known_test_diagnostic": {
+    "n": 2485,
+    "known": 779,
+    "unknown": 1706,
+    "accepted": 0,
+    "accepted_correct": 0,
+    "accepted_unknown": 0,
+    "precision": null,
+    "known_correct_coverage": 0.0,
+    "unknown_acceptance": 0.0
+  },
+  "receipt": "grocery-consensus-cases.csv",
+  "receipt_sha256": "defde09ddbe0514ee5a9c1a0cc53a877ead11d613aff9848a0682f8d0385b8de",
+  "raw_baselines": {
+    "scene": {
+      "n": 2485,
+      "known": 779,
+      "unknown": 1706,
+      "accepted": 1745,
+      "accepted_correct": 239,
+      "accepted_unknown": 1027,
+      "precision": 0.13696275071633238,
+      "known_correct_coverage": 0.306803594351733,
+      "unknown_acceptance": 0.6019929660023446
+    },
+    "frozen": {
+      "n": 2485,
+      "known": 779,
+      "unknown": 1706,
+      "accepted": 2209,
+      "accepted_correct": 327,
+      "accepted_unknown": 1445,
+      "precision": 0.1480307831598008,
+      "known_correct_coverage": 0.4197689345314506,
+      "unknown_acceptance": 0.847010550996483
+    }
+  },
+  "source": "original GroceryStore author-provided primary scene labels; unknown denotes other primary labels, not absence of all known items",
+  "validation_grid_sha256": "f7d4c8aaaf4761b17b022a71398637b8791cccaa37cc35de6bf1f99153f6741d"
+}
