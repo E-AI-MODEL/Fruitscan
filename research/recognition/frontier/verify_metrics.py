@@ -20,3 +20,23 @@ for dataset,d in m['memory-regression.json']['summary'].items():
  for mode,v in d.items():
   a=[r for r in rows['memory-regression.json'] if r['dataset']==dataset and r['mode']==mode];assert len(a)==v['cases'];assert sum(r['valid']=='True' for r in a)==v['accepted'];assert math.isclose(mean([float(x['iou']) for x in a]),v['iouAll'],abs_tol=1e-8)
 print('Verified six numeric receipts and all headline raw-mask, overlay and memory aggregates.')
+# Additional learned-model and optical-flow reports. These contain only numeric
+# measurements and ids, never the source image, mask or model weights.
+for reportname in ('trained-phase1-results.json','additional-round-results.json'):
+ r=json.loads((root/reportname).read_text())
+ for name,v in r.items():
+  if not isinstance(v,dict) or 'cases_sha256' not in v:continue
+  filename=v.get('receipt') or 'trained-'+name.replace('.json','-cases.csv')
+  p=root/filename;assert hashlib.sha256(p.read_bytes()).hexdigest()==v['cases_sha256'],filename
+  a=list(csv.DictReader(p.open()));summary=v['summary']
+  if 'all_frames' in summary:
+   assert len(a)==summary['all_frames'];assert sum(x['valid']=='True' for x in a)==summary['correct_named_and_localized'];assert sum(x['supported']=='True' for x in a)==summary['supported_frames'];assert sum(x['valid']=='True' and x['supported']=='True' for x in a)==summary['correct_supported'];continue
+  for group,s in summary.items():
+   if 'n' in s and ('iou' in s or 'iou_all' in s):
+    xx=[x for x in a if x.get('source')==group or x.get('test_kind')==group];assert len(xx)==s['n'],(filename,group,len(xx));assert math.isclose(mean([float(x['iou']) for x in xx]),s.get('iou',s.get('iou_all')),abs_tol=1e-8)
+    if 'matched05' in s:assert sum(float(x['iou'])>=.5 for x in xx)==s['matched05']
+    if 'accepted' in s:assert sum(x['valid']=='True' for x in xx)==s['accepted']
+   else:
+    for mode,t in s.items():
+     xx=[x for x in a if x.get('test_kind')==group and x.get('mode')==mode];assert len(xx)==t['cases'],(filename,group,mode);assert sum(x['valid']=='True' for x in xx)==t['valid'];assert math.isclose(mean([float(x['iou']) for x in xx]),t['iouAll'],abs_tol=1e-8)
+print('Verified learned-phase and optical-flow numeric receipts.')

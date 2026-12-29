@@ -1,0 +1,358 @@
+{
+  "evaluation.json": {
+    "report_sha256": "be405712d334d72a88077350b38b2a5cc76fd42b50642722ef40530012a0e9aa",
+    "cases_sha256": "12cb1d5e0692ebdd638d30487f357b196e1c84907ff23f108db3025d99e978f8",
+    "summary": {
+      "Open Images": {
+        "n": 62,
+        "iou": 0.6653786146305971,
+        "matched05": 45,
+        "class_accuracy": 0.11290322580645161,
+        "mean_batch_ms_per_crop": 4.452242454440678,
+        "prior_private_iou": 0.8015854570448844
+      },
+      "PEAR": {
+        "n": 16,
+        "iou": 0.9480625514929526,
+        "matched05": 16,
+        "class_accuracy": 0.5,
+        "mean_batch_ms_per_crop": 7.855990425196069,
+        "prior_private_iou": 0.9571205980029668
+      },
+      "PEAR actual consecutive detector crops": {
+        "n": 20,
+        "iou": 0.9141361832985669,
+        "matched05": 19,
+        "class_accuracy": 0.5,
+        "mean_batch_ms_per_crop": 3.616676650563022
+      }
+    },
+    "fixture_sha256": {
+      "crop": "77b211c890dee8e856ac2202960ec2ff4619048c2453719fb986d8b08bd5bfa4",
+      "pairs": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758"
+    },
+    "method": "Earlier diagnostic crops and known-class real detector pairs. The model was selected by disjoint source pseudo-mask holdout, not these diagnostics. Crop-class accuracy is not whole-frame product detection. No live claim."
+  },
+  "oi-pipeline-fusion.json": {
+    "report_sha256": "38a6c91171d56ef6139ba1f701441ef7ee26eded021035b4bb29d9a182dcad23",
+    "cases_sha256": "6239c8ec676f70ac3a8be308a118dabcbe49c2311b396f359c8fd9b0e861fcfe",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 124,
+          "valid": 61,
+          "iouAll": 0.31514439052009674,
+          "iouValid": 0.6406213840080656
+        },
+        "trained-current": {
+          "cases": 124,
+          "valid": 85,
+          "iouAll": 0.4871948191604081,
+          "iouValid": 0.710731265598713
+        },
+        "fused-current": {
+          "cases": 124,
+          "valid": 81,
+          "iouAll": 0.4470723742828269,
+          "iouValid": 0.684407091494698
+        }
+      },
+      "negative": {
+        "baseline": {
+          "cases": 124,
+          "valid": 19,
+          "iouAll": 0,
+          "iouValid": 0
+        },
+        "trained-current": {
+          "cases": 124,
+          "valid": 35,
+          "iouAll": 0,
+          "iouValid": 0
+        },
+        "fused-current": {
+          "cases": 124,
+          "valid": 19,
+          "iouAll": 0,
+          "iouValid": 0
+        }
+      }
+    },
+    "fixture_sha256": "ae196f026049ce8a7d15a041bf0976aa34895494481c48c9e6b4a1b0bd518dfc",
+    "method": "Same pinned prior regression pairs. Raw model current/past masks passed through existing geometric registration and continuity/contrast gates. No learned motion fallback for candidate. Synthetic negative cases are mistaken continuations when valid. No identity detector or physical mobile result."
+  },
+  "pear-pipeline-fusion.json": {
+    "report_sha256": "2e478017a8cad04e0c8f1c167a87a61aade74b3503a6c46a80859cb8937bec21",
+    "cases_sha256": "68dab4e4429cd788a8db6a09e0cfe0f27f5ca897f3ffef80af0a7b4c47af53e1",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 20,
+          "valid": 16,
+          "iouAll": 0.6151179305729568,
+          "iouValid": 0.7688974132161961
+        },
+        "trained-current": {
+          "cases": 20,
+          "valid": 19,
+          "iouAll": 0.8926362821228006,
+          "iouValid": 0.9396171390766321
+        },
+        "fused-current": {
+          "cases": 20,
+          "valid": 16,
+          "iouAll": 0.722233312369484,
+          "iouValid": 0.9027916404618549
+        }
+      }
+    },
+    "fixture_sha256": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758",
+    "method": "Same pinned prior regression pairs. Raw model current/past masks passed through existing geometric registration and continuity/contrast gates. No learned motion fallback for candidate. Synthetic negative cases are mistaken continuations when valid. No identity detector or physical mobile result."
+  },
+  "training": {
+    "contract": {
+      "seed": 39207,
+      "epochs": 16,
+      "steps": 100,
+      "batch_size": 20,
+      "source_manifest_sha256": "7f0da299dfe44ff947b802e83f7c9dfce8ab31dfff6aa6d39aa2f6adeb04d2b9",
+      "index_sha256": "45f2321068d78cb7111d7c42eda46c80d68c2a5a0759404dfec8236faabcee87",
+      "train_source_crops": 4791,
+      "pear_train_crops": 345,
+      "real_background_crops": 141,
+      "source_holdout_crops": 320,
+      "class_vocabulary": [
+        "apple",
+        "avocado",
+        "background",
+        "banana",
+        "berry",
+        "burmese-grape",
+        "carambola",
+        "carrot",
+        "date-palm",
+        "dragon",
+        "elephant-apple",
+        "grape",
+        "green-coconut",
+        "guava",
+        "hog-plum",
+        "kiwi",
+        "lemon",
+        "lichi",
+        "longpepper",
+        "malta",
+        "mango",
+        "olive",
+        "orange",
+        "palm",
+        "pear",
+        "persimmon",
+        "pineapple",
+        "pomegranate",
+        "pumpkin",
+        "watermelon"
+      ],
+      "parameters": 215833,
+      "architecture": "random-start depthwise residual encoder, context crop-class head, skip decoder, edge-weighted CE + Dice + auxiliary edge and crop-class losses",
+      "gate": "Do not publish without non-regression against strongest private reference, independent real motion, negative cases and actual device latency. Source holdout labels are pseudo masks. No pretrained weights loaded."
+    },
+    "selected": {
+      "epoch": 16,
+      "holdout": {
+        "n": 320,
+        "iou": 0.9664811465889216,
+        "matched_at_05": 320,
+        "crop_class_accuracy": 0.56875
+      },
+      "weight_sha256": "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a"
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.8150908154249191,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9312730310484767,
+          "matched_at_05": 319,
+          "crop_class_accuracy": 0.0
+        },
+        "seconds": 27.63
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6338288348913192,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9259909298270941,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.115625
+        },
+        "seconds": 24.42
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.5620073148608208,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9418241489678622,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.146875
+        },
+        "seconds": 25.11
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.4857711550593376,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9502632724121213,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.25
+        },
+        "seconds": 22.94
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.44575944662094114,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9538667490705848,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.296875
+        },
+        "seconds": 25.8
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.4253665682673454,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9543769430369139,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.203125
+        },
+        "seconds": 25.68
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.37521159946918486,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9551359597593546,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.328125
+        },
+        "seconds": 24.89
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.3412293943762779,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9608886111527681,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.371875
+        },
+        "seconds": 22.39
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.31190608263015746,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9589365860447288,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.390625
+        },
+        "seconds": 25.2
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.27573949187994,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9613862775266171,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.35625
+        },
+        "seconds": 25.07
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.2685367630422115,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9627515180036426,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.478125
+        },
+        "seconds": 27.25
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.24095586702227592,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9651942688971757,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.475
+        },
+        "seconds": 24.72
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.23680151820182802,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9653836067765951,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.51875
+        },
+        "seconds": 24.17
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.22227510526776315,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9661557072773576,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.521875
+        },
+        "seconds": 22.9
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.21674007639288903,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9662078376859426,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.61875
+        },
+        "seconds": 24.3
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.20730321899056434,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9664811465889216,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.56875
+        },
+        "seconds": 24.11
+      }
+    ],
+    "selection_pair": "Source holdout only; 78 diagnostic and 20 sequential crop pairs evaluated after all 16 epochs. No new model weights committed."
+  },
+  "release_decision": {
+    "authorized_for_publication": false,
+    "reasons": [
+      "Open Images earlier diagnostic raw IoU .665 < private .802; PEAR .948 < .957; real frame pair raw IoU .914 < external .929 (but > prior private .903).",
+      "Direct fitted candidate has 35 erroneous synthetic continuations vs baseline 19. Fusion restores baseline negative count 19 while 81 valid positive fits vs 61. No independent physical crossing/mobile performance proof.",
+      "Crop classifier only 56.9% across source holdout; no whole-frame product detector."
+    ]
+  }
+}

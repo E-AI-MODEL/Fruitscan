@@ -64,3 +64,67 @@ python research/recognition/frontier/train-frontier.py --data /tmp/qualified-cro
 ```
 
 A stronger release needs at least the previous private ROI quality on the same 78-mask regression diagnostic, the external target on the paired real-frame raw-mask comparison, no higher wrong-continuation rate at comparable coverage, and an independent physical rapid-motion, multi-fruit crossing, removal/replacement and no-object test. Measure recognition, wrong-visible-overlay time and reacquisition separately, plus end-to-end p50/p95 camera-to-paint latency on actual devices. Current comparisons are development evidence only. Do not publish a weaker model or claim a frontier result from these small datasets. Preserve the current live build while the tests continue.
+
+## Phase 1 trained result, completed 29 December 2026
+
+The randomly initialized 215,833-parameter model completed all 16 fixed epochs. Selection was based only on the disjoint FruitSeg30 source-mask group holdout. The selected epoch gave .9665 mean overlap on 320 source pseudo-masks (320/320 at ≥ .50). Crop classification accuracy was 56.9%; that is not sufficient for changing the automatic recognizer. The new checkpoint is retained locally, with no imported model weights and no published model weights.
+
+![Own model and conservative fusion comparison](trained-phase1-comparison.svg)
+
+| Earlier diagnostic | Prior private ROI | New own model |
+|---|---:|---:|
+| PEAR 16 annotated crops, raw IoU | .957 | .948 |
+| Open Images 62 annotated crops, raw IoU | .802 | .665 |
+| PEAR 20 actual consecutive detector crops, raw IoU | .903 | .914 |
+
+New model only, same fixed-pair geometry and continuity checks: 19/20 valid real registrations (.893 all-case polygon IoU) against 16/20 (.615) for the live colour path. These real pairs are from two scenes. On the synthetic 124 positive transformations, new mask alone produced 85 valid registrations; 35/124 negative transformations wrongly received a continuation, versus 19/124 live. **A more accurate contour alone is not a safer tracker.**
+
+The own `src/frontier-fusion.mjs` therefore admits a candidate only when it agrees with the existing current observed contour and local boundary evidence, or when an invalid current fit is recovered with independent distributed motion and agreement with the newly measured candidate. Its output remains the new current-frame mask, not a transported old surface. Prior identity loss remains terminal. Fusion reached 81/124 positive registrations and 19/124 negative accepted continuations, retaining prior negative count, and improved all-case polygon IoU .315 → .447. On the 20 real pairs fusion retained 16 valid fits and improved all-case polygon IoU .615 → .722. Both measures are development regressions with known classes/crops, not proof of actual same-fruit tracking at crossings.
+
+The broad-photo difference remains unresolved; the trained candidate and fusion are **not production-enabled**. Batch CPU time is not a browser latency claim. Detailed fixed results and numeric cases are in [trained-phase1-results.json](trained-phase1-results.json). Four additional fusion tests extend the local suite to 64 passing tests. The next controlled experiment composes only rights-qualified source images into labelled clutter scenes to improve the domain gap. Synthetic training and held-out synthetic evaluation remain explicitly separate from the real crop regression.
+
+## Phase 2: clutter training and independent classical tracking comparator
+
+Completed ten epochs from the phase 1 checkpoint with no third-party weights. Synthetic compositing improves training diversity but does not constitute a real camera benchmark. The held-out 160 synthetic composites rose from .721 to .919 mean IoU; the held-out 320 source pseudo-masks decreased slightly from .966 to .958. The phase 2 crop-class head scores 62.8% on its source holdout; it remains unsuitable as a detector.
+
+| Fixed diagnostic | Phase 1 | Phase 2 |
+|---|---:|---:|
+| Real PEAR source crops (16), raw IoU | .948 | .950 |
+| Real Open Images crops (62), raw IoU | .665 | .685 |
+| Real detector-seeded consecutive frames (20), raw IoU | .914 | .903 |
+| Actual frame pairs, fused polygon IoU | .722 | .703 |
+| Synthetic positive registrations (124), fused | 81 | 89 |
+| Synthetic negative erroneous continuations (124), fused | 19 | 19 |
+
+The phase 2 training objective helps clutter robustness but does not dominate phase 1 or the existing strongest reference. Phase 2 must **not replace phase 1**. The private strongest broad-photo ROI comparator remains .802 and the external actual-pair reference remains .929. The full-pipeline negative count is still too high, despite no increase from baseline.
+
+We also ran the official OpenCV pyramidal Lucas–Kanade implementation as a local comparator, with our own forward/backward, robust geometry, distributed-support and appearance checks. Using the predicted phase 1 seed mask, 109/124 synthetic positives passed and no synthetic negative passed. On the 20 real pairs only four passed (mean raw transported-mask IoU .901 for those four, .180 across all twenty). Median desktop CPU time was 3.03 ms on real pairs, not end-to-end browser latency. Do not infer motion-tracking quality from synthetic acceptance. Neither OpenCV nor its code is added to the shipped app.
+
+![Second-stage benchmark comparison](additional-round-comparison.svg)
+
+[Detailed results and numeric receipts](additional-round-results.json).
+
+### Technique transfer ledger
+
+| Source / evidence | What to take into our implementation | Decision |
+|---|---|---|
+| Anatomiespiegel arm, head, hand | Coordinate transforms, adaptive smoothing, local registration, identity separation | Adopt the independently verified camera projection and fruit-specific contour geometry; do not copy hand pairing wholesale. |
+| PEAR/SEED, FruitSeg30 | Real shape/mask/pose references and group-separated source images | Adopt as research data; keep pseudo-masks and real labels distinct. |
+| [FoodMem](https://github.com/GCVCG/FoodMem) / XMem2 | Separate detection/segmentation from short-term memory; reobserve current pixels | Adopt bounded current-frame memory concept, not its heavy stack. Seven triplets did not establish benefit from two-seed memory. |
+| [EfficientTAM](https://github.com/yunyangx/EfficientTAM) | External same-frame mask propagation benchmark, current image evidence | Actually executed separately; .929 raw IoU on 20 pairs. No shipped weights. |
+| [OpenCV optical flow](https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html) | Multiscale tracking, forward/backward consistency, periodic feature refresh | Actual comparator implemented and measured; real coverage inadequate, not a deployment choice. |
+| [TAPIR/TAPNext](https://github.com/google-deepmind/tapnet), [CoTracker](https://github.com/facebookresearch/co-tracker) | Distributed point tracking, explicit visibility, long-term re-detection | Studied architecture, not run; next comparative work needs independent visibility/trajectory annotations. Avoid assuming similar scene-level mask stability implies point accuracy. |
+| NutritionVerse-Synth, MFP3D, VolETA, VolETA++, MetaFood3D | Clutter, shape and volume references | Useful for separate training/reference modelling; not direct evidence of fast live contour tracking. |
+| Food_MODEL, Nutrilio, FoodOn, FoodData Central, Nutrition5k | Product-to-component relations and nutrition source matching | Separate the semantic data graph from camera tracking. Do not use a nutrition predictor as evidence of geometric alignment. |
+
+The next evidence gap is real multi-object scenes with identity, disappearance/reappearance, and point tracks, including produce outside the original detector classes. A fresh fixed-box eight-object PEAR comparison isolates registration only; it is not an end-to-end detector benchmark. Training weights stay local. Current live application unchanged.
+
+### New camera views: contour quality versus re-localization
+
+Acquired 16 new source images and 16 corresponding masks, two indexed views (17 and 18) for eight held-out fruit/vegetable instances: apple, banana, avocado, lemon, pear, pumpkin, carrot and long pepper. These objects were excluded from own model training, but earlier diagnostics included other views of them. The 16 new single-frame crops were centered on the annotated box to isolate segmentation: live colour path .614 mean IoU (11/16 ≥ .5), phase 1 **.969 (16/16)**, phase 2 .954 (16/16). This reinforces choosing phase 1 for the higher-quality contour reference, not yet as an automatic detector.
+
+The fixed first-view box failed under the abrupt changes between indexed views: only 0–30.1% of the current true object lay inside the old crop for all eight pairs. All geometry variants rejected all eight; classical flow also rejected all eight. Indexed source views are not necessarily consecutive time-sampled phone frames. Low fixed-crop mask overlap is not evidence that the contour network performs poorly when correctly localized; it is a separate re-localization problem. The system needs a current-frame detection and identity association before admitting a new reference. Never continue a stale 3D overlay just because a previous candidate was plausible.
+
+The original mobile-shaped headless browser detector was then run on all sixteen **full**, uncropped RGB images without passing expected masks to it. Post-hoc scoring requires both correct top label and box IoU ≥ .5. Five of sixteen passed, five of the six images in supported categories (apple, banana, carrot); two incorrect labels and nine no-prediction outcomes. This shows directly why excellent oracle-centered contours do not yet justify automatic recognition or a mobile frontier claim. The actual detector test uses the same pinned local model and current threshold settings; browser software rendering is not a physical phone.
+
+To repeat the fresh source test, run `prepare-fresh-camera-pairs.py` with the pinned PEAR frame index and local destination; then rerun the `predict-trained-masks.py`/`evaluate-fresh-pairs.mjs` and geometry pair evaluators on each fixture. For full-frame detection, copy `fresh-detector-browser.mjs` as `actual.mjs` into a local test fixture directory, with existing pinned local TF.js/COCO model, HTML module entry, sixteen declared `cases.json` images and no network calls. `node run-fresh-detector-browser.mjs /path/to/fixture` collects detections. `evaluate-fresh-detection.py` then joins exclusively for scoring with original source-mask receipts. Do not distribute raw data as part of this PR.

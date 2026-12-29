@@ -1,0 +1,9 @@
+case,case_id,features,fruit,iou,matched,ms,reason,row,test_kind,valid
+0,355e0e191eb9e250,37,banana,0.0,0,4.991551992134191,forward-backward-rejection,0,positive,False
+1,1101ddff58376f90,80,apple,0.0,0,1.286589991650544,forward-backward-rejection,1,positive,False
+2,ff9cadd778835a24,80,pumpkin,0.0,0,2.809601995977573,forward-backward-rejection,2,positive,False
+3,7601fc722bd4d21c,80,avocado,0.0,0,1.3824130001012236,forward-backward-rejection,3,positive,False
+4,212f2cf350a13a1d,80,lemon,0.0,0,1.250007000635378,forward-backward-rejection,4,positive,False
+5,5d8a17603c5113e2,80,pear,0.0,0,1.7092480120481923,forward-backward-rejection,5,positive,False
+6,805f4a3487391311,79,longpepper,0.0,2,2.673569993930869,forward-backward-rejection,6,positive,False
+7,7744996e1f6f6064,71,carrot,0.0,0,1.6309519996866584,forward-backward-rejection,7,positive,False
