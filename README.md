@@ -1,24 +1,165 @@
-# EAI Fruitscan
+# EAI 3Dscan
 
-A camera-first, layered exploration of fruit anatomy and chemistry. The first scope is apple, banana and orange. Scientific reference data are distinct from camera observations and visual condition indicators.
+Explore the structure and composition of everyday products through a camera. Align a scientific reference with the visible object, switch between layers, and follow a property from its source to its molecular structure.
 
-## Data foundation
+**[Open EAI 3Dscan](https://www.eaimodel.nl/fruitscan/)** · [Source register](data/source-register.json) · [Recognition research](research/recognition/README.md)
 
-`data/source-register.json` links sources and records whether they are acquired, reviewed, candidates or deferred. `data/acquisition.json` records raw PubChem and USDA responses with hashes and exact endpoints. `scripts/acquire.py` downloads those records; the checked-in ZIP retains every raw JSON byte, and the builder unpacks it when needed; `scripts/build_data.py` verifies hashes, atom/bond references and nutrient records, and produces `data/fruit-knowledge.json` reproducibly without network access.
+![Desktop development preview: EAI 3Dscan with an apple, optical section and molecular structure](docs/images/desktop-cover.png)
 
-Current seed: 3 fruit types, 12 molecular conformers (235 atoms, 228 bonds), 4 USDA food records with 287 nutrient values, 253 Fruits-360 metadata records. These are source records, not chemical analyses of an individual camera specimen. The banana ripe/slightly ripe and overripe records are separate USDA Foundation Foods reference samples, not a longitudinal measurement of the same fruit. Missing values remain missing. Anatomy layer names are schematic, not reconstructed CT data.
+*Development preview, 28 December 2026. The repository retains its original name, Fruitscan.*
 
-## Source credits
+## 1. What the application does
 
-- PubChem (NIH): [PUG REST](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest). Computed conformers, not measured locations inside fruit.
-- USDA FoodData Central: [data documentation](https://fdc.nal.usda.gov/data-documentation/), food composition reference records, and USDA Agriculture Handbook 66, [flavor compounds table](https://www.ars.usda.gov/ARSUserFiles/oc/np/commercialstorage/commercialstorage.pdf#page=148).
-- Mihai Oltean, Fruits-360 dataset 2017–, [metadata](https://github.com/fruits-360/fruits-360-meta) and [multi-fruit photos](https://github.com/fruits-360/fruits-360-multi), CC BY-SA 4.0. Original metadata is preserved separately; resized test pictures retain this licence. See source manifests.
-- Camera detection: TensorFlow.js COCO-SSD (Apache-2.0). Detection model confidence is not a calibrated probability of freshness.
-- EAI model: coordinate registration and compact interface lessons from Anatomiespiegel; evidence-versus-hypothesis separation from NeSy/NGBSE. These are independently implemented for Fruitscan, with no modification to other products.
+Use the rear camera, upload a photograph, or open the example. Recognised produce receives an interactive, spatially aligned reference overlay. Packaged products can be identified by barcode and linked to their actual product records. One compact rail brings together the source, layers, display controls and pause function. Camera and reference opacity are independently adjustable.
 
-The initial dataset intentionally does not claim exhaustive metabolomics, exact specimen chemistry, ripeness measurements or food safety. Visual observations, source reference values and missing evidence never become the same field.
+| Layer | Information |
+| --- | --- |
+| Structure | Coloured reference structures, labels, leader lines and available internal or external models. |
+| Composition | Nutrients, ingredients and other properties from the selected source record, with source quantities and units. |
+| Molecules | Rotatable 3D atomic structures and bonds, with names and explanatory information. |
+| Freshness | Visible peel-colour distribution where a reliable surface is available. The indicator is a visual observation, not a validated freshness or shelf-life measurement. |
 
-## Run the application
+The visualisation combines **observed image geometry**, **scientific reference material** and **published product facts**. Those three kinds of information remain distinct. A phone camera does not measure internal tissue, molecular composition or hidden spoilage.
+
+<p align="center">
+  <img src="docs/images/mobile-cover.png" alt="Mobile start-page development preview with fruit, vegetables and product barcode" width="270">
+  <img src="docs/images/layer-rail.png" alt="Interim mobile layer rail over a registered banana reference" width="250">
+  <img src="docs/images/display-rail.png" alt="Interim mobile camera and X-ray opacity controls" width="250">
+</p>
+
+*Original development illustrations shared during the project, shown here as interim examples rather than current-device certification. The Dutch interface labels are preserved.*
+
+## 2. Current coverage
+
+| Object | Automatic identity path in main | Available reference |
+| --- | --- | --- |
+| Apple | COCO-SSD | 19 photographed cuts of one Kanzi apple; measured exterior mesh |
+| Banana | COCO-SSD | Botanical cross-section and longitudinal schematic; measured exterior mesh |
+| Orange | COCO-SSD | Measured CT reference volume; mesh fallback |
+| Avocado | Manual selection | Measured CT reference volume and exterior mesh |
+| Pear, lemon | Manual selection | Cut-half mesh references and measured exterior meshes |
+| Carrot | COCO-SSD candidate class | Measured exterior mesh and composition record |
+| Pumpkin, long pepper | Manual selection | Measured exterior meshes and composition records |
+| Packaged goods | Locally decoded EAN/UPC/GTIN | Exact source record if available; no fabricated internal model |
+
+The shipped detector accepts four produce classes in [engine.js](src/engine.js). Acceptance in code is not a class-level accuracy certification. The broader recognisers under research are not part of the production runtime. Manual selection is a fallback, not the intended final experience.
+
+The reference bank contains **nine produce categories, 17 molecular conformers (363 atoms, 356 bonds), ten USDA food records and 912 retained nutrient values**. It also retains the original Fruits-360 metadata subset. The banana ripe/slightly ripe and overripe USDA entries are distinct reference samples, not observations of the same fruit over time.
+
+## 3. Architecture
+
+```mermaid
+flowchart TD
+    CAM["Camera / photo"] --> DET["Identity proposal"]
+    CAM --> BAR["Local barcode decoder"]
+    DET --> G["Visible mask and instance registration"]
+    G --> TR["Current-frame landmarks and temporal tracking"]
+    TR --> O["Reference overlay and anchored labels"]
+    K["Pinned scientific reference bank"] --> O
+    G --> V["Visible peel observations"]
+    BAR --> Q["Exact GTIN lookup"]
+    Q --> P["Product facts and available compound links"]
+    P --> O
+```
+
+The EAI implementation connects these paths, rather than wrapping a general-purpose recognition model. Reference files are loaded locally; no runtime language model is required. Produce recognition and the reference bank operate locally once the application assets have loaded. Product mode sends the barcode, not the image, to Open Food Facts.
+
+| Component | Source |
+| --- | --- |
+| Camera lifecycle, independent render and detection loops, rail and labels | [src/app.js](src/app.js), [src/overlay-labels.js](src/overlay-labels.js) |
+| Identity association, shared crop, connected surface and colour measurements | [src/engine.js](src/engine.js) |
+| Orientation points, temporal filtering and reference deformation | [src/registration.js](src/registration.js) |
+| Botanical reference drawing and source-backed sections | [src/xray.js](src/xray.js), [src/references.js](src/references.js) |
+| Barcode decoding, exact lookup and compound mapping | [src/products.js](src/products.js) |
+| Reproducible reference data | [data/](data/), [scripts/build_data.py](scripts/build_data.py) |
+
+## 4. Spatial registration and continuous tracking
+
+### How the fruit tracker works
+
+The same camera-to-screen projection is used for the camera image, reference section, labels and leader lines. A semantic detector establishes a candidate identity; a connected visible surface provides the geometry. The reference is fitted to that surface instead of being placed at the centre of an independently scaled bounding box.
+
+- **Banana:** a longitudinal centreline, left and right contour landmarks and local widths form a deformable ribbon. Short, merged, clipped or incoherent silhouettes are rejected. The fit follows the current visible shape rather than applying a single global rotation.
+- **Other produce:** 48 radial contour points and 48 interior ring points share a centre; a smooth inverse radial warp fits an available reference to the contour. A circular silhouette cannot determine genuine 3D rotation.
+- **Products:** a decoded barcode supplies a moving identity anchor. Reading the same code updates its position without another lookup; losing the anchor removes spatial labels.
+- **Temporal updates:** the local geometry refresh is scheduled at intervals of at least 120 ms for up to three recent tracks, separately from semantic detection. Overlay drawing is scheduled at intervals of at least 32 ms. These are scheduling targets, not measured frame rates. Velocity-adaptive filtering is accepted only when landmarks remain in the current surface. Stale tracks and implausible identity jumps are withheld.
+
+<p align="center">
+  <img src="docs/images/banana-motion-preview.png" alt="Interim banana overlay following the visible curved contour in a synthetic motion test" width="285">
+  <img src="docs/images/apple-reference-overlay.png" alt="Interim registered cyan optical apple cross-section with leader labels" width="285">
+</p>
+
+*The banana preview is from a simulated moving camera clip derived from a BananaID photograph. The apple preview uses a photographed reference cut, with an X-ray-like colour palette. Neither is a measurement of the interior of the observed object.*
+
+### Lessons from Anatomiespiegel
+
+The arm registration is the original source for the velocity-adaptive frame-filtering pattern. It is not the sole reference or an established best solution for every object. The three systems solve different observation problems.
+
+The following links pin the inspected Anatomiespiegel revision, `eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a`.
+
+| Anatomiespiegel reference | Applicable design | Role in 3Dscan |
+| --- | --- | --- |
+| [arm-registration.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/arm-registration.mjs) | `coverTransform`, `projectPoint`, `filterArmFrame`: coherent coordinates and velocity-adaptive temporal filtering. | Already adapted in the fruit projection and filtering. The human joint/world-landmark solver itself is not used. |
+| [head-registration.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/head-registration.mjs) | Stable reference anchors, local deformation, residual-based face/pose association and separate inference scheduling. | A stronger design reference for precise, local reference-model alignment and evidence-aware association; not a direct fruit implementation. |
+| [hand-validation.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/hand-validation.mjs) | Geometry validation, repeated observations and one-to-one hand/wrist assignment; rejects ambiguity. | Relevant to distinguishing adjacent fruits and stable instance identities in crowded scenes. The specific hand gates have not been ported. |
+| [body.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/body.mjs) and [arm-deformation.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/arm-deformation.mjs) | Articulated parts share anchors and use local deformation. | A useful reference for continuous grouped geometry; human skeletal constraints must not be copied to produce. |
+| [mirror-view.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/mirror-view.mjs) and [mirror-ui.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/mirror-ui.mjs) | Cover projection, reveal controls and shared visual state. | Adapted as the camera/reference display and compact rail concept. |
+
+**Technical direction:** retain the arm's fast adaptive filtering; combine the head's locally constrained reference alignment with the hand's identity validation as design references. The fruit-specific geometry must be learned or measured from actual produce contours. More points do not resolve a wrong object identity. These mechanisms have not been ranked by a comparative fruit benchmark.
+
+The Anatomiespiegel remains a separate application. Changes here do not modify it.
+
+## 5. Scientific reference data
+
+![Measured CT source volumes for avocado and orange, shown in three reference directions](docs/images/ct-reference-views.png)
+
+*Interim CT illustration generated from the NTNU reference volumes. These are actual reference slices, distinct from optical colour rendering and schematic botanical geometry.*
+
+| Source | Current use | Provenance |
+| --- | --- | --- |
+| [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) (NIH) | Computed 3D conformers, atom and bond records | [Acquisition manifest](data/acquisition.json) |
+| [USDA FoodData Central](https://fdc.nal.usda.gov/data-documentation/) | Food composition per 100 g edible portion, original units and missing values retained | [Knowledge bank](data/fruit-knowledge.json) |
+| [USDA Agriculture Handbook 66](https://www.ars.usda.gov/ARSUserFiles/oc/np/commercialstorage/commercialstorage.pdf#page=148) | Reference compounds and storage information | [Source register](data/source-register.json) |
+| [Fruits-360](https://github.com/fruits-360/fruits-360-meta) | Metadata and actual test photographs, CC BY-SA 4.0 | [Photo manifest](public/fixtures/manifest.json), [isolated fixtures](tests/fixtures/isolated-fruits/manifest.json) |
+| [NTNU Dual energy CT](https://doi.org/10.5281/zenodo.1253035) | Orange and avocado 72³ bounded reference crops from a pinned 267-slice DICOM series, resliced in the browser; CC BY 4.0 | [CT manifest](data/ct-reference.json), [preparation](scripts/prepare_ct.py) |
+| [Vinish](https://vinish.dev/free-3d-models/fruits) | Five original GLB files with mesh views and transparent rendered fallbacks, CC BY 4.0 | [Mesh manifest](data/mesh-reference.json) |
+| [PEAR/SEED](https://huggingface.co/datasets/enci2/PEAR/tree/40e34aa3bb680157a713c92da74d7f7a7b77fe55) | Eight measured exterior meshes, CC BY 4.0; 18,000-triangle derived GLBs, embedded textures, source units in mm | [Exterior manifest](data/pear-reference.json) |
+| [Schut, Trull and Couvée](https://doi.org/10.5281/zenodo.8167285) | 19 photographed Kanzi apple 84 cuts via [SegRef3D](https://github.com/SatoruMuro/SegRef3D/tree/520faee5e61e18206815443a1e28eaa9bf27b81c/lite-web/demo/apple-kanzi-84/), CC BY 4.0; not a calibrated volume | [Slice manifest](data/apple-slices.json) |
+| [BananaID](https://doi.org/10.17632/h6n5srjjyw.1) | Actual single-banana fixture and labelled visual-stage audit, CC BY 4.0 | [Ripeness audit](data/ripeness-audit.json) |
+| [Open Food Facts](https://world.openfoodfacts.org/) and Open*Facts contributors | On-demand exact product records (ODbL 1.0); food, beauty, pet food and other products where available | [Lookup implementation](src/products.js), [test records](tests/fixtures/PRODUCT_SOURCES.json) |
+
+The botanical schematics draw on [Southern Illinois University, Fruit Anatomy](https://nickrentlab.siu.edu/PlantAnatomyWeb/LecturesDLN/Lecture24_Fruits.html) and [College of Saint Benedict/Saint John's University, Fruit Lab](https://faculty.csbsju.edu/SSAUPE/biol308/Lecture/fruit_lab.htm). Optical source colours are translated into a cyan display palette; the result does not represent CT density. Colour accents and labels identify reference regions, not tissue segmentation of an individual camera specimen.
+
+Product lookup returns available ingredients, nutritional values, allergens, traces, additives, quantity, origin, labels and packaging. Named pure compounds are mapped conservatively to known conformers; no molecule quantities are inferred. Codes are checksum validated. Unavailable fields and unknown products remain unavailable; the session cache stores up to 20 identified products in memory only. FoodOn, NEVO, ChEBI, MetaboLights and Google Scanned Objects remain expansion sources, not deployed lookup banks.
+
+## 6. Validation and research status
+
+Keep identity recognition, spatial registration, reference availability and condition assessment separate when evaluating the scanner.
+
+| Evidence | What it establishes |
+| --- | --- |
+| Existing isolated-source contour test | Five attributed fruit images each produced 144 reported landmark entries, with sampled boundary and internal points inside their measured masks. |
+| Existing synthetic moving banana test | 23 of 25 readings registered; all 23 centres remained on current coloured pixels. This is a bounded motion scenario, not a physical-phone test. |
+| [PEAR benchmark](data/pear-benchmark.json) | Sparse held-out specimens expose alignment and occlusion limits. A separate banana specimen registered in 3/9 views; mean painted-overlay IoU about 0.755 on those three; all three occluded views abstained. |
+| [BananaID audit](data/ripeness-audit.json) | 1,960 labelled images were compared with the earlier peel-colour heuristic. The result does not support a reliable ripeness classifier. |
+| [Recognition sandbox](research/recognition/README.md) | D-FINE Objects365 and own visual/geometry classifiers were compared; the broader recognition path did not meet the production gate. |
+
+### Latest research, kept separate from main
+
+The [FruitSeg30 acquisition-family study](https://github.com/E-AI-MODEL/Fruitscan/tree/3dbab41cf9513e32dcb209fea4df02f9f2d4ffed/research/recognition/fruitseg30-acquisition-study) evaluates a new real-image source and a revised identity classifier. It is a research-only checkpoint, not a deployed feature.
+
+| Diagnostic | Previous | New candidate |
+| --- | ---: | ---: |
+| New Gala acquisition group (correct identity and registration) | 20/32 | 30/32 |
+| Original 16 previously inspected PEAR images (correct identity) | 10/16 | 10/16 |
+| New crowded phone-image diagnostic (correct identities) | 47/125 | 51/125 |
+| New crowded phone-image diagnostic (correct registrations) | 37/125 | 39/125 |
+
+Two marked non-target tomatoes were incorrectly admitted by the new candidate; only one of 23 supported bananas in that newer crowded diagnostic was registered. The measured median component time of about 4.29 s on cloud CPU is still unsuitable for continual recognition. These are diagnostic results, not production accuracy. The candidate is not admitted for release.
+
+The next gate is a rights-qualified, varied multiple-instance corpus with per-item boundaries and independent scene tests, including occlusion, lookalikes and empty scenes. Measure identity, localization, registration, abstention and actual device latency independently. Preserve the observed geometry and current-frame guards while improving ID proposals.
+
+## 7. Run locally
 
 ```sh
 npm ci
@@ -27,52 +168,32 @@ npm run build
 npm run dev
 ```
 
-The build fetches six pinned COCO-SSD model files from Google's published model distribution, verifies SHA-256 and exact sizes, and ships them with the app. No runtime external API calls or photo uploads are needed. The browser requires HTTPS (or localhost during development) and camera permission. Use a photo if the camera is unavailable. The photo fixture is a real attributed Fruits-360 image, not a mock detection. The peel-colour strip measures the same connected surface as the displayed scan layer, and abstains when no reliable surface is available. It is a visible chromatic observation, not a calibrated classification or an edibility claim. In dense or occluded scenes not every fruit is detected; the first scope is apple, banana, orange.
+The build retrieves six pinned COCO-SSD model files from Google's published distribution and checks SHA-256 and exact sizes. TensorFlow.js COCO-SSD (Apache-2.0), ZXing (with native BarcodeDetector where available), Three.js and a canvas renderer provide the browser runtime. Camera access requires HTTPS or localhost and user permission.
 
-`npm run test:browser` exercises the model, real photos, a simulated live camera stream, pause/resume, the layers and the molecule selection. Install Chromium with `npx playwright install --with-deps chromium` and ensure ffmpeg is available. The simulated stream does not certify performance on a physical phone.
+The data builder is reproducible without network access: [scripts/acquire.py](scripts/acquire.py) records source responses; [data/raw-source-records.zip](data/raw-source-records.zip) retains the original JSON bytes; [scripts/build_data.py](scripts/build_data.py) checks their hashes and atom/bond and nutrient references.
 
-De camera-interface gebruikt het eigen EAI-beeldmerk uit [website](https://www.eaimodel.nl/assets/eai-logo.svg), en het fixed-screen/dockpatroon en de gedeelde cameracrop van de Anatomiespiegel. Het camerabeeld wordt apart op canvas getekend om de weergave en de tracking dezelfde coördinaten te geven. Automatische herkenning laadt los van de interface; bij trage of mislukte herkenning blijft een zelf gekozen vrucht via een tik op het beeld toegankelijk.
+### Reproduce the checks
 
-### Live doorsnede
-Bij herkenning verschijnt meteen de botanische referentiedoorsnede in het camerabeeld, binnen het verbonden zichtbare schilmasker. Appel (klokhuis en vijf zaadkamers), sinaasappel (schema van partjes en sapblaasjes) en banaan (vaatbundels en een lokale dwarsdoorsnede; een lengtebeeld alleen bij een slank, samenhangend silhouet) hebben elk een eigen laag. De vormen zijn illustratief, niet gemeten binnenin het fruit. Botanische basis: [Southern Illinois University, Fruit Anatomy](https://nickrentlab.siu.edu/PlantAnatomyWeb/LecturesDLN/Lecture24_Fruits.html), [College of Saint Benedict/Saint John's University, Fruit Lab](https://faculty.csbsju.edu/SSAUPE/biol308/Lecture/fruit_lab.htm). De gebonden molecuulmodellen komen uit de bestaande PubChem-databank; een kleine molecuulweergave en een compacte schilindicator volgen ieder gevonden object. Voor banaan toont de indicator de zichtbare kleurverdeling, geen percentage houdbaarheid; voor appel en sinaasappel is versheid niet uit schilkleur vastgesteld. Tik op het fruit voor verdere lagen, moleculen en brondata.
+```sh
+npx playwright install --with-deps chromium
+# ffmpeg is required for the simulated-camera tests.
+npm run test:browser
+python scripts/verify_single_fruit.py
+```
 
-## Matter: layered reference models and exact product labels
+The browser suite uses real attributed photographs and a simulated live camera, including the mobile rail, pause/resume, property labels, layer opacity, molecule selection and barcode tracking. The interface test checks 320×568, 390×664, 430×932, 844×390 and 1440×900. It is not a physical smartphone test.
 
-The existing camera shell remains one compact rail. COCO recognition still covers apple, banana, and orange only; pear, lemon, and avocado can be chosen explicitly. Six generic food records and 17 molecular conformers are now available, with 588 USDA nutrient values. The **Stoffen** tab preserves every source value and unit per 100 g edible portion.
+For the additional PEAR held-out browser check, after building:
 
-- Orange and avocado use real NTNU X-ray CT reference volumes. The original 267-slice DICOM series is pinned by SHA-256 in `scripts/prepare_ct.py`; two compact 72³ bounded reference crops (approximate object masks) and PNG fallbacks are versioned with source, extent, spacing, license and hashes in `data/ct-reference.json`. A local CPU reslicer rotates the actual density data and supports section depth or translucent projection. This is not a scanner measurement of the user's specimen, nor a tissue segmentation. Camera placement follows the visible mask and uses a reference pose.
-- Five original CC BY 4.0 Vinish GLB files are pinned in `data/mesh-reference.json`. Apple, pear and lemon have separate cut-half nodes; orange uses CT first; banana has a whole bunch only, with the older schematic as a distinctly labelled fallback. Lazy GLTFLoader/Three renderer allows rotation; transparent pre-rendered GLB views supply mobile-safe overlays. No generated visuals or runtime language model.
-- Product mode reads EAN/UPC/GTIN locally (native BarcodeDetector where available, lazy ZXing fallback otherwise); exact checksum-validated manual entry works independently. A positively read barcode anchors the live camera while looking up the exact record. One per-request `product_type=all` lookup via Open Food Facts v3 can resolve food, beauty, pet food and other products. Only barcode, not frames, reaches the source; no persistent merged Open*Facts database. Fields available from the source include product name, ingredients, nutrition values, allergens, traces, additives, quantity, origin, labels and packaging. Named pure compounds are mapped conservatively to actual PubChem conformers; no molecule quantities inferred. Unknown records, invalid barcodes and source failure remain distinct. A recognized barcode is not proof of a reference 3D model match; no exterior model is fabricated when absent. FoodOn/NEVO/ChEBI and Google Scanned Objects are registered expansion inputs, not yet deployed lookup banks.
-- Attribution: NTNU, *Dual energy CT scan of ordinary objects*, DOI 10.5281/zenodo.1253035 (CC BY 4.0; cropped/resampled), Vinish.dev (CC BY 4.0, unchanged meshes plus rendered views); Open*Facts contributors (ODbL 1.0, linked per result). Original CT ZIP remains separately available from the publisher. `tests/fixtures/PRODUCT_SOURCES.json` pins two actual returned product records used in offline tests; not a runtime cache.
+```sh
+python scripts/fetch_pear_benchmark.py /tmp/pear-check --specimen banana3
+PEAR_HELDOUT_DIR=/tmp/pear-check PEAR_SPECIMEN_SCENE=005 node tests/pear-heldout-browser.mjs
+```
 
-### Labels and visible condition
-The camera rail switches between Opbouw, Samenstelling, Moleculen and Versheid. Leader lines link typed source properties to the detected specimen or barcode; anatomical part colors refer to the displayed schematic, not a measured tissue segmentation. Quantities in source records stay reference quantities. The peel meter reports visible color, not a validated freshness probability. Unknown remains unknown.
+Install Pillow for the image-based Python checks. The [GitHub validation workflow](.github/workflows/validate.yml) runs the unit/data tests, production build and four browser tests.
 
-The BananaID original dataset (Mutrofin et al., DOI 10.17632/h6n5srjjyw.1, CC BY 4.0) was acquired at an exact mirror revision and the previous peel-color method was evaluated on all 1,960 images without changing thresholds. See [the audit](data/ripeness-audit.json). This is a whole-frame baseline audit, not a detector crop benchmark or a validated model. The Fresh and Rotten Fruits dataset (Sultana et al., DOI 10.17632/bdd69gyhv8.1, CC BY 4.0) is registered for a subsequent independent visual-quality evaluation; its images were not acquired.
+## 8. Attribution and project boundaries
 
-### Shared camera orientation
-The banana longitudinal reference uses visible centre-line and lateral boundary landmarks in one crop. All tissue ribbons, names, name leaders and condition anchors follow the same frame, not separate screen-space guesses. Inspired by coverTransform, projectPoint, and the velocity-adaptive filterArmFrame in [Anatomiespiegel arm-registration.mjs](https://github.com/E-AI-MODEL/website/blob/eadf0f0a75eb10cc1f16f0d915b3c038c4600f5a/content/anatomie/labs/anatomiespiegel/arm-registration.mjs) (blob 94d994d83a6278378804c998e8e32c85e02c1562). A low-quality, compound, clipped or incoherent silhouette cannot receive registered banana interior anatomy. This is 2D reference registration, not a reconstruction of actual tissue or unseen orientation. The BananaID single-specimen photograph is the default sample; the original basket photo remains a negative registration test. Between semantic detections, bounded crops refresh the local geometry instead of holding a stale reference.
+The EAI contribution is the browser interaction, source-linked reference mapping, coordinated layers, geometry and uncertainty logic, informed by Anatomiespiegel and the evidence/reference separation used in EAI NeSy/NGBSE. The scientific data and third-party libraries retain their own attribution and terms. The [illustration credits](docs/images/README.md) identify the sources and status of the original development examples above.
 
-Registration regression: the real BananaID single photo must yield at least 90 camera landmarks, while the original fruit basket must not receive banana tissue labels. In a separate synthetic camera clip derived from the same real photo, the input rotates and translates; the browser checks the projected centre against the current frame pixels, orientation change, motion, and landmark count. Initial local run: 23 registered readings out of 25, all 23 centres on current coloured pixels, orientation spread 0.527 rad, position range 42 by 59 screen pixels. This confirms the tested scenario only; it is not a calibrated physical-phone latency or single-instance benchmark for bunches.
-
-Other supported fruit shapes use a shared radial contour registration (48 boundary points, 48 interior points and shared centre), with actual source imagery transformed with a smooth inverse radial map and clipped to the measured visible mask. A reference image never supplies hidden pose measurements. Packaged items use the locally observed barcode as a moving identity anchor; a repeated code updates geometry without another source lookup, and loss of its anchor removes spatial labels. Products lacking a verified interior model receive source facts, not an invented interior. The existing rail now has independent Camera and Röntgen opacity controls (0–100%), adapted from Anatomiespiegel's real and model opacity controls; zero removes the respective layer.
-
-The five original isolated Fruits-360 images in tests/fixtures/isolated-fruits (CC BY-SA 4.0, exact source blobs in manifest) exercise apple, orange, avocado, pear and lemon through the same geometry. All five produced 144 landmarks with every sampled boundary and inner point in the measured mask. Reproduce using python scripts/verify_single_fruit.py (Pillow). This is an isolated source-image geometry test, not a physical camera/instance segmentation benchmark.
-
-### Measured reference assets
-
-`data/pear-reference.json` lists eight measured exterior meshes from [PEAR/SEED](https://huggingface.co/datasets/enci2/PEAR), CC BY 4.0, pinned at `40e34aa3bb680157a713c92da74d7f7a7b77fe55`. Derived GLBs have 18,000 triangles, embedded 512-pixel textures and original source-unit convention (mm); attribution and exact original/delivered hashes are recorded. The selected apple, banana, avocado, lemon and pear use the corresponding outside view; carrot, pepper and pumpkin are registered assets and have USDA nutrient/reference links; they are not yet reliable automatically recognised classes. The real outside view is kept separate from the internal overlay.
-
-`data/apple-slices.json` lists 19 actual photographed cuts of Kanzi apple 84 from [Schut, Trull and Couvée](https://doi.org/10.5281/zenodo.8167285) (CC BY 4.0), via [SegRef3D](https://github.com/SatoruMuro/SegRef3D/tree/520faee5e61e18206815443a1e28eaa9bf27b81c/lite-web/demo/apple-kanzi-84/). Foreground segmentation/cropping/resizing are display adaptations; the photos are not a calibrated volume. The 20th source photograph is an exterior view, excluded from the cut slider. The chosen photograph is registered to the camera silhouette by the existing radial warp; neither anatomy of the observed object nor rotation in depth is measured. Actual CT orange and avocado references remain unchanged. The banana internal view is schematic until a rights-qualified actual interior volume is acquired.
-
-The RGB-only PEAR comparison is documented in `data/pear-benchmark.json`. The original pose/mask coordinate consistency check (98.7% of original vertices projected within the source mask) is **not** inferring camera pose. The development specimen progressed from 0/9 to 4/9 registered photos after constrained local-anchor repair and a bounded detector crop fallback. A separate banana specimen gave 3/9 registered photos, with mean painted-overlay IoU approximately 0.755 on those three; all three occluded photos abstained. This sparse sample does not establish general performance. Reproduce with `python scripts/fetch_pear_benchmark.py /tmp/pear-check --specimen banana3` and `PEAR_HELDOUT_DIR=/tmp/pear-check PEAR_SPECIMEN_SCENE=005 node tests/pear-heldout-browser.mjs` after `npm run build`. The source mask is used only after inference. No new network model, no verified automatic inference of carrot/pepper/pumpkin or hidden tissues.
-
-Optical photo/mesh cut references use a blue/cyan X-ray display palette in the registered camera overlay. Selected structure layers change contrast accents without replacing the photographed apple slice with a schematic; the palette encodes source luminance and approximate reference zones, not CT density or measured tissue segmentation. Camera and scan opacity remain independent.
-
-## EAI3dscan: camera-first interface
-
-The entry page opens the camera, an uploaded image or a reference example. Camera permissions are requested only after the camera action. The live view uses one compact rail: source, pause (camera only), layers, display and barcode mode. Source, layer and display choices replace the content of that rail rather than opening separate floating menus. The EAI button hides the rail. Camera and reference opacity are independent. “Stoffen” is the short rail label for Samenstelling. Photo letterboxing uses a sampled edge colour and fades together with the photo. The cover combines the credited PEAR apple2 exterior mesh rendered in perspective, a separately photographed Kanzi84 cut in the cyan display palette, and a projected PubChem ascorbic-acid conformer from the existing molecule dataset. They are separate references, not a measurement of one specimen. Source information remains under the discreet top-right information button. The cover also displays actual carrot and pumpkin exterior models and a schematic barcode-bearing package. An optional standalone 3D viewer exposes the eight PEAR reference meshes; it is not automatic camera registration. The camera now reads a GTIN automatically, opens matching source facts and returns to produce scanning after barcode loss; manual barcode entry remains a fallback. Identified products are cached only in memory during the session, up to 20 entries. The exterior images are generated by `node scripts/render_cover.mjs` (Playwright Chromium; optional `FRUITSCAN_CHROMIUM_BIN`), with the exact shipped asset recorded in the source register.
-
-`tests/interface-browser.mjs` verifies the landing and scan rail at 320×568, 390×664, 430×932, 844×390 and 1440×900, including menu visibility, clipping, target separation, opacity, and return to start. Existing camera, registration, and barcode tests remain part of the browser suite.
-
-The expanded reference bank now contains nine produce categories, 17 molecular conformers and 912 retained nutrient values. Automatic exact barcode lookup is tested independently. The [recognition sandbox](research/recognition/README.md) records comparative experiments with a broader detector and a geometry-assisted custom classifier; neither met the production gate. The manual fallback is not the target experience.
+The longer-term goal is reliable automatic recognition, precise continuous object alignment and a richer, sourced product reference bank. Expansion or integration into Anatomiespiegel follows demonstrated performance; it is not represented as a completed feature.
