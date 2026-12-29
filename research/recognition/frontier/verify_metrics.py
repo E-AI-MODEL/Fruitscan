@@ -44,3 +44,12 @@ r=json.loads((root/'region-proposal-results.json').read_text())
 for mode in ('full','coarse'):
  v=r[mode];p=root/v['receipt'];assert hashlib.sha256(p.read_bytes()).hexdigest()==v['cases_sha256'];a=list(csv.DictReader(p.open()));s=v['summary'];assert len(a)==s['n'];assert sum(x['top_correct']=='True' for x in a)==s['top1_correct'];assert sum(float(x['top_iou'])>=.5 for x in a)==s['top1_location'];assert sum(x['any_location']=='True' for x in a)==s['any_location'];assert sum(x['any_correct']=='True' for x in a)==s['any_correct']
 print('Verified full-frame proposal numeric receipts.')
+r=json.loads((root/'foreground-identity-results.json').read_text())
+for m in ('diagnostics','coarse'):
+ v=r[m];p=root/v['receipt'];assert hashlib.sha256(p.read_bytes()).hexdigest()==v['cases_sha256'];a=list(csv.DictReader(p.open()));s=v['summary']
+ if m=='diagnostics':
+  for group,q in s.items():
+   x=[r for r in a if r['source']==group];assert len(x)==q['n'];assert all(sum(r[k+'_correct']=='True' for r in x)==q[k] for k in ('phase1','phase2','foreground'))
+ else:
+  assert len(a)==s['n'];assert sum(x['top_correct']=='True' for x in a)==s['top1_correct'];assert sum(float(x['top_iou'])>=.5 for x in a)==s['top1_location'];assert sum(x['any_location']=='True' for x in a)==s['any_location'];assert sum(x['any_correct']=='True' for x in a)==s['any_correct']
+print('Verified foreground-only identity numeric receipts.')
