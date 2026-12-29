@@ -1,0 +1,4494 @@
+{
+  "official_source": "https://storage.googleapis.com/openimages/web/download_v7.html",
+  "selection": "Four train-mask archive central directories only, fixed 60MB official train-image metadata prefix; unique-author eligible images, preselected stratified by class and single/multi; no full 807MB segmentation CSV or full archives fetched. Mask names encode official image ID, class MID and BoxID. Exact selected zip member data retrieved by Range, decompressed and verified CRC and length; source mask bounds calculated directly. Partial selection, not population representative.",
+  "metadata_range": {
+    "url": "https://storage.googleapis.com/openimages/2018_04/train/train-images-boxable-with-rotation.csv",
+    "range": "bytes 0-59999999/638407721",
+    "bytes": 60000000,
+    "sha256": "de90df8506b604c59cc5f8f972a773d4a1cc0eceec89052dcea44f2358aa90d7"
+  },
+  "archive_directories": [
+    {
+      "prefix": "0",
+      "tail": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-0.zip",
+        "range": "bytes 385482014-385547549/385547550",
+        "bytes": 65536,
+        "sha256": "a9b16b4c269dd97f5d756ae9b0f0f0a1e782c6df91f3c214de7005a883a3fae7"
+      },
+      "index": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-0.zip",
+        "range": "bytes 366696999-385547527/385547550",
+        "bytes": 18850529,
+        "sha256": "ce50db15462df765b62d8d5cd0034a448de8c6b846172e8d99cb9e0b0121f119"
+      },
+      "selected_class_entries": 2264
+    },
+    {
+      "prefix": "1",
+      "tail": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-1.zip",
+        "range": "bytes 298365499-298431034/298431035",
+        "bytes": 65536,
+        "sha256": "9f184adfc767ffbb22cdbebe22bf5b40be4573a141751a445e0537a4f3e43326"
+      },
+      "index": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-1.zip",
+        "range": "bytes 283800221-298431012/298431035",
+        "bytes": 14630792,
+        "sha256": "1ac7643ca1bdbab958edc85dffc37fbd1454e07d39f6acbb35109804e8750f6e"
+      },
+      "selected_class_entries": 1275
+    },
+    {
+      "prefix": "2",
+      "tail": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-2.zip",
+        "range": "bytes 285390701-285456236/285456237",
+        "bytes": 65536,
+        "sha256": "34b95fe6bf3e548ba3ddd763013c5189c23f0de3a6ae12c0f45989b828db6950"
+      },
+      "index": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-2.zip",
+        "range": "bytes 271419722-285456214/285456237",
+        "bytes": 14036493,
+        "sha256": "05458fee354f9128d1d1d2f329f2c007378b3bde3c8f0e3d3f69b4c2bb4a28d1"
+      },
+      "selected_class_entries": 971
+    },
+    {
+      "prefix": "3",
+      "tail": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-3.zip",
+        "range": "bytes 282209849-282275384/282275385",
+        "bytes": 65536,
+        "sha256": "d3f4cff58a5d85ff93eb4d14247226006721598d3ae1d376db9c3f4f05be4134"
+      },
+      "index": {
+        "url": "https://storage.googleapis.com/openimages/v5/train-masks/train-masks-3.zip",
+        "range": "bytes 268280074-282275362/282275385",
+        "bytes": 13995289,
+        "sha256": "3e74d2582c799ef0f1347cafcb96c35e235950976ed27a4677581d22fc24d4e1"
+      },
+      "selected_class_entries": 958
+    }
+  ],
+  "mask_member_receipt_sha256": "492e6384d75d4dcee7a5999b7352d052b5d2d68483ea15c81be0de53777328d8",
+  "pre_inference_strata_sha256": "da821e7da0366106af818429b86f877a9f517f2f4014436ffc2a9b9d26ff1e5f",
+  "training_receipt_sha256": "984c8e15ed95b8bd2426ddabe952565c3c2523f11c6dadb731c5efac95b2426d",
+  "source_counts": {
+    "ok": 68,
+    "excluded-prospective-author": 3
+  },
+  "visual_counts": {
+    "whole-visible": 33,
+    "exclude-incidental-person-or-illustration": 9,
+    "ambiguous-context": 10,
+    "prepared-or-peel-removed": 16
+  },
+  "actual_training_counts": {
+    "train": 45,
+    "validation": 14
+  },
+  "source_records": [
+    {
+      "image_id": "0d966ce8a0969558",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "4bca11e7b536fa51d76bda1afce672aeffaea4ef72d43993a11a23393894d200",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/simon_cocks/16333811677",
+      "attribution": "Simon Cocks",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "0d966ce8a0969558_m014j1m_7cb3b4ca.png",
+          "kind": "apple",
+          "sha256": "111a1ec692e0c56b5ebddac41a580551328f54176bb8bb047717998379a00d57",
+          "bbox": [
+            0.490625,
+            0.6421875,
+            0.703125,
+            0.796875
+          ],
+          "crc": 2899434016
+        },
+        {
+          "MaskPath": "0d966ce8a0969558_m014j1m_e11b128f.png",
+          "kind": "apple",
+          "sha256": "08b70627a2c0c33133783e6a52839872d3a7319e11da08319aa01474b9375d82",
+          "bbox": [
+            0.2375,
+            0.35,
+            0.415625,
+            0.5296875
+          ],
+          "crc": 78211522
+        }
+      ]
+    },
+    {
+      "image_id": "2dd030eca95066e5",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "ca140091fff3aada787380182d9afc1646f693e8631aed0cbd28e94f46847e49",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/dachis/15546550106",
+      "attribution": "Adam Dachis",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "2dd030eca95066e5_m014j1m_4801590f.png",
+          "kind": "apple",
+          "sha256": "f9235fb9bd000d69c916153e59a5707e63becabb604f6efcc64d2690ee80cd92",
+          "bbox": [
+            0.1025,
+            0.7110694183864915,
+            0.409375,
+            1.0
+          ],
+          "crc": 3729640970
+        },
+        {
+          "MaskPath": "2dd030eca95066e5_m014j1m_50f1c2f3.png",
+          "kind": "apple",
+          "sha256": "3d2052a68071b3b4d77e27bc0658443f3f8118e58c17db11c27b25f779e20cc7",
+          "bbox": [
+            0.495625,
+            0.3433395872420263,
+            0.649375,
+            0.5787992495309568
+          ],
+          "crc": 2433196897
+        },
+        {
+          "MaskPath": "2dd030eca95066e5_m014j1m_c952775f.png",
+          "kind": "apple",
+          "sha256": "3917305c3cebdbf04c1b5dcdcedff4116c70785e1606060b9ad6a51421a03cf7",
+          "bbox": [
+            0.395625,
+            0.8020637898686679,
+            0.74,
+            1.0
+          ],
+          "crc": 1711983998
+        }
+      ]
+    },
+    {
+      "image_id": "3c420f8ab88a11d9",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "f65bcb1f42edd84faee752a03442237d464f02f1990c3457777406e9167a2f87",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/mrsdkrebs/20515970301",
+      "attribution": "Denise Krebs",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "3c420f8ab88a11d9_m014j1m_4817ac95.png",
+          "kind": "apple",
+          "sha256": "9e3564649c73a1242a29fb5113616448af1fb544654d0532b7d49352fe626f44",
+          "bbox": [
+            0.35,
+            0.1,
+            0.5546875,
+            0.3171875
+          ],
+          "crc": 1874799065
+        },
+        {
+          "MaskPath": "3c420f8ab88a11d9_m09qck_44e393c8.png",
+          "kind": "banana",
+          "sha256": "84a0b5bf9b9ce0bf78d030da0f96e44406701f086204a7f7e299878502886dd3",
+          "bbox": [
+            0.3078125,
+            0.6265625,
+            0.5296875,
+            1.0
+          ],
+          "crc": 3833933194
+        }
+      ]
+    },
+    {
+      "image_id": "189ca57622f3aaaa",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "64cada6b4e1d4a65376e65d6be48b66091142a5fa0338e68109f5a7d5d8a1656",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/127921325@N03/15104227529",
+      "attribution": "Simon Huntley",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "189ca57622f3aaaa_m014j1m_6102892d.png",
+          "kind": "apple",
+          "sha256": "7817fe2d14c6c1f7e78347ad44e2eb2a19c2c7353887839a602fb485919b9aa6",
+          "bbox": [
+            0.083125,
+            0.45971978984238177,
+            0.390625,
+            0.9036777583187391
+          ],
+          "crc": 1275454247
+        },
+        {
+          "MaskPath": "189ca57622f3aaaa_m014j1m_8131cd85.png",
+          "kind": "apple",
+          "sha256": "7af4c24bdaed44cf08161a4632c1b71c886f2922fe74c1e74d3962fd37f7569b",
+          "bbox": [
+            0.264375,
+            0.03590192644483362,
+            0.586875,
+            0.478984238178634
+          ],
+          "crc": 1312139037
+        },
+        {
+          "MaskPath": "189ca57622f3aaaa_m014j1m_b5a910ef.png",
+          "kind": "apple",
+          "sha256": "f08f8878ce4b7bee3065ccdde6af040eca28b3485b665e26ec4aeee2eb2dd344",
+          "bbox": [
+            0.39,
+            0.4395796847635727,
+            0.716875,
+            0.9080560420315237
+          ],
+          "crc": 1403992275
+        }
+      ]
+    },
+    {
+      "image_id": "0832353857d358d1",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "817b9d4f3d278c9619ec9df004c17ca36be6623a3319136ae29b9be047b4ebd2",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/mckaysavage/4036954152",
+      "attribution": "McKay Savage",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "0832353857d358d1_m014j1m_1f6c1509.png",
+          "kind": "apple",
+          "sha256": "ed11941de60d6b76b74b3cf20844e46b8ce4df4ec056f8784c2d50e1aceee927",
+          "bbox": [
+            0.260625,
+            0.4775,
+            0.341875,
+            0.5541666666666667
+          ],
+          "crc": 3067221192
+        },
+        {
+          "MaskPath": "0832353857d358d1_m014j1m_708e7979.png",
+          "kind": "apple",
+          "sha256": "2fba737168c1816113964b16eb8c15255e98c0c25dcabde913da699a646b7f49",
+          "bbox": [
+            0.54125,
+            0.6683333333333333,
+            0.634375,
+            0.8016666666666666
+          ],
+          "crc": 1326612653
+        },
+        {
+          "MaskPath": "0832353857d358d1_m014j1m_ea896a5b.png",
+          "kind": "apple",
+          "sha256": "11f41f97c0f64ca73b616f13951d32710807607d4afb5d4f52c792f550f91ce5",
+          "bbox": [
+            0.93375,
+            0.3491666666666667,
+            0.9925,
+            0.4066666666666667
+          ],
+          "crc": 1626992883
+        },
+        {
+          "MaskPath": "0832353857d358d1_m014j1m_f87dd5f1.png",
+          "kind": "apple",
+          "sha256": "5beb74718f0f71b0e5d23b57e44c482ae4a8117ac02db641720115680a4b5fa2",
+          "bbox": [
+            0.3525,
+            0.6741666666666667,
+            0.440625,
+            0.7916666666666666
+          ],
+          "crc": 3108283886
+        }
+      ]
+    },
+    {
+      "image_id": "3dbf63b3a8eff311",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "2f432a8d19a18c6e6e8b76cbd19340566c6030fb4bcaf6080f9218f5b5f291e7",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/tatchie/8386785152",
+      "attribution": "David in Lisburn",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "3dbf63b3a8eff311_m014j1m_224cd750.png",
+          "kind": "apple",
+          "sha256": "eaead5077da3f0d7f47920e2b43c690b3a5e0065dc6cbfbe5d93f09a038af517",
+          "bbox": [
+            0.313125,
+            0.10600375234521577,
+            0.606875,
+            0.6303939962476548
+          ],
+          "crc": 1820400035
+        },
+        {
+          "MaskPath": "3dbf63b3a8eff311_m014j1m_7e026f43.png",
+          "kind": "apple",
+          "sha256": "1aa78b38a071d1a0b4bbe15e5e0fd5b52f54be3562d5160568f50bf4d5ba68e1",
+          "bbox": [
+            0.0725,
+            0.3442776735459662,
+            0.47,
+            0.9090056285178236
+          ],
+          "crc": 385174971
+        },
+        {
+          "MaskPath": "3dbf63b3a8eff311_m061_f_07a84ab9.png",
+          "kind": "pear",
+          "sha256": "7f239abc3da1885a670dfcdecd822471e7bf11cec2e75de8120d84e28eac179f",
+          "bbox": [
+            0.558125,
+            0.12851782363977485,
+            0.9075,
+            0.8583489681050657
+          ],
+          "crc": 305324968
+        }
+      ]
+    },
+    {
+      "image_id": "035079488c9216b2",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "9f2fff17871e7a4bc43260d589b96c6bcf636bab83d716aab5a3eaf3c5fdd361",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/gillyberlin/10867834175",
+      "attribution": "GillyBerlin",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "035079488c9216b2_m014j1m_249d4a3c.png",
+          "kind": "apple",
+          "sha256": "088fad73ca19a06c3cf0350b7d6bacf4edcec9dfab69aaa384e4f4180a3df1f8",
+          "bbox": [
+            0.10625,
+            0.7102414654454621,
+            0.335,
+            1.0
+          ],
+          "crc": 1458754311
+        },
+        {
+          "MaskPath": "035079488c9216b2_m014j1m_3d4c6896.png",
+          "kind": "apple",
+          "sha256": "d43cfe63e3542b662988dae4ffdd8e65727a66fbfb15d9300ecdefeae9f61730",
+          "bbox": [
+            0.5525,
+            0.746044962531224,
+            0.770625,
+            1.0
+          ],
+          "crc": 922121251
+        }
+      ]
+    },
+    {
+      "image_id": "100940397939f11e",
+      "status": "excluded-prospective-author",
+      "selected_form": "multi",
+      "sha256": null,
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/wicker-furniture/8654786106",
+      "attribution": "Wicker Paradise",
+      "visual_stratum": null,
+      "mask_hashes": []
+    },
+    {
+      "image_id": "22be77f706b5f9f6",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "3f6510e607de8f2fcaa225b1db2b9f3c542b27298624d40a0c7ce23a7c45813a",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/turinboy/6246451965",
+      "attribution": "Turinboy",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "22be77f706b5f9f6_m014j1m_76d3b8bc.png",
+          "kind": "apple",
+          "sha256": "1c0eb92c0a68c0886affaba8080937c070174a0ee99b05fc4aff6c799498458f",
+          "bbox": [
+            0.02375,
+            0.0963855421686747,
+            0.3225,
+            0.5923694779116466
+          ],
+          "crc": 2987684088
+        },
+        {
+          "MaskPath": "22be77f706b5f9f6_m014j1m_ba37ead4.png",
+          "kind": "apple",
+          "sha256": "bc2b937c58bae933b263005104e5def7fb0d429eb0a628ec630773d5dd9ef742",
+          "bbox": [
+            0.278125,
+            0.15261044176706828,
+            0.614375,
+            0.7008032128514057
+          ],
+          "crc": 166542916
+        },
+        {
+          "MaskPath": "22be77f706b5f9f6_m09qck_81dc50b8.png",
+          "kind": "banana",
+          "sha256": "6c0ecd7d61643fbbaec69f9e57ded9a0db5706338e9d9c1454ab5c8f8ab14597",
+          "bbox": [
+            0.82875,
+            0.35240963855421686,
+            0.976875,
+            0.7821285140562249
+          ],
+          "crc": 1368354325
+        },
+        {
+          "MaskPath": "22be77f706b5f9f6_m09qck_d8adfd90.png",
+          "kind": "banana",
+          "sha256": "c4a6cac1fc88d12972c3384570cfa026711bbabd5e86d777a902640beedee1ca",
+          "bbox": [
+            0.583125,
+            0.05120481927710843,
+            0.890625,
+            0.5210843373493976
+          ],
+          "crc": 3773662416
+        },
+        {
+          "MaskPath": "22be77f706b5f9f6_m09qck_f8b02bf4.png",
+          "kind": "banana",
+          "sha256": "21afeabe90f3fb9336c946c48434e1ce65748a77b8b544b26eef2fad8e6aaf78",
+          "bbox": [
+            0.311875,
+            0.03313253012048193,
+            0.779375,
+            0.6224899598393574
+          ],
+          "crc": 3514461378
+        }
+      ]
+    },
+    {
+      "image_id": "00cc1c601b23f73d",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "1cf93c4c42aa90f9981d488a0465af5dfab0a208d0f53e10297c7410f30c825a",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/torsten-behrens/10975758273/",
+      "attribution": "Torsten Behrens",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "00cc1c601b23f73d_m014j1m_4e1b7793.png",
+          "kind": "apple",
+          "sha256": "6b06a4418737f650887d5f05227529b2861ff713d82a3db5668e6d855fed0fc3",
+          "bbox": [
+            0.58375,
+            0.46416666666666667,
+            0.8575,
+            0.8566666666666667
+          ],
+          "crc": 3635948087
+        },
+        {
+          "MaskPath": "00cc1c601b23f73d_m014j1m_7667d61a.png",
+          "kind": "apple",
+          "sha256": "7a0ca3942240668824589ccf3102a7184dedb34e41e6dfa42466a589be638302",
+          "bbox": [
+            0.348125,
+            0.3416666666666667,
+            0.650625,
+            0.7383333333333333
+          ],
+          "crc": 4142372355
+        }
+      ]
+    },
+    {
+      "image_id": "0a664427bdf3ca95",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "29a68fccfb58ac8fd424d58198cdf5053fc2283de580a013a1e758a2fa44bc6d",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/jessesteele/21249387028",
+      "attribution": "Jesse Steele",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "0a664427bdf3ca95_m014j1m_2fa884ed.png",
+          "kind": "apple",
+          "sha256": "55c3b11fe4803550bf10d0ae67b5717b4134926cf3423fe60485c2ae58d61c9c",
+          "bbox": [
+            0.020370370370370372,
+            0.5407407407407407,
+            0.43333333333333335,
+            0.925
+          ],
+          "crc": 1802606427
+        },
+        {
+          "MaskPath": "0a664427bdf3ca95_m014j1m_5e69fc8b.png",
+          "kind": "apple",
+          "sha256": "4259283dbd70f79dabcd6c347b3a82d1bcf5120a949c908d42d8357e6af763a6",
+          "bbox": [
+            0.14722222222222223,
+            0.35,
+            0.45740740740740743,
+            0.6166666666666667
+          ],
+          "crc": 3246324821
+        },
+        {
+          "MaskPath": "0a664427bdf3ca95_m014j1m_d6ac54c6.png",
+          "kind": "apple",
+          "sha256": "2241d6cc8d3007f5490b4eb80e4f807b5b19dc5b95ef8386a9761f67c6c6c2a7",
+          "bbox": [
+            0.4425925925925926,
+            0.4666666666666667,
+            0.7712962962962963,
+            0.8333333333333334
+          ],
+          "crc": 373711257
+        }
+      ]
+    },
+    {
+      "image_id": "12a3dca93dfb4afe",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "af22ca216a0b04a0a3854dfbcdebbd2fd24f4144e94208407fd8f2b7d57cc20b",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/applesnpearsau/20215303896",
+      "attribution": "Apple and Pear Australia Ltd",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "12a3dca93dfb4afe_m014j1m_5eac359a.png",
+          "kind": "apple",
+          "sha256": "7f26c79357ac72b202ca536c5f62b103ce18e530f2b23e00b87f03c96bbd3450",
+          "bbox": [
+            0.4474671669793621,
+            0.80375,
+            0.550656660412758,
+            0.86125
+          ],
+          "crc": 21870148
+        }
+      ]
+    },
+    {
+      "image_id": "1ca6d4bd5033f4d1",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "18b8412a62af526f976700b1ab8019e0f6cfe5f98ae0f57fe682bf34db866fa9",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/pinadd/328054569",
+      "attribution": "pin add",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "1ca6d4bd5033f4d1_m014j1m_89cd2608.png",
+          "kind": "apple",
+          "sha256": "acded08a51aa96ae823df686abb19a915d67c95c04b11f4e732b2bfa251fdf1b",
+          "bbox": [
+            0.150390625,
+            0.10807291666666667,
+            0.30078125,
+            0.3020833333333333
+          ],
+          "crc": 1515555988
+        }
+      ]
+    },
+    {
+      "image_id": "2df265ce586727d4",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "ec929526c435ceb3ae3c3cd9bfdd5ce57db484d58ba0ff6ad28e2f59db2e9d8e",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/mescon/3464736419",
+      "attribution": "Erik S\u00f6derstr\u00f6m",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "2df265ce586727d4_m014j1m_36814344.png",
+          "kind": "apple",
+          "sha256": "4c769c04373ce6f3370929af24b09dc2c0ca9595c05aea769c233ae2abcd4e2a",
+          "bbox": [
+            0.3,
+            0.11387900355871886,
+            0.673,
+            0.8612099644128114
+          ],
+          "crc": 794917006
+        }
+      ]
+    },
+    {
+      "image_id": "246fdaba724b926f",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "81b20812c0b16baff82378c7cf604572502927d9708e1050816d93cb84f4febe",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/souravmondal10/9019867577",
+      "attribution": "Sourav Mondal",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "246fdaba724b926f_m014j1m_2d39d5d2.png",
+          "kind": "apple",
+          "sha256": "820497058aefedcacd4e1681086bd29e7c3c321e137f3b7d9a76439ee757624a",
+          "bbox": [
+            0.28625,
+            0.07029053420805999,
+            0.898125,
+            0.9372071227741331
+          ],
+          "crc": 3398785086
+        }
+      ]
+    },
+    {
+      "image_id": "3c2da8a3d8fa89bf",
+      "status": "excluded-prospective-author",
+      "selected_form": "single",
+      "sha256": null,
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/calliope/351119837",
+      "attribution": "liz west",
+      "visual_stratum": null,
+      "mask_hashes": []
+    },
+    {
+      "image_id": "06a138ca361abca5",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "94f1bb40779624e1ab10aab5367ea75cdbcc3a8b9293a8f28fba2d6e2d049455",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/slightlyeverything/8210076974",
+      "attribution": "kate hiscock",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "06a138ca361abca5_m014j1m_53dee59d.png",
+          "kind": "apple",
+          "sha256": "85c94699a7421fbad2b3dbb1ddc656b22c5b30ec98de3f21c83466dbfc936ee2",
+          "bbox": [
+            0.09443402126328955,
+            0.41901188242651655,
+            0.6391494684177611,
+            0.9149468417761101
+          ],
+          "crc": 1750617783
+        }
+      ]
+    },
+    {
+      "image_id": "3f2a502b237baf1a",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "3636398b6b7290b8e1233065711058abad2e1fc0ae0eaa82d91b2405a6acb729",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/ralphandjenny/6766518197",
+      "attribution": "Ralph Daily",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "3f2a502b237baf1a_m09qck_737311c4.png",
+          "kind": "banana",
+          "sha256": "4246924467a22e125f8672cd6d19c3198661921202f52a30dcee5bb161765777",
+          "bbox": [
+            0.00125,
+            0.1794145420207743,
+            0.236875,
+            0.5958451369216242
+          ],
+          "crc": 1639802995
+        },
+        {
+          "MaskPath": "3f2a502b237baf1a_m09qck_eab4bb64.png",
+          "kind": "banana",
+          "sha256": "8183969286a211c763d6398e0fafc85f6018311ab62c496df28fc487e7db1b2d",
+          "bbox": [
+            0.098125,
+            0.39660056657223797,
+            0.399375,
+            0.7525967894239849
+          ],
+          "crc": 2851793565
+        }
+      ]
+    },
+    {
+      "image_id": "069ee71de0456c3b",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "7f2633d8c0cc0e00be6417607622acdb66bd7b74fd08a2138d7a02fa24ba3fb6",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/santaolalla/15432652477",
+      "attribution": "David Santaolalla",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "069ee71de0456c3b_m09qck_cd6fe313.png",
+          "kind": "banana",
+          "sha256": "cb92ddcce47f90eb4900a4c92695d52ccce01351f530cb5a43d92d4ae7db7e8f",
+          "bbox": [
+            0.24875,
+            0.04896421845574388,
+            0.75875,
+            0.4576271186440678
+          ],
+          "crc": 2709663479
+        },
+        {
+          "MaskPath": "069ee71de0456c3b_m0cyhj__46a36b02.png",
+          "kind": "orange",
+          "sha256": "52b0c18d75aaaa11eadc07587eb55845c8cc7d82d0bca4259e90f35fe394f842",
+          "bbox": [
+            0.2525,
+            0.4030131826741996,
+            0.42625,
+            0.6836158192090396
+          ],
+          "crc": 2880992598
+        },
+        {
+          "MaskPath": "069ee71de0456c3b_m0cyhj__9e20fa83.png",
+          "kind": "orange",
+          "sha256": "f7c224ba7cebb402b1e3525298cdf8a54db75086b60d34b1b7c50c657aa80b5c",
+          "bbox": [
+            0.58,
+            0.3747645951035782,
+            0.7225,
+            0.6384180790960452
+          ],
+          "crc": 3884719406
+        }
+      ]
+    },
+    {
+      "image_id": "08dd20abfc77befa",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "56f518139a7a46eea932c0df506fb7ed8937a4b6256bd693572435950bde621b",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/carbonmade/5590099926",
+      "attribution": "Carbonmade Flickr",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "08dd20abfc77befa_m09qck_394f260d.png",
+          "kind": "banana",
+          "sha256": "8a46a88d846f5fcbdd4bec430bdf493df038f607939edf8691f2c67a52314cb6",
+          "bbox": [
+            0.490625,
+            0.4067796610169492,
+            0.999375,
+            1.0
+          ],
+          "crc": 424005701
+        },
+        {
+          "MaskPath": "08dd20abfc77befa_m09qck_61aeeb33.png",
+          "kind": "banana",
+          "sha256": "7edff6baf6717a256d7d31834c1eeb78c6ac84a2d18ec4a67dd4788e99656dc0",
+          "bbox": [
+            0.531875,
+            0.003766478342749529,
+            0.906875,
+            0.8248587570621468
+          ],
+          "crc": 268586741
+        },
+        {
+          "MaskPath": "08dd20abfc77befa_m09qck_7b80a610.png",
+          "kind": "banana",
+          "sha256": "55c503ffd054267c6a27c95e5fab994a81dddfac268e797b75e67931e6fb6a37",
+          "bbox": [
+            0.46625,
+            0.04990583804143126,
+            0.715625,
+            0.908662900188324
+          ],
+          "crc": 220094175
+        }
+      ]
+    },
+    {
+      "image_id": "1bf66c419f9801ab",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "0314650d31e3bf7c985fa7cf144047d816aa50403afec5b90826a3f76e9993a2",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/120921053@N05/13794950613",
+      "attribution": "John Collins",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "1bf66c419f9801ab_m09qck_167bb35e.png",
+          "kind": "banana",
+          "sha256": "4b8d5dd8043d09d5f3bb6aeaa13619ed1ef5d32f69d63044d2eb7042739c2aa4",
+          "bbox": [
+            0.16054013503375844,
+            0.308125,
+            0.5416354088522131,
+            0.94375
+          ],
+          "crc": 1753635080
+        },
+        {
+          "MaskPath": "1bf66c419f9801ab_m09qck_857e4a5c.png",
+          "kind": "banana",
+          "sha256": "18ae1957712a36ee83649a41dedb5d562d7dcb73b0a8af2391cd493ab20a4145",
+          "bbox": [
+            0.06451612903225806,
+            0.3675,
+            0.23030757689422354,
+            0.80125
+          ],
+          "crc": 742766463
+        },
+        {
+          "MaskPath": "1bf66c419f9801ab_m09qck_a05c0355.png",
+          "kind": "banana",
+          "sha256": "0cbf4578ae971f289523a998335a0cc1001b0e328531d8ab2ea822d386bc68ca",
+          "bbox": [
+            0.35108777194298574,
+            0.3775,
+            0.6579144786196549,
+            0.81
+          ],
+          "crc": 395857557
+        },
+        {
+          "MaskPath": "1bf66c419f9801ab_m09qck_ac1f3021.png",
+          "kind": "banana",
+          "sha256": "e03366e9f89cd57bba5131f8353838cd572eec96f639c106081b8f90f992ed52",
+          "bbox": [
+            0.390847711927982,
+            0.301875,
+            0.9579894973743436,
+            0.809375
+          ],
+          "crc": 2835001788
+        }
+      ]
+    },
+    {
+      "image_id": "2a7f79bb9f437af5",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "ff095c80a6a866cd17b8dcb38470e7c075cb2018625d5776cde5781be090f092",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/deputadaneusa/14357854451",
+      "attribution": "Neusa  Cadore",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "2a7f79bb9f437af5_m09qck_5d7e5134.png",
+          "kind": "banana",
+          "sha256": "e66997f0f51897e762c33502cbbb93c10f88b65c341d9bd87e79a75e863df69d",
+          "bbox": [
+            0.16125,
+            0.6350844277673546,
+            0.314375,
+            0.9099437148217636
+          ],
+          "crc": 893403834
+        },
+        {
+          "MaskPath": "2a7f79bb9f437af5_m09qck_a051046e.png",
+          "kind": "banana",
+          "sha256": "1ce2ddcda5816593226bd6bad946ef9bf9c4fc7bd5744379b50392429a6c9610",
+          "bbox": [
+            0.321875,
+            0.31613508442776733,
+            0.395625,
+            0.38649155722326456
+          ],
+          "crc": 1220007792
+        }
+      ]
+    },
+    {
+      "image_id": "38460cbc3276f003",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "98d591f621baf766e4e044417086b682559fa7d1a123393a191ad850de9eed0f",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/rodrigoleza/11162044195",
+      "attribution": "rodrigo leza",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "38460cbc3276f003_m09qck_bb37f9de.png",
+          "kind": "banana",
+          "sha256": "a7ebe19edd14e48a6017f667958570d319295c5eed8cddd9ad5a51e28a2fab0f",
+          "bbox": [
+            0.45875,
+            0.3408333333333333,
+            0.6575,
+            0.6691666666666667
+          ],
+          "crc": 1118882213
+        },
+        {
+          "MaskPath": "38460cbc3276f003_m09qck_c62b9af8.png",
+          "kind": "banana",
+          "sha256": "ba4fdf89bd03d07854fc41682038a5d5f58930e230af6d3f6d18725d7580f974",
+          "bbox": [
+            0.350625,
+            0.42583333333333334,
+            0.59375,
+            0.745
+          ],
+          "crc": 2278544295
+        },
+        {
+          "MaskPath": "38460cbc3276f003_m09qck_f16d1ac6.png",
+          "kind": "banana",
+          "sha256": "ecf4d4163718d294b0d6f292114f052656e1b83424f7e0a721243187f491fc9d",
+          "bbox": [
+            0.371875,
+            0.36333333333333334,
+            0.588125,
+            0.6208333333333333
+          ],
+          "crc": 1457409160
+        }
+      ]
+    },
+    {
+      "image_id": "320d7a2f74c9cf91",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "5bf9753e494f7a6f4e9b77d97b379ab0e678ddc8f3d24a9cdf5aef2916317602",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/pat00139/6733905985",
+      "attribution": "Pat Pilon",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "320d7a2f74c9cf91_m09qck_6d284a5b.png",
+          "kind": "banana",
+          "sha256": "3a815e2f4ef91257a660d334bda72c483feb7db7b462e29b9b5b150d6fecaa93",
+          "bbox": [
+            0.043333333333333335,
+            0.0975,
+            0.5941666666666666,
+            0.930625
+          ],
+          "crc": 1257663024
+        },
+        {
+          "MaskPath": "320d7a2f74c9cf91_m09qck_b53cd675.png",
+          "kind": "banana",
+          "sha256": "bcb8c4d63a6d9cb223c8fd42624d1827038328653b0e0c1c0575380ea11fc480",
+          "bbox": [
+            0.2733333333333333,
+            0.115625,
+            0.9008333333333334,
+            0.918125
+          ],
+          "crc": 2748424844
+        }
+      ]
+    },
+    {
+      "image_id": "33e2d11aef91defb",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "0ab45c6b635b1ed366437390343d304024361dd4946098c53584c29b1cf67166",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/maurina/7162799390",
+      "attribution": "Maurina Rara",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "33e2d11aef91defb_m09qck_61bdcec8.png",
+          "kind": "banana",
+          "sha256": "2a412889a174fcfc3c4173ff84bfdce9ed46aaff0be166cd3550b9ff69a00fcb",
+          "bbox": [
+            0.2107843137254902,
+            0.5931372549019608,
+            0.5179738562091504,
+            0.9869281045751634
+          ],
+          "crc": 2005415956
+        },
+        {
+          "MaskPath": "33e2d11aef91defb_m09qck_a62cb5db.png",
+          "kind": "banana",
+          "sha256": "e12e2f5809f5c655a3b377bf0a9dcb667509a75132d1a6c1e9efe3dafe05ca52",
+          "bbox": [
+            0.42483660130718953,
+            0.4542483660130719,
+            0.8071895424836601,
+            0.8088235294117647
+          ],
+          "crc": 2956339395
+        }
+      ]
+    },
+    {
+      "image_id": "0b3691c7f10c1d08",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "9eeaf0b98fb9311a5f6fc3a4c7bbda1883b840012227d8f0329a95af2afc37d7",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/zeevveez/5932888099",
+      "attribution": "zeevveez",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "0b3691c7f10c1d08_m09qck_4699a78e.png",
+          "kind": "banana",
+          "sha256": "027876475500309299ecbf98b763cc77392d857775fab225e26704a2037582c4",
+          "bbox": [
+            0.070625,
+            0.48583333333333334,
+            0.481875,
+            0.7675
+          ],
+          "crc": 1959504683
+        }
+      ]
+    },
+    {
+      "image_id": "2d9f6e8810718ea7",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "002de35ceeff0c364af2988dc94b7b91b82a403fa0f26ef64f33278339f83aab",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/pattista/119371147",
+      "attribution": "Patty",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "2d9f6e8810718ea7_m09qck_2d3b256e.png",
+          "kind": "banana",
+          "sha256": "4f54bfd97675fc4fce56559e9df1c1f6997b40907f3c1e881532a127728ed6b0",
+          "bbox": [
+            0.19,
+            0.22,
+            0.83375,
+            0.8766666666666667
+          ],
+          "crc": 2772704626
+        }
+      ]
+    },
+    {
+      "image_id": "22ee4d66dccdf1a2",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "6455ef0f2e5a5a45b27559bc35b7e52ee56c92e954b86c5bee8e03b66c83f724",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/30cent_banana/203888614",
+      "attribution": "30cent_banana",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "22ee4d66dccdf1a2_m09qck_06c4811a.png",
+          "kind": "banana",
+          "sha256": "ffc78a5d1a0e24ce6c78b9880eb587db1b2443d6992e56fa51fda7e440f5827f",
+          "bbox": [
+            0.24018126888217523,
+            0.18863636363636363,
+            0.9274924471299094,
+            0.8386363636363636
+          ],
+          "crc": 3248436823
+        }
+      ]
+    },
+    {
+      "image_id": "1c6d454460d1f469",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "d34b3e9cd352fa16129543e9902e955727412da7566e81f343b56019754688de",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/quantumdriver/2843347777",
+      "attribution": "drtel",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "1c6d454460d1f469_m09qck_e3b4d84a.png",
+          "kind": "banana",
+          "sha256": "4860b327b4d946e5ce4cd6fcc68e407cdd8dbb283116adc80a7219a87d982d9d",
+          "bbox": [
+            0.364375,
+            0.19534497090606817,
+            0.6225,
+            0.8453865336658354
+          ],
+          "crc": 1256055980
+        }
+      ]
+    },
+    {
+      "image_id": "26fa18077f97af01",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "ece1021234dac8dcf3aebbe72ff672966e9c74d24a5e27bd7fa92a2efe913c0d",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/lespetitescases/3982577386",
+      "attribution": "Gautier Poupeau",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "26fa18077f97af01_m09qck_bfdbda5d.png",
+          "kind": "banana",
+          "sha256": "38551cd61e28872d9b4c35b20cd0b2cd03b632bba9d3c205c857a3f3702d32d7",
+          "bbox": [
+            0.531875,
+            0.1877358490566038,
+            0.604375,
+            0.4811320754716981
+          ],
+          "crc": 882443061
+        }
+      ]
+    },
+    {
+      "image_id": "144d2c763c9ddc8c",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "c42bfdb035e4ddb3876db27f716f4355cf80cf31634d884950615c0346091509",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/jessicamullen/4385140794/",
+      "attribution": "jessica mullen",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "144d2c763c9ddc8c_m09qck_b9ae2bc9.png",
+          "kind": "banana",
+          "sha256": "e080fac8593915287495414850f8a1b26ce43543c948c4cfe1a7de2436d87780",
+          "bbox": [
+            0.21833333333333332,
+            0.7125,
+            0.525,
+            1.0
+          ],
+          "crc": 763993596
+        }
+      ]
+    },
+    {
+      "image_id": "307db30a67195351",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "ae13c9ef99f8c94c001292767ee8345219913c0695677511e125dcf5b35d7c7d",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/lienaa/3035664744",
+      "attribution": "Lienaa",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "307db30a67195351_m0cyhj__063f9aec.png",
+          "kind": "orange",
+          "sha256": "e428351a439b47d4d99349880035a076924de206db6844ffed468c7f6ae7d03d",
+          "bbox": [
+            0.5645879732739421,
+            0.191875,
+            1.0,
+            0.620625
+          ],
+          "crc": 4181421222
+        },
+        {
+          "MaskPath": "307db30a67195351_m0cyhj__0f3597fe.png",
+          "kind": "orange",
+          "sha256": "e17911003c388d563dd923acb72c8f289d8ce0ee3b3524bd4a86be844ad6bae4",
+          "bbox": [
+            0.9153674832962138,
+            0.00375,
+            1.0,
+            0.193125
+          ],
+          "crc": 218354449
+        },
+        {
+          "MaskPath": "307db30a67195351_m0cyhj__6a83206f.png",
+          "kind": "orange",
+          "sha256": "7643c3ffc9d627e23f94ea3100ffcb2fe37a716fc0df5b935fcb363284ac86b4",
+          "bbox": [
+            0.18374164810690424,
+            0.0,
+            0.7316258351893096,
+            0.18625
+          ],
+          "crc": 3149673769
+        },
+        {
+          "MaskPath": "307db30a67195351_m0cyhj__6c313062.png",
+          "kind": "orange",
+          "sha256": "46df5591e19e811f97c341e2c4c1be00a1466491e7993f66ec550f9bb030441a",
+          "bbox": [
+            0.30957683741648107,
+            0.1875,
+            0.7371937639198218,
+            0.395
+          ],
+          "crc": 931859775
+        },
+        {
+          "MaskPath": "307db30a67195351_m0cyhj__d2e4e615.png",
+          "kind": "orange",
+          "sha256": "bd34e50f250c5968dca3b4829f5939ca87152eb0e7e693f2a411f535fcf2bf0a",
+          "bbox": [
+            0.0022271714922048997,
+            0.09625,
+            0.40757238307349664,
+            0.361875
+          ],
+          "crc": 299592138
+        },
+        {
+          "MaskPath": "307db30a67195351_m0cyhj__db3e9e73.png",
+          "kind": "orange",
+          "sha256": "6f6e8dfc7a9e48b25703d4dcaf5d7f861ee9878787ee8133a6f241e6a639adbc",
+          "bbox": [
+            0.03897550111358575,
+            0.570625,
+            0.544543429844098,
+            0.84375
+          ],
+          "crc": 2992809676
+        }
+      ]
+    },
+    {
+      "image_id": "05331fc123810131",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "60aea279ff198ba80dee3b76caeb1485614225767b2dc74926403a654f9f11e5",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/28096801@N05/3707845541",
+      "attribution": "DieselDemon",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "05331fc123810131_m0cyhj__21f70a8d.png",
+          "kind": "orange",
+          "sha256": "319b1a174b6639404ea74ef09752d29fefe1bbb2159fed1c8a0cf33b3e45b3f9",
+          "bbox": [
+            0.396,
+            0.03689469638739431,
+            0.448,
+            0.11299000768639508
+          ],
+          "crc": 833041032
+        },
+        {
+          "MaskPath": "05331fc123810131_m0cyhj__293bbb87.png",
+          "kind": "orange",
+          "sha256": "175bb27954b9143d5b95c1439478bc96acaea5ac3b0364ad90c28298bdaa05c7",
+          "bbox": [
+            0.7146666666666667,
+            0.7701767870868562,
+            0.804,
+            0.8777863182167563
+          ],
+          "crc": 2491326963
+        },
+        {
+          "MaskPath": "05331fc123810131_m0cyhj__335ca834.png",
+          "kind": "orange",
+          "sha256": "a5abeb226de99f70a9ea284045eb6268521817e3e97930933f1be3a93066ed40",
+          "bbox": [
+            0.2786666666666667,
+            0.04765564950038432,
+            0.31933333333333336,
+            0.0983858570330515
+          ],
+          "crc": 3413049512
+        },
+        {
+          "MaskPath": "05331fc123810131_m0cyhj__3d813286.png",
+          "kind": "orange",
+          "sha256": "06461c72ed24a49807fda11337e60b4ddd388862ae4342503e654f480cd06311",
+          "bbox": [
+            0.802,
+            0.7932359723289777,
+            0.9,
+            0.90315142198309
+          ],
+          "crc": 483714750
+        },
+        {
+          "MaskPath": "05331fc123810131_m0cyhj__b15539ec.png",
+          "kind": "orange",
+          "sha256": "d3afb5bea101d89d0ba2ab5d367aff496444f228f498c4ecbffb1e918ce18a80",
+          "bbox": [
+            0.018666666666666668,
+            0.2582628747117602,
+            0.06933333333333333,
+            0.3312836279784781
+          ],
+          "crc": 819733041
+        },
+        {
+          "MaskPath": "05331fc123810131_m0cyhj__b99ea194.png",
+          "kind": "orange",
+          "sha256": "2855d6a8b866c001a7fff6787f08099bc7da49013219609f13bc148a232ba70d",
+          "bbox": [
+            0.886,
+            0.7563412759415834,
+            0.9413333333333334,
+            0.8493466564181399
+          ],
+          "crc": 3626150277
+        },
+        {
+          "MaskPath": "05331fc123810131_m0cyhj__cea21bbf.png",
+          "kind": "orange",
+          "sha256": "f454b696b800750bff239e14237f3909cdd6297c8aea245fd86b40697af5ad6e",
+          "bbox": [
+            0.3373333333333333,
+            0.0,
+            0.43933333333333335,
+            0.07840122982321292
+          ],
+          "crc": 1153893225
+        }
+      ]
+    },
+    {
+      "image_id": "1d9c95d5d96ef805",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "43d96fbbed15db3670ddb63217cef5decf742080c0dfd55ce6ed72c85657774b",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/elwillo/4294338221",
+      "attribution": "Keith Williamson",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__2940ae9c.png",
+          "kind": "orange",
+          "sha256": "1b58fbb27b2cd45c31095a0987968ee265efa29dcac015f5f4408d825b4e609c",
+          "bbox": [
+            0.70125,
+            0.5966228893058161,
+            1.0,
+            0.99812382739212
+          ],
+          "crc": 539966943
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__30dd47d0.png",
+          "kind": "orange",
+          "sha256": "e4f77630a71bde358fab717b52787f39bea819486e23daa3c3e05575f90572e1",
+          "bbox": [
+            0.20125,
+            0.723264540337711,
+            0.516875,
+            0.99906191369606
+          ],
+          "crc": 1872821978
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__5bcd61d4.png",
+          "kind": "orange",
+          "sha256": "19f04cf05333302d1e8e19aae64c2dedb217a8287c5edd2143db221bc81a9ee2",
+          "bbox": [
+            0.4675,
+            0.8611632270168855,
+            0.803125,
+            1.0
+          ],
+          "crc": 3200616489
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__5f13958d.png",
+          "kind": "orange",
+          "sha256": "8a7534e0fc61d354bf963f510c5c3cf58bdb156aecf19e0e3460d386e385f43d",
+          "bbox": [
+            0.833125,
+            0.7317073170731707,
+            1.0,
+            1.0
+          ],
+          "crc": 111634234
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__9602c14d.png",
+          "kind": "orange",
+          "sha256": "ac821f66fd003c0cd3c133a04beb11a0446ec2d4766a179764429b5d5154fbb0",
+          "bbox": [
+            0.750625,
+            0.05347091932457786,
+            1.0,
+            0.6519699812382739
+          ],
+          "crc": 3563783962
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__97bdcf4a.png",
+          "kind": "orange",
+          "sha256": "228a3d12db12b02cd74fd863a2e76aaf3d0fb69d24ca22460f8bb47c4ff6554f",
+          "bbox": [
+            0.624375,
+            0.001876172607879925,
+            0.92375,
+            0.2776735459662289
+          ],
+          "crc": 2471289663
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__bdc680ce.png",
+          "kind": "orange",
+          "sha256": "e4bd75e8b8f252962d827b7af540ad89f33e58c059fc7127a7822fe6ca0ed735",
+          "bbox": [
+            0.385,
+            0.31613508442776733,
+            0.788125,
+            0.8968105065666041
+          ],
+          "crc": 2990290078
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__c84489d7.png",
+          "kind": "orange",
+          "sha256": "79671a0ad0532bfd4743050322654942cc54645586b74aad88e2676d7d017552",
+          "bbox": [
+            0.31375,
+            0.0,
+            0.666875,
+            0.42870544090056284
+          ],
+          "crc": 1513855429
+        },
+        {
+          "MaskPath": "1d9c95d5d96ef805_m0cyhj__d781a888.png",
+          "kind": "orange",
+          "sha256": "55be4ff714d36d239e5ce8ee862c5cfd66aeb87c653e0b654b5bfd19ccbed9c6",
+          "bbox": [
+            0.066875,
+            0.3058161350844278,
+            0.41125,
+            0.8283302063789869
+          ],
+          "crc": 1727018344
+        }
+      ]
+    },
+    {
+      "image_id": "3baa638c891f3242",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "ffbab028553f578872322abd77ab4010e6821856b6e04dd1f36f0ea133028fa2",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/stevepj2009/15437552779",
+      "attribution": "steve p2008",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "3baa638c891f3242_m09k_b_3edb2839.png",
+          "kind": "lemon",
+          "sha256": "7f5d4293ba0b6b7c62698ed703c9b3dccfbecdb9d93394512473e58c8024f304",
+          "bbox": [
+            0.518125,
+            0.509375,
+            0.764375,
+            0.730625
+          ],
+          "crc": 1130033943
+        },
+        {
+          "MaskPath": "3baa638c891f3242_m09k_b_9f51fcdc.png",
+          "kind": "lemon",
+          "sha256": "5a1139ae5ecf260f0ae02c2d699b76129ae80f57e23c5be651aa05dd1938c41c",
+          "bbox": [
+            0.26625,
+            0.519375,
+            0.48875,
+            0.72625
+          ],
+          "crc": 4248845321
+        },
+        {
+          "MaskPath": "3baa638c891f3242_m0cyhj__56e70639.png",
+          "kind": "orange",
+          "sha256": "129f05f604a4ff91e01020164aaf900d1e61410636b535a5704d0d770357d2e8",
+          "bbox": [
+            0.266875,
+            0.52,
+            0.490625,
+            0.726875
+          ],
+          "crc": 147243510
+        },
+        {
+          "MaskPath": "3baa638c891f3242_m0cyhj__d46ef029.png",
+          "kind": "orange",
+          "sha256": "4a0f5bca27a2a928dd30df29ed056de68e9709544e3579c34b9f38b79811bb4e",
+          "bbox": [
+            0.518125,
+            0.51,
+            0.7625,
+            0.7325
+          ],
+          "crc": 3807135946
+        }
+      ]
+    },
+    {
+      "image_id": "0290db4f27e7a332",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "edb26587c9c603500dcf190fe2c1235c543a9ee19b36ad1145893c477ac36499",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/suzettesuzette/5319955474",
+      "attribution": "Suzette - www.suzette.nu",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "0290db4f27e7a332_m0cyhj__6b0b72bb.png",
+          "kind": "orange",
+          "sha256": "6544e3de17694863de34f1623191072c70b7a84c3c7ddb0c53c1b85981422a7f",
+          "bbox": [
+            0.29523809523809524,
+            0.25142857142857145,
+            0.4990476190476191,
+            0.40285714285714286
+          ],
+          "crc": 3285119814
+        },
+        {
+          "MaskPath": "0290db4f27e7a332_m0cyhj__7e8dc449.png",
+          "kind": "orange",
+          "sha256": "7029e34bc5ad452b2541f6e9875b75b71ef3a07fd093e0685b6c6dfa64c33f77",
+          "bbox": [
+            0.4114285714285714,
+            0.025714285714285714,
+            0.6114285714285714,
+            0.32
+          ],
+          "crc": 1342397298
+        }
+      ]
+    },
+    {
+      "image_id": "1bcc580ad0df7e92",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "e5b32180ef6768d221f126b0195b69e8728c7869e4da98b662810278bd32c01a",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/raver_mikey/2041066026",
+      "attribution": "Mikey",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "1bcc580ad0df7e92_m0cyhj__6852baa8.png",
+          "kind": "orange",
+          "sha256": "15ba826efdbc3569295bde8c3237ea727e129a592556e0296ab862b756112292",
+          "bbox": [
+            0.404375,
+            0.015833333333333335,
+            0.519375,
+            0.1525
+          ],
+          "crc": 110218301
+        },
+        {
+          "MaskPath": "1bcc580ad0df7e92_m0cyhj__75ece0d5.png",
+          "kind": "orange",
+          "sha256": "8949f2d4b0c258bcfa19a1e9e47080eb2146bbce60830a4844e43c4c56914d09",
+          "bbox": [
+            0.5175,
+            0.005833333333333334,
+            0.636875,
+            0.15166666666666667
+          ],
+          "crc": 2600717374
+        }
+      ]
+    },
+    {
+      "image_id": "0c21a756fd00c74c",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "f0ea3dc1461f5df2ea1cef535fcd59c986e284804a15ade722db831cdf15694b",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/boston_public_library/4772609040",
+      "attribution": "Boston Public Library",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "0c21a756fd00c74c_m0cyhj__8cd7c3b7.png",
+          "kind": "orange",
+          "sha256": "9acf9816854dad5a88eefdd931d27bf161bc915b4a48ebe845c62701a0a21a6a",
+          "bbox": [
+            0.26858736059479554,
+            0.7608333333333334,
+            0.36895910780669144,
+            0.8433333333333334
+          ],
+          "crc": 3767465587
+        },
+        {
+          "MaskPath": "0c21a756fd00c74c_m0cyhj__974d16da.png",
+          "kind": "orange",
+          "sha256": "d2f41f3e63a17472eaa4fde3468d6561ee0166ff3e5b082999a09b171c6bf51f",
+          "bbox": [
+            0.49907063197026025,
+            0.335,
+            0.6988847583643123,
+            0.5
+          ],
+          "crc": 492458135
+        },
+        {
+          "MaskPath": "0c21a756fd00c74c_m0cyhj__bc5fb193.png",
+          "kind": "orange",
+          "sha256": "18ff56b1b9348a41a8fb9c300a426800c2b27cbcf82f7db0402c71572d81527f",
+          "bbox": [
+            0.21933085501858737,
+            0.6891666666666667,
+            0.3159851301115242,
+            0.7766666666666666
+          ],
+          "crc": 431140679
+        },
+        {
+          "MaskPath": "0c21a756fd00c74c_m0cyhj__bff0cacd.png",
+          "kind": "orange",
+          "sha256": "53048dc6b1ec6bd04331bdc80605f1608d8e1152d9ba7982b48f308592ef6f6e",
+          "bbox": [
+            0.30576208178438663,
+            0.3233333333333333,
+            0.5037174721189591,
+            0.49833333333333335
+          ],
+          "crc": 3085975232
+        }
+      ]
+    },
+    {
+      "image_id": "005ae30846ee8b30",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "95dbe120f8d1f8fbfd99a05a8f52a85cad60a88dfb129127d89abf2ffca514ae",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/ceciliaheinen/9122036520",
+      "attribution": "Cecilia Heinen",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "005ae30846ee8b30_m0cyhj__0772139e.png",
+          "kind": "orange",
+          "sha256": "3a03521d71078b38fca34277dcf0f0459026c44b285b21721f61036623079ed0",
+          "bbox": [
+            0.576875,
+            0.9296435272045028,
+            0.69375,
+            1.0
+          ],
+          "crc": 3279649967
+        },
+        {
+          "MaskPath": "005ae30846ee8b30_m0cyhj__7f3c9a40.png",
+          "kind": "orange",
+          "sha256": "ed2c1c25f5d4f087dab8f70ed92a83d7d89782a5a038cee66a936772b51849b5",
+          "bbox": [
+            0.7675,
+            0.9193245778611632,
+            0.8775,
+            1.0
+          ],
+          "crc": 4269311943
+        },
+        {
+          "MaskPath": "005ae30846ee8b30_m0cyhj__9c01b196.png",
+          "kind": "orange",
+          "sha256": "39b15ea47a06f77c5a8dbf091423a313c91b5905d0ba363f1c85f0078fa7b2d6",
+          "bbox": [
+            0.3725,
+            0.850844277673546,
+            0.49375,
+            0.99906191369606
+          ],
+          "crc": 1678775055
+        },
+        {
+          "MaskPath": "005ae30846ee8b30_m0cyhj__c80ae647.png",
+          "kind": "orange",
+          "sha256": "b4677c2da26ad84f887e5c3b78da79e41655deebf0d355888ae21ac66603e1d9",
+          "bbox": [
+            0.483125,
+            0.8555347091932458,
+            0.611875,
+            1.0
+          ],
+          "crc": 3498007697
+        },
+        {
+          "MaskPath": "005ae30846ee8b30_m0cyhj__ce358ac3.png",
+          "kind": "orange",
+          "sha256": "8b27592745c92593009bdcb28ff7da129e9b12b52f35d908e2b441ccd9e3b6f5",
+          "bbox": [
+            0.681875,
+            0.9455909943714822,
+            0.769375,
+            1.0
+          ],
+          "crc": 3787942199
+        }
+      ]
+    },
+    {
+      "image_id": "1f3724452eb0e14f",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "d70e3f2286ffa022b7ac52df8df487a339fffae59d2552d2747805b1bfe29f7a",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/slrjester/185333769",
+      "attribution": "SLR Jester",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "1f3724452eb0e14f_m0cyhj__423f5822.png",
+          "kind": "orange",
+          "sha256": "de2781b2e65f83de957e4de17f08c8b3734fcbc48d24398b153b98f0fcf7a6c6",
+          "bbox": [
+            0.231875,
+            0.6031894934333959,
+            0.455,
+            0.9071294559099438
+          ],
+          "crc": 3185399329
+        },
+        {
+          "MaskPath": "1f3724452eb0e14f_m0cyhj__5f2edb76.png",
+          "kind": "orange",
+          "sha256": "5043bb040d9f0ff590137f95c1e0124f3408167a1681f9155779f78b93808576",
+          "bbox": [
+            0.846875,
+            0.8714821763602252,
+            1.0,
+            1.0
+          ],
+          "crc": 3344604687
+        },
+        {
+          "MaskPath": "1f3724452eb0e14f_m0cyhj__bafa1179.png",
+          "kind": "orange",
+          "sha256": "1739bb8021c0965877373329fd5125b8905bf0a923d1f63802860508d44c4644",
+          "bbox": [
+            0.520625,
+            0.04971857410881801,
+            0.715,
+            0.33771106941838647
+          ],
+          "crc": 1847549013
+        }
+      ]
+    },
+    {
+      "image_id": "3d0afd5cc88a30ae",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "98343bd1feb8b22969c9b4380efb9b712d83dfba23774ffd30f1a86ec5152e27",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/komponisto/5514618968",
+      "attribution": "Robin",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "3d0afd5cc88a30ae_m0cyhj__fd79e0b8.png",
+          "kind": "orange",
+          "sha256": "63005d5362da059a2c2132198769e004f21f4bb24021f392b22e53b4e064bdf2",
+          "bbox": [
+            0.44,
+            0.23876123876123875,
+            0.6533333333333333,
+            0.4805194805194805
+          ],
+          "crc": 744041648
+        }
+      ]
+    },
+    {
+      "image_id": "023005cd3bb81d31",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "414948f622f4babbbadc18e239e5f8833ee4ec9ef24399c47976b3fdf6a0f41a",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/minimages/8472221417",
+      "attribution": "Bre",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "023005cd3bb81d31_m09k_b_d8d739e5.png",
+          "kind": "lemon",
+          "sha256": "cec62542570d8c898a9e1d945aa3b25aa9032ced890a729ffc886d882a8d4121",
+          "bbox": [
+            0.4635983263598326,
+            0.02125,
+            0.8066945606694561,
+            0.289375
+          ],
+          "crc": 764202796
+        },
+        {
+          "MaskPath": "023005cd3bb81d31_m0cyhj__f12aa0cb.png",
+          "kind": "orange",
+          "sha256": "d0566fb2b14de59cb5ecde2329dbce2d8d77040a50fef84372c3a41bf35c340b",
+          "bbox": [
+            0.17405857740585773,
+            0.560625,
+            0.596652719665272,
+            0.875
+          ],
+          "crc": 165005853
+        }
+      ]
+    },
+    {
+      "image_id": "0f270cd93a342531",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "c9c6373710bbedfcdac5dc35c08466bcc3702e8b8badbc69ee14ab2f434e1cf3",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/richardnorth/7037246859",
+      "attribution": "Richard North",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "0f270cd93a342531_m0cyhj__fcfc3ad4.png",
+          "kind": "orange",
+          "sha256": "816fe63bdad4851e15c8ed68e1ad0f669643b4fccbf52d9bbd1ca631495de636",
+          "bbox": [
+            0.20625,
+            0.0975,
+            0.804375,
+            0.905
+          ],
+          "crc": 1100160750
+        }
+      ]
+    },
+    {
+      "image_id": "1313d19e163e93a4",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "b2dc6883d31edab9f0409ede1bd2b7b7f9b622255bae9a4aa83d0bb052e76714",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/fdecomite/3375595540",
+      "attribution": "fdecomite",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "1313d19e163e93a4_m0cyhj__9b962828.png",
+          "kind": "orange",
+          "sha256": "046f1fbda715124ed03d1e6331f811a613afe1e931315f7b7fb369f8332132b6",
+          "bbox": [
+            0.205,
+            0.05333333333333334,
+            0.8025,
+            0.86
+          ],
+          "crc": 3346477787
+        }
+      ]
+    },
+    {
+      "image_id": "36bcc5ef734dad83",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "4d11288fcef8cbe970898a8173d29491fe146ced849908a314044c93feb13750",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/lablasco/4409819949",
+      "attribution": "Lablascovegmenu",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "36bcc5ef734dad83_m0cyhj__4413d444.png",
+          "kind": "orange",
+          "sha256": "6df30d8c2cf7e953706810b9a7a534085b2321b53dcfce453680ccd05c82de15",
+          "bbox": [
+            0.54875,
+            0.0,
+            0.785,
+            0.30833333333333335
+          ],
+          "crc": 4125174938
+        }
+      ]
+    },
+    {
+      "image_id": "3c22df7047a1dc35",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "b7dea0ad6b74a526019389315f843409d39897a426c133601dbfec6a79732b65",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/sonictk/397397451/",
+      "attribution": "sonictk",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "3c22df7047a1dc35_m0cyhj__54115a3a.png",
+          "kind": "orange",
+          "sha256": "ba1977c5b62d01403e1795bc5215c2fbec1cdc7463d26fa2af5222c735529a23",
+          "bbox": [
+            0.42375,
+            0.4430856067732832,
+            0.62375,
+            0.6312323612417686
+          ],
+          "crc": 2071716279
+        }
+      ]
+    },
+    {
+      "image_id": "066c6ee7a8120370",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "31a3b12e84940652a6c59f6967474db39f0a1b2475a2519372c76a62a225a6e0",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/59684364@N06/7323240414",
+      "attribution": "Chase Spivey",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "066c6ee7a8120370_m0fj52s_bfb54394.png",
+          "kind": "carrot",
+          "sha256": "8d823858b2f14c57a03c23d99f3f5ebf9dc0f4a44e89162ab89e367e9f2f8d6f",
+          "bbox": [
+            0.58625,
+            0.2973733583489681,
+            0.766875,
+            0.5628517823639775
+          ],
+          "crc": 3996891336
+        },
+        {
+          "MaskPath": "066c6ee7a8120370_m0fj52s_ff3d732a.png",
+          "kind": "carrot",
+          "sha256": "c2b8047fa84c9b557f9b04ccdc058c5d3920d225942e533f53b0e6c0f15fbabb",
+          "bbox": [
+            0.348125,
+            0.40431519699812385,
+            0.599375,
+            0.8292682926829268
+          ],
+          "crc": 476551087
+        }
+      ]
+    },
+    {
+      "image_id": "0a1fd12f6dfbcb93",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "cc3a1c796b5558d68728cd7005b68cf77e11449073f3af3e7e21b646735e50a4",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/mattholland/6325183534",
+      "attribution": "\u30de\u30c3\u30c8",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_13998597.png",
+          "kind": "carrot",
+          "sha256": "d4aad3237f41c4263b72a0af57f3594a52fbb3448a66e7362eb8dff9bd1d6b47",
+          "bbox": [
+            0.6334728033472803,
+            0.411875,
+            0.7163179916317992,
+            0.46125
+          ],
+          "crc": 3683358547
+        },
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_2595f61d.png",
+          "kind": "carrot",
+          "sha256": "41eb885309e40389bb7de177226a602d5895b8b39ef9b74b554cfb92c75ce19e",
+          "bbox": [
+            0.30376569037656903,
+            0.8225,
+            0.4309623430962343,
+            0.90625
+          ],
+          "crc": 254553825
+        },
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_8ede2b50.png",
+          "kind": "carrot",
+          "sha256": "1311f97e9bbe8440e63490ca8fdb34f6e8421d30c03e3bf8e81e90c3a852bbad",
+          "bbox": [
+            0.398326359832636,
+            0.29875,
+            0.48619246861924686,
+            0.35375
+          ],
+          "crc": 1359665183
+        },
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_96281b07.png",
+          "kind": "carrot",
+          "sha256": "a0e54c2fbab1fea6069632cb6efb17274d0b8736b49813cf8e834db7303862a9",
+          "bbox": [
+            0.1514644351464435,
+            0.419375,
+            0.2510460251046025,
+            0.469375
+          ],
+          "crc": 2982341335
+        },
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_b79c9fed.png",
+          "kind": "carrot",
+          "sha256": "3964fe1b32e5f79e1316a8db418369821783ba72292f73921bf045fc1fc371db",
+          "bbox": [
+            0.5849372384937238,
+            0.299375,
+            0.6711297071129707,
+            0.33
+          ],
+          "crc": 3942370821
+        },
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_c8b1c53e.png",
+          "kind": "carrot",
+          "sha256": "c8932999806f33c584829b67f89c41bae046225cbf8f9a7b1e5914890b09986f",
+          "bbox": [
+            0.0016736401673640166,
+            0.43125,
+            0.11046025104602511,
+            0.500625
+          ],
+          "crc": 3494741930
+        },
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_d50ac044.png",
+          "kind": "carrot",
+          "sha256": "edad21121d7aa1c1bd57b2d552959a7e6e21681ea1e482058fa62badbf183dfc",
+          "bbox": [
+            0.5799163179916318,
+            0.334375,
+            0.6928870292887029,
+            0.411875
+          ],
+          "crc": 3147045598
+        },
+        {
+          "MaskPath": "0a1fd12f6dfbcb93_m0fj52s_ee3fbd34.png",
+          "kind": "carrot",
+          "sha256": "c3c22b2bd323b512799cde91ded8733d7b41b5ab2c8b915418174e7c44ef23c3",
+          "bbox": [
+            0.07196652719665272,
+            0.4525,
+            0.1280334728033473,
+            0.528125
+          ],
+          "crc": 867854665
+        }
+      ]
+    },
+    {
+      "image_id": "1f27c3a90dd346e8",
+      "status": "ok",
+      "selected_form": "multi",
+      "sha256": "95e6231e21a9f1abcf6c8da0666dff9cc39ba004ffc60e5fe95a3c7076171ad1",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/whitneyinchicago/3758103918",
+      "attribution": "Whitney",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "1f27c3a90dd346e8_m0fj52s_a7cf5f37.png",
+          "kind": "carrot",
+          "sha256": "f9ebfcee4d3675003c4aad6f8d17d263d3ad7eb888aa5351efef1e1689c5be5a",
+          "bbox": [
+            0.230625,
+            0.42125,
+            0.999375,
+            0.57625
+          ],
+          "crc": 2035550673
+        },
+        {
+          "MaskPath": "1f27c3a90dd346e8_m0fj52s_d7f16738.png",
+          "kind": "carrot",
+          "sha256": "de35b95dbe4e84ac1c63377391fb7ba38156850bf90a94436c4157fb51d602c6",
+          "bbox": [
+            0.339375,
+            0.0,
+            0.996875,
+            0.500625
+          ],
+          "crc": 1118411992
+        }
+      ]
+    },
+    {
+      "image_id": "0bdf8bc4a1d31539",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "b2612e0ea144f6f8704784eb896787deefc567ec281130a428c02916f55d45fe",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/brettf/196669267",
+      "attribution": "Brett Forsyth",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "0bdf8bc4a1d31539_m0fj52s_784a9d18.png",
+          "kind": "carrot",
+          "sha256": "bb61520ff0384613315029c161b0c0e0c2e79c27a89c94c398b85f4cddd08cb1",
+          "bbox": [
+            0.139375,
+            0.2846441947565543,
+            0.81125,
+            0.901685393258427
+          ],
+          "crc": 1986280402
+        }
+      ]
+    },
+    {
+      "image_id": "07384734b89a536d",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "dd9a9cedb98c2d79e5dd49e7bf39b71bc97eaa845b2b4fc112b743aa2984c364",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/stampinmom/8574899550",
+      "attribution": "AForestFrolic",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "07384734b89a536d_m0fj52s_b0a9bcd6.png",
+          "kind": "carrot",
+          "sha256": "9a6c3f8e7152d84fe92dcfc4a932f501f92aa014578d5d9c7b0a9e5ee696ce43",
+          "bbox": [
+            0.6405228758169934,
+            0.14869281045751634,
+            0.7663398692810458,
+            0.6568627450980392
+          ],
+          "crc": 2365511064
+        }
+      ]
+    },
+    {
+      "image_id": "0cb5f286d3c99ff8",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "76de5c34a503e57fc44320123f7524ddd03bc02b450b76d863ab75b4841b1560",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/39718079@N00/720997418",
+      "attribution": "David Blaine",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "0cb5f286d3c99ff8_m0fj52s_a44246ab.png",
+          "kind": "carrot",
+          "sha256": "b4fa09da1830d014de1b7488cf7081f1af6c09fbb36bec04f57a9b0eff067c08",
+          "bbox": [
+            0.369375,
+            0.5747883349012229,
+            0.53625,
+            0.9388523047977423
+          ],
+          "crc": 518019228
+        }
+      ]
+    },
+    {
+      "image_id": "1fc719550389ee29",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "c6f53acb66123fb3d67e7a1b84f1e0cab29df75900de5c07bed614fa9b6caedd",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/nolanob/6698468927",
+      "attribution": "Nolan O&#x27;Brien",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "1fc719550389ee29_m0fj52s_4c67182a.png",
+          "kind": "carrot",
+          "sha256": "250ff3094b9c72ee7a809990073f8a283f58fa4fd3b30b8a146edbd630cfda43",
+          "bbox": [
+            0.351875,
+            0.555,
+            0.375,
+            0.655
+          ],
+          "crc": 773813283
+        }
+      ]
+    },
+    {
+      "image_id": "3acdc8b1040c232f",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "7f45e72512b3855dfd053193512eb534919ff0234ab95592e0cbf4823104ab06",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/neeta_lind/15443079279",
+      "attribution": "Neeta Lind",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "3acdc8b1040c232f_m0fj52s_8aef6cc5.png",
+          "kind": "carrot",
+          "sha256": "7e637094541cbce0477d307ef48e070c6f2e7d717a34e8c86320ed18bc1fa72c",
+          "bbox": [
+            0.405,
+            0.14833333333333334,
+            0.609375,
+            0.39
+          ],
+          "crc": 4101234775
+        }
+      ]
+    },
+    {
+      "image_id": "0bf6338f701cbc6b",
+      "status": "ok",
+      "selected_form": "single",
+      "sha256": "d5a8a3bbc7557a30afd722169e9651c74a04dcd057bfa0b30d2c9852703a89ff",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/44381068@N04/4179680636",
+      "attribution": "wandering.dj",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "0bf6338f701cbc6b_m0fj52s_25f0f43d.png",
+          "kind": "carrot",
+          "sha256": "341b092a3ae568e8fa2c85eb6278221e1b126cdcda00e8ef2eb7f19be439ac8f",
+          "bbox": [
+            0.49765625,
+            0.6125,
+            0.55546875,
+            0.6666666666666666
+          ],
+          "crc": 3258804980
+        }
+      ]
+    },
+    {
+      "image_id": "238f41e4b7017032",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "1d728505e5c8b236fa5deb3522db223e56b53b954b6c0f9ce8a09812342d6245",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/gonzaloriestra/15459835700",
+      "attribution": "Gonzalo Riestra",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "238f41e4b7017032_m05zsy_522d511e.png",
+          "kind": "pumpkin",
+          "sha256": "0e9ce28407bb48cfb0059e1699e6190192b669c2680e6b27212ebdba05038e2b",
+          "bbox": [
+            0.66375,
+            0.4971857410881801,
+            0.94375,
+            0.8677298311444653
+          ],
+          "crc": 4277271296
+        }
+      ]
+    },
+    {
+      "image_id": "096dcee9eff4db0e",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "0d1215e2371fd58dacdd7e3a022cf1d13cbef885eb2f6d3e73acbcd1341c7c5c",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/stone-soup/430097046",
+      "attribution": "jules",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "096dcee9eff4db0e_m09k_b_4368ab17.png",
+          "kind": "lemon",
+          "sha256": "8fbff34167a68fe39dcc75905a0f1f2d05cbff5dc5ce8ba3050636b29ea1dc96",
+          "bbox": [
+            0.0,
+            0.4601063829787234,
+            0.194,
+            0.5970744680851063
+          ],
+          "crc": 214008843
+        },
+        {
+          "MaskPath": "096dcee9eff4db0e_m09k_b_e3976c7a.png",
+          "kind": "lemon",
+          "sha256": "efb27c9bd44a412df3a884c3f209523b94445a20e8e50fa92c9432b1fb8db186",
+          "bbox": [
+            0.001,
+            0.5751329787234043,
+            0.218,
+            0.7174202127659575
+          ],
+          "crc": 1455129921
+        }
+      ]
+    },
+    {
+      "image_id": "01659c584d7b2138",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "9e7e8f78c58ebd5e7268319f3d14258b3291cff2a8ea7b531ab523dbe4a3c683",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/ambroselittle/5141313125",
+      "attribution": "Ambrose Little",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_17551eca.png",
+          "kind": "pumpkin",
+          "sha256": "251752f22e1101822de1913e820b836c764082f59459b082660b0edb71e6a651",
+          "bbox": [
+            0.8075,
+            0.5683333333333334,
+            0.90375,
+            0.6708333333333333
+          ],
+          "crc": 4214816814
+        },
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_1b177cd7.png",
+          "kind": "pumpkin",
+          "sha256": "f4321a1534504184ccd5743192ce78b4f51d1d7a1729318ad9831e77ec8747b4",
+          "bbox": [
+            0.790625,
+            0.49333333333333335,
+            0.88125,
+            0.6116666666666667
+          ],
+          "crc": 3659405418
+        },
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_1b7356d7.png",
+          "kind": "pumpkin",
+          "sha256": "c96af562c95c5b712c7ab97319fdd1b1f3f2162c62c775c65dea624677a99fa6",
+          "bbox": [
+            0.656875,
+            0.5275,
+            0.764375,
+            0.6558333333333334
+          ],
+          "crc": 969475801
+        },
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_25bf5243.png",
+          "kind": "pumpkin",
+          "sha256": "4d99ba2a9a5698e695880fbd71956acd151dd4a7c1bfb9cebb62a378328cc7b6",
+          "bbox": [
+            0.939375,
+            0.4608333333333333,
+            0.999375,
+            0.5575
+          ],
+          "crc": 3106497966
+        },
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_374de8e4.png",
+          "kind": "pumpkin",
+          "sha256": "bf9b8cee0522793392c3432f5f784128a49a70ad41152bd91b26b9068e5f783f",
+          "bbox": [
+            0.691875,
+            0.6458333333333334,
+            0.805625,
+            0.8041666666666667
+          ],
+          "crc": 2586428019
+        },
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_493dc643.png",
+          "kind": "pumpkin",
+          "sha256": "819f76797254e7dbf0cb933822cf45e02200401bdab1f50271e6430353ad9005",
+          "bbox": [
+            0.43,
+            0.625,
+            0.535,
+            0.7458333333333333
+          ],
+          "crc": 14665327
+        },
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_57103a61.png",
+          "kind": "pumpkin",
+          "sha256": "0f7d4cde615d4d6ddb9d7b75ab35afb33849d197812a3fa9a6d2499b6c3ce2e6",
+          "bbox": [
+            0.806875,
+            0.5716666666666667,
+            0.92625,
+            0.77
+          ],
+          "crc": 3175063136
+        },
+        {
+          "MaskPath": "01659c584d7b2138_m05zsy_72a08497.png",
+          "kind": "pumpkin",
+          "sha256": "ed726577c807dd684d9143a3ba7a8ebe1445a08f09dc5b5714806e8761c7d371",
+          "bbox": [
+            0.565,
+            0.5266666666666666,
+            0.63375,
+            0.6183333333333333
+          ],
+          "crc": 1881462625
+        }
+      ]
+    },
+    {
+      "image_id": "0b25261f548a66b4",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "7859f835c003375eff5125e862a23f5e9af07dbe034a66b4a06bb6e3f07c4242",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/allagashbrewing/15476627311",
+      "attribution": "Allagash Brewing",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "0b25261f548a66b4_m05zsy_4b058898.png",
+          "kind": "pumpkin",
+          "sha256": "037ddaf399d2dd9cdb4a3eea5e52fb8e376c2e4f1f9a78771279813e283fd4d8",
+          "bbox": [
+            0.74125,
+            0.32926829268292684,
+            1.0,
+            0.8639774859287055
+          ],
+          "crc": 1054346923
+        },
+        {
+          "MaskPath": "0b25261f548a66b4_m05zsy_bba91429.png",
+          "kind": "pumpkin",
+          "sha256": "64b741e02fab7bc50111b1ab9e76447d4eff4dde2bd590325d5ecccf36301be0",
+          "bbox": [
+            0.341875,
+            0.30393996247654786,
+            0.734375,
+            0.99812382739212
+          ],
+          "crc": 1653113017
+        }
+      ]
+    },
+    {
+      "image_id": "07168590a17ecdfd",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "484b3e1d7159bb29efa52329ab124ce24b86f4616bba1e0aa5653c33ad7157f9",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/62518311@N00/6303160012",
+      "attribution": "Daniel Lobo",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "07168590a17ecdfd_m05zsy_28d43d45.png",
+          "kind": "pumpkin",
+          "sha256": "6b2bab5b62bea8ee82e0bc8d6b6dae16cb18a8aa88ac4feb2677f8d012388bc0",
+          "bbox": [
+            0.1925,
+            0.18083333333333335,
+            0.779375,
+            0.91
+          ],
+          "crc": 2177691724
+        }
+      ]
+    },
+    {
+      "image_id": "028f06c317458a8b",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "29193757ac3b1d75489dde6edb4715963ef58123377196a8c05648003badfbcc",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/ayca13/21011685179",
+      "attribution": "Ayca Wilson",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "028f06c317458a8b_m09k_b_5f1184ba.png",
+          "kind": "lemon",
+          "sha256": "ffdf8f636ef2634a3416d12483f3a4f6076503c995eaff5850529561e39c6bec",
+          "bbox": [
+            0.469375,
+            0.0,
+            0.6575,
+            0.2588888888888889
+          ],
+          "crc": 2603729630
+        },
+        {
+          "MaskPath": "028f06c317458a8b_m09k_b_86f235cc.png",
+          "kind": "lemon",
+          "sha256": "df40c1a4777f81029a32915a5894b01b7bf53448ef291ac19da0fa7dcc406061",
+          "bbox": [
+            0.24,
+            0.42,
+            0.455,
+            0.78
+          ],
+          "crc": 3229619261
+        },
+        {
+          "MaskPath": "028f06c317458a8b_m09k_b_aa5491c0.png",
+          "kind": "lemon",
+          "sha256": "62e3833f3d89af7668ef0369eb2914a1af1abb30720fe18bbf5512f6ada0341a",
+          "bbox": [
+            0.5075,
+            0.3433333333333333,
+            0.723125,
+            0.6988888888888889
+          ],
+          "crc": 4232674590
+        },
+        {
+          "MaskPath": "028f06c317458a8b_m09k_b_e5a89270.png",
+          "kind": "lemon",
+          "sha256": "cb5c987d413ece292ae825344fd1a665ae24f96d1f38a26ea1be6e8ac0ca6d8f",
+          "bbox": [
+            0.26875,
+            0.0022222222222222222,
+            0.439375,
+            0.3011111111111111
+          ],
+          "crc": 3279954966
+        }
+      ]
+    },
+    {
+      "image_id": "098133e8c4f3b4f7",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "18d55d2a2465a702b55a0af1ae1c19a1a4d1963dd5a835b84c952b4875640015",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/koadmunkee/8089339770",
+      "attribution": "george ruiz",
+      "visual_stratum": "exclude-incidental-person-or-illustration",
+      "mask_hashes": [
+        {
+          "MaskPath": "098133e8c4f3b4f7_m05zsy_8c239d9f.png",
+          "kind": "pumpkin",
+          "sha256": "bb9ac356ffeecfa6716f963520e86ce2103b85a2c27ba8941a1ff21824a35ebe",
+          "bbox": [
+            0.2800751879699248,
+            0.430625,
+            0.8825187969924813,
+            0.805625
+          ],
+          "crc": 332874757
+        }
+      ]
+    },
+    {
+      "image_id": "32ad2e80faba005e",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "7852de1a69a7c394e1fb9a147342fde0e6fb878b4e622298d13fae2e3c874e24",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/thechanel/4626236698",
+      "attribution": "TheChanel",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "32ad2e80faba005e_m09k_b_0d218887.png",
+          "kind": "lemon",
+          "sha256": "fcc949bc0ddb84a755b714c3fff451eacdc027fb7534065c05f891db62717a61",
+          "bbox": [
+            0.291875,
+            0.6675,
+            0.55375,
+            0.8558333333333333
+          ],
+          "crc": 3411968823
+        },
+        {
+          "MaskPath": "32ad2e80faba005e_m09k_b_7757882e.png",
+          "kind": "lemon",
+          "sha256": "56f1875908ee0317cd0bed8b873f3171474da5fad577f94cb7fafc37d9882f31",
+          "bbox": [
+            0.179375,
+            0.6616666666666666,
+            0.325625,
+            0.8416666666666667
+          ],
+          "crc": 2530226611
+        }
+      ]
+    },
+    {
+      "image_id": "2700ad0d32e0402e",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "78f55ef296abe6717b38de99264c793ab5a6d7a13cdbbeec32e4be91f5e326a5",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/dierken/7998425310",
+      "attribution": "Mike",
+      "visual_stratum": "ambiguous-context",
+      "mask_hashes": [
+        {
+          "MaskPath": "2700ad0d32e0402e_m015x4r_ad92716a.png",
+          "kind": "tomato",
+          "sha256": "b49a0fcd22736dc4e8f230c8385d7af92e68ca59777fca2f7afa5d793610303f",
+          "bbox": [
+            0.7225,
+            0.4146341463414634,
+            0.985,
+            1.0
+          ],
+          "crc": 1511222047
+        }
+      ]
+    },
+    {
+      "image_id": "3a84e9820d1b3888",
+      "status": "excluded-prospective-author",
+      "selected_form": "negative",
+      "sha256": null,
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/notahipster/4750574456",
+      "attribution": "Stacy Spensley",
+      "visual_stratum": null,
+      "mask_hashes": []
+    },
+    {
+      "image_id": "25083dba12e5ba8f",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "4f26d03c181eef1ea049ef825724df4bf87dd56a29b683f6ca45a587436942c5",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/matang_agila/2977120135",
+      "attribution": "Lito Dela Casa",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "25083dba12e5ba8f_m09k_b_37a1b49a.png",
+          "kind": "lemon",
+          "sha256": "13e8bdbb86c63c395e97011e0da4a6a655322bf0e7d51cdbb4753cc5146ded49",
+          "bbox": [
+            0.679375,
+            0.31833333333333336,
+            1.0,
+            0.7658333333333334
+          ],
+          "crc": 3457182861
+        },
+        {
+          "MaskPath": "25083dba12e5ba8f_m09k_b_6391aec4.png",
+          "kind": "lemon",
+          "sha256": "b6c980f0c32bc6bba83f8f7a69935f9f42d16f0afd5b00865b42f59b2465795b",
+          "bbox": [
+            0.24625,
+            0.028333333333333332,
+            0.530625,
+            0.4008333333333333
+          ],
+          "crc": 2452907125
+        },
+        {
+          "MaskPath": "25083dba12e5ba8f_m09k_b_7192a201.png",
+          "kind": "lemon",
+          "sha256": "ba315e21fb84a4ab06633c9006091aa5697722fabdf9c6abc09332eb3da3abf0",
+          "bbox": [
+            0.539375,
+            0.024166666666666666,
+            0.83875,
+            0.43916666666666665
+          ],
+          "crc": 2897227345
+        },
+        {
+          "MaskPath": "25083dba12e5ba8f_m09k_b_97034dbd.png",
+          "kind": "lemon",
+          "sha256": "84b516fc96d690345d7738064049d4dd589f9f65056b511c3570f20454981b9c",
+          "bbox": [
+            0.355,
+            0.3275,
+            0.6875,
+            0.7608333333333334
+          ],
+          "crc": 2599721396
+        },
+        {
+          "MaskPath": "25083dba12e5ba8f_m09k_b_9e1eb22c.png",
+          "kind": "lemon",
+          "sha256": "f84bdd736e9daff66ec3c1a471a9274e65ef204a30f653fe3a763a0ae24281ad",
+          "bbox": [
+            0.055,
+            0.3233333333333333,
+            0.353125,
+            0.7091666666666666
+          ],
+          "crc": 1791951850
+        }
+      ]
+    },
+    {
+      "image_id": "08c1e885f76493c4",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "939ef7bcf1bb6baf51e0f8aa1e82279975ca05a2635825752ac90db1a5190954",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/theparanormalist/18789401669",
+      "attribution": "Renae Rude",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "08c1e885f76493c4_m05zsy_3a2bf785.png",
+          "kind": "pumpkin",
+          "sha256": "481404d7f2928e4758ffad4f746a70412162ab200da84ea8eee710b4e523b7ce",
+          "bbox": [
+            0.0,
+            0.6795252225519288,
+            0.2837301587301587,
+            1.0
+          ],
+          "crc": 2974438817
+        },
+        {
+          "MaskPath": "08c1e885f76493c4_m05zsy_a41eade9.png",
+          "kind": "pumpkin",
+          "sha256": "b78af77981d1ab05ea0bcdf79382141ab31f6f04af554cf297aa2d791588a0a2",
+          "bbox": [
+            0.38492063492063494,
+            0.9020771513353115,
+            0.8561507936507936,
+            1.0
+          ],
+          "crc": 93242767
+        },
+        {
+          "MaskPath": "08c1e885f76493c4_m05zsy_b479a37a.png",
+          "kind": "pumpkin",
+          "sha256": "0fa376f628456f3b319e091d9204fd817714f355ad0fd65016fe3d2308e0465f",
+          "bbox": [
+            0.9345238095238095,
+            0.8536102868447082,
+            1.0,
+            1.0
+          ],
+          "crc": 1652055819
+        },
+        {
+          "MaskPath": "08c1e885f76493c4_m05zsy_f2329c2e.png",
+          "kind": "pumpkin",
+          "sha256": "c7ae6b824dfce988839fefb8445a924e230e6f69eda32a76baac85225d9a4541",
+          "bbox": [
+            0.03869047619047619,
+            0.10089020771513353,
+            0.8938492063492064,
+            0.9317507418397626
+          ],
+          "crc": 1268957496
+        }
+      ]
+    },
+    {
+      "image_id": "3c475424e4298e81",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "4d5215616abd7d26de26a7b5f047f54689102d70acfafd231b4a963f33549761",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/plutor/285134844",
+      "attribution": "Logan Ingalls",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "3c475424e4298e81_m05zsy_36ed8d9a.png",
+          "kind": "pumpkin",
+          "sha256": "7093bd4c856cc455b9c8edf22184dd39c9e2ea1b89ca8f9c409b871c2b074785",
+          "bbox": [
+            0.265625,
+            0.23833333333333334,
+            0.7125,
+            0.8391666666666666
+          ],
+          "crc": 2547652542
+        }
+      ]
+    },
+    {
+      "image_id": "3a85eafe07b711e8",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "e3d866aeaeb121d29be5b565168c3bb2dcc8c41a38c0f80955d0172e784d9fba",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/janitors/17398270486",
+      "attribution": "K\u0101rlis Dambr\u0101ns",
+      "visual_stratum": "whole-visible",
+      "mask_hashes": [
+        {
+          "MaskPath": "3a85eafe07b711e8_m09k_b_b44df279.png",
+          "kind": "lemon",
+          "sha256": "981f8fa8ab615190eb4056962eb2b410c25eefa7b8c13c29ca13fcb2070fc873",
+          "bbox": [
+            0.4268292682926829,
+            0.179375,
+            0.5656660412757973,
+            0.30875
+          ],
+          "crc": 816791586
+        }
+      ]
+    },
+    {
+      "image_id": "0a026f69f76b37d4",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "fbc9e28ec3aba74e77d9ef2c4f1e2c63c113eb4ff91b591ec79024732bfc3693",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/gustavthree/15564917951",
+      "attribution": "petrr",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "0a026f69f76b37d4_m05zsy_43fe7f40.png",
+          "kind": "pumpkin",
+          "sha256": "3e0cfc067840f1e19f20bfbc4607b946e523428fa76a128ad383b9b1da4ef6fd",
+          "bbox": [
+            0.0,
+            0.3875,
+            0.478125,
+            0.846875
+          ],
+          "crc": 324410049
+        },
+        {
+          "MaskPath": "0a026f69f76b37d4_m05zsy_ebe3918d.png",
+          "kind": "pumpkin",
+          "sha256": "7bfdd2a31825d2e29d5b1296fc6ed36809f3ce76f206d8a9fde1e97b38ea37db",
+          "bbox": [
+            0.640625,
+            0.0,
+            1.0,
+            0.3359375
+          ],
+          "crc": 3259454529
+        },
+        {
+          "MaskPath": "0a026f69f76b37d4_m05zsy_feb4bde0.png",
+          "kind": "pumpkin",
+          "sha256": "0f32c8a3fea3bddd9d8814600b2863cfda54883d98fea2c1274e516ea3a65f5a",
+          "bbox": [
+            0.4984375,
+            0.315625,
+            0.996875,
+            0.7765625
+          ],
+          "crc": 48679499
+        }
+      ]
+    },
+    {
+      "image_id": "0c239652dc8c7f34",
+      "status": "ok",
+      "selected_form": "negative",
+      "sha256": "bb6f968d9f4a6d9c419d2f5ba55ac722e69d2eb1b38d83f1628e8fd8d6ba69de",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://www.flickr.com/photos/harshlight/14985861553",
+      "attribution": "HarshLight",
+      "visual_stratum": "prepared-or-peel-removed",
+      "mask_hashes": [
+        {
+          "MaskPath": "0c239652dc8c7f34_m05zsy_8639dd1b.png",
+          "kind": "pumpkin",
+          "sha256": "d14a13a94546aa521364defbe2c8add94ffddf9c4a6298f5f51e4c766610a812",
+          "bbox": [
+            0.265625,
+            0.22138836772983114,
+            0.731875,
+            0.8245778611632271
+          ],
+          "crc": 2857485144
+        }
+      ]
+    }
+  ],
+  "model": {
+    "sha256": "ee692ec7d5d628a50999da996a5f28d60bc8b4b1048df54b9c26568fa8bc5db1",
+    "bytes": 3555976,
+    "input": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "output": [
+      1,
+      17,
+      64,
+      64
+    ],
+    "private": true,
+    "parent_model": "5558182cf01b5d27392b01f504a83eb49ce913c4fac072b916aa79267ab86d33"
+  },
+  "training_history": {
+    "baseline": {
+      "cut": 0.65,
+      "cap": 8,
+      "hits": 15,
+      "targets": 32,
+      "known_negative": 0,
+      "unknown": 55,
+      "duplicates": 3,
+      "small_hits": 1,
+      "small_targets": 3,
+      "median_ms": 13.053461749223061,
+      "matched_name_correct": 0,
+      "matched_name_assessed": 0
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.935294168336051,
+        "validation": {
+          "cut": 0.65,
+          "cap": 8,
+          "hits": 19,
+          "targets": 32,
+          "known_negative": 0,
+          "unknown": 84,
+          "duplicates": 5,
+          "small_hits": 1,
+          "small_targets": 3,
+          "median_ms": 23.944551499880617,
+          "matched_name_correct": 3,
+          "matched_name_assessed": 24
+        },
+        "objective": 12.9,
+        "seconds": 9.435462951660156
+      },
+      {
+        "epoch": 2,
+        "loss": 1.688836239633106,
+        "validation": {
+          "cut": 0.65,
+          "cap": 8,
+          "hits": 16,
+          "targets": 32,
+          "known_negative": 0,
+          "unknown": 58,
+          "duplicates": 2,
+          "small_hits": 1,
+          "small_targets": 3,
+          "median_ms": 5.622238622891018,
+          "matched_name_correct": 3,
+          "matched_name_assessed": 18
+        },
+        "objective": 12.7,
+        "seconds": 4.526431560516357
+      },
+      {
+        "epoch": 3,
+        "loss": 1.5263203950155348,
+        "validation": {
+          "cut": 0.65,
+          "cap": 8,
+          "hits": 17,
+          "targets": 32,
+          "known_negative": 0,
+          "unknown": 87,
+          "duplicates": 3,
+          "small_hits": 0,
+          "small_targets": 3,
+          "median_ms": 5.465471374918707,
+          "matched_name_correct": 4,
+          "matched_name_assessed": 20
+        },
+        "objective": 11.95,
+        "seconds": 4.47148060798645
+      },
+      {
+        "epoch": 4,
+        "loss": 1.5173078378041585,
+        "validation": {
+          "cut": 0.65,
+          "cap": 8,
+          "hits": 20,
+          "targets": 32,
+          "known_negative": 0,
+          "unknown": 85,
+          "duplicates": 4,
+          "small_hits": 0,
+          "small_targets": 3,
+          "median_ms": 5.637837624817621,
+          "matched_name_correct": 4,
+          "matched_name_assessed": 24
+        },
+        "objective": 14.55,
+        "seconds": 4.452270030975342
+      }
+    ],
+    "selected": {
+      "epoch": 4,
+      "loss": 1.5173078378041585,
+      "validation": {
+        "cut": 0.65,
+        "cap": 8,
+        "hits": 20,
+        "targets": 32,
+        "known_negative": 0,
+        "unknown": 85,
+        "duplicates": 4,
+        "small_hits": 0,
+        "small_targets": 3,
+        "median_ms": 5.637837624817621,
+        "matched_name_correct": 4,
+        "matched_name_assessed": 24
+      },
+      "objective": 14.55,
+      "seconds": 4.452270030975342
+    },
+    "train_images": 165,
+    "validation_images": 14,
+    "gate": {
+      "cut": 0.65,
+      "cap": 8
+    }
+  },
+  "prospective": {
+    "source_receipt_sha256": "cc60c5789a9bb572d5f2d165806abab631fb4d80c6dd78dd50ba600e16a7c8c8",
+    "strata": {
+      "method": "Visual source-only context strata fixed before any new prospective model inference; no source annotation changed, ambiguous citrus or occlusion retained. Photo-level strata only, not per-instance label validation. All official masks kept in overall metrics. No class inferred from filenames.",
+      "rows": [
+        {
+          "id": "9bf0e667c2fa03d8",
+          "stratum": "whole-visible",
+          "source_sha256": "d8493f0d032f2e93a58a945fb53da4f0979a179ffc9388dae16850e6c15fffb5",
+          "mask_sha256s": [
+            "5e2009e6f21e603909221414f907917405a6f01fe5911dfcafb241c9b6e2136d",
+            "3f0d783003d19f5e80576e0a33ca8d922cd33d7807f48adf0b7cefea57ffc5c9"
+          ]
+        },
+        {
+          "id": "4f9d3f3c5799a974",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "00aa222af5ae2b3f3d9fc8400577d1890bd27ebb4b859c38c1e26d40a6142b4a",
+          "mask_sha256s": [
+            "23197b3104cfe6a5a3bf92921ed9fb5bf49ced1939e2bb0a929197666a2202f2",
+            "d90c7e03e906a827c214489e4e9ca04628e5c74beea94bbc3b237aa88b43b593"
+          ]
+        },
+        {
+          "id": "6db9e48832dcd770",
+          "stratum": "whole-visible",
+          "source_sha256": "5bd06748e691e4f013d7f4f6a72531733511df6a4a0dcf5415097f02240f74a9",
+          "mask_sha256s": [
+            "fecf17a92797cd4de70f0bf42f660b4ac98079e73405e72bef1b42141d709337",
+            "14019ffdff83b9fe13963234780939dfba9f400822660f8c422ee92acdb6283e"
+          ]
+        },
+        {
+          "id": "a84baa836bffe1bf",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "b583de91e7bffe441987d0cf87627cc3e01cfc7bd50f39c70d687b23d6a29b4d",
+          "mask_sha256s": [
+            "dd5c25216460490bfae183a129e7adcb88e06d3b99919a68d4ef871830e1afa3",
+            "1bae0a7d749083e65b3fd79464f4522e7900cd9cd14acb4085e64e9218f07b3a"
+          ]
+        },
+        {
+          "id": "b1a6096b82680b08",
+          "stratum": "whole-visible",
+          "source_sha256": "a6ba9c9a0d2f73c7a896804cdc9df4f39bb8b1d4353184dc38ef9fc626cfebff",
+          "mask_sha256s": [
+            "90f43f022516cf964bd254fa843b0dfe5443ec83013b989b2334d9e524dad838"
+          ]
+        },
+        {
+          "id": "9cdd30e74b74b80f",
+          "stratum": "whole-visible",
+          "source_sha256": "cffa9ea50a3b41c5ed9f2b8d3ff288b7442e043770aa1597063e36bd6c60130c",
+          "mask_sha256s": [
+            "ce6f9c42ec8ee6b2fee01ff5f191fdc34efd9f2e6903f2bb23e4f0ca45e1140f"
+          ]
+        },
+        {
+          "id": "839a08e17cdbd22b",
+          "stratum": "whole-visible",
+          "source_sha256": "f6522d0a850d4d8010159c52d518d53669f501645ef5256bfa7b01214910d694",
+          "mask_sha256s": [
+            "6225050328451afc1e2c7e2fec22b2c35aaedeb8c77da553ffe6b832c2728090",
+            "429ab4d925db7ca3483efbe717b4623d53c1e993a5d6eea3f22df56bebafbc5e",
+            "5299306d2477765762a37e7615d93fa5631482e1faafb839372afade34054793",
+            "62d5565745f636c0801716048132cc392923b298df740bb694d82591a216ed89"
+          ]
+        },
+        {
+          "id": "d3828e85dfc4f447",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "c0d901838c2310ae36964aa2af3cf8a1ccec85bc22a866298813b0945df9f23b",
+          "mask_sha256s": [
+            "999f0636abf767bd182dba0537b78a89273e57b34fdabce7ea194620e8daab08",
+            "e7e7c570783091fdf3f8e895d9fec688142205ce49167e81530941b5c1d6c4dd",
+            "66236c0e43089f748200ebc411b7e4845c47eb6958b4592d79302a5af8415da5",
+            "1ee4bb3745337be80fd33869b9561f728141f9ac773487aaabddcf9d18a4ee6e",
+            "3a52cc67ef3f20597394fac619d42472a50ee3b8d761164cd44047739fecffee",
+            "fccc8293cd85ad9a6f92a0534c0f8d422c65edadcaa6bbbd46c3c9c4dd5df416"
+          ]
+        },
+        {
+          "id": "eeb93d366d6c69e7",
+          "stratum": "whole-visible",
+          "source_sha256": "f772a95463a42fbe2492f1e4b4cbef5586b2fc3a0cfa11b455e3cf3695248243",
+          "mask_sha256s": [
+            "2716e7be5b649aedcacbfbbdd44757b80f9f3142677b729b62d5a4790033fb95",
+            "9e71a2ff6f4a1a214698f3a1e94e38c249397e05c6bdd656acb57b3f2be0fccd"
+          ]
+        },
+        {
+          "id": "3e6bca02d6eb3c66",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "6b9b181c52572572ac61abd7f774d5f40e5fc6b0c80a2bc77617ba0e43d7a0f7",
+          "mask_sha256s": [
+            "39bf35dbe09eb57ed91b294ae232a42010dfeca1a37fcc7effd6bd765c807ad3",
+            "126d66214c5129314c9a2fbb09cbe9ecc6a62271d358679d52f7c212153346fd"
+          ]
+        },
+        {
+          "id": "4449db3e28d372c6",
+          "stratum": "whole-visible",
+          "source_sha256": "374ce3c7a8a5b217d1f33f9f034a1923ee3808370bbc18c092aa6d53b2d8d404",
+          "mask_sha256s": [
+            "42d69b1dc385ea9c1f84d18bd585e00e53ab478426615c16250c9684fca957aa"
+          ]
+        },
+        {
+          "id": "7406393b12ce459b",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "cfdee7f0b5c4cc667ab0ef46a5b290c3b95e7501ff3b4cbdda14de5a7927cf64",
+          "mask_sha256s": [
+            "17ffa2ed2372368e09870ebd805d776cee95e091e3e6320a09255edb6dc81e72"
+          ]
+        },
+        {
+          "id": "ace355ac2dac720b",
+          "stratum": "whole-identity-or-visibility-ambiguous",
+          "source_sha256": "f5cda7c25779ac9bf7b5cb2c3fdebe628dfe94858b464f3d91c49d76eb3da9da",
+          "mask_sha256s": [
+            "10fb718c07b0a2efb573da22e9df9e0fd438147074b656bd80cca81fe5233853",
+            "c174ad9cc18a5c17bdd4021c8c045e9c7b6f236e922798e24692bbd8f7547bd9",
+            "e003949b55172d58f39aebf4b8c2f9000f5475f9af4e7cc4be1233aae6e7ed36",
+            "7b76b8afab851d48c2a44dee048118a9e67ad59ca850f1bfbe8371bbf73516ae",
+            "f4aaa36d4635b7287bf0fc0f9eaae7988f0c97f748cb871b444a8406e6752b5b",
+            "6089066a716933947786e768dd20f3588237129b0eba5f8e254daa9b4cfefe64",
+            "689f44937b6cebd46935d7b48eacb15acb607d6b5472a1676d10ac7bd9132f98",
+            "ae1f6fc1a76a9120414ac116111ea23689c7d01484dee07142408b1a17503a4b",
+            "cebd510d2103b49cd1aae0c0111486bce7dcb062b8d39cf76a812fa2591d19af",
+            "4285791a57007036307ab0eaa9c64e92f6e0ca4de0ffe726554eddabe5f1da59",
+            "31f61a5ccd4b0061040539d891cd695edddfcd218bcdcb3e203e83c3a8fd0f23",
+            "a48619ae81a3857b271dc13f0e12a5d7ba5c5709f84bca1e5d0e7fedd603845e",
+            "1cdf427c251408325ff5c2875f4977664e824853b21884a452a6aede0c97abe6"
+          ]
+        },
+        {
+          "id": "823bc455eadfc3a7",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "5a6abfe315c69e889ac7b45f2bb2139d5cc0d07b7b9ac331670bd4786c8515f0",
+          "mask_sha256s": [
+            "e8b2ddf53862336a185f50f7e0204b527e6cd4065d57709b18d557f9ae2fde41",
+            "5a5cd9d82a818dddffe2f805e401f571324bd97162bc51f48c4a5f7120909260"
+          ]
+        },
+        {
+          "id": "19de07159a9364f0",
+          "stratum": "whole-identity-or-visibility-ambiguous",
+          "source_sha256": "fc10f8c61808c0442801350c570d7afa4359ccdc00a7cbc69d1da251f6e34a9d",
+          "mask_sha256s": [
+            "4bfcc9387f01602d7ae771901689d5c40c4bb17a8ab363c88a2ed24cabd7bcff",
+            "eb624ed16cbd517dbb13fec71ecada3994a53b3358c6b6113a66cf216e7248ea"
+          ]
+        },
+        {
+          "id": "8a32ad6d6dcc35ab",
+          "stratum": "whole-identity-or-visibility-ambiguous",
+          "source_sha256": "4d5be5cc02b1c0b048100c4af80cecaf9639d0a07f887523f2f05a32795a042a",
+          "mask_sha256s": [
+            "b40652031835c838db7041c9661e5c2db9e6a036b30db630990f085efc446b5b",
+            "3f01ee813383200a892b89abade203664a4fc1d829925d8987fac546cb9a084c"
+          ]
+        },
+        {
+          "id": "970880b08319ea45",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "c0e12ae46f12a14542abb4c68cac235158952a8b479c15ab9447c2b6d61de634",
+          "mask_sha256s": [
+            "762d0f88cf21f8f6bce767c6744f3a12cf82ae757e58d3437f24026686c84b2b"
+          ]
+        },
+        {
+          "id": "e618788dbca6a2d3",
+          "stratum": "cut-prepared-or-shaped",
+          "source_sha256": "c98da290b63467bd09d73bb879a01388a42cee557071736a4a2b004e751275a5",
+          "mask_sha256s": [
+            "f697b64baa64952467b78a291e54601c5210ba0a9fa1eba8dfefe3ddc040e36d"
+          ]
+        },
+        {
+          "id": "52ff40ea288c06c5",
+          "stratum": "whole-visible",
+          "source_sha256": "fcee2bb68391c63f3e08b48df357069aef8f69d8ca0d58fb301605e8a95429c5",
+          "mask_sha256s": [
+            "594480df38f6be1cfd71d67e39448f61fcbe7a37d57b12c1dbf0d85962e4e2f7",
+            "4c4ea4153fea0e95799406fc500e693ca5611d6710f1f9650e8a65c73f8cb483"
+          ]
+        },
+        {
+          "id": "8858d0f8673ca283",
+          "stratum": "whole-identity-or-visibility-ambiguous",
+          "source_sha256": "95a3802fcaeda78c6a95abd3e374337de13fedf654790ce6a3e027960168ff38",
+          "mask_sha256s": [
+            "7555c0ca6cfd891644d8a697a44718a8747d7a1939fa542052050a180404df57",
+            "2c8ab77675fa331bde5936715f91d8079d24db580487fd5fa24d3413a105d433"
+          ]
+        },
+        {
+          "id": "e090c9f151993eaf",
+          "stratum": "whole-visible",
+          "source_sha256": "6e027d5a91dd8be52282bfabc2f7fe8011f06b0da5fdaa5dd1664bdfc5401195",
+          "mask_sha256s": [
+            "af5a77286065e98d5a6dd579cc849ae08a6ff966d0c42549ffa9136a0275cde4",
+            "c51933dbff2e7fb326550992c21823723daaae4a1ff65251a3234a738a2dc46a",
+            "f72f0ea2f5d182a7ecfebd0196573f95c41231e5408cf7f5b3a738d2e641409e"
+          ]
+        },
+        {
+          "id": "6d7f17b17e058de9",
+          "stratum": "whole-identity-or-visibility-ambiguous",
+          "source_sha256": "5fef6b2b597751a4e9c503ad2b480056c97b10171b15bfae033131c5c6947664",
+          "mask_sha256s": [
+            "148fdd528b0987c196e9de04a783a7bfbc5f675130792cc590b9701bcf7bcbec",
+            "61c2ff12de59ce1515b884e36b689fc4c60e0c669e65aed1336931f3281e8e44",
+            "d62a1217286e204737a83fd3bd59d3133cf06d616f4ae4a83e3f4678c623cd3c",
+            "70de70d6c466a137edc6f1ba70235d75f50a17768b9c61e2c5843dd986dd1c53",
+            "ab90a6635e55887ef9de35abe36c5627c7a23c99ffb37f44b4cd005bb83625e7",
+            "bd7a569d1619a18d444d1239f6a0abf9589b09a6a5b4a73373826f1940e80b7e",
+            "2d9ec063aa2db5d0be3add29f6a65e0eaad56adfdb152eb7a586050936fff449",
+            "bc203ffae42091db5bfd391f2d0706b0cc6ee2df45c76e2516ade732eae989d3"
+          ]
+        },
+        {
+          "id": "5b5482686c6cce77",
+          "stratum": "annotated-other",
+          "source_sha256": "d047854d2828c21e61a64ac98a54cc7b2f9f8ed6bb90e2fefad9575446243547",
+          "mask_sha256s": [
+            "926dfcdb040e1651e292d3fde63db8a405f7bd07ee14c7796ec970c40e0dcddd"
+          ]
+        },
+        {
+          "id": "2047473ad7642fb5",
+          "stratum": "annotated-other",
+          "source_sha256": "a3aeaba56e1d1413171594ec958cb2304fe126a88f941ace403969ea1b794af0",
+          "mask_sha256s": [
+            "5ef6bd356a3f5842992903fe6c877be3d6885f48c9048077cf9f9a7cf4b1190d"
+          ]
+        },
+        {
+          "id": "de1fcb85d2b52ccf",
+          "stratum": "annotated-other",
+          "source_sha256": "bde5278a9fdd4210e8ec6075f52fb7dfd93627a9edbd360d6822a122b2ce2e1e",
+          "mask_sha256s": [
+            "ae48cea49a226bd0078a22543e9c5f28d061c78bcc5f5111cf6dc051a81cf3d4"
+          ]
+        },
+        {
+          "id": "4f074df569ef0be9",
+          "stratum": "annotated-other",
+          "source_sha256": "cd9e3468a14dc05c0e16faa1f578d263788804372c8e3cafb0475eff03b2eea4",
+          "mask_sha256s": [
+            "01c5299c837c5ddadb60fe24a9d59d67e9259f66aae508655f543904353137e9",
+            "86a54301051767b040c8a13a63cbf566a274c9d178e31624b6c7f7da83777f15"
+          ]
+        },
+        {
+          "id": "47b5d5ac38d3c714",
+          "stratum": "annotated-other",
+          "source_sha256": "e88a72afff9db300844f8fa8276255ee4984cbecbb90ed5e7eacc48ea5931a3c",
+          "mask_sha256s": [
+            "cb24405d6b6143061d72cb20e8b98064899007b8e530b1e10344b3172cdb1653"
+          ]
+        },
+        {
+          "id": "59a442f27683faf5",
+          "stratum": "annotated-other",
+          "source_sha256": "141f953ec14f69a1a5462b745cd5bd3190eb54acc15453fdfbb1cb4cbddffc8f",
+          "mask_sha256s": [
+            "1a0526f3f060fc772e1cf598351706130b2f84bbc3146d7980e45963e1134f25",
+            "7f976ec96794e82991e1d7c768938d90aaa353358a2d6d0ce9a0d9c5d0fe8048",
+            "56ee8ac9b399eb84fa8f880e396ee888fd323d648cb1bf6b2634aa5bc5f63cb1",
+            "d3ccce0eca6484f886d5b7725606121fc9458d5437a4486f6a9275cd06df4cee"
+          ]
+        },
+        {
+          "id": "e68bb0e03f9eb5d9",
+          "stratum": "annotated-other",
+          "source_sha256": "ce1d7a9cb295426333379c9d2535c233d7690f9850740b72fae0f06cd08b43df",
+          "mask_sha256s": [
+            "a6a25009106550ebeda01455ce912b6481759989498a0ca8c226a1150c87f511",
+            "22ec72ba8623c1f6196ca22fff24f69004cc2fde4452d8d5b0ee9ea4fc68c2c8",
+            "12c234dd9c12aff9096f74ba58b5d43fa587750dbaca71be3c11a921dbc9fc18",
+            "4b80ffd42826feeaf8b4940764e788c335db19284f824e037f28d1b763837afc"
+          ]
+        },
+        {
+          "id": "f41f1a33acc96801",
+          "stratum": "annotated-other",
+          "source_sha256": "1007e2ff5c62170e7d49894c35e56712c9bde81003a7d829a9f93eacfc665b20",
+          "mask_sha256s": [
+            "bee200309178718a5b77264fada2a1b0e54a004baddb7638ee6a11a521efd3fc"
+          ]
+        }
+      ]
+    },
+    "independence_audit": {
+      "note": "Before assessing candidate results, exclude any known author overlap, exact hash or perceptual distance <=8. Excluded photos remain diagnostics, not independent evidence. Upstream pretraining image exposure unknown. Compare with all accessible previous Open Images qualification and new training photos.",
+      "prior_and_train_comparisons": 316,
+      "rows": [
+        {
+          "id": "9bf0e667c2fa03d8",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 15,
+          "nearest_image_id": "f6d564bd1a412584",
+          "independent_candidate": true
+        },
+        {
+          "id": "4f9d3f3c5799a974",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 14,
+          "nearest_image_id": "730020d358ea3d82",
+          "independent_candidate": true
+        },
+        {
+          "id": "6db9e48832dcd770",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "c1fc5b4f5f75f945",
+          "independent_candidate": true
+        },
+        {
+          "id": "a84baa836bffe1bf",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 17,
+          "nearest_image_id": "df7e68b25fe60ac2",
+          "independent_candidate": true
+        },
+        {
+          "id": "b1a6096b82680b08",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 17,
+          "nearest_image_id": "238f41e4b7017032",
+          "independent_candidate": true
+        },
+        {
+          "id": "9cdd30e74b74b80f",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 8,
+          "nearest_image_id": "d5b47111f68a6846",
+          "independent_candidate": false
+        },
+        {
+          "id": "839a08e17cdbd22b",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 11,
+          "nearest_image_id": "ba67cd4669a926f5",
+          "independent_candidate": true
+        },
+        {
+          "id": "d3828e85dfc4f447",
+          "prior_author_overlap": true,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 11,
+          "nearest_image_id": "c552e01cc9f3f0be",
+          "independent_candidate": false
+        },
+        {
+          "id": "eeb93d366d6c69e7",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 17,
+          "nearest_image_id": "3301dbb40e74046c",
+          "independent_candidate": true
+        },
+        {
+          "id": "3e6bca02d6eb3c66",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "1c6d454460d1f469",
+          "independent_candidate": true
+        },
+        {
+          "id": "4449db3e28d372c6",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 19,
+          "nearest_image_id": "d93a9ec22d44e493",
+          "independent_candidate": true
+        },
+        {
+          "id": "7406393b12ce459b",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 14,
+          "nearest_image_id": "7b0f94ce0c3850aa",
+          "independent_candidate": true
+        },
+        {
+          "id": "ace355ac2dac720b",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "0cb5f286d3c99ff8",
+          "independent_candidate": true
+        },
+        {
+          "id": "823bc455eadfc3a7",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 12,
+          "nearest_image_id": "19bcf0cb834a7c54",
+          "independent_candidate": true
+        },
+        {
+          "id": "19de07159a9364f0",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "d5b47111f68a6846",
+          "independent_candidate": true
+        },
+        {
+          "id": "8a32ad6d6dcc35ab",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "238f41e4b7017032",
+          "independent_candidate": true
+        },
+        {
+          "id": "970880b08319ea45",
+          "prior_author_overlap": true,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 19,
+          "nearest_image_id": "ae4b5f936328666c",
+          "independent_candidate": false
+        },
+        {
+          "id": "e618788dbca6a2d3",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 20,
+          "nearest_image_id": "b1c300ae9f37a903",
+          "independent_candidate": true
+        },
+        {
+          "id": "52ff40ea288c06c5",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 19,
+          "nearest_image_id": "8087e2ef3f19aaf6",
+          "independent_candidate": true
+        },
+        {
+          "id": "8858d0f8673ca283",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 17,
+          "nearest_image_id": "69974d01b659acfe",
+          "independent_candidate": true
+        },
+        {
+          "id": "e090c9f151993eaf",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 13,
+          "nearest_image_id": "1bcc580ad0df7e92",
+          "independent_candidate": true
+        },
+        {
+          "id": "6d7f17b17e058de9",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 16,
+          "nearest_image_id": "e238009ba714c2f8",
+          "independent_candidate": true
+        },
+        {
+          "id": "5b5482686c6cce77",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 15,
+          "nearest_image_id": "897eb8ba55ceb227",
+          "independent_candidate": true
+        },
+        {
+          "id": "2047473ad7642fb5",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 17,
+          "nearest_image_id": "ba67cd4669a926f5",
+          "independent_candidate": true
+        },
+        {
+          "id": "de1fcb85d2b52ccf",
+          "prior_author_overlap": true,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 14,
+          "nearest_image_id": "ba67cd4669a926f5",
+          "independent_candidate": false
+        },
+        {
+          "id": "4f074df569ef0be9",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 15,
+          "nearest_image_id": "2df265ce586727d4",
+          "independent_candidate": true
+        },
+        {
+          "id": "47b5d5ac38d3c714",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 20,
+          "nearest_image_id": "2601272daf82eec5",
+          "independent_candidate": true
+        },
+        {
+          "id": "59a442f27683faf5",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "164800c3e0049465",
+          "independent_candidate": true
+        },
+        {
+          "id": "e68bb0e03f9eb5d9",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "2df265ce586727d4",
+          "independent_candidate": true
+        },
+        {
+          "id": "f41f1a33acc96801",
+          "prior_author_overlap": false,
+          "exact_overlap": false,
+          "nearest_dhash_distance": 18,
+          "nearest_image_id": "58f684e2ce0d8b13",
+          "independent_candidate": true
+        }
+      ]
+    },
+    "proposal_results": {
+      "old": {
+        "all": {
+          "targets": 57,
+          "matched": 24,
+          "proposals": 208,
+          "matched_name_correct": 0,
+          "other_annotated_overlap": 15,
+          "median_compute_ms": 31.012657500000046
+        },
+        "independent": {
+          "targets": 49,
+          "matched": 22,
+          "proposals": 185,
+          "matched_name_correct": 0,
+          "other_annotated_overlap": 15,
+          "median_compute_ms": 30.922135000000026
+        },
+        "whole-visible": {
+          "targets": 17,
+          "matched": 5,
+          "proposals": 51,
+          "matched_name_correct": 0,
+          "other_annotated_overlap": 0,
+          "median_compute_ms": 33.08112099999994
+        },
+        "cut-prepared-or-shaped": {
+          "targets": 10,
+          "matched": 8,
+          "proposals": 43,
+          "matched_name_correct": 0,
+          "other_annotated_overlap": 0,
+          "median_compute_ms": 31.905695500000093
+        }
+      },
+      "joint": {
+        "all": {
+          "targets": 57,
+          "matched": 29,
+          "proposals": 210,
+          "matched_name_correct": 11,
+          "other_annotated_overlap": 12,
+          "median_compute_ms": 35.41672149999988
+        },
+        "independent": {
+          "targets": 49,
+          "matched": 27,
+          "proposals": 184,
+          "matched_name_correct": 11,
+          "other_annotated_overlap": 11,
+          "median_compute_ms": 35.41672149999988
+        },
+        "whole-visible": {
+          "targets": 17,
+          "matched": 5,
+          "proposals": 55,
+          "matched_name_correct": 0,
+          "other_annotated_overlap": 0,
+          "median_compute_ms": 40.312444500000055
+        },
+        "cut-prepared-or-shaped": {
+          "targets": 10,
+          "matched": 9,
+          "proposals": 40,
+          "matched_name_correct": 3,
+          "other_annotated_overlap": 0,
+          "median_compute_ms": 39.78400999999997
+        }
+      }
+    },
+    "pipeline_results": {
+      "old": {
+        "all": {
+          "baseline": {
+            "box": {
+              "pred": 31,
+              "gt": 57,
+              "correct": 19,
+              "unmatched": 12,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 13.335810586151283
+            },
+            "overlay": {
+              "pred": 12,
+              "gt": 57,
+              "correct": 9,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 7.8657664612289135
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1251.73,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 35,
+              "gt": 57,
+              "correct": 19,
+              "unmatched": 16,
+              "wrong_class_mask_overlap": 7,
+              "duplicate": 0,
+              "iou_all": 13.10020891506344
+            },
+            "overlay": {
+              "pred": 20,
+              "gt": 57,
+              "correct": 12,
+              "unmatched": 8,
+              "wrong_class_mask_overlap": 6,
+              "duplicate": 0,
+              "iou_all": 10.232056974696416
+            },
+            "median_ms": 873.15,
+            "p95_ms": 1507.65,
+            "negative_overlay_count": 5
+          }
+        },
+        "independent": {
+          "baseline": {
+            "box": {
+              "pred": 29,
+              "gt": 49,
+              "correct": 18,
+              "unmatched": 11,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 12.654668667496079
+            },
+            "overlay": {
+              "pred": 11,
+              "gt": 49,
+              "correct": 8,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 6.9171460338725765
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1255.53,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 33,
+              "gt": 49,
+              "correct": 18,
+              "unmatched": 15,
+              "wrong_class_mask_overlap": 7,
+              "duplicate": 0,
+              "iou_all": 12.419066996408237
+            },
+            "overlay": {
+              "pred": 18,
+              "gt": 49,
+              "correct": 11,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 6,
+              "duplicate": 0,
+              "iou_all": 9.283436547340077
+            },
+            "median_ms": 873.15,
+            "p95_ms": 1521.39,
+            "negative_overlay_count": 5
+          }
+        },
+        "whole-visible": {
+          "baseline": {
+            "box": {
+              "pred": 9,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.3240171497278648
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 17,
+              "correct": 1,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 0.8901900556728739
+            },
+            "median_ms": 566.6,
+            "p95_ms": 1000.65,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 9,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.3240171497278648
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 17,
+              "correct": 1,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 0.8901900556728739
+            },
+            "median_ms": 860.67,
+            "p95_ms": 1235.98,
+            "negative_overlay_count": 0
+          }
+        },
+        "cut-prepared-or-shaped": {
+          "baseline": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 5,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.668094157257724
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 10,
+              "correct": 2,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 1.67115783117843
+            },
+            "median_ms": 575.15,
+            "p95_ms": 1201.05,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 4,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 2.671298456319138
+            },
+            "overlay": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 4,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.082618495721775
+            },
+            "median_ms": 871.84,
+            "p95_ms": 1436.06,
+            "negative_overlay_count": 0
+          }
+        }
+      },
+      "joint": {
+        "all": {
+          "baseline": {
+            "box": {
+              "pred": 31,
+              "gt": 57,
+              "correct": 19,
+              "unmatched": 12,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 13.335810586151283
+            },
+            "overlay": {
+              "pred": 12,
+              "gt": 57,
+              "correct": 9,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 7.8657664612289135
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1251.73,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 41,
+              "gt": 57,
+              "correct": 21,
+              "unmatched": 20,
+              "wrong_class_mask_overlap": 5,
+              "duplicate": 0,
+              "iou_all": 14.692896877034858
+            },
+            "overlay": {
+              "pred": 26,
+              "gt": 57,
+              "correct": 14,
+              "unmatched": 12,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 11.716650146030766
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1497.17,
+            "negative_overlay_count": 3
+          }
+        },
+        "independent": {
+          "baseline": {
+            "box": {
+              "pred": 29,
+              "gt": 49,
+              "correct": 18,
+              "unmatched": 11,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 12.654668667496079
+            },
+            "overlay": {
+              "pred": 11,
+              "gt": 49,
+              "correct": 8,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 6.9171460338725765
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1255.53,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 39,
+              "gt": 49,
+              "correct": 20,
+              "unmatched": 19,
+              "wrong_class_mask_overlap": 5,
+              "duplicate": 0,
+              "iou_all": 14.011754958379656
+            },
+            "overlay": {
+              "pred": 24,
+              "gt": 49,
+              "correct": 13,
+              "unmatched": 11,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 10.768029718674427
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1469.24,
+            "negative_overlay_count": 3
+          }
+        },
+        "whole-visible": {
+          "baseline": {
+            "box": {
+              "pred": 9,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.3240171497278648
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 17,
+              "correct": 1,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 0.8901900556728739
+            },
+            "median_ms": 566.6,
+            "p95_ms": 1000.65,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 13,
+              "gt": 17,
+              "correct": 3,
+              "unmatched": 10,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.9763022991638457
+            },
+            "overlay": {
+              "pred": 6,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 4,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 1.7398733555338348
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1199.77,
+            "negative_overlay_count": 0
+          }
+        },
+        "cut-prepared-or-shaped": {
+          "baseline": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 5,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.668094157257724
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 10,
+              "correct": 2,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 1.67115783117843
+            },
+            "median_ms": 575.15,
+            "p95_ms": 1201.05,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 5,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.5991786228459848
+            },
+            "overlay": {
+              "pred": 3,
+              "gt": 10,
+              "correct": 2,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 1.67115783117843
+            },
+            "median_ms": 811.78,
+            "p95_ms": 1409.61,
+            "negative_overlay_count": 0
+          }
+        }
+      },
+      "joint-consensus": {
+        "all": {
+          "baseline": {
+            "box": {
+              "pred": 31,
+              "gt": 57,
+              "correct": 19,
+              "unmatched": 12,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 13.335810586151283
+            },
+            "overlay": {
+              "pred": 12,
+              "gt": 57,
+              "correct": 9,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 7.8657664612289135
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1251.73,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 31,
+              "gt": 57,
+              "correct": 19,
+              "unmatched": 12,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 13.335810586151283
+            },
+            "overlay": {
+              "pred": 12,
+              "gt": 57,
+              "correct": 9,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 7.8657664612289135
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1497.17,
+            "negative_overlay_count": 2
+          }
+        },
+        "independent": {
+          "baseline": {
+            "box": {
+              "pred": 29,
+              "gt": 49,
+              "correct": 18,
+              "unmatched": 11,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 12.654668667496079
+            },
+            "overlay": {
+              "pred": 11,
+              "gt": 49,
+              "correct": 8,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 6.9171460338725765
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1255.53,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 29,
+              "gt": 49,
+              "correct": 18,
+              "unmatched": 11,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 12.654668667496079
+            },
+            "overlay": {
+              "pred": 11,
+              "gt": 49,
+              "correct": 8,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 6.9171460338725765
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1469.24,
+            "negative_overlay_count": 2
+          }
+        },
+        "whole-visible": {
+          "baseline": {
+            "box": {
+              "pred": 9,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.3240171497278648
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 17,
+              "correct": 1,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 0.8901900556728739
+            },
+            "median_ms": 566.6,
+            "p95_ms": 1000.65,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 9,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.3240171497278648
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 17,
+              "correct": 1,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 0.8901900556728739
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1199.77,
+            "negative_overlay_count": 0
+          }
+        },
+        "cut-prepared-or-shaped": {
+          "baseline": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 5,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.668094157257724
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 10,
+              "correct": 2,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 1.67115783117843
+            },
+            "median_ms": 575.15,
+            "p95_ms": 1201.05,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 5,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.668094157257724
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 10,
+              "correct": 2,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 1.67115783117843
+            },
+            "median_ms": 811.78,
+            "p95_ms": 1409.61,
+            "negative_overlay_count": 0
+          }
+        }
+      },
+      "joint-whole-consensus": {
+        "all": {
+          "baseline": {
+            "box": {
+              "pred": 31,
+              "gt": 57,
+              "correct": 19,
+              "unmatched": 12,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 13.335810586151283
+            },
+            "overlay": {
+              "pred": 12,
+              "gt": 57,
+              "correct": 9,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 7.8657664612289135
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1251.73,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 31,
+              "gt": 57,
+              "correct": 19,
+              "unmatched": 12,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 13.335810586151283
+            },
+            "overlay": {
+              "pred": 12,
+              "gt": 57,
+              "correct": 9,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 7.8657664612289135
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1497.17,
+            "negative_overlay_count": 2
+          }
+        },
+        "independent": {
+          "baseline": {
+            "box": {
+              "pred": 29,
+              "gt": 49,
+              "correct": 18,
+              "unmatched": 11,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 12.654668667496079
+            },
+            "overlay": {
+              "pred": 11,
+              "gt": 49,
+              "correct": 8,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 6.9171460338725765
+            },
+            "median_ms": 587.25,
+            "p95_ms": 1255.53,
+            "negative_overlay_count": 2
+          },
+          "instance": {
+            "box": {
+              "pred": 29,
+              "gt": 49,
+              "correct": 18,
+              "unmatched": 11,
+              "wrong_class_mask_overlap": 4,
+              "duplicate": 0,
+              "iou_all": 12.654668667496079
+            },
+            "overlay": {
+              "pred": 11,
+              "gt": 49,
+              "correct": 8,
+              "unmatched": 3,
+              "wrong_class_mask_overlap": 3,
+              "duplicate": 0,
+              "iou_all": 6.9171460338725765
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1469.24,
+            "negative_overlay_count": 2
+          }
+        },
+        "whole-visible": {
+          "baseline": {
+            "box": {
+              "pred": 9,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.3240171497278648
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 17,
+              "correct": 1,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 0.8901900556728739
+            },
+            "median_ms": 566.6,
+            "p95_ms": 1000.65,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 9,
+              "gt": 17,
+              "correct": 2,
+              "unmatched": 7,
+              "wrong_class_mask_overlap": 2,
+              "duplicate": 0,
+              "iou_all": 1.3240171497278648
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 17,
+              "correct": 1,
+              "unmatched": 1,
+              "wrong_class_mask_overlap": 1,
+              "duplicate": 0,
+              "iou_all": 0.8901900556728739
+            },
+            "median_ms": 948.9,
+            "p95_ms": 1199.77,
+            "negative_overlay_count": 0
+          }
+        },
+        "cut-prepared-or-shaped": {
+          "baseline": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 5,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.668094157257724
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 10,
+              "correct": 2,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 1.67115783117843
+            },
+            "median_ms": 575.15,
+            "p95_ms": 1201.05,
+            "negative_overlay_count": 0
+          },
+          "instance": {
+            "box": {
+              "pred": 5,
+              "gt": 10,
+              "correct": 5,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 3.668094157257724
+            },
+            "overlay": {
+              "pred": 2,
+              "gt": 10,
+              "correct": 2,
+              "unmatched": 0,
+              "wrong_class_mask_overlap": 0,
+              "duplicate": 0,
+              "iou_all": 1.67115783117843
+            },
+            "median_ms": 811.78,
+            "p95_ms": 1409.61,
+            "negative_overlay_count": 0
+          }
+        }
+      }
+    },
+    "browser_parity": {
+      "ok": true,
+      "report": [
+        {
+          "id": "9bf0e667c2fa03d8",
+          "stratum": "whole-visible",
+          "ms": 32.20000000298023,
+          "maximumError": 0,
+          "proposalCount": 8,
+          "referenceCount": 8,
+          "sameDecoded": true
+        },
+        {
+          "id": "4f9d3f3c5799a974",
+          "stratum": "cut-prepared-or-shaped",
+          "ms": 27.100000008940697,
+          "maximumError": 0,
+          "proposalCount": 8,
+          "referenceCount": 8,
+          "sameDecoded": true
+        },
+        {
+          "id": "5b5482686c6cce77",
+          "stratum": "annotated-other",
+          "ms": 20.5,
+          "maximumError": 0,
+          "proposalCount": 7,
+          "referenceCount": 7,
+          "sameDecoded": true
+        }
+      ],
+      "outside": [],
+      "error": []
+    },
+    "prior_models": {
+      "votes": "8695e3a3e24583790e5ab698ab915872b6d8bd84b15aa5cdb61f2e750e8bebd1",
+      "roi": "f0ea6110052330b31e91fd07884d0ea7fdf502554a99370d1d48f0d6946d1c72",
+      "fast_identity": "4786c8032c3e7c198b5be372313db4dda59bd5f2cd2519a91868e5088e543166"
+    }
+  }
+}
