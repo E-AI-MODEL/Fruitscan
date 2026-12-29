@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570" role="img" aria-labelledby="title desc">
+<title id="title">Current-mask precision: observed development comparisons</title>
+<desc id="desc">Raw mask overlap on twenty real PEAR frame pairs, and the previous 78 crop benchmark. Zero means no mask, one means exact mask. Not mobile or detector accuracy.</desc>
+<rect width="960" height="570" fill="#f7fafb"/>
+<style>text{font-family:system-ui,sans-serif;fill:#17323a} .h{font-size:23px;font-weight:650} .small{font-size:13px;fill:#49626a} .label{font-size:15px;font-weight:500} .val{font-size:16px;font-weight:650}</style>
+<text x="36" y="42" class="h">Same images, different contour calculations</text>
+<text x="36" y="67" class="small">Intersection over union (IoU), raw masks. 0 = no overlap; 1 = exact overlap.</text>
+<text x="36" y="116" class="h">20 real consecutive detector crops</text>
+<text x="36" y="159" class="label">Live colour contour</text>
+<rect x="285" y="137" width="560" height="28" rx="8" fill="#e2e8eb"/>
+<rect x="285" y="137" width="399.69" height="28" rx="8" fill="#91a3a8"/>
+<text x="692.69" y="157" class="val">0.714</text>
+<text x="36" y="204" class="label">EAI adaptive cut</text>
+<rect x="285" y="182" width="560" height="28" rx="8" fill="#e2e8eb"/>
+<rect x="285" y="182" width="439.72" height="28" rx="8" fill="#007e82"/>
+<text x="732.72" y="202" class="val">0.785</text>
+<text x="36" y="249" class="label">Private learned ROI</text>
+<rect x="285" y="227" width="560" height="28" rx="8" fill="#e2e8eb"/>
+<rect x="285" y="227" width="505.67" height="28" rx="8" fill="#7170a7"/>
+<text x="798.67" y="247" class="val">0.903</text>
+<text x="36" y="294" class="label">EfficientTAM Ti 512 · offline</text>
+<rect x="285" y="272" width="560" height="28" rx="8" fill="#e2e8eb"/>
+<rect x="285" y="272" width="520.04" height="28" rx="8" fill="#37495a"/>
+<text x="813.04" y="292" class="val">0.929</text>
+<text x="36" y="350" class="h">78 earlier crop-annotation diagnostics</text>
+<text x="36" y="394" class="label">PEAR · n=16</text>
+<rect x="285" y="366" width="560" height="11" rx="4" fill="#e2e8eb"/>
+<rect x="285" y="366" width="327.99" height="11" rx="4" fill="#91a3a8"/>
+<text x="619.99" y="376" font-size="12">0.586</text>
+<rect x="285" y="381" width="560" height="11" rx="4" fill="#e2e8eb"/>
+<rect x="285" y="381" width="468.26" height="11" rx="4" fill="#007e82"/>
+<text x="760.26" y="391" font-size="12">0.836</text>
+<rect x="285" y="396" width="560" height="11" rx="4" fill="#e2e8eb"/>
+<rect x="285" y="396" width="535.99" height="11" rx="4" fill="#7170a7"/>
+<text x="827.99" y="406" font-size="12">0.957</text>
+<text x="36" y="452" class="label">Open Images · n=62</text>
+<rect x="285" y="424" width="560" height="11" rx="4" fill="#e2e8eb"/>
+<rect x="285" y="424" width="269.27" height="11" rx="4" fill="#91a3a8"/>
+<text x="561.27" y="434" font-size="12">0.481</text>
+<rect x="285" y="439" width="560" height="11" rx="4" fill="#e2e8eb"/>
+<rect x="285" y="439" width="364.39" height="11" rx="4" fill="#007e82"/>
+<text x="656.39" y="449" font-size="12">0.651</text>
+<rect x="285" y="454" width="560" height="11" rx="4" fill="#e2e8eb"/>
+<rect x="285" y="454" width="448.89" height="11" rx="4" fill="#7170a7"/>
+<text x="740.89" y="464" font-size="12">0.802</text>
+<text x="36" y="520" class="small">Grey: live colour · Teal: EAI adaptive cut · Purple: private learned ROI · Dark: EfficientTAM</text>
+<text x="36" y="544" class="small">Earlier test sets are regression diagnostics, not independent new field trials. No mobile FPS claim.</text>
+</svg>

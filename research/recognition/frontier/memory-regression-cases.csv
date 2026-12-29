@@ -1,0 +1,277 @@
+a,b,case_id,class,dataset,iou,mode,reason,row,test_kind,transform,valid
+0,2,5b9170fa22e88fe4,,actual fixed-crop PEAR triplets,0.8566367501180916,current-cut,current,0,positive,,True
+0,2,b7d787683be95130,,actual fixed-crop PEAR triplets,0.8456018518518519,single-transport,,1,positive,,True
+0,2,4379f6eaf9c49238,,actual fixed-crop PEAR triplets,0.8484565014031805,single-cut,current-frame-recovered,2,positive,,True
+0,2,53fa1aac95dfdff3,,actual fixed-crop PEAR triplets,0.8484565014031805,two-keyframe-cut,current-frame-recovered,3,positive,,True
+3,5,15a32e60fbadb9c1,,actual fixed-crop PEAR triplets,0.8046188164282903,current-cut,current,4,positive,,True
+3,5,039d95ce83c32a6e,,actual fixed-crop PEAR triplets,0,single-transport,missing-local-support,5,positive,,False
+3,5,e9653cac444f4613,,actual fixed-crop PEAR triplets,0,single-cut,no-observed-motion,6,positive,,False
+3,5,d0756ed6dc88a704,,actual fixed-crop PEAR triplets,0,two-keyframe-cut,no-observed-motion,7,positive,,False
+6,8,db6ace6ee2db69c3,,actual fixed-crop PEAR triplets,0.8215342349957735,current-cut,current,8,positive,,True
+6,8,2e730f2949adbde4,,actual fixed-crop PEAR triplets,0.8499057986183798,single-transport,,9,positive,,True
+6,8,372ff035b4d2c6b3,,actual fixed-crop PEAR triplets,0.8803944438553706,single-cut,current-frame-recovered,10,positive,,True
+6,8,65b48d30975fbb01,,actual fixed-crop PEAR triplets,0.8803944438553706,two-keyframe-cut,current-frame-recovered,11,positive,,True
+9,11,fa003c060d70dae8,,actual fixed-crop PEAR triplets,0.8237188872620791,current-cut,current,12,positive,,True
+9,11,725f89c8a36d6e7f,,actual fixed-crop PEAR triplets,0,single-transport,inconsistent-observed-motion,13,positive,,False
+9,11,3b09fbf12deb9bdc,,actual fixed-crop PEAR triplets,0,single-cut,no-observed-motion,14,positive,,False
+9,11,73608f865c3ce834,,actual fixed-crop PEAR triplets,0,two-keyframe-cut,no-observed-motion,15,positive,,False
+0,2,2956fc71ede27f6f,,actual fixed-crop PEAR triplets,0.5915166636963108,current-cut,current,16,positive,,True
+0,2,db02e1ebc1da5332,,actual fixed-crop PEAR triplets,0,single-transport,insufficient-correspondence,17,positive,,False
+0,2,06b6127b5d318328,,actual fixed-crop PEAR triplets,0,single-cut,no-observed-motion,18,positive,,False
+0,2,039d1c1766122444,,actual fixed-crop PEAR triplets,0,two-keyframe-cut,no-observed-motion,19,positive,,False
+3,5,540c20176b57d04b,,actual fixed-crop PEAR triplets,0.8717771639042358,current-cut,current,20,positive,,True
+3,5,fdcffc0ec2cb4667,,actual fixed-crop PEAR triplets,0,single-transport,global-appearance,21,positive,,False
+3,5,32a4012a83c9049b,,actual fixed-crop PEAR triplets,0,single-cut,no-observed-motion,22,positive,,False
+3,5,427aaade46d843e7,,actual fixed-crop PEAR triplets,0,two-keyframe-cut,no-observed-motion,23,positive,,False
+9,11,bc7a12357bdb1c33,,actual fixed-crop PEAR triplets,0.772522159548751,current-cut,current,24,positive,,True
+9,11,0437aefff8453363,,actual fixed-crop PEAR triplets,0,single-transport,inconsistent-observed-motion,25,positive,,False
+9,11,42b0f3e0157d5c4c,,actual fixed-crop PEAR triplets,0,single-cut,no-observed-motion,26,positive,,False
+9,11,107f1d81dd6f92cc,,actual fixed-crop PEAR triplets,0,two-keyframe-cut,no-observed-motion,27,positive,,False
+,,b8049a1c750a8853,orange,Open Images synthetic negative transformations,0,single-transport,missing-local-support,28,negative,occluded,False
+,,52e4a9caf7c39da2,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,29,negative,occluded,False
+,,0494c03cb0852785,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,30,negative,replaced,False
+,,41a80630a3dbc037,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,31,negative,replaced,False
+,,b8049a1c750a8853,orange,Open Images synthetic negative transformations,0,single-transport,missing-local-support,32,negative,occluded,False
+,,52e4a9caf7c39da2,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,33,negative,occluded,False
+,,0494c03cb0852785,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,34,negative,replaced,False
+,,41a80630a3dbc037,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,35,negative,replaced,False
+,,b8049a1c750a8853,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,36,negative,occluded,False
+,,52e4a9caf7c39da2,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,37,negative,occluded,False
+,,0494c03cb0852785,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,38,negative,replaced,False
+,,41a80630a3dbc037,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,39,negative,replaced,False
+,,b8049a1c750a8853,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,40,negative,occluded,False
+,,52e4a9caf7c39da2,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,41,negative,occluded,False
+,,0494c03cb0852785,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,42,negative,replaced,False
+,,41a80630a3dbc037,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,43,negative,replaced,False
+,,b8049a1c750a8853,orange,Open Images synthetic negative transformations,0,single-transport,missing-local-support,44,negative,occluded,False
+,,52e4a9caf7c39da2,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,45,negative,occluded,False
+,,0494c03cb0852785,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,46,negative,replaced,False
+,,41a80630a3dbc037,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,47,negative,replaced,False
+,,5a9ae2bd912be429,pumpkin,Open Images synthetic negative transformations,0,single-transport,missing-local-support,48,negative,occluded,False
+,,9ae2935e24311d99,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,49,negative,occluded,False
+,,03c8aae1c1ebc2e7,pumpkin,Open Images synthetic negative transformations,0,single-transport,global-appearance,50,negative,replaced,False
+,,99b97e79e42cc1b1,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,51,negative,replaced,False
+,,de634076cdc16533,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,52,negative,occluded,False
+,,0194e4b2277825d6,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,53,negative,occluded,False
+,,740eb61fc330158b,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,54,negative,replaced,False
+,,7f40f9a7adc495a0,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,55,negative,replaced,False
+,,24b6a71250ca5c0f,orange,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,56,negative,occluded,False
+,,ed859e35606c449d,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,57,negative,occluded,False
+,,c8f5af856b9a3081,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,58,negative,replaced,False
+,,6c5a67339e5abef5,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,59,negative,replaced,False
+,,24b6a71250ca5c0f,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,60,negative,occluded,False
+,,ed859e35606c449d,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,61,negative,occluded,False
+,,c8f5af856b9a3081,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,62,negative,replaced,False
+,,6c5a67339e5abef5,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,63,negative,replaced,False
+,,24b6a71250ca5c0f,orange,Open Images synthetic negative transformations,0,single-transport,missing-local-support,64,negative,occluded,False
+,,ed859e35606c449d,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,65,negative,occluded,False
+,,c8f5af856b9a3081,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,66,negative,replaced,False
+,,6c5a67339e5abef5,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,67,negative,replaced,False
+,,c8f17b8ef886b628,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,68,negative,occluded,False
+,,94a20cc951b0d63c,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,69,negative,occluded,False
+,,cdb9232288116e2b,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,70,negative,replaced,False
+,,045771ef433f2dde,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,71,negative,replaced,False
+,,c8f17b8ef886b628,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,72,negative,occluded,False
+,,94a20cc951b0d63c,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,73,negative,occluded,False
+,,cdb9232288116e2b,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,74,negative,replaced,False
+,,045771ef433f2dde,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,75,negative,replaced,False
+,,e56409141edefebf,carrot,Open Images synthetic negative transformations,0,single-transport,missing-local-support,76,negative,occluded,False
+,,05e3fad9bbc56954,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,77,negative,occluded,False
+,,1ba2007473117733,carrot,Open Images synthetic negative transformations,0,single-transport,global-appearance,78,negative,replaced,False
+,,08468a7bdf323948,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,79,negative,replaced,False
+,,a4f81b8c63f3b219,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,80,negative,occluded,False
+,,af882fe622ee2a14,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,81,negative,occluded,False
+,,696ef9245d58e026,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,82,negative,replaced,False
+,,23afdac4a2a55aae,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,83,negative,replaced,False
+,,a4f81b8c63f3b219,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,84,negative,occluded,False
+,,af882fe622ee2a14,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,85,negative,occluded,False
+,,696ef9245d58e026,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,86,negative,replaced,False
+,,23afdac4a2a55aae,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,87,negative,replaced,False
+,,68f0cf552314a274,apple,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,88,negative,occluded,False
+,,b7dfa65237ef42ee,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,89,negative,occluded,False
+,,2116d6eeea84fd18,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,90,negative,replaced,False
+,,712fcde9b910f582,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,91,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,local-texture-loss,92,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,93,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,94,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,95,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,,96,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-recent-direct-observation,97,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,,98,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-recent-direct-observation,99,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,missing-local-support,100,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,101,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,102,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,103,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,missing-local-support,104,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,105,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,106,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,107,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,missing-local-support,108,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,109,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,110,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,111,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,,112,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-recent-direct-observation,113,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,,114,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-recent-direct-observation,115,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,,116,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-recent-direct-observation,117,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,,118,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-recent-direct-observation,119,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,120,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,121,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,122,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,123,negative,replaced,False
+,,3bab807b060f8189,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,124,negative,occluded,False
+,,04a685501b78878a,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,125,negative,occluded,False
+,,f8201de8bb1c3f2a,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,126,negative,replaced,False
+,,09468a15dce091f9,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,127,negative,replaced,False
+,,c4c124c38b4e8846,pear,Open Images synthetic negative transformations,0,single-transport,global-appearance,128,negative,occluded,False
+,,8433f0056ffd334e,pear,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,129,negative,occluded,False
+,,be52b37d99d0e6b7,pear,Open Images synthetic negative transformations,0,single-transport,global-appearance,130,negative,replaced,False
+,,15e6de6919ab57c8,pear,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,131,negative,replaced,False
+,,9622a22a13f56411,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,132,negative,occluded,False
+,,8842680401353a9e,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,133,negative,occluded,False
+,,fe4222eea1c01bde,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,134,negative,replaced,False
+,,157fdec590724d6e,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,135,negative,replaced,False
+,,9622a22a13f56411,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,136,negative,occluded,False
+,,8842680401353a9e,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,137,negative,occluded,False
+,,fe4222eea1c01bde,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,138,negative,replaced,False
+,,157fdec590724d6e,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,139,negative,replaced,False
+,,a0cdf54b1344d111,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,140,negative,occluded,False
+,,22a67a8542b8865d,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,141,negative,occluded,False
+,,85e3b42c2bc96aba,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,142,negative,replaced,False
+,,f9f5373a98375869,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,143,negative,replaced,False
+,,a0cdf54b1344d111,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,144,negative,occluded,False
+,,22a67a8542b8865d,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,145,negative,occluded,False
+,,85e3b42c2bc96aba,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,146,negative,replaced,False
+,,f9f5373a98375869,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,147,negative,replaced,False
+,,e7ed0a3c86847358,longpepper,Open Images synthetic negative transformations,0,single-transport,missing-local-support,148,negative,occluded,False
+,,f15f4a50f747f245,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,149,negative,occluded,False
+,,4da760bcc1331dd6,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,150,negative,replaced,False
+,,d1c5c8968ce0cac3,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,151,negative,replaced,False
+,,e7ed0a3c86847358,longpepper,Open Images synthetic negative transformations,0,single-transport,local-texture-loss,152,negative,occluded,False
+,,f15f4a50f747f245,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,153,negative,occluded,False
+,,4da760bcc1331dd6,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,154,negative,replaced,False
+,,d1c5c8968ce0cac3,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,155,negative,replaced,False
+,,e7ed0a3c86847358,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,156,negative,occluded,False
+,,f15f4a50f747f245,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,157,negative,occluded,False
+,,4da760bcc1331dd6,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,158,negative,replaced,False
+,,d1c5c8968ce0cac3,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,159,negative,replaced,False
+,,aebe36dbddf46370,pear,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,160,negative,occluded,False
+,,c02324bf3636cea5,pear,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,161,negative,occluded,False
+,,6ea12c89b8f6db22,pear,Open Images synthetic negative transformations,0,single-transport,global-appearance,162,negative,replaced,False
+,,b9cc71a735d5fb98,pear,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,163,negative,replaced,False
+,,aebe36dbddf46370,pear,Open Images synthetic negative transformations,0,single-transport,global-appearance,164,negative,occluded,False
+,,c02324bf3636cea5,pear,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,165,negative,occluded,False
+,,6ea12c89b8f6db22,pear,Open Images synthetic negative transformations,0,single-transport,global-appearance,166,negative,replaced,False
+,,b9cc71a735d5fb98,pear,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,167,negative,replaced,False
+,,ddfd1642792c0904,orange,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,168,negative,occluded,False
+,,97f1e077a087536e,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,169,negative,occluded,False
+,,434ac50381be8251,orange,Open Images synthetic negative transformations,0,single-transport,global-appearance,170,negative,replaced,False
+,,8bb78f195f05cc8d,orange,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,171,negative,replaced,False
+,,6185fa3e2348fbd3,apple,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,172,negative,occluded,False
+,,6643f3af1a918833,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,173,negative,occluded,False
+,,2a2d7d627600523e,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,174,negative,replaced,False
+,,7112d94efb7bec54,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,175,negative,replaced,False
+,,f5d731361c77b09b,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,176,negative,occluded,False
+,,4c748a1abfefa133,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,177,negative,occluded,False
+,,4f5e07f833002791,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,178,negative,replaced,False
+,,e49b6859cc4fc942,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,179,negative,replaced,False
+,,34698ec1d92b5cfe,apple,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,180,negative,occluded,False
+,,58dff0492bbeb92a,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,181,negative,occluded,False
+,,998b388634cb40f4,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,182,negative,replaced,False
+,,ba9451eb08c40af1,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,183,negative,replaced,False
+,,1705ea8dec9c960d,banana,Open Images synthetic negative transformations,0,single-transport,global-appearance,184,negative,occluded,False
+,,1bbce0a1ed11f87f,banana,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,185,negative,occluded,False
+,,cb22c824dd0a3a76,banana,Open Images synthetic negative transformations,0,single-transport,global-appearance,186,negative,replaced,False
+,,0f052329c51d4d3a,banana,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,187,negative,replaced,False
+,,1705ea8dec9c960d,banana,Open Images synthetic negative transformations,0,single-transport,global-appearance,188,negative,occluded,False
+,,1bbce0a1ed11f87f,banana,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,189,negative,occluded,False
+,,cb22c824dd0a3a76,banana,Open Images synthetic negative transformations,0,single-transport,global-appearance,190,negative,replaced,False
+,,0f052329c51d4d3a,banana,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,191,negative,replaced,False
+,,3769d40b7436b20f,apple,Open Images synthetic negative transformations,0,single-transport,missing-local-support,192,negative,occluded,False
+,,1d63e72a8f23a00b,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,193,negative,occluded,False
+,,06a7102f811a9719,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,194,negative,replaced,False
+,,6278f7cd83ebbcf3,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,195,negative,replaced,False
+,,c07647e3d5d4f7f9,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,196,negative,occluded,False
+,,62f8449af2dec08d,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,197,negative,occluded,False
+,,2fc9a197322814b6,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,198,negative,replaced,False
+,,f5d4361114ca681e,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,199,negative,replaced,False
+,,c07647e3d5d4f7f9,lemon,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,200,negative,occluded,False
+,,62f8449af2dec08d,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,201,negative,occluded,False
+,,2fc9a197322814b6,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,202,negative,replaced,False
+,,f5d4361114ca681e,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,203,negative,replaced,False
+,,fdbd236ce49ef3b6,longpepper,Open Images synthetic negative transformations,0,single-transport,missing-local-support,204,negative,occluded,False
+,,b50e4dc6bc1dac95,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,205,negative,occluded,False
+,,80f91c72bc2bf13f,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,206,negative,replaced,False
+,,7af4c3343ca6c423,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,207,negative,replaced,False
+,,fdbd236ce49ef3b6,longpepper,Open Images synthetic negative transformations,0,single-transport,missing-local-support,208,negative,occluded,False
+,,b50e4dc6bc1dac95,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,209,negative,occluded,False
+,,80f91c72bc2bf13f,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,210,negative,replaced,False
+,,7af4c3343ca6c423,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,211,negative,replaced,False
+,,fdbd236ce49ef3b6,longpepper,Open Images synthetic negative transformations,0,single-transport,appearance-or-occlusion,212,negative,occluded,False
+,,b50e4dc6bc1dac95,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,213,negative,occluded,False
+,,80f91c72bc2bf13f,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,214,negative,replaced,False
+,,7af4c3343ca6c423,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,215,negative,replaced,False
+,,fdbd236ce49ef3b6,longpepper,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,216,negative,occluded,False
+,,b50e4dc6bc1dac95,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,217,negative,occluded,False
+,,80f91c72bc2bf13f,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,218,negative,replaced,False
+,,7af4c3343ca6c423,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,219,negative,replaced,False
+,,fdbd236ce49ef3b6,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,220,negative,occluded,False
+,,b50e4dc6bc1dac95,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,221,negative,occluded,False
+,,80f91c72bc2bf13f,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,222,negative,replaced,False
+,,7af4c3343ca6c423,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,223,negative,replaced,False
+,,fdbd236ce49ef3b6,longpepper,Open Images synthetic negative transformations,0,single-transport,missing-local-support,224,negative,occluded,False
+,,b50e4dc6bc1dac95,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,225,negative,occluded,False
+,,80f91c72bc2bf13f,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,226,negative,replaced,False
+,,7af4c3343ca6c423,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,227,negative,replaced,False
+,,38609b75e13306be,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,228,negative,occluded,False
+,,17aca3ddcc0466b3,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,229,negative,occluded,False
+,,d42fa0563319e4f7,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,230,negative,replaced,False
+,,18e4151580625d3a,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,231,negative,replaced,False
+,,f10ab20c17f00005,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,232,negative,occluded,False
+,,093a54482dfe7f21,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,233,negative,occluded,False
+,,39efc894249fed7e,apple,Open Images synthetic negative transformations,0,single-transport,global-appearance,234,negative,replaced,False
+,,4907de375852891a,apple,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,235,negative,replaced,False
+,,7c47d193173da2bb,carrot,Open Images synthetic negative transformations,0,single-transport,missing-local-support,236,negative,occluded,False
+,,5ce21100186c2177,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,237,negative,occluded,False
+,,8e30861b1e15c2e8,carrot,Open Images synthetic negative transformations,0,single-transport,global-appearance,238,negative,replaced,False
+,,f2b1bff7d7588727,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,239,negative,replaced,False
+,,7c47d193173da2bb,carrot,Open Images synthetic negative transformations,0,single-transport,missing-local-support,240,negative,occluded,False
+,,5ce21100186c2177,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,241,negative,occluded,False
+,,8e30861b1e15c2e8,carrot,Open Images synthetic negative transformations,0,single-transport,global-appearance,242,negative,replaced,False
+,,f2b1bff7d7588727,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,243,negative,replaced,False
+,,7c47d193173da2bb,carrot,Open Images synthetic negative transformations,0,single-transport,missing-local-support,244,negative,occluded,False
+,,5ce21100186c2177,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,245,negative,occluded,False
+,,8e30861b1e15c2e8,carrot,Open Images synthetic negative transformations,0,single-transport,global-appearance,246,negative,replaced,False
+,,f2b1bff7d7588727,carrot,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,247,negative,replaced,False
+,,a0456e0a4a071761,longpepper,Open Images synthetic negative transformations,0,single-transport,missing-local-support,248,negative,occluded,False
+,,9f5ad953e42d353b,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,249,negative,occluded,False
+,,c162f8820c25bb45,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,250,negative,replaced,False
+,,4605c9c5a2927463,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,251,negative,replaced,False
+,,a0456e0a4a071761,longpepper,Open Images synthetic negative transformations,0,single-transport,missing-local-support,252,negative,occluded,False
+,,9f5ad953e42d353b,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,253,negative,occluded,False
+,,c162f8820c25bb45,longpepper,Open Images synthetic negative transformations,0,single-transport,global-appearance,254,negative,replaced,False
+,,4605c9c5a2927463,longpepper,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,255,negative,replaced,False
+,,24db413ef20512f5,pumpkin,Open Images synthetic negative transformations,0,single-transport,missing-local-support,256,negative,occluded,False
+,,2693dae4353104d7,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,257,negative,occluded,False
+,,8d0ae8959b6c3ffb,pumpkin,Open Images synthetic negative transformations,0,single-transport,global-appearance,258,negative,replaced,False
+,,9e8684727cf8308f,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,259,negative,replaced,False
+,,aced5df2703e86b7,pumpkin,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,260,negative,occluded,False
+,,9c30d0e0b0a174c5,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,261,negative,occluded,False
+,,529fb1354caf42ed,pumpkin,Open Images synthetic negative transformations,0,single-transport,global-appearance,262,negative,replaced,False
+,,3f0e17af2ff49c1b,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,263,negative,replaced,False
+,,44f999a642724447,pumpkin,Open Images synthetic negative transformations,0,single-transport,missing-local-support,264,negative,occluded,False
+,,5cf167c5057cc4cd,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,265,negative,occluded,False
+,,a1e8ca35fbddfa05,pumpkin,Open Images synthetic negative transformations,0,single-transport,global-appearance,266,negative,replaced,False
+,,c43a6b8d050d4ae2,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,267,negative,replaced,False
+,,44f999a642724447,pumpkin,Open Images synthetic negative transformations,0,single-transport,localized-correspondence,268,negative,occluded,False
+,,5cf167c5057cc4cd,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,269,negative,occluded,False
+,,a1e8ca35fbddfa05,pumpkin,Open Images synthetic negative transformations,0,single-transport,global-appearance,270,negative,replaced,False
+,,c43a6b8d050d4ae2,pumpkin,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,271,negative,replaced,False
+,,6fa9687ddc36d34e,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,272,negative,occluded,False
+,,0598bdc617f09dc3,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,273,negative,occluded,False
+,,0df2d9820f08c39b,lemon,Open Images synthetic negative transformations,0,single-transport,global-appearance,274,negative,replaced,False
+,,ec4bc0009c51083e,lemon,Open Images synthetic negative transformations,0,single-cut,no-observed-motion,275,negative,replaced,False

@@ -1,0 +1,591 @@
+{
+  "domain-evaluation": {
+    "report_sha256": "a8bdea3e18d41619cc59093ff5963e061633181803de56b691f3862be4b0948c",
+    "cases_sha256": "4168295f1b01ce3859ab9e582a0ad8ac925824c2584bedb69f70fede83de9935",
+    "summary": {
+      "Open Images": {
+        "n": 62,
+        "iou": 0.6852012911380886,
+        "matched05": 43,
+        "class_accuracy": 0.1774193548387097,
+        "mean_batch_ms_per_crop": 2.957165754454646,
+        "prior_private_iou": 0.8015854570448844
+      },
+      "PEAR": {
+        "n": 16,
+        "iou": 0.9496290245067764,
+        "matched05": 16,
+        "class_accuracy": 0.3125,
+        "mean_batch_ms_per_crop": 4.569781013196916,
+        "prior_private_iou": 0.9571205980029668
+      },
+      "PEAR actual consecutive detector crops": {
+        "n": 20,
+        "iou": 0.9029417254045399,
+        "matched05": 19,
+        "class_accuracy": 0.5,
+        "mean_batch_ms_per_crop": 3.248664150305558
+      }
+    },
+    "fixture_sha256": null,
+    "method": null,
+    "weight_sha256": null,
+    "receipt": "domain-evaluation-cases.csv"
+  },
+  "domain-pear-pipeline": {
+    "report_sha256": "9dea396140a87e54add1c9b27f80d851c352472acbf7dae07eb20b5e04eecc6e",
+    "cases_sha256": "03e7c98f58a0e7394636150021992563d04a0da6e4bbbb8a71965c0e654a0ae0",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 20,
+          "valid": 16,
+          "iouAll": 0.6151179305729568,
+          "iouValid": 0.7688974132161961
+        },
+        "trained-current": {
+          "cases": 20,
+          "valid": 19,
+          "iouAll": 0.884502180596866,
+          "iouValid": 0.9310549269440694
+        },
+        "fused-current": {
+          "cases": 20,
+          "valid": 16,
+          "iouAll": 0.7032033878068148,
+          "iouValid": 0.8790042347585185
+        }
+      }
+    },
+    "fixture_sha256": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758",
+    "method": "Same pinned prior regression pairs. Raw model current/past masks passed through existing geometric registration and continuity/contrast gates. No learned motion fallback for candidate. Synthetic negative cases are mistaken continuations when valid. No identity detector or physical mobile result.",
+    "weight_sha256": "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58",
+    "receipt": "domain-pear-pipeline-cases.csv"
+  },
+  "domain-oi-pipeline": {
+    "report_sha256": "5cc74c6bb320f8a0961eaa1990fd013b3c231591f0f6d807d4b6eaf9fe62faa9",
+    "cases_sha256": "ab62624e0e305d52871f00d737705200bc066b501bac5b66fb745f7138fe0131",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 124,
+          "valid": 61,
+          "iouAll": 0.31514439052009674,
+          "iouValid": 0.6406213840080656
+        },
+        "trained-current": {
+          "cases": 124,
+          "valid": 81,
+          "iouAll": 0.4635380963566068,
+          "iouValid": 0.7096138759039413
+        },
+        "fused-current": {
+          "cases": 124,
+          "valid": 89,
+          "iouAll": 0.49614325840337314,
+          "iouValid": 0.6912557757530142
+        }
+      },
+      "negative": {
+        "baseline": {
+          "cases": 124,
+          "valid": 19,
+          "iouAll": 0,
+          "iouValid": 0
+        },
+        "trained-current": {
+          "cases": 124,
+          "valid": 22,
+          "iouAll": 0,
+          "iouValid": 0
+        },
+        "fused-current": {
+          "cases": 124,
+          "valid": 19,
+          "iouAll": 0,
+          "iouValid": 0
+        }
+      }
+    },
+    "fixture_sha256": "ae196f026049ce8a7d15a041bf0976aa34895494481c48c9e6b4a1b0bd518dfc",
+    "method": "Same pinned prior regression pairs. Raw model current/past masks passed through existing geometric registration and continuity/contrast gates. No learned motion fallback for candidate. Synthetic negative cases are mistaken continuations when valid. No identity detector or physical mobile result.",
+    "weight_sha256": "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58",
+    "receipt": "domain-oi-pipeline-cases.csv"
+  },
+  "lk-pear": {
+    "report_sha256": "a4d5255c238e8ea6c2c95f1d4aadcf58a11051f2d13170141cbcba20669cfc11",
+    "cases_sha256": "f0f47d5c11372eabc85f213ec486c3d755f8fa8f6935c7d7026f8a414f9902c8",
+    "summary": {
+      "positive": {
+        "n": 20,
+        "accepted": 4,
+        "iou_all": 0.18025277817653296,
+        "iou_accepted": 0.9012638908826648,
+        "median_cpu_ms": 3.033133500139229
+      }
+    },
+    "fixture_sha256": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758",
+    "method": "Offline OpenCV pyramidal Lucas-Kanade, forward/backward consistency, robust partial affine transform, distributed-support and appearance gates; prior predicted mask from own phase1 model. Real pair and synthetic negatives separate. Not a browser speed measurement.",
+    "weight_sha256": "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+    "receipt": "lk-pear-cases.csv"
+  },
+  "lk-oi": {
+    "report_sha256": "97cfc5cad29ae92e2d399a041d42c24177fcf05cc692dd6d37d1e3a483d985ee",
+    "cases_sha256": "04d6389d6be8cdc7f5363b1eebdc0e9d94780dbe1b0d43dd5cf0ecbc0f1eb452",
+    "summary": {
+      "negative": {
+        "n": 124,
+        "accepted": 0,
+        "iou_all": 0.0,
+        "iou_accepted": null,
+        "median_cpu_ms": 4.238217494275887
+      },
+      "positive": {
+        "n": 124,
+        "accepted": 109,
+        "iou_all": 0.6053348120922271,
+        "iou_accepted": 0.6886377678847354,
+        "median_cpu_ms": 4.623430002538953
+      }
+    },
+    "fixture_sha256": "ae196f026049ce8a7d15a041bf0976aa34895494481c48c9e6b4a1b0bd518dfc",
+    "method": "Offline OpenCV pyramidal Lucas-Kanade, forward/backward consistency, robust partial affine transform, distributed-support and appearance gates; prior predicted mask from own phase1 model. Real pair and synthetic negatives separate. Not a browser speed measurement.",
+    "weight_sha256": "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+    "receipt": "lk-oi-cases.csv"
+  },
+  "fresh-fixed-raw": {
+    "report_sha256": "21b389be76478d6d477f1da036b27946f2ad757c9429d7c243b94ec5c55e085e",
+    "cases_sha256": "4de8670a29e9e70d3accdc55f19f74dd2fbb3a92ca2eb90f008899c6f7ae988c",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 8,
+          "valid": 1,
+          "iouAll": 0.11642722763810501,
+          "iouValid": 0.9314178211048401
+        },
+        "phase1": {
+          "cases": 8,
+          "valid": 1,
+          "iouAll": 0.08691193705005859,
+          "iouValid": 0.6952954964004687
+        },
+        "phase2": {
+          "cases": 8,
+          "valid": 1,
+          "iouAll": 0.1126161632923996,
+          "iouValid": 0.9009293063391968
+        }
+      }
+    },
+    "fixture_sha256": "3268736a7ae1889243318ef4574df47b64e59a7065eec147ae079aba43874005",
+    "method": "Eight freshly acquired PEAR adjacent indexed camera views (17/18); first-view annotation-derived fixed crop, abrupt viewpoint changes, not verified temporal cadence. No detector/identity claim.",
+    "weight_sha256": [
+      "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+      "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58"
+    ],
+    "receipt": "fresh-fixed-raw-cases.csv"
+  },
+  "fresh-recentered-raw": {
+    "report_sha256": "a1dc5e9de18d4da6e127556b9c2bfdd81b6f0cc39aa37306bdd9c1ff17d04d1a",
+    "cases_sha256": "9575735cf29c30bdfb2dbed2b7a820d2e34f6610914ddea492ccd85997b7aad5",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 16,
+          "valid": 11,
+          "iouAll": 0.6142448040514769,
+          "iouValid": 0.8506767522755972
+        },
+        "phase1": {
+          "cases": 16,
+          "valid": 16,
+          "iouAll": 0.9687011487734151,
+          "iouValid": 0.9687011487734151
+        },
+        "phase2": {
+          "cases": 16,
+          "valid": 16,
+          "iouAll": 0.954241088751272,
+          "iouValid": 0.954241088751272
+        }
+      }
+    },
+    "fixture_sha256": "8d4a0c8a33c3525440573e3a73cc331271b11c3fc19d3770ef286ff9c3779790",
+    "method": "Sixteen newly acquired PEAR single-frame oracle-centered crops from eight held-out objects; isolates raw contour quality, not detection.",
+    "weight_sha256": [
+      "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+      "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58"
+    ],
+    "receipt": "fresh-recentered-raw-cases.csv"
+  },
+  "fresh-phase1-geometry": {
+    "report_sha256": "61a3a35eb1b2ba63142e718cf3df870f12ad734351eed20246c14b9f65da7f82",
+    "cases_sha256": "ee46f872f2b55886f284f353c45143bb0d68a7f33aa0cf1e69b8afd92752f0d6",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 8,
+          "valid": 0,
+          "iouAll": 0,
+          "iouValid": null
+        },
+        "trained-current": {
+          "cases": 8,
+          "valid": 0,
+          "iouAll": 0,
+          "iouValid": null
+        },
+        "fused-current": {
+          "cases": 8,
+          "valid": 0,
+          "iouAll": 0,
+          "iouValid": null
+        }
+      }
+    },
+    "fixture_sha256": "3268736a7ae1889243318ef4574df47b64e59a7065eec147ae079aba43874005",
+    "method": "Same pinned prior regression pairs. Raw model current/past masks passed through existing geometric registration and continuity/contrast gates. No learned motion fallback for candidate. Synthetic negative cases are mistaken continuations when valid. No identity detector or physical mobile result.",
+    "weight_sha256": "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+    "receipt": "fresh-phase1-geometry-cases.csv"
+  },
+  "fresh-phase2-geometry": {
+    "report_sha256": "1a915f1e38599bbd517591aa5ef35939495e5dcb61178a02aaeba2f733a59f53",
+    "cases_sha256": "ee46f872f2b55886f284f353c45143bb0d68a7f33aa0cf1e69b8afd92752f0d6",
+    "summary": {
+      "positive": {
+        "baseline": {
+          "cases": 8,
+          "valid": 0,
+          "iouAll": 0,
+          "iouValid": null
+        },
+        "trained-current": {
+          "cases": 8,
+          "valid": 0,
+          "iouAll": 0,
+          "iouValid": null
+        },
+        "fused-current": {
+          "cases": 8,
+          "valid": 0,
+          "iouAll": 0,
+          "iouValid": null
+        }
+      }
+    },
+    "fixture_sha256": "3268736a7ae1889243318ef4574df47b64e59a7065eec147ae079aba43874005",
+    "method": "Same pinned prior regression pairs. Raw model current/past masks passed through existing geometric registration and continuity/contrast gates. No learned motion fallback for candidate. Synthetic negative cases are mistaken continuations when valid. No identity detector or physical mobile result.",
+    "weight_sha256": "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58",
+    "receipt": "fresh-phase2-geometry-cases.csv"
+  },
+  "fresh-lk": {
+    "report_sha256": "5e89f7ec333f4ab250188a4e05f9f1581aa2fe8ccc4c21c7f519d739dfb04d12",
+    "cases_sha256": "4de3aa13cca8b3bb611b7fc4302033161f660496b0619d255511906c42596aa2",
+    "summary": {
+      "positive": {
+        "n": 8,
+        "accepted": 0,
+        "iou_all": 0.0,
+        "iou_accepted": null,
+        "median_cpu_ms": 1.6701000058674254
+      }
+    },
+    "fixture_sha256": "3268736a7ae1889243318ef4574df47b64e59a7065eec147ae079aba43874005",
+    "method": "Offline OpenCV pyramidal Lucas-Kanade, forward/backward consistency, robust partial affine transform, distributed-support and appearance gates; prior predicted mask from own phase1 model. Real pair and synthetic negatives separate. Not a browser speed measurement.",
+    "weight_sha256": "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+    "receipt": "fresh-lk-cases.csv"
+  },
+  "fresh-detection": {
+    "report_sha256": "d46a650a556564354c12a1d8b42c9961f8cc12658255f2f09aba681e4514f9a8",
+    "cases_sha256": "e37a3c0c963a11c4156ef4c3850ffb7ea95cdb5f7ed255c1cda2d6fda1d95e34",
+    "summary": {
+      "all_frames": 16,
+      "correct_named_and_localized": 5,
+      "supported_frames": 6,
+      "correct_supported": 5,
+      "wrong_named": 2,
+      "no_prediction": 9
+    },
+    "fixture_sha256": null,
+    "method": "Existing COCO lite_mobilenet_v2 detector settings, full-frame 640px scale, optional central crop fallback; class + box IoU >=.5 required for highest-scored supported candidate; 16 fresh views, eight heldout instances. CPU or headless GPU not phone.",
+    "weight_sha256": null,
+    "receipt": "fresh-detection-cases.csv"
+  },
+  "fresh_source": {
+    "revision": "40e34aa3bb680157a713c92da74d7f7a7b77fe55",
+    "source_receipt_sha256": "c958332a159d02a2e0ea7fe4115b4f8fca28ab7ed49bdff9376065a47f44142f",
+    "objects": 8,
+    "frames": 16,
+    "views": [
+      17,
+      18
+    ],
+    "fixed_box_visible_fraction": [
+      0.20996548500985346,
+      0.0,
+      0.3008832074708052,
+      0.0,
+      0.0,
+      0.0,
+      0.1212290445351513,
+      0.05796252245571524
+    ],
+    "note": "New views of holdout instances, not new independent objects; indexed camera viewpoints are not verified real-time cadence. The old box lost most of the new object in all eight cases."
+  },
+  "training": {
+    "training-contract.json": {
+      "seed": 76304,
+      "epochs": 10,
+      "steps": 80,
+      "batch_size": 20,
+      "source_manifest_sha256": "7f0da299dfe44ff947b802e83f7c9dfce8ab31dfff6aa6d39aa2f6adeb04d2b9",
+      "index_sha256": "45f2321068d78cb7111d7c42eda46c80d68c2a5a0759404dfec8236faabcee87",
+      "train_source_crops": 4791,
+      "pear_train_crops": 345,
+      "real_background_crops": 141,
+      "source_holdout_crops": 320,
+      "class_vocabulary": [
+        "apple",
+        "avocado",
+        "background",
+        "banana",
+        "berry",
+        "burmese-grape",
+        "carambola",
+        "carrot",
+        "date-palm",
+        "dragon",
+        "elephant-apple",
+        "grape",
+        "green-coconut",
+        "guava",
+        "hog-plum",
+        "kiwi",
+        "lemon",
+        "lichi",
+        "longpepper",
+        "malta",
+        "mango",
+        "olive",
+        "orange",
+        "palm",
+        "pear",
+        "persimmon",
+        "pineapple",
+        "pomegranate",
+        "pumpkin",
+        "watermelon"
+      ],
+      "parameters": 215833,
+      "architecture": "random-start depthwise residual encoder, context crop-class head, skip decoder, edge-weighted CE + Dice + auxiliary edge and crop-class losses; continuation from own licensed checkpoint only; 10 synthetic source composites + 6 FruitSeg30 + 2 PEAR + 2 actual background / batch; deterministic 160 held-out-group composites; selection score 0.6 actual source pseudo-mask IoU + 0.4 synthetic holdout IoU, with actual source IoU >= .94. Synthetic images are augmentations, not measured scenes.",
+      "gate": "Do not publish without non-regression against strongest private reference, independent real motion, negative cases and actual device latency. Source holdout labels are pseudo masks. No pretrained weights loaded.",
+      "parent_weight_sha256": "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a"
+    },
+    "parent-before.json": {
+      "real": {
+        "n": 320,
+        "iou": 0.9664811465889216,
+        "matched_at_05": 320,
+        "crop_class_accuracy": 0.56875
+      },
+      "synthetic": {
+        "n": 160,
+        "iou": 0.7208057090640068,
+        "matched_at_05": 138
+      }
+    },
+    "best-epoch.json": {
+      "epoch": 10,
+      "holdout": {
+        "n": 320,
+        "iou": 0.9584834193810821,
+        "matched_at_05": 320,
+        "crop_class_accuracy": 0.628125
+      },
+      "synthetic_holdout": {
+        "n": 160,
+        "iou": 0.9188533414155244,
+        "matched_at_05": 160
+      },
+      "selection_score": 0.942631388194859,
+      "weight_sha256": "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58"
+    },
+    "history.json": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5069855011999607,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9455625159665942,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.465625
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.845530597679317,
+          "matched_at_05": 156
+        },
+        "selection_score": 0.9055497486516834,
+        "seconds": 20.95
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.42971570417284966,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9495790088549256,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.528125
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.8680477751418948,
+          "matched_at_05": 158
+        },
+        "selection_score": 0.9169665153697133,
+        "seconds": 21.25
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3810541871935129,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9324743466451764,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.50625
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.8963755708187818,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.9180348363146185,
+        "seconds": 21.66
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.3652245234698057,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9454429188743234,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.521875
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.90928467027843,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.9309796194359661,
+        "seconds": 23.42
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.34671246968209746,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9513005061075092,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.578125
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.910429411008954,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.9349520680680872,
+        "seconds": 25.48
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.3306865882128477,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9506671277806162,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.60625
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.9164564646780491,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.9369828625395893,
+        "seconds": 24.0
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.3227930720895529,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9555541895329952,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.575
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.9140063364058733,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.9389350482821464,
+        "seconds": 23.9
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.3013946879655123,
+        "holdout": {
+          "n": 320,
+          "iou": 0.952395607996732,
+          "matched_at_05": 319,
+          "crop_class_accuracy": 0.55
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.9227401033043862,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.9405334061197936,
+        "seconds": 22.31
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.301766100525856,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9537793816998601,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.58125
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.9214967764914036,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.9408663396164775,
+        "seconds": 22.64
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.28823529426008465,
+        "holdout": {
+          "n": 320,
+          "iou": 0.9584834193810821,
+          "matched_at_05": 320,
+          "crop_class_accuracy": 0.628125
+        },
+        "synthetic_holdout": {
+          "n": 160,
+          "iou": 0.9188533414155244,
+          "matched_at_05": 160
+        },
+        "selection_score": 0.942631388194859,
+        "seconds": 21.09
+      }
+    ]
+  },
+  "release_decision": {
+    "authorized_for_publication": false,
+    "reason": "Domain training improved clutter adaptation and synthetic fusion coverage but regressed actual moving-frame raw overlap; real broad-photo raw overlap remains below private comparator; identity and physical mobile performance unproven. LK synthetic performance does not generalize to real rapid motion. Keep phase 1 and phase 2 separate; no shipped model."
+  }
+}

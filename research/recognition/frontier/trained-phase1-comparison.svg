@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500" role="img" aria-labelledby="t d">
+<title id="t">New model and conservative fusion</title><desc id="d">Raw IoU on 20 real detector-conditioned pairs plus synthetic positive and negative geometric continuations.</desc>
+<rect width="920" height="500" fill="#f7fafb"/>
+<style>text{font-family:system-ui,sans-serif;fill:#17323a}.h{font-size:23px;font-weight:650}.small{font-size:13px;fill:#49626a}.val{font-size:16px;font-weight:650}</style>
+<text x="30" y="35" class="h">New own model: how close are we?</text>
+<text x="30" y="59" class="small">Raw mask overlap on the same 20 real consecutive detector crops.</text>
+<text x="30" y="96">live</text>
+<rect x="195" y="77" width="615" height="25" rx="7" fill="#e2e8eb"/>
+<rect x="195" y="77" width="438.94" height="25" rx="7" fill="#91a3a8"/>
+<text x="641.94" y="95" class="val">0.714</text>
+<text x="30" y="132">adaptive</text>
+<rect x="195" y="113" width="615" height="25" rx="7" fill="#e2e8eb"/>
+<rect x="195" y="113" width="482.91" height="25" rx="7" fill="#007e82"/>
+<text x="685.91" y="131" class="val">0.785</text>
+<text x="30" y="168">private</text>
+<rect x="195" y="149" width="615" height="25" rx="7" fill="#e2e8eb"/>
+<rect x="195" y="149" width="555.33" height="25" rx="7" fill="#7170a7"/>
+<text x="758.33" y="167" class="val">0.903</text>
+<text x="30" y="204">EAI trained</text>
+<rect x="195" y="185" width="615" height="25" rx="7" fill="#e2e8eb"/>
+<rect x="195" y="185" width="562.19" height="25" rx="7" fill="#16a085"/>
+<text x="765.19" y="203" class="val">0.914</text>
+<text x="30" y="240">EfficientTAM</text>
+<rect x="195" y="221" width="615" height="25" rx="7" fill="#e2e8eb"/>
+<rect x="195" y="221" width="571.12" height="25" rx="7" fill="#37495a"/>
+<text x="774.12" y="239" class="val">0.929</text>
+<text x="30" y="295" class="h">Geometry and identity: synthetic comparison</text>
+<text x="30" y="319" class="small">124 positive and 124 negative transformations of prior actual annotated crop images.</text>
+<text x="30" y="351">Correct movement: valid fits</text>
+<text x="30" y="400">Negative: mistaken continuations</text>
+<rect x="340" y="331" width="206.6" height="10" rx="3" fill="#91a3a8"/>
+<text x="553.6" y="340" font-size="12">61/124</text>
+<rect x="340" y="344" width="274.4" height="10" rx="3" fill="#16a085"/>
+<text x="621.4" y="353" font-size="12">81/124</text>
+<rect x="340" y="357" width="287.9" height="10" rx="3" fill="#d89267"/>
+<text x="634.9" y="366" font-size="12">85/124</text>
+<rect x="340" y="380" width="64.4" height="10" rx="3" fill="#91a3a8"/>
+<text x="411.4" y="389" font-size="12">19/124</text>
+<rect x="340" y="393" width="64.4" height="10" rx="3" fill="#16a085"/>
+<text x="411.4" y="402" font-size="12">19/124</text>
+<rect x="340" y="406" width="118.5" height="10" rx="3" fill="#d89267"/>
+<text x="465.5" y="415" font-size="12">35/124</text>
+<text x="30" y="456" class="small">Grey: live · Green: conservative fusion · Orange: learned current mask alone.</text>
+<text x="30" y="479" class="small">Not a physical phone test. The broad-photo IoU still falls below the prior private model; no release.</text>
+</svg>

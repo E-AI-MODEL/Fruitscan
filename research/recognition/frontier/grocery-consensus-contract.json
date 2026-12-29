@@ -1,0 +1,17 @@
+{
+  "purpose": "Strict scene-level confidence calibration only; not instance evidence, fresh-produce grade, or localization.",
+  "index_sha256": "e68fcaa6ddbae3ae4d3673b8d560b720e7db9130ae320ad6fcfa6b5e1ddc3352",
+  "scene_head_sha256": "9378ad8d1097ae6cd68fff1151a77314d0f294685b5a2db53f824efaf421b8ac",
+  "frozen_head_sha256": "503a6e75331c05bb6ca670fb9b28e3356e8f41f9ad4eb2732c9454669c298011",
+  "selection_split": "author validation (296; already used for epoch selection; not independent)",
+  "test_split": "previously inspected 2485 test cases; repeated diagnostic only; not a new held-out result",
+  "candidate_modes": ["scene", "frozen", "mean", "consensus"],
+  "prior_exponents": [0, 0.5, 1],
+  "prior_source": "empirical training class prevalence, exponent applied before normalization; train used balanced sampling, not estimated from test",
+  "thresholds": [0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.95],
+  "minimum_accepted": 10,
+  "min_precision": 0.8,
+  "max_unknown_acceptance": 0.1,
+  "selection": "max accepted correct in-scope then higher precision, lower unknown acceptance, fewer acceptances, fixed order; abstain if no valid candidate; single selection frozen before test inference",
+  "release": "no integration or release from this experiment"
+}

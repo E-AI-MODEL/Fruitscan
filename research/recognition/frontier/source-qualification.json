@@ -1,0 +1,25 @@
+{
+  "parquet_sha256": "90bd3326fc461e6d892a70c66e85e2dcb51be64daf1505b5cdb3c10a14b5e211",
+  "source": "Project-AgML/fruitseg30_segmentation@df9686aa504b6509ccc8365c4ffe8f4f9eb01668; original DOI 10.17632/vkht8pfsp3.3, CC BY 4.0",
+  "source_url": "https://data.mendeley.com/datasets/vkht8pfsp3/3",
+  "source_mask_limitation": "Publisher masks generated using background removal; not independently annotated or verified here. QC rejects empty/nearly full/multi-region masks; not a perfect label oracle.",
+  "split": "Full-image dHash<=4 connected groups; deterministic sha-group split. No held-out rows used in training.",
+  "source_rows": 1969,
+  "groups": 1514,
+  "counts": {
+    "accepted:train": 1597,
+    "accepted:holdout": 320,
+    "shape:excluded": 52
+  },
+  "pear_train_rows": 69,
+  "crop_counts": {
+    "0:0": 4795,
+    "0:1": 320,
+    "1:0": 482,
+    "1:1": 0
+  },
+  "negative_train": 141,
+  "full_manifest_sha256": "7f0da299dfe44ff947b802e83f7c9dfce8ab31dfff6aa6d39aa2f6adeb04d2b9",
+  "index_sha256": "45f2321068d78cb7111d7c42eda46c80d68c2a5a0759404dfec8236faabcee87",
+  "note": "Exact per-row receipt remains in owner-local data; reproduce via pinned public dataset and deterministic prepare script. No raw image or mask distributed."
+}

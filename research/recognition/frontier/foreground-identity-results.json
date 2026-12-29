@@ -1,0 +1,176 @@
+{
+  "diagnostics": {
+    "method": "Same raw current crops with predicted phase1 masks; standalone foreground head selected using source-only group-disjoint holdout; no camera labels used for training or selection. Known crop classification, not a whole-frame detector. Earlier evaluations are reused diagnostic tests.",
+    "source_sha256": {
+      "crop": "77b211c890dee8e856ac2202960ec2ff4619048c2453719fb986d8b08bd5bfa4",
+      "fresh": "8d4a0c8a33c3525440573e3a73cc331271b11c3fc19d3770ef286ff9c3779790",
+      "pairs": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758"
+    },
+    "summary": {
+      "Actual consecutive detector crop": {
+        "n": 20,
+        "phase1": 10,
+        "phase2": 10,
+        "foreground": 14
+      },
+      "Fresh oracle-centered crops": {
+        "n": 16,
+        "phase1": 8,
+        "phase2": 6,
+        "foreground": 6
+      },
+      "Open Images": {
+        "n": 62,
+        "phase1": 7,
+        "phase2": 11,
+        "foreground": 5
+      },
+      "PEAR": {
+        "n": 16,
+        "phase1": 8,
+        "phase2": 5,
+        "foreground": 8
+      }
+    },
+    "report_sha256": "891639f15f199a12eccc852aebc059d79c39c9f4dade6ed56cae1690b2251217",
+    "cases_sha256": "bd27dd627672b869e870df6e2d8e9a76f46c93f31b29478cdebac6ed34639cac",
+    "receipt": "foreground-identity-diagnostics-cases.csv"
+  },
+  "coarse": {
+    "method": "Phase1 mask proposals over fixed multiscale overlapping windows. Recenter and classify by standalone foreground identity head before ranking. No class or box annotation inputs; ground truth joins after inference. Offline CPU, not browser; fresh fixture now diagnostic.",
+    "mode": "coarse",
+    "weights": [
+      "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+      "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58"
+    ],
+    "separate_identity_weight_sha256": "0319a8da5e0cbd586104f940f23e9414bb724340d03acd26c0d5f8b89183141d",
+    "source_receipt_sha256": "c958332a159d02a2e0ea7fe4115b4f8fca28ab7ed49bdff9376065a47f44142f",
+    "summary": {
+      "n": 16,
+      "top1_correct": 5,
+      "top1_location": 11,
+      "any_location": 12,
+      "any_correct": 5,
+      "median_cpu_ms": 121.4404310012469
+    },
+    "report_sha256": "fcc2dc6c4425609245decbaeb6f3912a744038bad70eda68ed8480df6243f2b5",
+    "cases_sha256": "57c3549cecbff9f27c969e6f7570232502bca4c64b2cc4ffde19d67740c40dc5",
+    "receipt": "foreground-identity-coarse-cases.csv"
+  },
+  "training": {
+    "training-contract.json": {
+      "seed": 42716,
+      "epochs": 10,
+      "steps": 100,
+      "batch_size": 32,
+      "vocabulary": [
+        "apple",
+        "avocado",
+        "background",
+        "banana",
+        "berry",
+        "burmese-grape",
+        "carambola",
+        "carrot",
+        "date-palm",
+        "dragon",
+        "elephant-apple",
+        "grape",
+        "green-coconut",
+        "guava",
+        "hog-plum",
+        "kiwi",
+        "lemon",
+        "lichi",
+        "longpepper",
+        "malta",
+        "mango",
+        "olive",
+        "orange",
+        "palm",
+        "pear",
+        "persimmon",
+        "pineapple",
+        "pomegranate",
+        "pumpkin",
+        "watermelon"
+      ],
+      "parameters": 152550,
+      "source_manifest_sha256": "7f0da299dfe44ff947b802e83f7c9dfce8ab31dfff6aa6d39aa2f6adeb04d2b9",
+      "index_sha256": "45f2321068d78cb7111d7c42eda46c80d68c2a5a0759404dfec8236faabcee87",
+      "train": 5277,
+      "source_holdout": 320,
+      "method": "Separate foreground-only classification, preserve shape aspect via reference mask, random-start weights, class-balanced label sampling, \u00b1 colour gain, flips; source group split only. Camera contour model untouched."
+    },
+    "history.json": [
+      {
+        "epoch": 1,
+        "loss": 2.5287032639980316,
+        "holdout_accuracy": 0.390625,
+        "seconds": 4.33
+      },
+      {
+        "epoch": 2,
+        "loss": 1.784185209274292,
+        "holdout_accuracy": 0.534375,
+        "seconds": 3.87
+      },
+      {
+        "epoch": 3,
+        "loss": 1.4559412121772766,
+        "holdout_accuracy": 0.621875,
+        "seconds": 4.26
+      },
+      {
+        "epoch": 4,
+        "loss": 1.214319695830345,
+        "holdout_accuracy": 0.73125,
+        "seconds": 4.42
+      },
+      {
+        "epoch": 5,
+        "loss": 1.0398333328962326,
+        "holdout_accuracy": 0.771875,
+        "seconds": 4.12
+      },
+      {
+        "epoch": 6,
+        "loss": 0.9283431071043015,
+        "holdout_accuracy": 0.725,
+        "seconds": 4.11
+      },
+      {
+        "epoch": 7,
+        "loss": 0.8167662996053696,
+        "holdout_accuracy": 0.8875,
+        "seconds": 3.79
+      },
+      {
+        "epoch": 8,
+        "loss": 0.7759306240081787,
+        "holdout_accuracy": 0.871875,
+        "seconds": 4.02
+      },
+      {
+        "epoch": 9,
+        "loss": 0.7031652998924255,
+        "holdout_accuracy": 0.884375,
+        "seconds": 3.97
+      },
+      {
+        "epoch": 10,
+        "loss": 0.6818504428863525,
+        "holdout_accuracy": 0.884375,
+        "seconds": 3.72
+      }
+    ],
+    "best-epoch.json": {
+      "epoch": 7,
+      "loss": 0.8167662996053696,
+      "holdout_accuracy": 0.8875,
+      "seconds": 3.79,
+      "weight_sha256": "0319a8da5e0cbd586104f940f23e9414bb724340d03acd26c0d5f8b89183141d"
+    }
+  },
+  "decision": "Source holdout improves to 88.75%; real broad-photo classification regresses and full-frame detection does not improve. Do not select this head for production. Investigate independently rights-qualified, real varied background labelled object data."
+}

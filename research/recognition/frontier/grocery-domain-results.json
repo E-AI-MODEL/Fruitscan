@@ -1,0 +1,629 @@
+{
+  "qualification": {
+    "source": "marcusklasson/GroceryStoreDataset",
+    "revision": "fc80ba90f803d79d0383df52c5a4ac5de99ff6fc",
+    "archive_sha256": "f2434611ed5dd472dae830d6c7fbdf4b75dfd1697ba25f1280f0a1d0ce9170b0",
+    "license_sha256": "f43ce58159663a1c903cae5f2b4dfa3cc0e7431cf4406f5b84cd68f312f12e2d",
+    "paper": "https://arxiv.org/abs/1901.00711",
+    "scope": "authors natural smartphone photographs only; no iconic web images or descriptions; primary label not exclusive scene contents; no instance masks/boxes",
+    "split": "author class/store test-vs-train separation; val later supplied by author; no image-level camera or original store ID available; reject cross-split dHash <=5, old diagnostic crop dHash <=4, exact duplicates; no guarantee against all perceptual leakage",
+    "previous_diagnostic_hashes": 150,
+    "previous_diagnostic_files": {
+      "roi-comparison-private.json": "77b211c890dee8e856ac2202960ec2ff4619048c2453719fb986d8b08bd5bfa4",
+      "detected-sequence-private.json": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758",
+      "recentered-private.json": "8d4a0c8a33c3525440573e3a73cc331271b11c3fc19d3770ef286ff9c3779790"
+    },
+    "original_counts": {
+      "test": 2485,
+      "val": 296,
+      "train": 2640
+    },
+    "status_counts": {
+      "accepted": 5421
+    },
+    "vocabulary": [
+      "apple",
+      "avocado",
+      "banana",
+      "carrot",
+      "kiwi",
+      "lemon",
+      "mango",
+      "orange",
+      "pear",
+      "pineapple",
+      "pomegranate",
+      "unknown",
+      "watermelon"
+    ],
+    "counts": {
+      "test/apple": 276,
+      "test/avocado": 40,
+      "test/banana": 44,
+      "test/carrot": 42,
+      "test/kiwi": 45,
+      "test/lemon": 41,
+      "test/mango": 31,
+      "test/orange": 56,
+      "test/pear": 108,
+      "test/pineapple": 25,
+      "test/pomegranate": 25,
+      "test/unknown": 1706,
+      "test/watermelon": 46,
+      "train/apple": 278,
+      "train/avocado": 41,
+      "train/banana": 45,
+      "train/carrot": 43,
+      "train/kiwi": 46,
+      "train/lemon": 42,
+      "train/mango": 32,
+      "train/orange": 57,
+      "train/pear": 116,
+      "train/pineapple": 26,
+      "train/pomegranate": 26,
+      "train/unknown": 1842,
+      "train/watermelon": 46,
+      "val/apple": 22,
+      "val/avocado": 5,
+      "val/banana": 6,
+      "val/carrot": 5,
+      "val/kiwi": 5,
+      "val/lemon": 5,
+      "val/mango": 3,
+      "val/orange": 5,
+      "val/pear": 5,
+      "val/pineapple": 5,
+      "val/pomegranate": 5,
+      "val/unknown": 220,
+      "val/watermelon": 5
+    },
+    "index_sha256": "e68fcaa6ddbae3ae4d3673b8d560b720e7db9130ae320ad6fcfa6b5e1ddc3352",
+    "source_manifest_sha256": "eecb2cd6359c7ef3fae34c0bedfe96418bbe69c99bff97e636e104d3a25af5a0"
+  },
+  "models": {
+    "scene-prior": {
+      "weight_sha256": "9378ad8d1097ae6cd68fff1151a77314d0f294685b5a2db53f824efaf421b8ac",
+      "threshold_selected_on_val": {
+        "threshold": 1.01,
+        "known_coverage": 0.0,
+        "precision": 0.0,
+        "unknown_acceptance": 0.0,
+        "accepted": 0
+      },
+      "test_feature_extraction_cpu_seconds": 25.036446751008043,
+      "summary": {
+        "known": {
+          "n": 779,
+          "phase1_correct": 20,
+          "phase2_correct": 29,
+          "foreground_correct": 67,
+          "prediction_correct": 239,
+          "accepted": 0,
+          "accepted_correct": 0
+        },
+        "unknown": {
+          "n": 1706,
+          "phase1_correct": 796,
+          "phase2_correct": 337,
+          "foreground_correct": 487,
+          "prediction_correct": 679,
+          "accepted": 0,
+          "accepted_correct": 0
+        },
+        "all": {
+          "n": 2485,
+          "phase1_correct": 816,
+          "phase2_correct": 366,
+          "foreground_correct": 554,
+          "prediction_correct": 918,
+          "accepted": 0,
+          "accepted_correct": 0
+        },
+        "by_class": {
+          "apple": {
+            "n": 276,
+            "phase1_correct": 6,
+            "phase2_correct": 2,
+            "foreground_correct": 0,
+            "prediction_correct": 96,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "avocado": {
+            "n": 40,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 0,
+            "prediction_correct": 25,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "banana": {
+            "n": 44,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 0,
+            "prediction_correct": 13,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "carrot": {
+            "n": 42,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 0,
+            "prediction_correct": 16,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "kiwi": {
+            "n": 45,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 0,
+            "prediction_correct": 5,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "lemon": {
+            "n": 41,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 1,
+            "prediction_correct": 2,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "mango": {
+            "n": 31,
+            "phase1_correct": 0,
+            "phase2_correct": 1,
+            "foreground_correct": 0,
+            "prediction_correct": 2,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "orange": {
+            "n": 56,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 38,
+            "prediction_correct": 23,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "pear": {
+            "n": 108,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 0,
+            "prediction_correct": 35,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "pineapple": {
+            "n": 25,
+            "phase1_correct": 10,
+            "phase2_correct": 23,
+            "foreground_correct": 21,
+            "prediction_correct": 2,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "pomegranate": {
+            "n": 25,
+            "phase1_correct": 0,
+            "phase2_correct": 0,
+            "foreground_correct": 0,
+            "prediction_correct": 2,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "unknown": {
+            "n": 1706,
+            "phase1_correct": 796,
+            "phase2_correct": 337,
+            "foreground_correct": 487,
+            "prediction_correct": 679,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "watermelon": {
+            "n": 46,
+            "phase1_correct": 4,
+            "phase2_correct": 3,
+            "foreground_correct": 7,
+            "prediction_correct": 18,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        }
+      },
+      "receipt_sha256": "4ac38914d1bc405bdfe62678001951fb9a842c78bf684451f2c935e80139501d",
+      "training": {
+        "history.json": [
+          {
+            "epoch": 1,
+            "val_accuracy": 0.16891891891891891,
+            "val_macro_accuracy": 0.2231934731934732,
+            "loss": 2.1625961375236513,
+            "seconds": 3.65
+          },
+          {
+            "epoch": 2,
+            "val_accuracy": 0.11486486486486487,
+            "val_macro_accuracy": 0.3022144522144522,
+            "loss": 1.4838751596212387,
+            "seconds": 3.47
+          },
+          {
+            "epoch": 3,
+            "val_accuracy": 0.34121621621621623,
+            "val_macro_accuracy": 0.3134032634032634,
+            "loss": 1.0489697444438935,
+            "seconds": 4.09
+          },
+          {
+            "epoch": 4,
+            "val_accuracy": 0.3547297297297297,
+            "val_macro_accuracy": 0.31421911421911425,
+            "loss": 0.7700159305334091,
+            "seconds": 3.83
+          },
+          {
+            "epoch": 5,
+            "val_accuracy": 0.42905405405405406,
+            "val_macro_accuracy": 0.20804195804195805,
+            "loss": 0.6128397101163864,
+            "seconds": 3.19
+          },
+          {
+            "epoch": 6,
+            "val_accuracy": 0.5945945945945946,
+            "val_macro_accuracy": 0.26398601398601407,
+            "loss": 0.5386650115251541,
+            "seconds": 3.3
+          },
+          {
+            "epoch": 7,
+            "val_accuracy": 0.6283783783783784,
+            "val_macro_accuracy": 0.2587412587412587,
+            "loss": 0.4737968248128891,
+            "seconds": 3.78
+          },
+          {
+            "epoch": 8,
+            "val_accuracy": 0.6351351351351351,
+            "val_macro_accuracy": 0.26561771561771563,
+            "loss": 0.4361193162202835,
+            "seconds": 3.74
+          },
+          {
+            "epoch": 9,
+            "val_accuracy": 0.6554054054054054,
+            "val_macro_accuracy": 0.2409090909090909,
+            "loss": 0.42348805487155916,
+            "seconds": 3.07
+          },
+          {
+            "epoch": 10,
+            "val_accuracy": 0.6452702702702703,
+            "val_macro_accuracy": 0.23041958041958047,
+            "loss": 0.4131783854961395,
+            "seconds": 2.95
+          }
+        ],
+        "best-epoch.json": {
+          "epoch": 4,
+          "val_accuracy": 0.3547297297297297,
+          "val_macro_accuracy": 0.31421911421911425,
+          "loss": 0.7700159305334091,
+          "seconds": 3.83,
+          "weight_sha256": "9378ad8d1097ae6cd68fff1151a77314d0f294685b5a2db53f824efaf421b8ac"
+        },
+        "training-contract.json": {
+          "seed": 45027,
+          "epochs": 10,
+          "steps": 100,
+          "batch_size": 32,
+          "vocabulary": [
+            "apple",
+            "avocado",
+            "banana",
+            "carrot",
+            "kiwi",
+            "lemon",
+            "mango",
+            "orange",
+            "pear",
+            "pineapple",
+            "pomegranate",
+            "unknown",
+            "watermelon"
+          ],
+          "parameters": 150357,
+          "index_sha256": "e68fcaa6ddbae3ae4d3673b8d560b720e7db9130ae320ad6fcfa6b5e1ddc3352",
+          "source_manifest_sha256": "eecb2cd6359c7ef3fae34c0bedfe96418bbe69c99bff97e636e104d3a25af5a0",
+          "source_qualification_sha256": "557261c60c2284bd0ebd57a6cc4a4f0f8a8d9e46fd5f85ce5f9502af675d3127",
+          "phase1_weight": "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+          "train": 2640,
+          "val": 296,
+          "test": 2485,
+          "method": "Random-start independent whole-scene prior, 96x96 RGB + frozen phase1 predicted mask. Class-balanced sampling, flip and colour augmentation. Source unknown label aggregates out-of-vocabulary primary grocery items; not an empty scene. Selection by validation macro class accuracy; validation threshold rule max coverage subject known accepted precision\u2265.8 and unknown acceptance\u2264.1; no test cases in selection. No instance localisation."
+        }
+      }
+    },
+    "frozen-prior": {
+      "method": "Fixed frozen own phase1 and phase2 feature maps; global average, mask-probability weighted average and channel maximum at three levels, standardized train-only, balanced linear classifier; 24 epochs, select val macro; threshold val-only same as prior. Whole image scene prior, not object ID.",
+      "index_sha256": "e68fcaa6ddbae3ae4d3673b8d560b720e7db9130ae320ad6fcfa6b5e1ddc3352",
+      "weights": [
+        "561304c39a2c9379df3e3508a8d63ed3fe55af8d973727847dc8b610e579a84a",
+        "3908a566e9cdcf8e517fd0ec25b447e27233d4cb1358bfdd592d816078db1c58"
+      ],
+      "classifier_sha256": "503a6e75331c05bb6ca670fb9b28e3356e8f41f9ad4eb2732c9454669c298011",
+      "train": 2640,
+      "val": 296,
+      "test": 2485,
+      "feature_dimensions": 768,
+      "threshold_selected_on_val": {
+        "threshold": 1.01,
+        "known_coverage": 0.0,
+        "precision": 0.0,
+        "unknown_acceptance": 0.0,
+        "accepted": 0
+      },
+      "test_cpu_seconds": 27.412190852002823,
+      "summary": {
+        "known": {
+          "n": 779,
+          "correct": 327,
+          "accepted": 0,
+          "accepted_correct": 0
+        },
+        "unknown": {
+          "n": 1706,
+          "correct": 261,
+          "accepted": 0,
+          "accepted_correct": 0
+        },
+        "all": {
+          "n": 2485,
+          "correct": 588,
+          "accepted": 0,
+          "accepted_correct": 0
+        },
+        "by_class": {
+          "apple": {
+            "n": 276,
+            "correct": 115,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "avocado": {
+            "n": 40,
+            "correct": 22,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "banana": {
+            "n": 44,
+            "correct": 22,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "carrot": {
+            "n": 42,
+            "correct": 35,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "kiwi": {
+            "n": 45,
+            "correct": 19,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "lemon": {
+            "n": 41,
+            "correct": 14,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "mango": {
+            "n": 31,
+            "correct": 14,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "orange": {
+            "n": 56,
+            "correct": 16,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "pear": {
+            "n": 108,
+            "correct": 19,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "pineapple": {
+            "n": 25,
+            "correct": 16,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "pomegranate": {
+            "n": 25,
+            "correct": 6,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "unknown": {
+            "n": 1706,
+            "correct": 261,
+            "accepted": 0,
+            "accepted_correct": 0
+          },
+          "watermelon": {
+            "n": 46,
+            "correct": 29,
+            "accepted": 0,
+            "accepted_correct": 0
+          }
+        }
+      },
+      "receipt_sha256": "8c09b74442126e2cbf008fd4ace740db3b595e293126221dceb861a64f059420",
+      "training": {
+        "history.json": [
+          {
+            "epoch": 1,
+            "val_macro": 0.5536130640942317,
+            "val_accuracy": 0.14527027308940887
+          },
+          {
+            "epoch": 2,
+            "val_macro": 0.47179488149973065,
+            "val_accuracy": 0.23986487090587616
+          },
+          {
+            "epoch": 3,
+            "val_macro": 0.4561771612900954,
+            "val_accuracy": 0.31081080436706543
+          },
+          {
+            "epoch": 4,
+            "val_macro": 0.43799534096167636,
+            "val_accuracy": 0.2668918967247009
+          },
+          {
+            "epoch": 5,
+            "val_macro": 0.46468531970794386,
+            "val_accuracy": 0.38513514399528503
+          },
+          {
+            "epoch": 6,
+            "val_macro": 0.44533800276426166,
+            "val_accuracy": 0.28378379344940186
+          },
+          {
+            "epoch": 7,
+            "val_macro": 0.4187645740233935,
+            "val_accuracy": 0.34797295928001404
+          },
+          {
+            "epoch": 8,
+            "val_macro": 0.4226107264940555,
+            "val_accuracy": 0.34797295928001404
+          },
+          {
+            "epoch": 9,
+            "val_macro": 0.37272727718720067,
+            "val_accuracy": 0.1621621549129486
+          },
+          {
+            "epoch": 10,
+            "val_macro": 0.44498835045557755,
+            "val_accuracy": 0.36486485600471497
+          },
+          {
+            "epoch": 11,
+            "val_macro": 0.4512820564783536,
+            "val_accuracy": 0.4797297418117523
+          },
+          {
+            "epoch": 12,
+            "val_macro": 0.4331002395886641,
+            "val_accuracy": 0.5101351141929626
+          },
+          {
+            "epoch": 13,
+            "val_macro": 0.4020979083501376,
+            "val_accuracy": 0.5067567825317383
+          },
+          {
+            "epoch": 14,
+            "val_macro": 0.4390442944489993,
+            "val_accuracy": 0.5067567825317383
+          },
+          {
+            "epoch": 15,
+            "val_macro": 0.4699300756821266,
+            "val_accuracy": 0.44594594836235046
+          },
+          {
+            "epoch": 16,
+            "val_macro": 0.48216784115021044,
+            "val_accuracy": 0.4189189076423645
+          },
+          {
+            "epoch": 17,
+            "val_macro": 0.4657342731952667,
+            "val_accuracy": 0.5202702879905701
+          },
+          {
+            "epoch": 18,
+            "val_macro": 0.47237762808799744,
+            "val_accuracy": 0.5540540814399719
+          },
+          {
+            "epoch": 19,
+            "val_macro": 0.4165501227745643,
+            "val_accuracy": 0.4560810923576355
+          },
+          {
+            "epoch": 20,
+            "val_macro": 0.37097902595996857,
+            "val_accuracy": 0.46621620655059814
+          },
+          {
+            "epoch": 21,
+            "val_macro": 0.36608392229446995,
+            "val_accuracy": 0.4493243098258972
+          },
+          {
+            "epoch": 22,
+            "val_macro": 0.4839160889387131,
+            "val_accuracy": 0.4797297418117523
+          },
+          {
+            "epoch": 23,
+            "val_macro": 0.440559446811676,
+            "val_accuracy": 0.49662160873413086
+          },
+          {
+            "epoch": 24,
+            "val_macro": 0.40104895715530103,
+            "val_accuracy": 0.5202702879905701
+          }
+        ],
+        "best-epoch.json": {
+          "epoch": 1,
+          "val_macro": 0.5536130640942317,
+          "val_accuracy": 0.14527027308940887,
+          "weight_sha256": "503a6e75331c05bb6ca670fb9b28e3356e8f41f9ad4eb2732c9454669c298011"
+        }
+      }
+    }
+  },
+  "numeric_receipt": {
+    "path": "grocery-domain-test-cases.csv",
+    "sha256": "1049276b5c5da169ce3c8c38f00ac0ab6de9bff80b86fcd4a9f19abec3afd4a2",
+    "vocabulary": [
+      "apple",
+      "avocado",
+      "banana",
+      "carrot",
+      "kiwi",
+      "lemon",
+      "mango",
+      "orange",
+      "pear",
+      "pineapple",
+      "pomegranate",
+      "unknown",
+      "watermelon"
+    ]
+  },
+  "decision": "Both own models improve known whole-scene class assignment versus crop-class heads applied outside intended crop use. Neither has a validation threshold satisfying the predeclared precision and unknown-acceptance requirements. Do not display these as instance identity or deploy. Retain all original live path and strongest contour."
+}

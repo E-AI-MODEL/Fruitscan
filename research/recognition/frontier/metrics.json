@@ -1,0 +1,255 @@
+{
+  "dev-contour.json": {
+    "sha256": "3eed52efd7be6e57cb07191be192ee62815842490ba745eb1f8973ab288e69d2",
+    "summary": {
+      "PEAR development": {
+        "n": 69,
+        "baseline": 0.7252489975902207,
+        "candidate": 0.8517115855356495,
+        "privateReference": null,
+        "baselineMatched": 61,
+        "candidateMatched": 69,
+        "baselineAvailable": 61,
+        "candidateAvailable": 69,
+        "common": 61,
+        "commonBaseline": 0.8203636202250038,
+        "commonCandidate": 0.8424946107755646,
+        "medianMs": 24.362502000000063,
+        "p95Ms": 35.462470999999994
+      }
+    },
+    "method": "Known-class, crop-conditioned binary segmentation diagnostic; not detector or mobile result. Candidate graph cut uses observed RGB and colour-mask prior, never annotations. Zero for abstention. Private strongest benchmark separate.",
+    "input_sha256": "a363098faaf97d169d0fae2634dc98ef3deb3aad085b5a4b9c038fa256ab60c2",
+    "public_cases_sha256": "024e52e399c6fde73191796c8144bd2452e170982b504bb28cc04270c3e751bc"
+  },
+  "contour-regression.json": {
+    "sha256": "00e936442a635f73643644f541169ac42890c0dfdd5ab3506aa926aee36525e3",
+    "summary": {
+      "PEAR": {
+        "n": 16,
+        "baseline": 0.5856983282527994,
+        "candidate": 0.836182378939491,
+        "privateReference": 0.9571205980029668,
+        "baselineMatched": 11,
+        "candidateMatched": 16,
+        "baselineAvailable": 12,
+        "candidateAvailable": 16,
+        "common": 12,
+        "commonBaseline": 0.7809311043370659,
+        "commonCandidate": 0.8483741993636991,
+        "medianMs": 25.741078000000016,
+        "p95Ms": 97.11686699999998
+      },
+      "Open Images": {
+        "n": 62,
+        "baseline": 0.4808336675352206,
+        "candidate": 0.6506931246007526,
+        "privateReference": 0.8015854570448846,
+        "baselineMatched": 31,
+        "candidateMatched": 45,
+        "baselineAvailable": 49,
+        "candidateAvailable": 62,
+        "common": 49,
+        "commonBaseline": 0.6084017834119118,
+        "commonCandidate": 0.658173057608548,
+        "medianMs": 27.29761799999983,
+        "p95Ms": 32.69950799999992
+      }
+    },
+    "method": "Known-class, crop-conditioned binary segmentation diagnostic; not detector or mobile result. Candidate graph cut uses observed RGB and colour-mask prior, never annotations. Zero for abstention. Private strongest benchmark separate.",
+    "input_sha256": "77b211c890dee8e856ac2202960ec2ff4619048c2453719fb986d8b08bd5bfa4",
+    "public_cases_sha256": "f585fcea17c1d2d3b11030bc3bb8aabdeb2004e44cc962b26e03ff4a69a42216"
+  },
+  "pipeline-regression.json": {
+    "sha256": "74d9e3d82b1db404059aaa17ed9da47c9b77b584334b53996bad89385e388315",
+    "summary": {
+      "PEAR actual consecutive detector crops": {
+        "positive": {
+          "baseline": {
+            "cases": 20,
+            "valid": 16,
+            "iouAll": 0.6151179305729568,
+            "iouValid": 0.7688974132161961,
+            "recoveries": 0
+          },
+          "adaptive-direct": {
+            "cases": 20,
+            "valid": 17,
+            "iouAll": 0.7048733011062018,
+            "iouValid": 0.8292627071837668,
+            "recoveries": 0
+          },
+          "adaptive-recovery": {
+            "cases": 20,
+            "valid": 16,
+            "iouAll": 0.6151179305729568,
+            "iouValid": 0.7688974132161961,
+            "recoveries": 0
+          }
+        }
+      },
+      "Open Images synthetic positive/negative transformations": {
+        "positive": {
+          "baseline": {
+            "cases": 124,
+            "valid": 61,
+            "iouAll": 0.31514439052009674,
+            "iouValid": 0.6406213840080656,
+            "recoveries": 0
+          },
+          "adaptive-direct": {
+            "cases": 124,
+            "valid": 64,
+            "iouAll": 0.36412510531503167,
+            "iouValid": 0.7054923915478739,
+            "recoveries": 0
+          },
+          "adaptive-recovery": {
+            "cases": 124,
+            "valid": 73,
+            "iouAll": 0.38441048879997913,
+            "iouValid": 0.6529712412492796,
+            "recoveries": 12
+          }
+        },
+        "negative": {
+          "baseline": {
+            "cases": 124,
+            "valid": 19,
+            "iouAll": 0,
+            "iouValid": 0,
+            "recoveries": 0
+          },
+          "adaptive-direct": {
+            "cases": 124,
+            "valid": 16,
+            "iouAll": 0,
+            "iouValid": 0,
+            "recoveries": 0
+          },
+          "adaptive-recovery": {
+            "cases": 124,
+            "valid": 19,
+            "iouAll": 0,
+            "iouValid": 0,
+            "recoveries": 0
+          }
+        }
+      }
+    },
+    "method": "Known-class fixed-crop diagnostic. Baseline colour/continuity/motion; alternate current cut; conservative recovery only when current cut and independently transported recent seed agree. No model or ground truth used as input. Positive PEAR actual consecutive detector crop; Open Images transforms synthetic. Negative accepted continuation is error; no independent phone or recognition claim. No result published.",
+    "input_sha256": [
+      {
+        "dataset": "PEAR actual consecutive detector crops",
+        "sha256": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758"
+      },
+      {
+        "dataset": "Open Images synthetic positive/negative transformations",
+        "sha256": "ae196f026049ce8a7d15a041bf0976aa34895494481c48c9e6b4a1b0bd518dfc"
+      }
+    ],
+    "public_cases_sha256": "4e7878e412c8bcb9b12e374965c6d26fcacaaf871e9ebfa5ada9effed29d1cdf"
+  },
+  "memory-regression.json": {
+    "sha256": "06ad470bdd8080a980d97f3433bfd318b768ac7a8d8b51d86a7aa0e767abe5ac",
+    "summary": {
+      "actual fixed-crop PEAR triplets": {
+        "current-cut": {
+          "cases": 7,
+          "accepted": 7,
+          "iouAll": 0.7917606679933618,
+          "iouAccepted": 0.7917606679933618
+        },
+        "single-transport": {
+          "cases": 7,
+          "accepted": 2,
+          "iouAll": 0.2422153786386045,
+          "iouAccepted": 0.8477538252351158
+        },
+        "single-cut": {
+          "cases": 7,
+          "accepted": 2,
+          "iouAll": 0.2469787064655073,
+          "iouAccepted": 0.8644254726292755
+        },
+        "two-keyframe-cut": {
+          "cases": 7,
+          "accepted": 2,
+          "iouAll": 0.2469787064655073,
+          "iouAccepted": 0.8644254726292755
+        }
+      },
+      "Open Images synthetic negative transformations": {
+        "single-transport": {
+          "cases": 124,
+          "accepted": 0,
+          "iouAll": 0,
+          "iouAccepted": null
+        },
+        "single-cut": {
+          "cases": 124,
+          "accepted": 0,
+          "iouAll": 0,
+          "iouAccepted": null
+        }
+      }
+    },
+    "method": "Development diagnostic: seven real ordered fixed detector crop triplets; no ground-truth inputs, 80/160 ms simulated scheduling intervals not camera timestamps. Test memory separately from direct mask. Negative Open Images transformations synthetic single-anchor rejection tests, not coverage of real crossings. Two-seed memory not used for negative data lacking a real middle frame.",
+    "input_sha256": [
+      "901d6bb9c40495de28791b3d9a1b7265eed54ab24cdd8d67bb3e047e07fc7929",
+      "ae196f026049ce8a7d15a041bf0976aa34895494481c48c9e6b4a1b0bd518dfc"
+    ],
+    "public_cases_sha256": "2985b9b44694c3450f55e76d4af8351af638c379d8edf54d549d9222e586b49a"
+  },
+  "efficienttam-real-pairs.json": {
+    "sha256": "901750e4834a56e059276f2d6ed26a70c2208e6665a582288f0a92b3ac9c004a",
+    "summary": {
+      "pairs": 20,
+      "initial_iou": 0.9756008948629387,
+      "propagated_iou": 0.9286450650761866,
+      "matched_at_05": 19,
+      "median_propagate_ms": 356.8827454946586
+    },
+    "method": "Same detector crops; prompt box from actual first-frame prediction transformed into crop. Lossless input loaded without new frames being used at initialization; chronological propagation only. No correction or ground-truth mask input. Mask-level IoU only, separate from final reference overlay or mobile latency.",
+    "input_sha256": "c0b73bedb899d759f2be7c44d4fd1e123743416b6f2942b9c50dfb82bdb15758",
+    "public_cases_sha256": "c16af3a12437148fa8cba8920fa62390720a5305be3b454c6e0e5505aadfb286"
+  },
+  "raw-mask-comparison.json": {
+    "sha256": "6aed1b61c01aab7e9e8745df57d8014af129671f37d8818bf3d9919ae63dac5d",
+    "summary": {
+      "n": 20,
+      "baseline": {
+        "meanIoU": 0.7137262780645866,
+        "matchedAt05": 19
+      },
+      "adaptive": {
+        "meanIoU": 0.7852209294655221,
+        "matchedAt05": 19
+      },
+      "privateROI": {
+        "meanIoU": 0.9029758747797976,
+        "matchedAt05": 19
+      },
+      "efficientTAM": {
+        "meanIoU": 0.9286450650761866,
+        "matchedAt05": 19
+      }
+    },
+    "method": "Same 20 actual consecutive PEAR crop pairs; raw masks compared, never rendered polygon IoU. Current colour and adaptive use current frame; private ROI uses current frame; external EfficientTAM propagates detector box prompted first-frame mask. Different hardware/runtime timing not mobile benchmark.",
+    "input_sha256": null,
+    "public_cases_sha256": "62a77cfe8ecd1f0c560c826e44cc8970c5698e3e45212249367496d38158f294"
+  },
+  "source_baselines": {
+    "fruitscan_main": "7b2d03ec37ccc9d8d33f6b6ffe42f480517cb700",
+    "external_code": "https://github.com/yformer/EfficientTAM/tree/abcd061ebd3cc6e7527d152d75b890126aaa53f6",
+    "external_checkpoint": "https://huggingface.co/yunyangx/efficient-track-anything/blob/9bdd8ab585b19ef95f9c9ed847ac9478301890b4/efficienttam_ti_512x512.pt",
+    "external_checkpoint_sha256": "7d4d652a465f0081391050932f45d8a66768ccc99c8ea393ce8a5927e83f3b9b",
+    "license": "Apache 2.0 code and checkpoints, offline comparator only",
+    "external_runtime": "torch 2.5.1+cpu, 4 threads; no physical phone timing",
+    "fruitseg30_distribution": "https://huggingface.co/datasets/Project-AgML/fruitseg30_segmentation/tree/df9686aa504b6509ccc8365c4ffe8f4f9eb01668",
+    "fruitseg30_sha256": "90bd3326fc461e6d892a70c66e85e2dcb51be64daf1505b5cdb3c10a14b5e211",
+    "fruitseg30_original": "https://data.mendeley.com/datasets/vkht8pfsp3/3",
+    "fruitseg30_license": "CC BY 4.0, publisher-collected images and background-removal masks; masks not assumed independently human-verified",
+    "private_weight_release": false
+  }
+}
