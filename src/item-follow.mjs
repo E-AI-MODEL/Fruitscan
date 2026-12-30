@@ -45,7 +45,7 @@ function markings(grid,a,b,plain){
 function tintShift(now,then){const g=now.reduce((s,v,c)=>s+v*then[c],0)/(then.reduce((s,v)=>s+v*v,0)||1);return Math.max(...now.map((v,c)=>Math.abs(v-g*then[c])));}
 export class ItemFollower{
  constructor(rule={}){this.rule={...FOLLOW_RULE,...rule};this.grid=places(this.rule.grid);this.buffer=new Float32Array(this.grid.length/2*3);this.reset();}
- reset(){this.frames=[];this.items=new Map();this.pinned=null;}
+ reset(){this.frames=[];this.recent=[];this.items=new Map();this.pinned=null;}
  // Every new camera frame. frame: {data,width,height} RGBA; k = source pixels per frame pixel.
  see(frame,at,[kx,ky]){
   const last=this.frames.at(-1);if(last&&(last.frame.width!==frame.width||last.frame.height!==frame.height||last.k[0]!==kx||last.k[1]!==ky||at<last.at))this.reset();
@@ -57,21 +57,34 @@ export class ItemFollower{
   // the picture or anything after it in memory. (The app refuses its result earlier, at 1.1 s.)
   if(this.pinned&&this.pinned.f.at<at-this.rule.historyMs)this.pinned=null;
   for(const t of this.items.values())this.#move(t,f);this.#exclusive();
+  // Where everything was in the last few frames: the screen may be a frame behind this one.
+  f.boxes=new Map([...this.items].filter(([,t])=>!t.lost).map(([id,t])=>[id,this.#box(t,f)]));this.recent.push(f);if(this.recent.length>4)this.recent.shift();
  }
- // An analysis starts on the newest frame: keep it, and where the known items were in it.
- pin(){const f=this.frames.at(-1);this.pinned=f?{f,boxes:new Map([...this.items].filter(([,t])=>!t.lost).map(([id,t])=>[id,this.#box(t,f)]))}:null;return f?.at??null;}
+ // An analysis starts on the newest frame, or on the one from `at` when that is a few frames back:
+ // keep it, and where the known items were in it.
+ pin(at){
+  const f=at===undefined?this.frames.at(-1):this.recent.find(f=>f.at===at);this.pinned=f?{f,boxes:f.boxes}:null;
+  if(f&&!this.frames.includes(f)){const n=this.frames.findIndex(g=>g.at>f.at);this.frames.splice(n<0?this.frames.length:n,0,f);}
+  return f?.at??null;
+ }
+ get pinnedAt(){return this.pinned?.f.at??null;}
  // Position of a followed item in the frame under analysis, for a match on place at equal time.
  pinnedBox(id){return this.pinned?.boxes.get(id)??null;}
  // A finished analysis: items [{id,bbox}] in source pixels of the pinned frame. Catch up to now.
  // `held` items were not in it and keep the patch they had.
  anchor(items,held=[]){
-  const p=this.pinned?.f,kept=new Set(held.map(t=>t.id));for(const id of this.items.keys())if(!kept.has(id))this.items.delete(id);if(!p){this.items.clear();return false;}const from=this.frames.indexOf(p);if(from<0){this.items.clear();return false;}const fresh=[];
+  const p=this.pinned?.f,before=new Map(this.items),kept=new Set(held.map(t=>t.id));for(const id of this.items.keys())if(!kept.has(id))this.items.delete(id);if(!p){this.items.clear();return false;}const from=this.frames.indexOf(p);if(from<0){this.items.clear();return false;}const fresh=[];
   for(const {id,bbox:[x,y,w,h]} of items){const [kx,ky]=p.k,t={id,x0:x/kx,y0:y/ky,cx:(x+w/2)/kx,cy:(y+h/2)/ky,w:w/kx,h:h/ky,s:1,vx:0,vy:0,at:p.at,found:p.at,score:1,lost:false};if(t.w<6||t.h<6)continue;t.patch=describe(Float32Array.from(sample(p.frame,t.cx,t.cy,t.w,t.h,this.grid,this.buffer)));this.items.set(id,t);fresh.push(t);}
-  for(const f of this.frames.slice(from+1))for(const t of fresh)this.#move(t,f);
+  // An item that was followed all along is already known to be somewhere: look for the new patch there, at
+  // once. It has to fit there as well as after any search. Otherwise it goes through every kept frame.
+  const last=this.frames.at(-1),later=this.frames.slice(from+1);
+  for(const t of fresh){const was=before.get(t.id);if(later.length>1&&was&&!was.lost){const then=p.boxes?.get(t.id),b=this.#box(t,p);if(then&&iou(then,b)>=.6&&this.#jump(t,was,then,b,last))continue;}for(const f of later)this.#move(t,f);}
   this.#exclusive();return true;
  }
  // {bbox,score,lost} in source pixels of the newest frame, or null when this item is not followed.
  now(id){const t=this.items.get(id),f=this.frames.at(-1);return t&&f?{bbox:this.#box(t,f),score:t.score,lost:t.lost}:null;}
+ // Everything that is followed, in the newest frame.
+ all(){return [...this.items.keys()].map(id=>[id,this.now(id)]);}
  #box(t,{k}){const w=t.w*t.s*k[0],h=t.h*t.s*k[1];return [t.cx*k[0]-w/2,t.cy*k[1]-h/2,w,h];}
  #fit(t,f,x,y,s){if(x<0||y<0||x>f.frame.width||y>f.frame.height)return -1;const d=describe(sample(f.frame,x,y,t.w*s,t.h*s,this.grid,this.buffer));this.mean=d.mean;return similarity(t.patch,d);}
  #climb(t,f,x,y,s){
@@ -96,6 +109,12 @@ export class ItemFollower{
   const good=!twin&&r.score>=(t.lost||far>size*.7?regain:keep)&&shift<=this.rule.colour&&tintShift(this.mean,t.patch.mean)<=this.rule.tint&&(inner===null||inner>=this.rule.inner)&&far<=size*Math.min(most,.35+reach*gone/1000)+1;
   t.score=r.score;t.lost=!good;if(good){const a=Math.min(1,gone/80);t.vx+=a*((r.x-t.cx)/gone-t.vx);t.vy+=a*((r.y-t.cy)/gone-t.vy);t.cx=r.x;t.cy=r.y;t.s=r.s;t.found=f.at;}else if(gone>250)t.vx=t.vy=0;
   t.at=f.at;
+ }
+ // From the analysed frame straight to where the earlier patch of this item is now.
+ #jump(t,was,then,b,f){
+  const start={...t},n=this.#box(was,f),[kx,ky]=f.k,s=Math.sqrt(n[2]*n[3]/then[2]/then[3]);
+  Object.assign(t,{cx:(n[0]+(b[0]-then[0])*s+b[2]*s/2)/kx,cy:(n[1]+(b[1]-then[1])*s+b[3]*s/2)/ky,s,found:f.at-1,at:f.at-1});this.#move(t,f);
+  if(!t.lost&&t.score>=this.rule.regain){t.vx=was.vx;t.vy=was.vy;return true;}Object.assign(t,start);return false;
  }
  // Two items can not be in one place: the weaker fit gives way.
  #exclusive(){
