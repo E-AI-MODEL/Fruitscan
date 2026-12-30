@@ -500,7 +500,11 @@ function dropCameraLookup(){
  if(!productMode||!productBusy||!cameraLookup)return;productGeneration++;productBusy=cameraLookup=false;
  if(!product&&productCode){if($('barcode-input').value===productCode)$('barcode-input').value='';productCode=null;productBox=null;$('product-status').textContent='Richt de camera op de barcode of voer deze in.';}
 }
-function awaitBarcodeFrame(){if(!video.requestVideoFrameCallback)return;const token=generation,since=pauses;awaitingBarcodeFrame=true;video.requestVideoFrameCallback(()=>{if(token===generation&&since===pauses)awaitingBarcodeFrame=false;});}
+function awaitBarcodeFrame(){if(!video.requestVideoFrameCallback)return;const token=generation,since=pauses,still=()=>token===generation&&since===pauses;awaitingBarcodeFrame=true;firstNewPicture(()=>{if(still())awaitingBarcodeFrame=false;},still);}
+// The first picture shown after a resume can still be one from before it. A camera says when it took a picture; then
+// that decides. Otherwise the first one is skipped, and nothing within 150 ms counts. After a second any picture is
+// new, so a camera with a wrong clock cannot keep the scan waiting.
+function firstNewPicture(done,still){const from=performance.now();let shown=0;const see=(now,meta)=>{if(!still())return;shown++;const waited=performance.now()-from,taken=meta?.captureTime;if(waited>1000||(taken>=0?taken>from:shown>1&&waited>150))done();else video.requestVideoFrameCallback(see);};video.requestVideoFrameCallback(see);}
 function positionProductTag(){if(productMode&&productBox&&mode==='live'&&performance.now()-productSeen>950){productBox=null;productLines=[];propertyRoot.replaceChildren();}if(!productMode||!product||!scanOn){productTag.hidden=true;return;}productTag.hidden=false;const w=stage.clientWidth,h=stage.clientHeight,source=getSource();let x=w/2,y=100;if(productBox&&source){const [iw,ih]=intrinsic(source),r=sourceRect(source,w,h);if(r){x=r.x+productBox.x*r.width/iw;y=r.y+productBox.y*r.height/ih-36;}}productTag.hidden=!productBox&&mode==='live';productTag.style.left=cap(x,115,w-115)+'px';productTag.style.top=cap(y,85,h*.43)+'px';}
 function resetProduct(){productLines=[];propertyRoot.replaceChildren();productGeneration++;productBusy=false;productCode=null;product=null;productBox=null;productTag.hidden=true;$('barcode-input').value='';openProduct();scanBarcode()}
 let productLines=[];
@@ -611,11 +615,11 @@ function followLoop(t){
  frameSize=null;requestAnimationFrame(loop);
 }
 // Just after play() the element still holds the picture from before the pause while its clock
-// already runs. The research path waits for the first newly presented frame.
+// already runs. The research path waits for the first picture taken after it.
 function awaitFrame(){
  if(!instanceObserver||!video.requestVideoFrameCallback)return;
  const token=generation,since=pauses;awaitingFrame=true;
- video.requestVideoFrameCallback(()=>{if(token!==generation||since!==pauses||mode!=='live')return;awaitingFrame=false;roiFrameGeneration=-1;follower.reset();});
+ firstNewPicture(()=>{if(token!==generation||since!==pauses||mode!=='live')return;awaitingFrame=false;roiFrameGeneration=-1;follower.reset();},()=>token===generation&&since===pauses);
 }
 function pause(){resetAdaptiveContour();resetResearchContour();for(const t of tracks){t.lastDirectRoi=null;if(t.surface)t.surface.motionSeed=null;}if(mode==='paused'&&(manualActive||manualBox)){clear();}if(mode==='live'){mode='paused';pauses++;dropCameraLookup();video.pause();drawFeed();
  if(!productMode){for(const t of tracks){t.surface=extractSurface(video,t);t.condition=measureSurface(video,t);}if(selected&&!tracks.some(t=>t.id===selected&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}renderTargets();}
