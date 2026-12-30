@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {decodeView,mergeProposals,validateHeads,classify,decide,resolveInstances,COCO_ROWS,COCO_COUNT} from '../src/instance-recognition.mjs';
 import {resample,cropRect,detectorInput,itemColour,PAD} from '../src/instance-input.mjs';
-import {InstanceRecognizer,combine} from '../src/instance-recognizer.mjs';
+import {InstanceRecognizer,combine,handover,SIGHTINGS} from '../src/instance-recognizer.mjs';
 import {instanceRecognitionEnabled,makeInstanceObserver} from '../src/instance-client.mjs';
 import {colourDistance,TRACK_RULE} from '../src/instance-tracks.mjs';
 import {chooseSession} from '../src/backend-choice.mjs';
@@ -105,6 +105,22 @@ test('live: visible items in a crowded, slow scene keep their name while they wa
  for(let n=0;n<10;n++)out=await r.observe(frame,live(t+=1000));assert.equal(out.instances.length,20);
  for(let n=0;n<10;n++){out=await r.observe(frame,live(t+=1000));assert.equal(out.instances.length,20);assert.equal(out.verified,4);}
  out=await r.observe(frame,live(t+=3000));assert.equal(out.instances.length,0,'not located for 3 s: evidence is gone');
+});
+const same=[1,0],mem=(...b)=>b.map(bbox=>({bbox,colour:same})),pairs=(a,b)=>Object.fromEntries(handover(a,b,SIGHTINGS));
+test('camera movement does not break the history of a row of equal items',()=>{
+ const row=dx=>mem(...[0,1,2,3,4].map(i=>[100+70*i+dx,200+dx*.4,60,60]));
+ for(const dx of [0,12,30,-34])assert.deepEqual(pairs(row(0),row(dx)),{0:0,1:1,2:2,3:3,4:4},'shift '+dx);
+ assert.deepEqual(pairs(row(0),[...row(25),...mem([500,20,60,60])]),{0:0,1:1,2:2,3:3,4:4},'a new item gets no history');
+});
+test('no history for another colour, for two equal rivals or for a far item',()=>{
+ assert.deepEqual(pairs(mem([100,100,60,60]),[{bbox:[100,100,60,60],colour:[0,1]}]),{});
+ assert.deepEqual(pairs(mem([100,100,60,60]),mem([85,100,60,60],[115,100,60,60])),{});
+ assert.deepEqual(pairs(mem([100,100,60,60]),mem([400,100,60,60])),{});assert.deepEqual(pairs([],mem([0,0,9,9])),{});assert.deepEqual(pairs(mem([0,0,9,9]),[]),{});
+});
+test('live: one missed detection does not erase what was seen, a long absence does',async()=>{
+ let on=true;const {r}=recogniser(()=>[1],()=>on?one():raw([]));await r.observe(frame,live(0));await r.observe(frame,live(500));
+ on=false;assert.equal((await r.observe(frame,live(1000))).instances.length,0,'not located, so not shown');on=true;assert.equal((await r.observe(frame,live(1500))).instances.length,1);
+ on=false;await r.observe(frame,live(2000));on=true;assert.equal((await r.observe(frame,live(4600))).instances.length,0);
 });
 test('combined evidence is a distribution, independent of the first sighting later on',()=>{
  const a={identity:[1,0,0,0,0],form:[1,0,0]},b={identity:[0,0,0,0,1],form:[0,1,0]};assert.equal(combine(null,a,1),a);let e=a;for(let k=2;k<30;k++)e=combine(e,b,k);
