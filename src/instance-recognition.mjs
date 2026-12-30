@@ -90,6 +90,11 @@ export function classify(proposal,cropFeature,heads){
  return {identity:run(heads.identity),form:run(heads.form)};
 }
 export const ADMISSION=Object.freeze({identity:.6,detector:.3,whole:.6,prepared:.6,candidates:24});
+// For the scene heads, chosen on out-of-fold development photos (README, round 3). Nearly all wrong
+// names there come from full pictures: piles, bowls, market stalls. With up to three objects in view
+// a stricter limit only loses right names, so it applies from four objects on.
+export const SCENE_ADMISSION=Object.freeze({...ADMISSION,identity:.75,crowd:4,crowdedIdentity:.9});
+export const admissionFor=(rule,objects)=>rule.crowd&&objects>=rule.crowd?{...rule,identity:rule.crowdedIdentity}:rule;
 // Separate decisions: is this one of our products, and in which state is it?
 // 'other' winning, or weak evidence, is an explicit abstention with a reason.
 export function decide(proposal,evidence,rule=ADMISSION){

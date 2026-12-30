@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {validateHeads,sighting,classifyScene,COCO_COUNT,COCO_ROWS} from '../src/instance-recognition.mjs';import {InstanceRecognizer,judgeTogether,combine} from '../src/instance-recognizer.mjs';
+import {validateHeads,sighting,classifyScene,COCO_COUNT,COCO_ROWS,decide,ADMISSION,SCENE_ADMISSION,admissionFor} from '../src/instance-recognition.mjs';import {InstanceRecognizer,judgeTogether,combine} from '../src/instance-recognizer.mjs';
 // Hand-made heads with two crop values: [looks like orange, looks like grapefruit]. An item is an
 // orange when its own look plus the look of its neighbours says so.
 const N=5+1+2,names=['apple','banana','orange','carrot','grapefruit'],row=(n,o)=>{const v=new Array(n).fill(0);for(const [k,x] of Object.entries(o))v[k]=x;return v;};
@@ -19,7 +19,13 @@ test('damaged heads and damaged input are refused',()=>{const good=JSON.parse(JS
  assert.equal(sighting(proposal,[NaN,1],heads()),null);assert.equal(sighting(proposal,[1],heads()),null);});
 test('live: a later look at the neighbours corrects an item without a new crop of it',async()=>{
  const logit=p=>Math.log(p/(1-p)),boxes=[[.2,.5,.2,.2],[.5,.5,.2,.2],[.8,.5,.2,.2]],logits=new Float32Array(3*COCO_COUNT).fill(-9);boxes.forEach((_,q)=>{logits[q*COCO_COUNT+COCO_ROWS[2]]=logit(.9-q*.1);});
- let crops=0;const r=new InstanceRecognizer({heads:heads(),colour:()=>[1],detect:async()=>({logits,boxes:Float32Array.from(boxes.flat()),embeddings:new Float32Array(3),queries:3,width:1}),verify:async(f,b)=>{crops+=b.length;return b.map(v=>v[0]<200?[.6,.5]:[0,1]);}}),frame={width:1000,height:1000,pixels:null};
+ let crops=0;const r=new InstanceRecognizer({heads:heads(),rule:ADMISSION,colour:()=>[1],detect:async()=>({logits,boxes:Float32Array.from(boxes.flat()),embeddings:new Float32Array(3),queries:3,width:1}),verify:async(f,b)=>{crops+=b.length;return b.map(v=>v[0]<200?[.6,.5]:[0,1]);}}),frame={width:1000,height:1000,pixels:null};
  const one=await r.observe(frame,{budget:1,time:0,live:true});assert.equal(one.instances.length,1,'first look, no neighbours yet');
  const two=await r.observe(frame,{budget:2,time:300,live:true});assert.equal(crops,3,'the known item got no second crop');assert.equal(two.instances.length,0,'next to two grapefruits it is not called an orange');
+});
+test('the scene heads ask for more certainty in a full picture; the round-2 heads never do',()=>{
+ const p={score:.95},e=v=>({identity:[0,0,v,0,1-v],form:[.9,.05,.05]});
+ const few=admissionFor(SCENE_ADMISSION,3),full=admissionFor(SCENE_ADMISSION,4);assert.equal(decide(p,e(.8),few).label,'orange');assert.equal(decide(p,e(.7),few).label,null);assert.equal(decide(p,e(.8),full).label,null);assert.equal(decide(p,e(.8),full).reason,'identity uncertain');assert.equal(decide(p,e(.92),full).label,'orange');
+ assert.equal(admissionFor(ADMISSION,20),ADMISSION);assert.equal(decide(p,e(.65),admissionFor(ADMISSION,20)).label,'orange');
+ assert.equal(new InstanceRecognizer({heads:heads()}).rule,SCENE_ADMISSION);assert.equal(new InstanceRecognizer({heads:{version:1}}).rule,ADMISSION);
 });

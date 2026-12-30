@@ -1,6 +1,6 @@
 // One completed frame -> explicit per-instance decisions. The two networks are
 // injected, so the browser worker, tests and benchmark share this exact calculation.
-import {decodeView,mergeProposals,classify,sighting,classifyScene,decide,resolveInstances,ADMISSION} from './instance-recognition.mjs';
+import {decodeView,mergeProposals,classify,sighting,classifyScene,decide,resolveInstances,ADMISSION,SCENE_ADMISSION,admissionFor} from './instance-recognition.mjs';
 import {iou} from './identity-tracking.mjs';
 import {colourDistance,TRACK_RULE} from './instance-tracks.mjs';
 import {itemColour} from './instance-input.mjs';
@@ -41,7 +41,7 @@ export function judgeTogether(items,heads){
 }
 export class InstanceRecognizer{
  // detect(frame) -> {logits,boxes,embeddings,queries,width}; verify(frame,boxes) -> feature per box
- constructor({detect,verify,heads,rule=ADMISSION,colour=(f,b)=>itemColour(f.pixels,f.width,f.height,b),sightings=SIGHTINGS}){Object.assign(this,{detect,verify,heads,rule,colour,sightings});this.reset();}
+ constructor({detect,verify,heads,rule=heads?.version===2?SCENE_ADMISSION:ADMISSION,colour=(f,b)=>itemColour(f.pixels,f.width,f.height,b),sightings=SIGHTINGS}){Object.assign(this,{detect,verify,heads,rule,colour,sightings});this.reset();}
  // turns: for each located object the number of the analysis in which it last got a crop.
  reset(){this.memory=[];this.turns=[];this.analysis=0;this.served=0;}
  async observe(frame,{budget=Infinity,time=0,live=false}={}){
@@ -66,7 +66,7 @@ export class InstanceRecognizer{
   const owned=new Set(owed.values());this.turns=[...candidates.filter(c=>c.turn).map(({bbox,colour,turn})=>({bbox,colour,turn,missed:0})),
    ...this.turns.filter((t,i)=>!owned.has(i)&&++t.missed<=this.sightings.missed&&!candidates.some(c=>iou(c.bbox,t.bbox)>=.2))];
   const none=reason=>({label:null,confidence:0,form:'unknown',reason});
-  const judged=candidates.map(c=>{return {...c,...(c.evidence?decide(c,c.evidence,this.rule):none('not verified yet'))};});
+  const rule=admissionFor(this.rule,candidates.length),judged=candidates.map(c=>{return {...c,...(c.evidence?decide(c,c.evidence,rule):none('not verified yet'))};});
   const {instances,withheld}=resolveInstances(judged.filter(c=>c.label));
   const view=c=>({bbox:c.bbox,detectorScore:c.score,confidence:c.confidence,form:c.form,reason:c.reason??null});
   return {instances:instances.map(c=>({...view(c),class:c.label,score:c.confidence,colour:c.colour,sightings:c.count})),

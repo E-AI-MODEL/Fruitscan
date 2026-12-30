@@ -1,6 +1,6 @@
 // Local research worker. Models are loaded only from this page's own loopback origin
 // and only when their bytes match the lock file.
-import lock from '../data/instance-model-lock.json';
+import lock from '../data/instance-model-lock-3.json';
 import {InstanceRecognizer} from './instance-recognizer.mjs';
 import {validateHeads,COCO_COUNT} from './instance-recognition.mjs';
 import {loadLocked} from './model-files.mjs';

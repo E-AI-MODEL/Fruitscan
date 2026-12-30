@@ -10,7 +10,7 @@ for(const s of systems){const [name,at]=s.split('='),[file,part]=at.split(':'),R
  for(const r of rows){const x=part?R[r.id]?.[part]:R[r.id];if(!x)throw Error('Missing scene '+r.id);const truths=sceneTruths(r);
   // Every located box counts for raw recall; admitted objects are added with their name.
   const key=b=>b.map(v=>v.toFixed(2)).join(),named=new Set(x.instances.map(p=>key(p.bbox))),proposals=[...x.instances.map(p=>({box:xyxy(p.bbox),admitted:true,label:p.class,form:p.form})),...x.located.filter(p=>!named.has(key(p.bbox))).map(p=>({box:xyxy(p.bbox),admitted:false,label:null}))];
-  const one=scoreScene({truths,proposals,absent:absent[r.id]||[]},.5),f=flat(one.counts);scenes.push(f);scoreScene({truths,proposals,absent:absent[r.id]||[]},.5,total);
+  const one=scoreScene({truths,proposals,absent:r.absent||absent[r.id]||[]},.5),f=flat(one.counts);scenes.push(f);scoreScene({truths,proposals,absent:r.absent||absent[r.id]||[]},.5,total);
   // Admitted objects come first in `proposals`, in the order of x.instances.
   for(const u of one.unmatched)unmatched.push({id:r.id,system:name,bbox:x.instances[u.prediction].bbox,class:x.instances[u.prediction].class,why:u.why});
   for(const m of one.pairs)if(m.label===m.truthLabel)classes[m.label]=(classes[m.label]||0)+1;}

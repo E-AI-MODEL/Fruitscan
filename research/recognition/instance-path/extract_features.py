@@ -3,9 +3,11 @@
 
   extract_features.py detect <weights> <qualified.json> <images> <split> <raw-dir> [shard/of]
   extract_features.py crops  <weights> <table.json>     <images> <split> <prefix>  [shard/of]
+  extract_features.py candidates (same arguments)
 
 `detect` keeps queries with a supported class >= .05. `crops` embeds labelled rows of
-the fit split (at most 6 non-matched rows per scene and class, chosen by hash)."""
+the fit split (at most 6 non-matched rows per scene and class, chosen by hash). `candidates` embeds every
+proposal the app itself would look at (score >= .3, the best 24), labelled or not."""
 import sys,json,collections,hashlib,pathlib,numpy as np,onnxruntime as ort
 from PIL import Image
 sys.path.insert(0,str(pathlib.Path(__file__).parent));from sampling import resample,crop
@@ -20,6 +22,9 @@ else:
     s=ort.InferenceSession(weights+'/verifier.onnx',o);M=json.load(open(rows));used=collections.Counter();by=collections.defaultdict(list)
     for i in sorted(range(len(M)),key=lambda i:hashlib.sha256(f"{M[i]['id']}:{M[i]['i']}".encode()).hexdigest()):
         a=M[i]
+        if step=='candidates':
+            if max(a['p'])>=.3 and a['i']<24:by[a['id']].append(i)
+            continue
         if not a['kind'] or max(a['p'])<.08 and a['kind']!='match':continue
         if a['kind']!='match':
             used[a['id'],a['label']]+=1
