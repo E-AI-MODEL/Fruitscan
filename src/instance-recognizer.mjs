@@ -1,6 +1,6 @@
 // One completed frame -> explicit per-instance decisions. The two networks are
 // injected, so the browser worker, tests and benchmark share this exact calculation.
-import {decodeView,mergeProposals,classify,decide,resolveInstances,ADMISSION} from './instance-recognition.mjs';
+import {decodeView,mergeProposals,classify,sighting,classifyScene,decide,resolveInstances,ADMISSION} from './instance-recognition.mjs';
 import {iou} from './identity-tracking.mjs';
 import {colourDistance,TRACK_RULE} from './instance-tracks.mjs';
 import {itemColour} from './instance-input.mjs';
@@ -32,6 +32,13 @@ export function handover(memory,candidates,{overlap,reach,margin}){
  memory.forEach((m,i)=>candidates.forEach((c,j)=>{const v=o[i][j];if(v<overlap||!same[i][j])return;if(o[i].some((w,k)=>k!==j&&w>v*margin)||o.some((r,k)=>k!==i&&r[j]>v*margin))return;pairs.set(j,i);}));
  return pairs;
 }
+// All observations of the present items, judged together: the k-th latest look at each item is
+// judged next to the latest look at the others, then combined per item as above.
+export function judgeTogether(items,heads){
+ const latest=items.map(c=>({x:c.looks.at(-1),score:c.score})),first=classifyScene(latest,heads),deepest=Math.max(0,...items.map(c=>c.looks.length));
+ const all=items.map((c,i)=>[first[i]]);for(let k=2;k<=deepest;k++)items.forEach((c,i)=>{if(c.looks.length<k)return;const view=latest.slice();view[i]={x:c.looks.at(-k),score:c.score};all[i].unshift(classifyScene(view,heads,[i])[0]);});
+ return all.map(list=>list.reduce((e,now,n)=>combine(e,now,n+1),null));
+}
 export class InstanceRecognizer{
  // detect(frame) -> {logits,boxes,embeddings,queries,width}; verify(frame,boxes) -> feature per box
  constructor({detect,verify,heads,rule=ADMISSION,colour=(f,b)=>itemColour(f.pixels,f.width,f.height,b),sightings=SIGHTINGS}){Object.assign(this,{detect,verify,heads,rule,colour,sightings});this.reset();}
@@ -44,15 +51,16 @@ export class InstanceRecognizer{
    candidates=located.filter(p=>p.score>=this.rule.detector).slice(0,this.rule.candidates);
   const memory=this.memory.filter(m=>time>=m.seen&&time-m.seen<=this.sightings.forgetMs);
   for(const c of candidates){c.count=0;c.colour=this.colour(frame,c.bbox);}
-  const pairs=handover(memory,candidates,this.sightings),used=new Set(pairs.values());for(const [j,i] of pairs){const {evidence,count,at,turn}=memory[i];Object.assign(candidates[j],{evidence,count,at,turn});}
+  const pairs=handover(memory,candidates,this.sightings),used=new Set(pairs.values());for(const [j,i] of pairs){const {evidence,count,at,turn,looks}=memory[i];Object.assign(candidates[j],{evidence,count,at,turn,looks});}
   const owed=handover(this.turns,candidates,this.sightings),analysis=++this.analysis;candidates.forEach((c,j)=>c.turn??=this.turns[owed.get(j)]?.turn??0);
   const queue=candidates.filter(c=>!live||!c.count||time-c.at>=this.sightings.dueMs).sort((a,b)=>a.turn-b.turn||b.score-a.score);
   // Nothing recognised from the previous analysis: go round, or the best scores win every time.
   if(!pairs.size&&!owed.size&&queue.length>budget)queue.push(...queue.splice(0,this.served%queue.length));
   queue.splice(budget);this.served+=queue.length;for(const c of queue)c.turn=analysis;
   if(queue.length){const features=await this.verify(frame,queue.map(c=>c.bbox));
-   queue.forEach((c,i)=>{const now=classify(c,features[i],this.heads);if(!now)return;c.count++;c.evidence=combine(c.evidence,now,c.count,this.sightings.window);c.at=time;});}
-  this.memory=candidates.filter(c=>c.evidence).map(({bbox,colour,evidence,count,at,turn})=>({bbox,colour,evidence,count,at,turn,seen:time}));
+   queue.forEach((c,i)=>{if(this.heads.version===2){const x=sighting(c,features[i],this.heads);if(x){c.count++;c.at=time;c.looks=[...(c.looks??[]),x].slice(-this.sightings.window);}return;}const now=classify(c,features[i],this.heads);if(!now)return;c.count++;c.evidence=combine(c.evidence,now,c.count,this.sightings.window);c.at=time;});}
+  if(this.heads.version===2){const known=candidates.filter(c=>c.looks);judgeTogether(known,this.heads).forEach((e,i)=>{known[i].evidence=e;});}
+  this.memory=candidates.filter(c=>c.evidence).map(({bbox,colour,evidence,count,at,turn,looks})=>({bbox,colour,evidence,count,at,turn,looks,seen:time}));
   // Not located in this frame: remembered for a moment, unless something else is there now.
   this.memory.push(...memory.filter((m,i)=>!used.has(i)&&!candidates.some(c=>iou(c.bbox,m.bbox)>=.2)));
   const owned=new Set(owed.values());this.turns=[...candidates.filter(c=>c.turn).map(({bbox,colour,turn})=>({bbox,colour,turn,missed:0})),

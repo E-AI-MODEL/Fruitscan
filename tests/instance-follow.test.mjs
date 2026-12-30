@@ -1,0 +1,42 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {ItemFollower,movedBox,isCurrent,heldItems,HELD_MS} from '../src/item-follow.mjs';import {iou} from '../src/identity-tracking.mjs';
+// A drawn world on a 256 x 192 frame; source pixels are five times as many. Every disc has its own markings.
+const W=256,H=192,K=[5,5];
+function frame(discs,light=1){const data=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=[120+8*Math.sin(x/9),125+8*Math.sin(y/7),130];for(const d of discs){const u=(x-d.x)/d.r,v=(y-d.y)/d.r;if(u*u+v*v<1){const m=18*Math.sin(u*(5+d.s))+18*Math.cos(v*(7-d.s)+d.s);c=[d.c[0]+m,d.c[1]+m,d.c[2]+m];}}const i=4*(y*W+x);data[i]=c[0]*light;data[i+1]=c[1]*light;data[i+2]=c[2]*light;data[i+3]=255;}return {data,width:W,height:H};}
+const RED=[190,50,40],GREEN=[70,150,60],box=d=>[(d.x-d.r)*5,(d.y-d.r)*5,d.r*10,d.r*10],disc=(x,y,r=22,c=RED,s=1)=>({x,y,r,c,s});
+// Analysis of the frame at 0 ms, ready at `done`; the world is drawn from world(t) every 40 ms.
+function run(world,done,until,step=40){const f=new ItemFollower(),log=[];f.see(frame(world(0)),0,K);f.pin();for(let t=step;t<=until;t+=step){f.see(frame(world(t),1+.12*Math.sin(t/300)),t,K);if(t===done)f.anchor(world(0).map((d,i)=>({id:i+1,bbox:box(d)})));if(t>=done)log.push(world(t).map((_,i)=>f.now(i+1)));}return {f,log};}
+test('an analysis that is 600 ms old is drawn where the item is now',()=>{
+ const at=t=>[disc(70+t*.09,80+20*Math.sin(t/400),22*(1+t/6000))],{f,log}=run(at,600,1200);
+ for(const [n,[p]] of log.entries()){const t=600+n*40;assert.equal(p.lost,false,`at ${t}`);assert.ok(iou(p.bbox,box(at(t)[0]))>.85,`${t}: ${iou(p.bbox,box(at(t)[0])).toFixed(2)}`);}
+ assert.ok(iou(box(at(600)[0]),box(at(0)[0]))<.2,'the place in the analysed frame would be wrong');assert.equal(f.items.size,1);
+});
+test('a covered item is not shown, and is shown again when the same item reappears',()=>{
+ const at=t=>[disc(120,90),...(t>=400&&t<700?[disc(124,92,34,[205,150,125],3)]:[])],f=new ItemFollower();f.see(frame(at(0)),0,K);f.pin();f.anchor([{id:1,bbox:box(at(0)[0])}]);
+ for(let t=40;t<1000;t+=40){f.see(frame(at(t)),t,K);assert.equal(f.now(1).lost,t>=400&&t<700,`at ${t}`);}
+});
+test('another item in the same place does not inherit the name',()=>{
+ for(const other of [disc(120,90,22,GREEN,1),disc(120,90,22,RED,4)]){const at=t=>[t<400?disc(120,90):other],{f}=run(at,200,800);assert.equal(f.now(1).lost,true);}
+});
+test('an empty place and a flat picture show nothing',()=>{const {f}=run(t=>t<400?[disc(120,90)]:[],200,800);assert.equal(f.now(1).lost,true);const g=new ItemFollower(),flat={data:new Uint8ClampedArray(W*H*4).fill(128),width:W,height:H};g.see(flat,0,K);g.pin();g.anchor([{id:1,bbox:[300,300,200,200]}]);g.see(flat,40,K);assert.equal(g.now(1).lost,true,'no picture content is no evidence');});
+test('two alike items that pass each other never end in one place',()=>{
+ const at=t=>[disc(60+t*.12,90,20,RED,1),disc(200-t*.12,96,20,RED,2)],f=new ItemFollower();f.see(frame(at(0)),0,K);f.pin();f.anchor(at(0).map((d,i)=>({id:i+1,bbox:box(d)})));
+ for(let t=40;t<=1100;t+=40){f.see(frame(at(t)),t,K);const [a,b]=[f.now(1),f.now(2)],truth=at(t).map(box);if(!a.lost&&!b.lost)assert.ok(iou(a.bbox,b.bbox)<.5||iou(truth[0],truth[1])>=.3,`at ${t}`);for(const [p,q] of [[a,1],[b,0]])if(!p.lost&&iou(truth[0],truth[1])<.1)assert.ok(iou(p.bbox,truth[q])<.3,`swapped at ${t}`);}
+});
+test('positions in the analysed frame stay available while the picture moves on',()=>{
+ const at=t=>[disc(70+t*.1,90)],f=new ItemFollower();f.see(frame(at(0)),0,K);f.pin();f.anchor([{id:1,bbox:box(at(0)[0])}]);for(let t=40;t<=400;t+=40)f.see(frame(at(t)),t,K);
+ assert.equal(f.pin(),400);for(let t=440;t<=800;t+=40)f.see(frame(at(t)),t,K);assert.ok(iou(f.pinnedBox(1),box(at(400)[0]))>.85);assert.equal(f.pinnedBox(9),null);
+});
+test('memory is bounded and a new picture size or a reset forgets everything',()=>{
+ const f=new ItemFollower();for(let t=0;t<9000;t+=16)f.see(frame([]),t,K);assert.ok(f.frames.length<=24,String(f.frames.length));
+ f.pin();f.anchor([{id:1,bbox:[300,300,200,200]}]);f.see({data:new Uint8ClampedArray(64*64*4),width:64,height:64},9100,K);assert.equal(f.frames.length,1);assert.equal(f.items.size,0);assert.equal(f.pinned,null);assert.equal(f.anchor([{id:1,bbox:[0,0,50,50]}]),false);
+});
+test('only evidence in the newest frame stretches the time on screen, and never past the memory',()=>{
+ assert.equal(isCurrent({seen:0},1100,1100),true);assert.equal(isCurrent({seen:0},1101,1100),false,'without a follower the limit is unchanged');
+ assert.equal(isCurrent({seen:0,followedAt:1990},2000,1100),true);assert.equal(isCurrent({seen:0,followedAt:1700},2000,1100),false,'the camera stands still');assert.equal(isCurrent({seen:0,followedAt:1990,unseen:true},2000,1100),false);assert.equal(isCurrent({seen:0,followedAt:HELD_MS+1},HELD_MS+1,1100),false);
+});
+test('an overlooked item stays only without a contradiction',()=>{
+ const t={id:1,seen:0},b=[100,100,80,80],ask=o=>heldItems([t],{pinned:()=>b,instances:[],withheld:[],now:900,...o}).length;assert.equal(ask({}),1);assert.equal(ask({pinned:()=>null}),0,'its patch was not found in that frame');
+ assert.equal(ask({instances:[{bbox:[110,100,80,80]}]}),0);assert.equal(ask({withheld:[{bbox:b,reason:'other product or background'}]}),0);assert.equal(ask({withheld:[{bbox:b,reason:'identity uncertain'}]}),1);assert.equal(ask({now:HELD_MS+1}),0);
+});
+test('a contour moves and grows with its item',()=>{assert.deepEqual(movedBox([90,90,120,120],[100,100,100,100],[200,50,200,200]),[180,30,240,240]);});

@@ -45,10 +45,42 @@ export function mergeProposals(proposals,{duplicate=.6,cap=60}={}){
 // Linear heads over [5 detector logits, detector query embedding, crop feature].
 const clampLogit=p=>{const q=Math.max(1e-5,Math.min(1-1e-5,p));return Math.log(q/(1-q));};
 export function validateHeads(h){
+ if(h?.version===2)return validateScene(h);
  const n=h?.inputs?.detector+h?.inputs?.query+h?.inputs?.crop;
  const good=(k,c)=>{const v=h?.[k];return Array.isArray(v?.classes)&&v.classes.join()===c&&v.bias?.length===v.classes.length&&v.weight?.length===v.classes.length&&v.weight.every(r=>r.length===n&&r.every(Number.isFinite))&&v.bias.every(Number.isFinite);};
  if(h?.version!==1||h.inputs.detector!==5||!good('identity','apple,banana,orange,carrot,other')||!good('form','whole,prepared,unknown'))throw TypeError('Invalid instance heads');
  return h;
+}
+// Version 2: the identity of an item is judged together with the other items in the picture.
+// Two items that look alike are most likely the same product, so a grapefruit seen from its
+// orange side is helped by the grapefruits next to it. `scale` holds [mean,1/deviation] per input.
+const finite=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
+function validateScene(h){
+ const {detector:d,query:q,crop:c}=h.inputs??{},n=d+q+c,s=h.scene,m=n+c+1,H=s?.hidden;
+ const members=Array.isArray(s?.members)&&s.members.length>0&&s.members.every(v=>finite(v.inBias,H)&&finite(v.outBias,s.names.length)&&v.in?.length===H&&v.in.every(r=>finite(r,m))&&v.out?.length===s.names.length&&v.out.every(r=>finite(r,H)));
+ const form=h.form,plain=finite(form?.bias,3)&&form.classes?.join()==='whole,prepared,unknown'&&form.weight?.length===3&&form.weight.every(r=>finite(r,n));
+ if(d!==5||!(s?.temperature>=0)||!Array.isArray(s?.names)||s.names.slice(0,4).join()!=='apple,banana,orange,carrot'||s.names.length<5||!finite(h.scale?.mean,n)||!finite(h.scale?.inverse,n)||!members||!plain)throw TypeError('Invalid instance heads');
+ for(const v of s.members){v.in=v.in.map(r=>Float64Array.from(r));v.out=v.out.map(r=>Float64Array.from(r));}
+ return h;
+}
+const gelu=x=>{const z=Math.abs(x)/Math.SQRT2,t=1/(1+.3275911*z),e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z);return x*(1+Math.sign(x)*e)/2;};
+// One observation: what the detector and the crop network said about one box, on one scale.
+export function sighting(proposal,cropFeature,heads){
+ const x=[...proposal.probabilities.map(clampLogit),clampLogit(proposal.rival),...proposal.embedding,...cropFeature],{mean,inverse}=heads.scale;
+ return x.length===mean.length&&x.every(Number.isFinite)?x.map((v,i)=>(v-mean[i])*inverse[i]):null;
+}
+// observations: [{x,score}] of every item in the picture -> {identity,form} for each of them,
+// or for the asked ones only.
+export function classifyScene(observations,heads,asked=observations.map((_,i)=>i)){
+ const {crop:c}=heads.inputs,{temperature,members,names,hidden}=heads.scene,look=observations.map(o=>o.x.slice(-c)),unit=look.map(v=>{const n=Math.hypot(...v)||1;return v.map(a=>a/n);});
+ return asked.map(i=>{
+  const o=observations[i],around=new Array(c).fill(0);let total=0;
+  for(let j=0;j<observations.length;j++)if(j!==i){let s=0;for(let k=0;k<c;k++)s+=unit[i][k]*unit[j][k];const w=Math.exp(temperature*s)*observations[j].score;total+=w;for(let k=0;k<c;k++)around[k]+=w*look[j][k];}
+  const x=[...o.x,...around.map(v=>total?v/total:0),total?1:0],p=[0,0,0,0,0];
+  for(const m of members){const h=new Float64Array(hidden);for(let a=0;a<hidden;a++){let s=m.inBias[a];const w=m.in[a];for(let k=0;k<x.length;k++)s+=w[k]*x[k];h[a]=gelu(s);}
+   const z=softmax(names.map((_,b)=>{let s=m.outBias[b];const w=m.out[b];for(let a=0;a<hidden;a++)s+=w[a]*h[a];return s;}));z.forEach((v,b)=>{p[Math.min(b,4)]+=v/members.length;});}
+  return {identity:p,form:softmax(heads.form.weight.map((r,k)=>r.reduce((s,w,n)=>s+w*o.x[n],heads.form.bias[k])))};
+ });
 }
 function softmax(z){const m=Math.max(...z),e=z.map(v=>Math.exp(v-m)),s=e.reduce((a,b)=>a+b,0);return e.map(v=>v/s);}
 export function classify(proposal,cropFeature,heads){
