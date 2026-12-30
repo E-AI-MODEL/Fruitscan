@@ -125,11 +125,11 @@ test('combined evidence is a distribution, independent of the first sighting lat
  assert(Math.abs(e.identity.reduce((x,y)=>x+y)-1)<1e-9);assert(e.identity[4]>.99&&e.form[1]>.99);
 });
 test('GPU only with the same output and a lower time; every failure means the CPU',async()=>{
- let clock=0;const session=(value,ms,fail)=>({run:async()=>{if(fail)throw Error('device lost');clock+=ms;return {o:{data:Float32Array.from(value)}};}}),pick=(gpu,o)=>chooseSession(async p=>{if(p==='wasm')return session([1,2,3],50);if(!gpu)throw Error('no device');return gpu;},{},['webgpu','wasm'],{now:()=>clock,...o});
+ let clock=0;const session=(value,ms,fail)=>({run:async()=>{if(fail)throw Error('device lost');clock+=ms;return {o:{data:Float32Array.from(value),dims:[1,value.length]}};}}),pick=(gpu,o)=>chooseSession(async p=>{if(p==='wasm')return session([1,2,3],50);if(!gpu)throw Error('no device');return gpu;},{},['webgpu','wasm'],{now:()=>clock,...o});
  const error=console.warn;console.warn=()=>{};try{
  assert.equal((await pick(session([1,2,3.001],5))).backend,'webgpu');assert.equal((await pick(session([1,2,9],5))).backend,'wasm','other numbers');assert.equal((await pick(session([1,2,NaN],5))).backend,'wasm');
  assert.equal((await pick(session([1,2,3],80))).backend,'wasm','slower');assert.equal((await pick(session([1,2,3],5,true))).backend,'wasm');assert.equal((await pick(null)).backend,'wasm');
- assert.equal((await pick(session([3,1,2],5))).backend,'wasm');assert.equal((await pick(session([3,1,2],5),{unordered:true})).backend,'webgpu');}finally{console.warn=error;}
+ assert.equal((await pick(session([3,1,2],5))).backend,'wasm','same values in another order are another output');}finally{console.warn=error;}
  let made=[];await chooseSession(async p=>{made.push(p);return session([1],1);},{},['wasm']);assert.deepEqual(made,['wasm'],'no GPU is tried without an adapter');
 });
 test('background crops are withheld with a reason; no proposals means no verifier call',async()=>{

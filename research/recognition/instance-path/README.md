@@ -102,7 +102,7 @@ frame -> detector (one 640x640 pass) -> class-blind proposals
 | Decide | same | Two linear heads over 5 detector scores, the detector's 128-value query and a 192-value crop feature. Lemons, tomatoes, leaves and so on are training data for `other`. Weak evidence is an explicit abstention; `unknown` state is never turned into `prepared`. |
 | One object, one instance | same | A box around several found members, a fragment and a second box are withheld. |
 | Repeated observations | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis: new items first, known items when due. Evidence is averaged over at most four crops of the same item. Shared camera movement is taken out before items are matched; a changed colour or an equal rival starts from zero. A photo is judged at once. |
-| GPU | `src/backend-choice.mjs` | WebGPU is used per model only when the device returns the same output as the CPU on a probe input, and faster. Any failure means the CPU. |
+| GPU | `src/backend-choice.mjs` | The proposal detector always runs on the CPU. The verifier uses WebGPU only when the device returns the same rows as the CPU on a probe of four different crops, and faster. Any failure means the CPU. |
 | Model files | `src/model-files.mjs` | Downloaded once and kept in browser storage per checksum, after the example of EAI Studio's service worker; checked on every start. |
 | Identity | `src/instance-tracks.mjs` | The production matcher, plus: hidden items are not drawn and may return within 2.5 s; a different colour distribution means a new identity; an ambiguous crossing ends both histories. |
 | Overlay | `src/instance-surface.mjs` | The production colour surface and landmark fit always win when valid. Otherwise the item, its neighbours and the background compete for pixels along the observed image gradient; without an observed boundary there is no overlay. |
@@ -210,18 +210,40 @@ EAI_CHROMIUM=<chromium> node tests/instance-recognition-browser.mjs
 
 `npm test` picks up the first four; the browser test needs the weights and is not in CI.
 
-### Open findings from the independent audit
+### Repairs after the independent audit
 
-Reproduced and recorded after the frozen run; **not fixed**, so the measured code is still the code here.
-The unit cases are marked `todo`: they fail visibly without failing the suite.
+Made after both holdouts, in the research path only. **The holdout results above belong to `9fef61f`, not to this
+code**; `receipt.json`, the protocols and the model lock are unchanged and no holdout was run or read for this.
 
-| Finding | Observed on the frozen code | Case |
+| Finding | Repair | Evidence |
 | --- | --- | --- |
-| An analysis that finishes late admits its old frame as current: `seen` is the completion time and the age of `observedAt` is not checked | captured at 0 s, finished at 5 s: admitted; also after a removal and after a replacement | `tests/instance-followups.test.mjs` (3 open) |
-| Same, over a pause and resume: resuming does not start a new generation | an item removed during a 3 s pause is shown from a 3.5 s old frame | `node tests/instance-followups-browser.mjs` after `npm run build`; exits 1 while open, not in CI |
-| Five visible items, 4 crops per analysis: the memory expires after 2.5 s, so on a slower cadence the same four are chosen each time | 5 of 5 examined up to 2,500 ms between analyses, 4 of 5 from 2,600 ms | `tests/instance-followups.test.mjs` (1 open, 1 passing boundary) |
+| A late analysis made its old frame current | `seen` is the capture time. A result is shown only within the existing 1.1 s of its capture, and a frame older than one already judged is ignored. No limit was stretched | `tests/instance-followups.test.mjs`; built app: a result of 1.5 s old is not shown |
+| The same over a pause and resume | A result from before a pause is dropped, however short the pause. The next analysis waits for a newly presented video frame: for up to about 30 ms after `play()` the element still holds the old picture while its clock already runs | `tests/instance-followups-browser.mjs`: pauses of 3 s and 0.12 s, six immediate resumes |
+| A fifth item never got a crop beyond 2.5 s between analyses | The turn of each item is kept apart from its evidence and only orders the work. Expired names stay expired: at 4 s intervals five items show four names each time, in turn | 5 items at 2.6 and 4 s, 9 items at 4 and 60 s: everyone within one full round |
+| The GPU check sorted each tensor by itself, so boxes could belong to other scores | One row order must explain boxes, scores and embeddings together, with equal shapes, finite numbers and the same side of the app's thresholds | `tests/instance-parity.test.mjs`; the old check accepted swapped boxes |
 
-The holdout does not cover these: it scores photos and evenly timed clips, 500 ms apart.
+**The detector is off the GPU in this path**, also with `?backend=webgpu`. With the real models and a *software* adapter
+the joint check passed on three development photos and refused one wrong box, but no real GPU was available, so agreement
+on a device is not shown. `tests/instance-worker-browser.mjs` runs the real worker source with a stand-in runtime and
+a simulated GPU: the detector is never opened there, and four kinds of verifier failure end on a working CPU path.
+
+On 1,098 recorded development analyses, 500 ms apart, the recogniser gives exactly the output of `9fef61f`; only slower
+cadences differ. Accuracy at those slower cadences was not measured.
+
+What this does not solve:
+
+* A name now disappears about 1.1 s after its *capture*. By arithmetic, names blink when one analysis takes more than
+  about 0.55 s, and a device that needs more than 1.1 s shows no names in live view. Photos are not affected.
+* When items cannot be matched between analyses, the turn goes round by score. If only some can be matched, a
+  complete round is not guaranteed.
+* The ordinary detector in `detect()` also stamps results with their completion time. It was left as it is: this
+  follow-up is research-only.
+
+**Reading the intervals.** An interval that includes zero shows no difference; it does not show equality or
+non-inferiority. The round 2 line "Live mode equals judging every item in every frame" only reports that the
+preregistered rule was met on synthetic clips. That rule counted an interval including zero as enough for precision,
+which was too weak for the word "equals"; read it as "no difference shown". Likewise, precision against the shipped detector is undecided, not
+equal.
 
 ## Reproduce
 
@@ -292,7 +314,7 @@ python3 $R/score_overlays.py qualified.json masks.json masks test instance.json
 * State labels and the blinded review were made by the AI assistant that also wrote this code (blind
   to predictions and to system name respectively). No person has checked them yet. Open Images labels
   contain errors, such as lemons marked as oranges.
-* **GPU speed is unknown.** Equal output was checked with a software adapter only; no real device was measured.
+* **No real GPU was measured**, neither for equal output nor for speed. The detector is therefore kept off the GPU.
   Where a GPU is used the runtime download is about 22 MB instead of 11 MB.
 * Only four products. The earlier 52-photo holdout is private and was not rerun.
 * After a model or worker failure recognition stays off until the retry button is used.

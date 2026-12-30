@@ -1,5 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {InstanceTracker} from '../src/instance-tracks.mjs';
+import {InstanceTracker as Tracker} from '../src/instance-tracks.mjs';
+// Association only: every frame here is judged the moment it is captured. Late results are
+// covered by instance-followups.test.mjs.
+class InstanceTracker extends Tracker{update(items,time){return super.update(items.map(i=>({...i,observedAt:time})),time);}}
 // Synthetic positions with known identity: this proves association rules, not
 // accuracy on real video.
 const A=[1,0,0],B=[0,1,0],C=[0,0,1];

@@ -13,9 +13,16 @@ export function colourDistance(a,b){return a&&b&&a.length===b.length&&a.length?a
 const near=(a,b)=>iou(a,b)>0||Math.hypot(a[0]+a[2]/2-b[0]-b[2]/2,a[1]+a[3]/2-b[1]-b[3]/2)<.65*(Math.hypot(a[2],a[3])+Math.hypot(b[2],b[3]))/2;
 export class InstanceTracker{
  constructor({match=matchFruitDetections,...rule}={}){this.match=match;this.rule={...TRACK_RULE,...rule};this.reset();}
- reset(){this.active=[];this.hidden=[];}
+ reset(){this.active=[];this.hidden=[];this.captured=this.completed=-Infinity;}
  // instances: named instances of one completed frame, {class,score,bbox,form,colour,observedAt,signature?}
- update(instances,time){
+ // completed: now. time: when that frame was captured. Everything remembered runs on capture time, so
+ // `seen` never says more than the picture shows. What is returned as visible now must also be
+ // recent now: a slow analysis can keep an identity, but cannot make an old picture current.
+ update(instances,completed,time=Math.min(completed,...instances.map(i=>i.observedAt??completed))){
+  if(completed<this.completed)this.reset();this.completed=completed;
+  const current=()=>this.active.filter(t=>completed-t.seen<=this.rule.matcherMs);
+  // Older than a frame that was already judged: it says nothing about the present.
+  if(time<this.captured)return current();this.captured=time;
   const alive=[...this.active,...this.hidden].filter(t=>time>=t.seen&&time-t.seen<this.rule.memoryMs);
   let previous=alive,out,replaced=[];
   for(;;){
@@ -33,6 +40,6 @@ export class InstanceTracker{
   }
   const kept=new Set(out.map(t=>t.id)),unclear=out.filter(t=>t.identityAssociation==='ambiguous-reacquire');
   this.hidden=previous.filter(t=>!kept.has(t.id)&&!unclear.some(u=>u.class===t.class&&near(u.bbox,t.bbox)));
-  return this.active=out;
+  this.active=out;return current();
  }
 }

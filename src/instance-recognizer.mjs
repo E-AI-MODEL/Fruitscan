@@ -11,7 +11,9 @@ import {itemColour} from './instance-input.mjs';
 // a name was measured and dropped: fewer correct names and no better precision.
 // `forgetMs` counts from the last time the object was located, not from its last crop: in a
 // crowded scene a visible item may wait longer than that for its next turn.
-export const SIGHTINGS=Object.freeze({overlap:.45,margin:.7,reach:1,forgetMs:2500,dueMs:900,window:4});
+// Whose turn it is for a crop is kept apart from this evidence (see `turns`): it may be older,
+// because it only orders the work and never supports a name.
+export const SIGHTINGS=Object.freeze({overlap:.45,margin:.7,reach:1,forgetMs:2500,dueMs:900,window:4,missed:3});
 const logs=p=>p.map(v=>Math.log(Math.max(v,1e-4)));
 export function combine(before,now,count,window=SIGHTINGS.window){
  if(!before)return now;const a=1/Math.min(count,window),mix=k=>{const l=logs(before[k]),n=logs(now[k]),e=l.map((v,i)=>Math.exp((1-a)*v+a*n[i])),s=e.reduce((x,y)=>x+y,0);return e.map(v=>v/s);};
@@ -33,7 +35,8 @@ export function handover(memory,candidates,{overlap,reach,margin}){
 export class InstanceRecognizer{
  // detect(frame) -> {logits,boxes,embeddings,queries,width}; verify(frame,boxes) -> feature per box
  constructor({detect,verify,heads,rule=ADMISSION,colour=(f,b)=>itemColour(f.pixels,f.width,f.height,b),sightings=SIGHTINGS}){Object.assign(this,{detect,verify,heads,rule,colour,sightings});this.reset();}
- reset(){this.memory=[];}
+ // turns: for each located object the number of the analysis in which it last got a crop.
+ reset(){this.memory=[];this.turns=[];this.analysis=0;this.served=0;}
  async observe(frame,{budget=Infinity,time=0,live=false}={}){
   const {width,height}=frame,raw=await this.detect(frame);
   const located=mergeProposals(decodeView(raw,[0,0,width,height],[width,height])),
@@ -41,13 +44,19 @@ export class InstanceRecognizer{
    candidates=located.filter(p=>p.score>=this.rule.detector).slice(0,this.rule.candidates);
   const memory=this.memory.filter(m=>time>=m.seen&&time-m.seen<=this.sightings.forgetMs);
   for(const c of candidates){c.count=0;c.colour=this.colour(frame,c.bbox);}
-  const pairs=handover(memory,candidates,this.sightings),used=new Set(pairs.values());for(const [j,i] of pairs){const {evidence,count,at}=memory[i];Object.assign(candidates[j],{evidence,count,at});}
-  const queue=candidates.filter(c=>!live||!c.count||time-c.at>=this.sightings.dueMs).sort((a,b)=>(a.count?a.at:-Infinity)-(b.count?b.at:-Infinity)||b.score-a.score).slice(0,budget);
+  const pairs=handover(memory,candidates,this.sightings),used=new Set(pairs.values());for(const [j,i] of pairs){const {evidence,count,at,turn}=memory[i];Object.assign(candidates[j],{evidence,count,at,turn});}
+  const owed=handover(this.turns,candidates,this.sightings),analysis=++this.analysis;candidates.forEach((c,j)=>c.turn??=this.turns[owed.get(j)]?.turn??0);
+  const queue=candidates.filter(c=>!live||!c.count||time-c.at>=this.sightings.dueMs).sort((a,b)=>a.turn-b.turn||b.score-a.score);
+  // Nothing recognised from the previous analysis: go round, or the best scores win every time.
+  if(!pairs.size&&!owed.size&&queue.length>budget)queue.push(...queue.splice(0,this.served%queue.length));
+  queue.splice(budget);this.served+=queue.length;for(const c of queue)c.turn=analysis;
   if(queue.length){const features=await this.verify(frame,queue.map(c=>c.bbox));
    queue.forEach((c,i)=>{const now=classify(c,features[i],this.heads);if(!now)return;c.count++;c.evidence=combine(c.evidence,now,c.count,this.sightings.window);c.at=time;});}
-  this.memory=candidates.filter(c=>c.evidence).map(({bbox,colour,evidence,count,at})=>({bbox,colour,evidence,count,at,seen:time}));
+  this.memory=candidates.filter(c=>c.evidence).map(({bbox,colour,evidence,count,at,turn})=>({bbox,colour,evidence,count,at,turn,seen:time}));
   // Not located in this frame: remembered for a moment, unless something else is there now.
   this.memory.push(...memory.filter((m,i)=>!used.has(i)&&!candidates.some(c=>iou(c.bbox,m.bbox)>=.2)));
+  const owned=new Set(owed.values());this.turns=[...candidates.filter(c=>c.turn).map(({bbox,colour,turn})=>({bbox,colour,turn,missed:0})),
+   ...this.turns.filter((t,i)=>!owned.has(i)&&++t.missed<=this.sightings.missed&&!candidates.some(c=>iou(c.bbox,t.bbox)>=.2))];
   const none=reason=>({label:null,confidence:0,form:'unknown',reason});
   const judged=candidates.map(c=>{return {...c,...(c.evidence?decide(c,c.evidence,this.rule):none('not verified yet'))};});
   const {instances,withheld}=resolveInstances(judged.filter(c=>c.label));
