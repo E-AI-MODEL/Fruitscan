@@ -3,13 +3,13 @@
 import lock from '../data/instance-model-lock.json';
 import {InstanceRecognizer} from './instance-recognizer.mjs';
 import {validateHeads,COCO_COUNT} from './instance-recognition.mjs';
+import {loadLocked} from './model-files.mjs';
 import {chooseSession} from './backend-choice.mjs';
 import {detectorInput,cropInput,DETECTOR_SIDE as D,CROP_SIDE as C} from './instance-input.mjs';
 let ready=null;
 async function load(base){
  const url=new URL(base),forced=url.searchParams.get('backend');url.search='';if(url.origin!==self.location.origin||!['localhost','127.0.0.1','[::1]'].includes(url.hostname))throw Error('Local research only');
- const file=async name=>{const r=await fetch(new URL(name,url));if(!r.ok)throw Error('Model unavailable: '+name);const b=await r.arrayBuffer(),h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');if(h!==lock.files[name].sha256)throw Error('Model checksum mismatch: '+name);return b;};
- const [d,v,h]=await Promise.all(['detector.onnx','verifier.onnx','heads.json'].map(file)),heads=validateHeads(JSON.parse(new TextDecoder().decode(h)));
+ const [d,v,h]=await loadLocked(url,lock.files,['detector.onnx','verifier.onnx','heads.json']),heads=validateHeads(JSON.parse(new TextDecoder().decode(h)));
  // GPU first, one fallback to the CPU, as Anatomiespiegel starts its trackers.
  const adapter=forced==='wasm'?null:await navigator.gpu?.requestAdapter().catch(()=>null),gpu=!!adapter&&(forced==='webgpu'||!(adapter.info?.isFallbackAdapter||adapter.isFallbackAdapter||/swiftshader|llvmpipe/i.test(adapter.info?.architecture+' '+adapter.info?.description)));
  const ort=await import(/* @vite-ignore */ new URL(gpu?'ort.webgpu.min.mjs':'ort.wasm.min.mjs',url).href);ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||1):1;ort.env.wasm.wasmPaths=url.href;

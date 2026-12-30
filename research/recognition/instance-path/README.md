@@ -67,6 +67,7 @@ frame -> detector (one 640x640 pass) -> class-blind proposals
 | One object, one instance | same | A box around several found members, a fragment and a second box are withheld. |
 | Repeated observations | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis: new items first, known items when due. A name is shown after two crops of the same item; evidence is averaged over at most four. A changed colour or a rival at the same place starts from zero. A photo is judged at once. |
 | GPU | `src/backend-choice.mjs` | WebGPU is used per model only when the device returns the same output as the CPU on a probe input, and faster. Any failure means the CPU. |
+| Model files | `src/model-files.mjs` | Downloaded once and kept in browser storage per checksum, after the example of EAI Studio's service worker; checked on every start. |
 | Identity | `src/instance-tracks.mjs` | The production matcher, plus: hidden items are not drawn and may return within 2.5 s; a different colour distribution means a new identity; an ambiguous crossing ends both histories. |
 | Overlay | `src/instance-surface.mjs` | The production colour surface and landmark fit always win when valid. Otherwise the item, its neighbours and the background compete for pixels along the observed image gradient; without an observed boundary there is no overlay. |
 | Input | `src/instance-input.mjs`, `sampling.py` | One resampler in browser and offline code, so both see the same pixels (at most 1 grey level apart). |
