@@ -49,6 +49,21 @@ function markings(grid,a,b,plain){
 }
 // Light makes all colours brighter or darker together. What is left after taking that out is another colour.
 function tintShift(now,then){const g=now.reduce((s,v,c)=>s+v*then[c],0)/(then.reduce((s,v)=>s+v*v,0)||1);return Math.max(...now.map((v,c)=>Math.abs(v-g*then[c])));}
+const ellipse=([x,y,w,h],[kx,ky])=>({x:(x+w/2)/kx,y:(y+h/2)/ky,rx:w/2/kx,ry:h/2/ky});
+function shareLeft(grid,cx,cy,w,h,covers){let n=0;for(let i=0;i<grid.length;i+=2){const x=cx+grid[i]*w,y=cy+grid[i+1]*h;if(!covers.some(e=>((x-e.x)/e.rx)**2+((y-e.y)/e.ry)**2<=1))n++;}return n*2/grid.length;}
+// Is this the same thing? Compared on the item itself, not on what is around it (that changes when it moves),
+// and only on what can be seen: places under `covers` (ellipses in frame pixels) do not count. `share` is the
+// part of the item that is left. null: too little to compare.
+const BODY=.19;
+// The sample places of a box of w by h, turned; offsets in pixels.
+function turned(grid,w,h,a,out){const c=Math.cos(a),s=Math.sin(a);for(let i=0;i<grid.length;i+=2){const x=grid[i]*w,y=grid[i+1]*h;out[i]=x*c-y*s;out[i+1]=x*s+y*c;}return out;}
+function resemblance(grid,look,now,cx,cy,w,h,covers,flat=grid){
+ const seen=[],a=[0,0,0],b=[0,0,0];let all=0;
+ for(let i=0;i<grid.length;i+=2){if(flat[i]**2+flat[i+1]**2>BODY)continue;all++;const x=cx+grid[i]*w,y=cy+grid[i+1]*h;if(covers.length&&covers.some(e=>((x-e.x)/e.rx)**2+((y-e.y)/e.ry)**2<=1))continue;const k=i/2*3;seen.push(k);for(let c=0;c<3;c++){a[c]+=look.v[k+c];b[c]+=now[k+c];}}
+ const n=seen.length,share=n/all;if(n<12)return {score:0,plain:0,tint:0,share};let s=0,p=0,q=0;
+ for(const k of seen)for(let c=0;c<3;c++){const u=look.v[k+c]-a[c]/n,v=now[k+c]-b[c]/n;s+=u*v;p+=u*u;q+=v*v;}
+ return {score:p<1||q<1?0:s/Math.sqrt(p*q),plain:Math.sqrt(p/n/3),tint:tintShift(b.map(v=>v/n),a.map((v,c)=>v/n+look.mean[c])),share};
+}
 export class ItemFollower{
  constructor(rule={}){this.rule={...FOLLOW_RULE,...rule};this.grid=places(this.rule.grid);this.buffer=new Float32Array(this.grid.length/2*3);this.reset();}
  reset(){this.frames=[];this.items=new Map();this.asleep=new Map();this.pinned=null;}
@@ -77,13 +92,39 @@ export class ItemFollower{
   const r=this.#climb(t,p.f,(x+w/2)/kx,(y+h/2)/ky,cap(s,1/this.rule.scale,this.rule.scale));this.#fit(t,p.f,r.x,r.y,r.s);const inner=markings(this.grid,t.patch.v,this.buffer,this.rule.plain);
   return r.score<this.rule.keep||inner!==null&&inner<this.rule.inner||tintShift(this.mean,t.patch.mean)>this.rule.tint;
  }
+ // Was this item ever seen with nothing in front of it?
+ known(id){return !!(this.items.get(id)??this.asleep.get(id))?.look;}
+ // Does a remembered item look like what an analysis found at this box of the pinned frame? `covers` are
+ // boxes of items known to be somewhere else in it, which may be in front. null: nothing to compare.
+ resemble(id,[x,y,w,h],covers=[]){
+  const look=(this.items.get(id)??this.asleep.get(id))?.look,f=this.pinned?.f;if(!look||!f)return null;const [kx,ky]=f.k,cx=(x+w/2)/kx,cy=(y+h/2)/ky,bw=w/kx,bh=h/ky,E=covers.map(b=>ellipse(b,f.k)).filter(e=>Math.abs(e.x-cx)<e.rx+look.w&&Math.abs(e.y-cy)<e.ry+look.h),{scale}=this.rule;
+  const at=(px,py,s,turn=0,long=0)=>{if(s>scale||s<1/scale||Math.abs(turn)>.35||Math.abs(long)>.12||px<0||py<0||px>f.frame.width||py>f.frame.height)return null;const W=look.w*s*(1+long),H=look.h*s*(1-long),g=turned(this.grid,W,H,turn,this.turnedGrid??=new Float32Array(this.grid.length)),r=resemblance(g,look,sample(f.frame,px,py,1,1,g,this.buffer),px,py,1,1,E,this.grid);return Object.assign(r,{px,py,s,turn,long});};
+  const s0=cap(Math.sqrt(bw*bh/look.w/look.h),1/scale,scale),starts=[at(cx,cy,s0)];if(!E.length&&starts[0]?.tint>45)return {score:0,plain:starts[0].plain,tint:starts[0].tint,share:1};
+  // Partly covered, the found box is only a part of the item: its size is the remembered one, and it touches one side.
+  if(E.length)for(const u of [-.5,0,.5])for(const v of [-.5,0,.5])starts.push(at(cx+u*(bw-look.w),cy+v*(bh-look.h),1));
+  let best=null;for(let r of starts.filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,E.length?2:1)){
+   // Most comparisons are with another item: one that is still far off after the first steps is given up.
+   let step=Math.max(1,Math.sqrt(look.w*look.h)*.14),zoom=.05,halved=0;for(let n=0;n<24&&step>.2;n++){let to=null;if(r.score<(n<4?.1:n<8?.35:halved>1?.6:.45))break;for(const [a,b,c,d,e] of [[step,0,1,0,0],[-step,0,1,0,0],[0,step,1,0,0],[0,-step,1,0,0],[0,0,1+zoom,0,0],[0,0,1/(1+zoom),0,0],[0,0,1,zoom,0],[0,0,1,-zoom,0],[0,0,1,0,zoom/2],[0,0,1,0,-zoom/2]]){const q=at(r.px+a,r.py+b,r.s*c,r.turn+d,r.long+e);if(q&&q.score>(to??r).score+1e-4)to=q;}if(to)r=to;else{step/=2;zoom/=2;halved++;}}
+   if(!best||r.score>best.score)best=r;}
+  if(!best)return {score:0,plain:0,tint:0,share:1};
+  // The found box has to lie on the item as it was recognised.
+  const L=best.px-look.w*best.s/2,T=best.py-look.h*best.s/2,on=Math.max(0,Math.min(cx+bw/2,L+look.w*best.s)-Math.max(cx-bw/2,L))*Math.max(0,Math.min(cy+bh/2,T+look.h*best.s)-Math.max(cy-bh/2,T))/(bw*bh);
+  return {score:on<.6?0:best.score,plain:best.plain,tint:best.tint,share:best.share};
+ }
  // A finished analysis: items [{id,bbox}] in source pixels of the pinned frame. Catch up to now.
  // `held` items were not in it and keep the patch they had. `hidden` ones are not looked for any more, but
  // their patch is kept to compare with whatever turns up in their place.
  anchor(items,held=[],hidden=[]){
-  const asleep=new Map(hidden.map(({id})=>[id,this.items.get(id)??this.asleep.get(id)]).filter(([,t])=>t));this.asleep=asleep;
+  const was=this.asleep,asleep=new Map(hidden.map(({id})=>[id,this.items.get(id)??this.asleep.get(id)]).filter(([,t])=>t));this.asleep=asleep;
   const p=this.pinned?.f,before=new Map(this.items),kept=new Set(held.map(t=>t.id));for(const id of this.items.keys())if(!kept.has(id))this.items.delete(id);if(!p){this.items.clear();return false;}const from=this.frames.indexOf(p);if(from<0){this.items.clear();return false;}const fresh=[];
   for(const {id,bbox:[x,y,w,h]} of items){const [kx,ky]=p.k,t={id,x0:x/kx,y0:y/ky,cx:(x+w/2)/kx,cy:(y+h/2)/ky,w:w/kx,h:h/ky,s:1,vx:0,vy:0,at:p.at,found:p.at,score:1,lost:false};if(t.w<6||t.h<6)continue;t.patch=describe(Float32Array.from(sample(p.frame,t.cx,t.cy,t.w,t.h,this.grid,this.buffer)));this.items.set(id,t);fresh.push(t);}
+  // What an item looks like is only learned while nothing is in front of it; until then the earlier look stays.
+  // Items this analysis overlooked count too, where the follower found them in that picture.
+  const places=[...new Map([...this.pinned.boxes,...items.map(i=>[i.id,i.bbox])])].map(([id,b])=>[id,ellipse(b,p.k)]);
+  for(const t of fresh){const others=places.filter(([id])=>id!==t.id).map(([,e])=>e),free=!others.some(e=>Math.abs(e.x-t.cx)<e.rx+t.w/2&&Math.abs(e.y-t.cy)<e.ry+t.h/2)||shareLeft(this.grid,t.cx,t.cy,t.w,t.h,others)>=.98,old=before.get(t.id)?.look??was.get(t.id)?.look??null;
+   // A sudden change is more likely something in front that nobody named than the item itself, until it lasts.
+   const steady=free&&(!old||resemblance(this.grid,old,Float32Array.from(t.patch.v,(v,i)=>v+t.patch.mean[i%3]),t.cx,t.cy,t.w,t.h,[]).score>=.8);
+   t.look=steady||free&&(old.doubts??0)>=2?{...t.patch,w:t.w,h:t.h}:old&&{...old,doubts:(old.doubts??0)+(free?1:0)};}
   // An item that was followed all along is already known to be somewhere: look for the new patch there, at
   // once. It has to fit there as well as after any search. Otherwise it goes through every kept frame.
   const last=this.frames.at(-1),later=this.frames.slice(from+1);

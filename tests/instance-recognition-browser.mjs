@@ -45,5 +45,7 @@ for(const [n,s] of Object.entries(report.scenes)){assert(s.frames>=8,n+': too fe
 const {crossing,occlusion,replacement}=report.scenes;
 // No identity may ever be seen on two different physical items.
 for(const s of [crossing,occlusion,replacement])for(const [a,b] of [['A','B'],['A','O'],['B','O']]){const other=new Set(ids(s.samples,b));assert(!ids(s.samples,a).some(i=>other.has(i)),`identity moved between ${a} and ${b}`);}
-assert.equal(ids(crossing.samples,'O').length,1);assert.equal(ids(occlusion.samples,'B').length,1);assert.equal(ids(occlusion.samples,'A').length,1,'the covered apple returns as the same apple');
+// Both apples are seen before and after they pass, each under its own number throughout.
+for(const k of ['A','B','O']){assert.equal(ids(crossing.samples,k).length,1,`crossing: ${k} keeps one number, not ${ids(crossing.samples,k)}`);assert.ok(crossing.samples.slice(-3).some(f=>f.instances.some(i=>i.name===k)),`crossing: ${k} is recognised again`);}
+assert.equal(ids(occlusion.samples,'B').length,1);assert.equal(ids(occlusion.samples,'A').length,1,'the covered apple returns as the same apple');
 assert(ids(replacement.samples,'A').length&&ids(replacement.samples,'B').length,'both apples were recognised');

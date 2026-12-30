@@ -58,3 +58,7 @@ test('a contour measured in the worker is the one the page measures, with the sa
   const here=fitItem({...job,pixels,crop:b=>b.every((v,i)=>v===bbox[i])?pixels:crops[1].pixels}),there=await ask({...job,crops});assert.deepEqual(there.surface,structuredClone(here),`case ${n}`);if(here.lost){lost++;assert.equal(there.condition,null);previous=null;continue;}assert.deepEqual(there.condition,structuredClone(surfaceCondition(here,cls)));if(here.registration?.valid)valid++;previous=here;}
  assert.ok(valid>=2,`${valid} valid contours compared, ${lost} lost`);
 });
+test('a worker that breaks after the canvas was drawn anew: the first question gets no answer from the second picture',async()=>{
+ const own=await load('barcode-worker.js'),a=print(A),b=print(B),shared={width:a.width,height:a.height,now:a,getContext(){return {getImageData:(...v)=>this.now.getContext('2d').getImageData(...v)};}},r=new LocalBarcodeReader({worker:new BarcodeWorker({createWorker:()=>thread(own,{dead:true}),loading:40})});
+ const first=r.read(shared);await tick();shared.now=b;const second=r.read(shared);assert.equal(await first,null);assert.equal((await second).code,B);
+});

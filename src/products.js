@@ -40,8 +40,10 @@ export class LocalBarcodeReader{
  // What the last read cost in the worker, in ms; 0 when the page did it.
  get workMs(){return this.worker&&!this.worker.broken?this.worker.ms??0:0;}
  async read(canvas){if('BarcodeDetector' in globalThis){try{this.native??=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','itf']});const r=await this.native.detect(canvas);for(const v of r){const code=validGTIN(v.rawValue);if(code)return{code,bbox:v.boundingBox}}}catch{this.native=null}}
+  // The page can only take over the picture that was asked about: once the canvas holds a newer one, it cannot.
+  const asked=(this.asked??=new WeakMap()),turn=(asked.get(canvas)??0)+1;asked.set(canvas,turn);
   try{let found;
-   if(this.worker&&!this.worker.broken){const answer=await this.worker.decode(canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,canvas.width,canvas.height));if(answer===null)return null;found=answer?.result;if(answer&&!found)return null;}
+   if(this.worker&&!this.worker.broken){const answer=await this.worker.decode(canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,canvas.width,canvas.height));if(answer===null)return null;found=answer?.result;if(answer&&!found||!answer&&asked.get(canvas)!==turn)return null;}
    if(!found){if(!this.decoder){this.initializing??=import('./barcode-decode.mjs');this.decoder=await this.initializing;}found=this.decoder.decodeBars(canvas);}
    const code=validGTIN(found?.text);return code?{code,bbox:found.bbox}:null;}catch{return null;}}
 }
