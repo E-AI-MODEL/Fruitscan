@@ -86,6 +86,121 @@ Also true: round 2 makes **more wrong admissions in absolute number** than the s
 admits more, and its **conservative precision is clearly lower**. The 597 unexplained admissions were not reviewed.
 State and overlays were not scored: this split has no state labels or masks.
 
+## Round 3: identity judged in context
+
+New photos, one run per system, everything frozen in `43eb735` ([PROTOCOL-3.md](PROTOCOL-3.md)); all counts, intervals and checksums are in
+`receipt-3.json`. Nothing about recognition was changed afterwards.
+
+`final-oi`, 1,239 photos, 1,125 whole-item targets (decides):
+
+| | Shipped | Round 2 | **Round 3** |
+| --- | ---: | ---: | ---: |
+| **Located and correctly named** | 265 | 584 | **596** |
+| **Definitely wrong** | 288 | 287 | **229** |
+| Unknown: admitted without explaining annotation / in a pile of the same product | 88 / 175 | 602 / 1547 | 565 / 1527 |
+| Recall | .236 | .519 | .530 |
+| Verified precision (95% interval) | .479 (.417-.537) | .670 (.595-.744) | .722 (.639-.800) |
+| Conservative precision: every unknown counts as wrong | .325 | .193 | .204 |
+| Photos with at least one wrong name | 177 | 96 | 62 |
+| Overlays on a wrong name, of those with a known answer | 105 of 220 | 114 of 319 | 93 of 304 |
+| Sensitivity: verified precision without other piles / also without doubly named places | .608 / .690 | .825 / .881 | .850 / .927 |
+
+| Correct / definitely wrong | Apple | Banana | Orange | Carrot |
+| --- | ---: | ---: | ---: | ---: |
+| Shipped | 71 / 90 | 44 / 22 | 119 / 166 | 31 / 10 |
+| Round 2 | 213 / 76 | 82 / 10 | 165 / 170 | 124 / 31 |
+| **Round 3** | 203 / 17 | 84 / 8 | 191 / 187 | 118 / 17 |
+
+| Paired, 95% interval | Correct | Wrong | Verified precision |
+| --- | ---: | ---: | ---: |
+| Round 3 minus shipped | +258 to +408 | -138 to +26 | +.163 to +.332 |
+| Round 3 minus round 2 | -16 to +40 | -122 to +2 | +.002 to +.107 |
+
+What the fixed rules say:
+
+* **More precise than the shipped app, with more correct items: shown** on `final-oi`.
+* **Round 3 replaces round 2 as the research configuration, narrowly.** The gain comes mostly from photos without our
+  products (wrong names 70 -> 17). In the photos that do contain them the interval includes zero (-.028 to +.044): **not shown** there.
+
+What speaks against it:
+
+* **Independence is limited.** All targets are in 788 photos by authors who also had photos in an earlier holdout. The 451 photos
+  by other authors contain no target. No stratum has both.
+* **`final-coco` points the other way on precision**: shipped 35 correct / 2 wrong (.946), round 3 84 / 20 (.808), interval of the
+  difference -.272 to -.024. D-FINE chose its checkpoint on these photos, so this set supports nothing more than caution.
+* **Oranges did not get cleaner**: 191 / 187. Grapefruits called orange rose from 42 to 66, a result of the choice below.
+* **Conservative precision stays below the shipped app.** The 565 unknown admissions were not reviewed.
+* Fewer wrong names than the shipped app (229 against 288) is not shown; that interval includes zero.
+
+`round3-90`, the stricter setting fixed beforehand: 587 correct, 220 wrong, .727.
+
+### What was wrong, and what changed
+
+Development only: 5,477 photos, 3,543 targets, five folds by author, through the app's own decision code.
+
+| Step | Correct | Wrong | Wrong without disputed rows |
+| --- | ---: | ---: | ---: |
+| Shipped app | 805 | 1036 | 490 |
+| Round 2 | 1714 | 963 | 248 |
+| **Round 3** | 1777 | 736 | 169 |
+
+Wrong names at the same number of correct ones (1,714), adding one thing at a time: round 2 963; published product names as classes 854;
+a small network 828; the other items in the picture 694; four of them with stronger regularisation 654. Tried and dropped: 2,353 more
+photos (660), a fine-tuned crop network (773), only human-verified negatives (932), a second wider crop (better, but doubles the crop cost).
+
+* **Neighbours.** An item is judged with the likeness-weighted mean of the other items (`fit_scene.py`, `classifyScene`).
+* **Full pictures.** Nearly all wrong names come from piles and bowls. The limit is .75 up to three objects and .9 from four.
+* **Grapefruit.** 758 + 503 + 113 table rows named grapefruit no longer teach "not an orange", unless people verified that the photo has no orange.
+
+The grapefruit question of the reviewer, for orange admissions on development photos:
+
+| Evidence | Round 2 | Round 3 |
+| --- | ---: | ---: |
+| Matched grapefruit; the same place is also annotated as orange | 131 (70 photos) | 173 (92) |
+| Matched grapefruit; orange verified absent | 6 (4) | 11 (7) |
+| Matched grapefruit; orange elsewhere in the photo / nothing known | 35 (22) / 22 (13) | 34 (22) / 43 (24) |
+| Only inside a grapefruit pile or picture; orange verified absent | 33 (5) | 33 (3) |
+| Only inside a grapefruit pile or picture; orange elsewhere / nothing known | 114 (15) / 23 (5) | 140 (20) / 42 (6) |
+| Distinct grapefruits called orange | 194 | 261 |
+| Orange recall | 447 of 1,357 | 523 of 1,357 |
+
+So most of the headline is one fruit with two names, or no evidence about it. In 57 development crops, shuffled and shown without group or label,
+47 came from these groups: 31 looked like an orange or mandarin, 3 clearly not, 13 could not be told. Of ten ordinary
+matched oranges: 6, 1 and 3. The viewer was the AI assistant that wrote this code, so this is a hint and not a label.
+
+### Between two analyses
+
+`src/item-follow.mjs` looks every item up again in each new camera frame. Labels, lines and contour go with it; an item that no longer
+looks like itself is hidden. **Simulated camera only, no phone.** `tests/instance-follow-browser.mjs`, 550 ms per analysis:
+
+| Processor | Frames per second | Label visible (time) | Label from the item in the picture shown, p95 | Age of the shown place, p95 | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1x | 60 | 100% | 1.1% | 38 ms | met |
+| 4x slower | 21 | 100% | 1.1% | 150 ms | met |
+| 6x slower, one core | 9 | 74-100% | 1.0% | 377-529 ms | **not met** |
+| 8x slower, one core | 7 | 77-100% | 0.9% | 583-818 ms | **not met** |
+| 16x slower, one core | 3 | 5% | 0.3% | 1038 ms | **not met** |
+| Reviewer's machine, 1x / 4x | 16 / 6 | 100% / 66% | 0.8% / 1.0% | 316 ms / - | **not met** |
+
+The limits are the same everywhere. An older version of this test accepted any of the last eight drawn places and so hid a real fault: the label
+trailed the picture by up to 30% of the item. That is repaired. What remains is throughput: the label is on the item in the picture shown, but the
+picture itself is late. At 16x the main thread is full with copying and drawing frames, following, and barcode search (one block of about 0.6 s).
+The simulated camera shares that thread, which a real camera does not. The next step would be to move following and barcode search to a worker.
+
+### From three to four objects
+
+`tests/instance-crowd-policy.test.mjs`, written after the holdout; an artificial case, not a frequency. Items that score a constant .80:
+
+| Case | Fresh names per analysis | Held labels | On the screen |
+| --- | --- | --- | --- |
+| Three, a fourth object, three | 3, 0, 3 | 3 during the fourth | three labels throughout |
+| Start with four | 0, 0, 3 | none | nothing until three are left |
+| A fourth that stays | 3, then 0 | 3 | gone 2.5 s after their last fresh name |
+| One replaced during the fourth | 3, 0, 3 | 3 | two at once; the new item after its own analysis |
+
+It found a fault: a replacement with the same markings and another colour kept the held label. The follower now checks tint apart from
+brightness. Still open: a replacement of the same colour gets a label only after its own analysis, but **inherits the old number**.
+
 ## What runs
 
 ```

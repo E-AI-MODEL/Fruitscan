@@ -485,7 +485,7 @@ function refreshGeometry(time){
 // Followed contours stay in place without being measured anew, so on a slow phone measuring takes at
 // most about a quarter of the time and leaves the rest to following. Other paths keep 120 ms.
 // Looking for a barcode is one block of work (about 100 ms on a slow phone) while a fruit is followed.
-// It keeps its 650 ms where it is quick and gets at most about a fifteenth of the time elsewhere.
+// It keeps its 650 ms where it is quick, and otherwise rests fifteen times what it cost, up to 4 s.
 let barcodeRest=650;// A new measurement of a followed item starts with the picture it had. Where the contour is the same
 // to within 1.5% of the item, that picture also remains: drawing it again would show nothing new.
 function keepPicture(next,old){
@@ -494,7 +494,7 @@ function keepPicture(next,old){
 }
 const PIECE_MS=6;let geometryRest=120;const measureRest=ms=>cap(.5*geometryRest+.5*ms*4,120,600);
 let lastOverlay=0,placedFrame=-1;function loop(t){let measuredNow=false;if(mode==='live'||mode==='paused')drawFeed();const fresh=follower&&mode==='live'&&roiFrameAt!==placedFrame;if(fresh){placedFrame=roiFrameAt;moveLabels();}
- if(fresh&&t-lastOverlay<32)drawOverlay(t);else if(t-lastOverlay>=32){const start=performance.now(),before=lastGeometry;refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();drawOverlay(t);if(measuredNow=lastGeometry!==before&&!!follower)geometryRest=measureRest(performance.now()-start);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>barcodeRest&&!(follower&&measuredNow)){const start=performance.now();discoverBarcode();if(follower)barcodeRest=cap((performance.now()-start)*15,650,2000);}if(!busy&&!modelError&&t-lastScan>scanPause&&!(follower&&measuredNow))detect(generation);}requestAnimationFrame(loop);}
+ if(fresh&&t-lastOverlay<32)drawOverlay(t);else if(t-lastOverlay>=32){const start=performance.now(),before=lastGeometry;refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();drawOverlay(t);if(measuredNow=lastGeometry!==before&&!!follower)geometryRest=measureRest(performance.now()-start);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>barcodeRest&&!(follower&&measuredNow)){const start=performance.now();discoverBarcode();if(follower)barcodeRest=cap((performance.now()-start)*15,650,4000);}if(!busy&&!modelError&&t-lastScan>scanPause&&!(follower&&measuredNow))detect(generation);}requestAnimationFrame(loop);}
 // Just after play() the element still holds the picture from before the pause while its clock
 // already runs. The research path waits for the first newly presented frame.
 function awaitFrame(){

@@ -6,7 +6,7 @@
 // It never names anything and never creates an item. Pure calculation on reduced frames.
 import {iou} from './identity-tracking.mjs';
 export const FOLLOW_SIDE=256;
-export const FOLLOW_RULE=Object.freeze({grid:14,keep:.76,regain:.84,colour:46,inner:.5,plain:7,reach:4,most:1.4,stepMs:70,historyMs:1500,scale:1.35,clash:.5});
+export const FOLLOW_RULE=Object.freeze({grid:14,keep:.76,regain:.84,colour:46,tint:28,inner:.5,plain:7,reach:4,most:1.4,stepMs:70,historyMs:1500,scale:1.35,clash:.5});
 // How long an analysis may support what is on screen. Without current evidence the released limit
 // applies. An item that is measured in the newest frame may stay up to the tracker's own memory:
 // it is then no older than that frame, only its name is. Never longer, and never when lost.
@@ -41,6 +41,8 @@ function markings(grid,a,b,plain){
  let s=0,p=0,q=0;for(let i=0;i<grid.length;i+=2)if((grid[i]**2+grid[i+1]**2)/.2916<=.5)for(let c=0;c<3;c++){const u=a[i/2*3+c]-ma[c]/n,v=b[i/2*3+c]-mb[c]/n;s+=u*v;p+=u*u;q+=v*v;}
  return Math.sqrt(p/n/3)<plain?null:s/Math.sqrt(p*q||1);
 }
+// Light makes all colours brighter or darker together. What is left after taking that out is another colour.
+function tintShift(now,then){const g=now.reduce((s,v,c)=>s+v*then[c],0)/(then.reduce((s,v)=>s+v*v,0)||1);return Math.max(...now.map((v,c)=>Math.abs(v-g*then[c])));}
 export class ItemFollower{
  constructor(rule={}){this.rule={...FOLLOW_RULE,...rule};this.grid=places(this.rule.grid);this.buffer=new Float32Array(this.grid.length/2*3);this.reset();}
  reset(){this.frames=[];this.items=new Map();this.pinned=null;}
@@ -91,7 +93,7 @@ export class ItemFollower{
    if(found[0].score>r.score+.01)r=found[0];twin=found.some(q=>q.score>=r.score-.03&&Math.hypot(q.x-r.x,q.y-r.y)>size*.4);
   }
   this.#fit(t,f,r.x,r.y,r.s);const inner=markings(this.grid,t.patch.v,this.buffer,this.rule.plain),shift=Math.max(...this.mean.map((m,c)=>Math.abs(m-t.patch.mean[c]))),far=Math.hypot(r.x-t.cx,r.y-t.cy);
-  const good=!twin&&r.score>=(t.lost||far>size*.7?regain:keep)&&shift<=this.rule.colour&&(inner===null||inner>=this.rule.inner)&&far<=size*Math.min(most,.35+reach*gone/1000)+1;
+  const good=!twin&&r.score>=(t.lost||far>size*.7?regain:keep)&&shift<=this.rule.colour&&tintShift(this.mean,t.patch.mean)<=this.rule.tint&&(inner===null||inner>=this.rule.inner)&&far<=size*Math.min(most,.35+reach*gone/1000)+1;
   t.score=r.score;t.lost=!good;if(good){const a=Math.min(1,gone/80);t.vx+=a*((r.x-t.cx)/gone-t.vx);t.vy+=a*((r.y-t.cy)/gone-t.vy);t.cx=r.x;t.cy=r.y;t.s=r.s;t.found=f.at;}else if(gone>250)t.vx=t.vy=0;
   t.at=f.at;
  }
