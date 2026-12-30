@@ -1,41 +1,39 @@
+// Work outside the page and what it must not change: npm test
 import test from 'node:test';import assert from 'node:assert/strict';
-import {ItemFollower} from '../src/item-follow.mjs';import {FollowClient} from '../src/follow-client.mjs';import {LocalBarcodeReader,BarcodeWorker} from '../src/products.js';import {fitItem,surfaceCondition,wideBox} from '../src/surface-fit.mjs';
+import {ItemFollower,replacedItems} from '../src/item-follow.mjs';import {LocalBarcodeReader,BarcodeWorker} from '../src/products.js';import {fitItem,surfaceCondition,wideBox} from '../src/surface-fit.mjs';
 // The real worker files, run here behind a message channel that copies like a browser does. `hold` keeps
 // answers back until release(), `dead` never answers.
 async function load(file){const own={};globalThis.self=own;try{own.postMessage=()=>{};await import(`../src/${file}?${Math.random()}`);}finally{delete globalThis.self;}return own;}
-function thread(own,{hold=false,dead=false,ready=false}={}){
+function thread(own,{hold=false,dead=false}={}){
  const t=new EventTarget(),held=[];t.sent=[];t.out=0;t.most=0;t.terminated=false;t.terminate=()=>{t.terminated=true;};const say=data=>t.dispatchEvent(Object.assign(new Event('message'),{data}));
  t.postMessage=(m,transfer=[])=>{const copy=structuredClone(m,{transfer});t.sent.push(copy);t.most=Math.max(t.most,++t.out);if(dead)return;const answer=()=>{let r;globalThis.self={postMessage:v=>{r=v;}};try{own.onmessage({data:copy});}finally{delete globalThis.self;}t.out--;if(!t.terminated)say(structuredClone(r));};hold?held.push(answer):queueMicrotask(answer);};
- t.release=()=>held.shift()?.();t.held=held;if(ready)queueMicrotask(()=>say({ready:true,draws:false}));return t;
+ t.release=()=>held.shift()?.();return t;
 }
 const tick=()=>new Promise(r=>setTimeout(r,0)),W=256,H=192,K=[5,5];
 function frame(discs){const data=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=[120+8*Math.sin(x/9),125+8*Math.sin(y/7),130];for(const d of discs){const u=(x-d.x)/d.r,v=(y-d.y)/d.r;if(u*u+v*v<1){const m=18*Math.sin(u*(5+d.s))+18*Math.cos(v*(7-d.s)+d.s);c=[190+m,50+m,40+m];}}const i=4*(y*W+x);data.set([...c,255],i);}return {data,width:W,height:H};}
 const box=d=>[(d.x-d.r)*5,(d.y-d.r)*5,d.r*10,d.r*10],world=t=>[{x:60+t*.1,y:90,r:20,s:1},{x:200-t*.1,y:120,r:20,s:3}];
-const look=(c,t,discs=world(t))=>c.look({source:null,read:()=>frame(discs),at:t,width:W,height:H,k:K});
-test('following in the worker gives exactly the places the page would give',async()=>{
- const own=await load('follow-worker.js'),c=new FollowClient({createWorker:()=>thread(own,{ready:true}),bitmap:null}),f=new ItemFollower();await tick();assert.equal(c.active,true);const items=world(0).map((d,i)=>({id:i+1,bbox:box(d)}));
- assert.equal(await look(c,0),true);f.see(frame(world(0)),0,K);c.pin(0);await c.pinReady();f.pin();assert.equal(c.pinnedAt,0);
- for(let t=40;t<=1000;t+=40){assert.equal(await look(c,t),true);f.see(frame(world(t)),t,K);if(t===600){assert.equal(await c.anchor(items),true);f.anchor(items);assert.equal(c.at,600,'the answer says which picture it is about');}if(t===760){c.pin(t);await c.pinReady();f.pin();for(const id of [1,2])assert.deepEqual(c.pinnedBox(id),f.pinnedBox(id));}
-  if(t>=600)for(const id of [1,2])assert.deepEqual(c.now(id),f.now(id),`item ${id} at ${t}`);}
- c.dispose();
+const follow=(discs,t0=0)=>{const f=new ItemFollower();f.see(frame(discs(t0)),t0,K);f.pin();f.anchor(discs(t0).map((d,i)=>({id:i+1,bbox:box(d)})));return f;};
+test('catching up with an analysis: straight to the known place gives the place that every frame in between gives',()=>{
+ const f=follow(world),g=new ItemFollower();for(let t=40;t<=400;t+=40)f.see(frame(world(t)),t,K);f.pin();g.see(frame(world(400)),400,K);g.pin();for(let t=440;t<=1000;t+=40){f.see(frame(world(t)),t,K);g.see(frame(world(t)),t,K);}
+ const found=world(400).map((d,i)=>({id:i+1,bbox:box(d)}));f.anchor(found);g.anchor(found);for(const id of [1,2]){const a=f.now(id),b=g.now(id),q=box(world(1000)[id-1]);assert.equal(a.lost,false);assert.equal(b.lost,false);for(const p of [a.bbox,b.bbox])assert.ok(Math.hypot(p[0]-q[0],p[1]-q[1])<.05*q[2],`${id}: ${p} ${q}`);}
 });
-test('an analysis may start on the picture on the screen, one behind the newest',async()=>{
- const f=new ItemFollower();for(let t=0;t<=400;t+=20)f.see(frame(world(t)),t,K);assert.equal(f.pin(380),380);assert.equal(f.pin(100),null,'but not on one that is long gone');assert.equal(f.pinnedAt,null);
- f.pin(380);f.see(frame(world(420)),420,K);assert.equal(f.anchor(world(380).map((d,i)=>({id:i+1,bbox:box(d)}))),true);const p=f.now(1).bbox,q=box(world(420)[0]);assert.ok(Math.hypot(p[0]-q[0],p[1]-q[1])<12);
- // Order and bound of the memory do not depend on which frame was asked for.
- for(let t=440;t<=60000;t+=20){f.see(frame([]),t,K);if(t%700===0)f.pin(t-20);}assert.deepEqual(f.frames.map(g=>g.at),f.frames.map(g=>g.at).sort((a,b)=>a-b));assert.ok(f.frames.length+f.recent.length<40,`${f.frames.length} frames`);
+test('something else in the known place gets no shortcut and no label',()=>{
+ const at=t=>[{x:100,y:90,r:20,s:t<700?1:4}],f=follow(at);for(let t=40;t<=400;t+=40)f.see(frame(at(t)),t,K);f.pin();for(let t=440;t<=1000;t+=40)f.see(frame(at(t)),t,K);f.anchor([{id:1,bbox:box(at(400)[0])}]);assert.equal(f.now(1).lost,true);
 });
-test('one picture is out at a time; meanwhile nothing is copied and nothing queues',async()=>{
- const own=await load('follow-worker.js'),t=thread(own,{hold:true,ready:true});const c=new FollowClient({createWorker:()=>t,bitmap:null});await tick();let read=0;const ask=at=>c.look({source:null,read:()=>{read++;return frame(world(at));},at,width:W,height:H,k:K});
- const first=ask(0);for(let at=20;at<=2000;at+=20)assert.equal(await ask(at),false);assert.equal(read,1);assert.equal(t.sent.length,1);assert.equal(c.stats.refused,100);t.release();assert.equal(await first,true);const next=ask(2020);t.release();assert.equal(await next,true);assert.equal(c.at,2020,'then the newest');assert.equal(t.most,1);c.dispose();
+const seen=d=>[{class:'apple',bbox:box(d)}],known=(id,d)=>({id,class:'apple',bbox:box(d)});
+test('a look-alike in the same place, same colour and other markings, does not continue the number',()=>{
+ const was={x:100,y:90,r:20,s:1},now={x:101,y:91,r:20,s:4},f=follow(()=>[was]);f.see(frame([now]),40,K);f.pin();assert.deepEqual(replacedItems([known(1,was)],f,seen(now)),[1]);
+ // Also after it had been covered for a whole analysis.
+ const g=follow(()=>[was]);g.see(frame([]),40,K);g.pin();g.anchor([],[],[{id:1}]);assert.equal(g.now(1),null);g.see(frame([now]),500,K);g.pin();assert.deepEqual(replacedItems([known(1,was)],g,seen(now)),[1]);
 });
-test('an answer for an earlier camera session is dropped, also when it was still being copied',async()=>{
- const own=await load('follow-worker.js'),t=thread(own,{hold:true,ready:true}),c=new FollowClient({createWorker:()=>t,bitmap:null});await tick();const old=look(c,0);c.reset();assert.equal(await old,false);const now=look(c,50);t.release();await tick();assert.equal(c.at,null,'the old answer changes nothing');t.release();assert.equal(await now,true);assert.equal(c.at,50);
- let closed=0,done;const slow=new FollowClient({createWorker:()=>{const q=thread(own);queueMicrotask(()=>q.dispatchEvent(Object.assign(new Event('message'),{data:{ready:true,draws:true}})));return q;},bitmap:()=>new Promise(r=>{done=()=>r({close:()=>closed++});})});await tick();const late=look(slow,0);slow.reset();done();assert.equal(await late,false);assert.equal(closed,1,'its picture is released');c.dispose();slow.dispose();
+test('the same item that was covered, moved a little or came closer keeps its number',()=>{
+ const was={x:100,y:90,r:20,s:1};for(const back of [was,{...was,x:112,y:84},{...was,r:23}]){const g=follow(()=>[was]);g.see(frame([]),40,K);g.pin();g.anchor([],[],[{id:1}]);g.see(frame([back]),500,K);g.pin();assert.deepEqual(replacedItems([known(1,was)],g,seen(back)),[]);}
 });
-test('a worker that is missing, breaks or stays silent is given up once, and nobody keeps waiting',async()=>{
- const own=await load('follow-worker.js');const none=new FollowClient({createWorker:()=>{throw Error('blocked');}});assert.equal(none.active,false);assert.equal(await look(none,0),false);
- const dead=thread(own,{dead:true,ready:true}),c=new FollowClient({createWorker:()=>dead,bitmap:null,silence:30});await tick();const waiting=look(c,0);c.pin(0);const anchored=c.anchor([]);assert.equal(await waiting,false);assert.equal(await anchored,false);await c.pinReady();assert.equal(c.active,false);assert.equal(c.pinnedAt,null);assert.equal(dead.terminated,true);assert.equal(c.calls.size,0);
+test('an item that is covered by another known item is not replaced by it',()=>{
+ const a={x:100,y:90,r:20,s:1},b={x:160,y:90,r:20,s:4},f=follow(()=>[a,b]);for(let x=160;x>=100;x-=6)f.see(frame([a,{...b,x}]),40+(160-x)*8,K);f.pin();const over={...b,x:100};assert.equal(f.pinnedBox(1),null);assert.ok(f.pinnedBox(2));assert.deepEqual(replacedItems([known(1,a),known(2,b)],f,seen(over)),[]);
+});
+test('memory stays bounded with sleeping patches and analyses that never end',()=>{
+ const f=follow(world);for(let t=40;t<=60000;t+=40){f.see(frame([]),t,K);if(t%4000===0){f.pin();f.anchor([],[],[{id:1}]);f.pin();}}assert.ok(f.frames.length<40,`${f.frames.length}`);assert.equal(f.asleep.size,1);f.anchor([],[],[]);assert.equal(f.asleep.size,0);
 });
 // A printed EAN-13, drawn as pixels; `code` null gives an empty table.
 const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'],P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
@@ -50,7 +48,7 @@ test('of the pictures that wait for the barcode worker only the newest is read',
  t.release();await tick();assert.equal(t.sent.length,2,'one was read, one is being read');t.release();const got=await Promise.all(reads);assert.deepEqual(got.map(v=>v?.code??null),[A,null,null,null,B]);assert.equal(t.sent.length,2);assert.equal(t.most,1);
 });
 test('without a barcode worker, or when it breaks halfway, the same picture is still read',async()=>{
- const own=await load('barcode-worker.js');for(const worker of [new BarcodeWorker({createWorker:()=>{throw Error('blocked');}}),new BarcodeWorker({createWorker:()=>thread(own,{dead:true}),silence:30})]){const r=new LocalBarcodeReader({worker});assert.equal((await r.read(print(A))).code,A);assert.equal(worker.broken,true);assert.equal(r.workMs,0);assert.equal((await r.read(print(B))).code,B);}
+ const own=await load('barcode-worker.js');for(const worker of [new BarcodeWorker({createWorker:()=>{throw Error('blocked');}}),new BarcodeWorker({createWorker:()=>thread(own,{dead:true}),loading:30})]){const r=new LocalBarcodeReader({worker});assert.equal((await r.read(print(A))).code,A);assert.equal(worker.broken,true);assert.equal(r.workMs,0);assert.equal((await r.read(print(B))).code,B);}
 });
 test('a contour measured in the worker is the one the page measures, with the same doubts',async()=>{
  const own=await load('surface-worker.js'),side=112,paint=(c,dx=0)=>{const p=new Uint8ClampedArray(side*side*4);for(let y=0;y<side;y++)for(let x=0;x<side;x++){const u=(x-56-dx)/44,v=(y-56)/47,inside=u*u+v*v<1,m=9*Math.sin(x/5)*Math.cos(y/6);p.set(inside?[...c.map(q=>q+m),255]:[136,136,153,255],4*(y*side+x));}return p;};

@@ -17,13 +17,12 @@ Results: [README.md](README.md), round 3. Nothing here activates anything.
 
 | # | What | Who | Done when |
 | --- | --- | --- | --- |
-| 1 | **Right to redistribute the weights.** D-FINE-N (COCO): repository under Apache-2.0. AugReg ViT-Ti/16 (ImageNet-21k): its repository is under Apache-2.0 and lists the files, but no statement on the files themselves was found. The terms of the COCO and ImageNet-21k *photos* are a separate legal question this work does not answer. The fitted heads derive from Open Images (annotations CC BY 4.0, photos CC BY 2.0) and need attribution. | owner / legal | written decision; notices added to the site |
+| 1 | **Right to redistribute the weights.** Settled for D-FINE-N: its author confirmed Apache-2.0 for the COCO-only checkpoints ([issue #357](https://github.com/Peterande/D-FINE/issues/357)). **Unresolved for AugReg ViT-Ti/16**: the code is Apache-2.0, but nothing found covers the checkpoint, its ImageNet-21k lineage or our conversion. The terms of the COCO and ImageNet-21k *photos* are a separate legal question. The fitted heads derive from Open Images (annotations CC BY 4.0, photos CC BY 2.0) and need attribution. | owner / legal, or a crop network with clear terms (then refit and a fresh test) | written permission or decision; notices added to the site |
 | 2 | **Test on real phones.** Everything on motion and speed here is simulated or on a desktop processor, also the slowed one. | owner, one mid-range Android and one iPhone | `instanceStats` recorded; analysis under 1.1 s from capture in nearly all cases; no visible blinking or trailing |
 | 3 | **Real video with several items** (kitchen table, bowl, hand in view). None was lawfully available here. | owner | recorded once with consent, scored with the frozen rules |
 | 4 | **Threads.** The runtime uses several threads only on a cross-origin isolated page (COOP/COEP headers). Without them each analysis takes longer. | site owner | headers checked against all product routes, or single-thread speed accepted |
-
 | 5 | **Slow devices.** The label test is not met from about 6 times slower than this processor, nor on the reviewer's machine: the picture shown is too old. | code: following and barcode search to a worker; then 2 | `tests/instance-follow-browser.mjs` met on the slowest supported phone |
-| 6 | **Oranges against grapefruits.** 187 definitely wrong orange names against 191 correct in round 3, partly from doubly named fruit. | owner: is "orange" for a grapefruit acceptable? | decision, or a verified set of both |
+| 6 | **A grapefruit must not be called an orange.** Round 3: 187 definitely wrong orange names against 191 correct. The present labels cannot teach the difference. | owner: verified photos; then code | [PLAN-4.md](PLAN-4.md) carried out, with its fresh test |
 
 ## To activate, after 1 to 6
 

@@ -3,7 +3,7 @@
 // tracker and follower in the order the app uses them; every known item scores a constant .80, which is
 // admitted next to two others (.75) and not next to three (.90). Nothing here was used to set a limit.
 import test from 'node:test';import assert from 'node:assert/strict';
-import {validateHeads,COCO_COUNT,COCO_ROWS,SCENE_ADMISSION} from '../src/instance-recognition.mjs';import {InstanceRecognizer} from '../src/instance-recognizer.mjs';import {InstanceTracker} from '../src/instance-tracks.mjs';import {ItemFollower,heldItems,isCurrent} from '../src/item-follow.mjs';
+import {validateHeads,COCO_COUNT,COCO_ROWS,SCENE_ADMISSION} from '../src/instance-recognition.mjs';import {InstanceRecognizer} from '../src/instance-recognizer.mjs';import {InstanceTracker} from '../src/instance-tracks.mjs';import {ItemFollower,heldItems,isCurrent,replacedItems} from '../src/item-follow.mjs';
 const W=256,H=192,ORANGE=[215,125,35],PALE=[190,150,90],READY=250,row=n=>new Array(n).fill(0);
 const heads=validateHeads({version:2,inputs:{detector:5,query:1,crop:2},scale:{mean:row(8),inverse:row(8).fill(1)},scene:{temperature:0,hidden:1,names:['apple','banana','orange','carrot','grapefruit'],members:[{in:[row(11)],inBias:[0],out:row(5).map(()=>[0]),outBias:[-30,-30,Math.log(.8),-30,Math.log(.2)]}]},form:{classes:['whole','prepared','unknown'],weight:[row(8),row(8),row(8)],bias:[3,0,0]}});
 const disc=(x,s,c=ORANGE)=>({x,y:80,r:24,s,c,score:.9-s*.02}),THREE=[disc(40,1),disc(110,2),disc(180,3)],FOURTH={x:225,y:160,r:18,s:5,c:[120,120,128],score:.31,crop:false};
@@ -18,7 +18,8 @@ async function play(world,analyses,until){
   for(const k of tracks){const n=follower.now(k.id);if(n){k.unseen=n.lost;if(!n.lost){k.bbox=n.bbox;k.followedAt=t;}}}
   if(job&&t>=job.at+READY){const r=await job.answer,at=job.at,named=r.instances.map(i=>({...i,observedAt:at}));job=null;
    for(const k of tracks){const b=follower.pinnedBox(k.id);if(b){k.bbox=k.observedBox=b;k.velocity=[0,0];}}
-   tracks=tracker.update(named,t,at);const held=heldItems(tracker.hidden,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:t});follower.anchor(tracks,held);
+   for(const id of replacedItems([...tracks,...tracker.hidden],follower,named))tracker.forget(id);
+   tracks=tracker.update(named,t,at);const held=heldItems(tracker.hidden,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:t});follower.anchor(tracks,held,tracker.hidden);
    events.push({taken:at,ready:t,objects:world(at).length,fresh:named.length,held:held.map(k=>k.id).sort()});tracks=[...tracks,...held];for(const k of tracks){const n=follower.now(k.id);if(n){k.unseen=n.lost;if(!n.lost){k.bbox=n.bbox;k.followedAt=t;}}}}
   if(!job&&analyses.includes(t)){follower.pin();job={at:t,answer:recognizer.observe(f,{budget:4,time:t,live:true})};}
   const shown=tracks.filter(k=>!k.unseen&&isCurrent(k,t,1100));log.push({t,shown:shown.map(k=>({id:k.id,x:k.bbox[0]+k.bbox[2]/2,age:t-k.seen}))});}
@@ -42,5 +43,5 @@ test('four that stay: held labels end, they do not live on without a fresh name'
 for(const [name,other] of [['another colour',disc(110,2,PALE)],['the same colour, other markings',disc(110,4)]])test(`replaced while four are in view (${name}): the held label goes at once`,async()=>{
  other.score=THREE[1].score;const r=await play(t=>[THREE[0],t<600?THREE[1]:other,THREE[2],...(t>=450&&t<800?[FOURTH]:[])],TIMES,1800);line('replaced, '+name,r);
  const old=between(r.log,READY,600).at(-1).shown.find(k=>Math.abs(k.x-110)<5).id,after=between(r.log,650,850+READY);assert.ok(after.every(s=>!s.shown.some(k=>Math.abs(k.x-110)<20)),'no label on the new item before it was looked at');assert.ok(after.every(s=>s.shown.length===2));
- const fresh=r.log.at(-1).shown.find(k=>Math.abs(k.x-110)<5);assert.ok(fresh,'named again after its own analysis');console.log('  new item has',fresh.id===old?'the SAME number as the old one':'its own number');
+ const fresh=r.log.at(-1).shown.find(k=>Math.abs(k.x-110)<5);assert.ok(fresh,'named again after its own analysis');assert.notEqual(fresh.id,old,'a look-alike does not continue the number');
 });

@@ -17,9 +17,10 @@ export function labelledCompounds(product,compounds){
 }
 // Bars are searched for in a worker: one picture at a time, and at most one waiting, the newest. The same
 // bytes go through the same decoder (barcode-decode.mjs), so the answer is the one the page would give.
-// A worker that is missing, breaks or stays silent is given up for good and the page reads itself.
+// A worker that is missing, breaks or stays silent is given up for good and the page reads itself. Its
+// first answer may take longer: on a slow connection the decoder still has to arrive.
 export class BarcodeWorker{
- constructor({createWorker=()=>new Worker(new URL('./barcode-worker.js',import.meta.url),{type:'module'}),silence=8000}={}){Object.assign(this,{createWorker,silence});this.worker=null;this.broken=false;this.sequence=0;this.out=null;this.waiting=null;}
+ constructor({createWorker=()=>new Worker(new URL('./barcode-worker.js',import.meta.url),{type:'module'}),silence=8000,loading=30000}={}){Object.assign(this,{createWorker,silence,loading});this.worker=null;this.broken=false;this.sequence=0;this.out=null;this.waiting=null;}
  // {result} from the worker, null when a newer picture took its place, undefined when there is no worker.
  decode(image){
   if(this.broken)return Promise.resolve(undefined);
@@ -28,7 +29,7 @@ export class BarcodeWorker{
  #next(){
   if(this.out||!this.waiting)return;const job=this.waiting;this.waiting=null;this.out=job;job.id=++this.sequence;
   try{if(!this.worker){this.worker=this.createWorker();this.worker.addEventListener('message',e=>this.#answer(e.data));this.worker.addEventListener('error',()=>this.#fail());}
-   job.timer=setTimeout(()=>this.#fail(),this.silence);const {data,width,height}=job.image;this.worker.postMessage({id:job.id,data:data.buffer,width,height},[data.buffer]);
+   job.timer=setTimeout(()=>this.#fail(),this.ms===undefined?this.loading:this.silence);const {data,width,height}=job.image;this.worker.postMessage({id:job.id,data:data.buffer,width,height},[data.buffer]);
   }catch{this.#fail();}
  }
  #answer(m){const job=this.out;if(!job||m.id!==job.id)return;if(m.error)return this.#fail();clearTimeout(job.timer);this.out=null;this.ms=m.ms;job.resolve({result:m.result});this.#next();}

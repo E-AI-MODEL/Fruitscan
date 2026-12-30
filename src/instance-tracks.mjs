@@ -14,6 +14,8 @@ const near=(a,b)=>iou(a,b)>0||Math.hypot(a[0]+a[2]/2-b[0]-b[2]/2,a[1]+a[3]/2-b[1
 export class InstanceTracker{
  constructor({match=matchFruitDetections,...rule}={}){this.match=match;this.rule={...TRACK_RULE,...rule};this.reset();}
  reset(){this.active=[];this.hidden=[];this.captured=this.completed=-Infinity;}
+ // Never continue this number: what is there now is not known to be the same item.
+ forget(id){this.active=this.active.filter(t=>t.id!==id);this.hidden=this.hidden.filter(t=>t.id!==id);}
  // instances: named instances of one completed frame, {class,score,bbox,form,colour,observedAt,signature?}
  // completed: now. time: when that frame was captured. Everything remembered runs on capture time, so
  // `seen` never says more than the picture shows. What is returned as visible now must also be

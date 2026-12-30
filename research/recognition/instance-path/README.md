@@ -185,7 +185,7 @@ looks like itself is hidden. **Simulated camera only, no phone.** `tests/instanc
 The limits are the same everywhere. An older version of this test accepted any of the last eight drawn places and so hid a real fault: the label
 trailed the picture by up to 30% of the item. That is repaired. What remains is throughput: the label is on the item in the picture shown, but the
 picture itself is late. At 16x the main thread is full with copying and drawing frames, following, and barcode search (one block of about 0.6 s).
-The simulated camera shares that thread, which a real camera does not. The next step would be to move following and barcode search to a worker.
+The simulated camera shares that thread, which a real camera does not. What came of moving work to workers is [below](#work-outside-the-page-after-round-3).
 
 ### From three to four objects
 
@@ -199,13 +199,22 @@ The simulated camera shares that thread, which a real camera does not. The next 
 | One replaced during the fourth | 3, 0, 3 | 3 | two at once; the new item after its own analysis |
 
 It found a fault: a replacement with the same markings and another colour kept the held label. The follower now checks tint apart from
-brightness. Still open: a replacement of the same colour gets a label only after its own analysis, but **inherits the old number**.
+brightness. A replacement of the same colour used to inherit the old
+number; since the worker change it gets its own (`replacedItems`).
+
+### Work outside the page, after round 3
+
+Contours and barcode search run in workers; following stays in the page. In a worker, following took about 1 ms, but its
+answer waited 31 ms (4x) to 54 ms (6x) for the busy page, median, so the picture on the screen became older. That variant is
+commit "Contours, barcode search and following in workers (measured variant)". Recognition is unchanged.
+The before/after series (`measure-mobile.mjs`; 1x, 4x, 6x; two processor budgets; one and seven items) is not finished;
+its receipt and table follow here.
 
 ## What runs
 
 ```
 frame -> detector (one 640x640 pass) -> class-blind proposals
-      -> crop per proposal -> product head: apple / banana / orange / carrot / other
+      -> crop per proposal, with the other items as context -> product head: apple / banana / orange / carrot / other
                            -> state head:   whole / prepared / unknown
       -> admit or abstain with a reason -> one instance per physical object
       -> identity over time -> overlay for whole items only
@@ -214,12 +223,14 @@ frame -> detector (one 640x640 pass) -> class-blind proposals
 | Step | Code | Behaviour |
 | --- | --- | --- |
 | Locate | `src/instance-recognition.mjs` | D-FINE-N, unchanged public COCO weights. Competing names at one place are merged into one proposal. |
-| Decide | same | Two linear heads over 5 detector scores, the detector's 128-value query and a 192-value crop feature. Lemons, tomatoes, leaves and so on are training data for `other`. Weak evidence is an explicit abstention; `unknown` state is never turned into `prepared`. |
+| Decide | same, `fit_scene.py` | Product: four small networks over 5 detector scores, the detector's 128-value query, a 192-value crop feature and the same feature of the other items. State: the linear head of round 2. Lemons, tomatoes, leaves and so on are training data for `other`. Weak evidence is an explicit abstention; `unknown` state is never turned into `prepared`. |
 | One object, one instance | same | A box around several found members, a fragment and a second box are withheld. |
 | Repeated observations | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis: new items first, known items when due. Evidence is averaged over at most four crops of the same item. Shared camera movement is taken out before items are matched; a changed colour or an equal rival starts from zero. A photo is judged at once. |
 | GPU | `src/backend-choice.mjs` | The proposal detector always runs on the CPU. The verifier uses WebGPU only when the device returns the same rows as the CPU on a probe of four different crops, and faster. Any failure means the CPU. |
 | Model files | `src/model-files.mjs` | Downloaded once and kept in browser storage per checksum, after the example of EAI Studio's service worker; checked on every start. |
 | Identity | `src/instance-tracks.mjs` | The production matcher, plus: hidden items are not drawn and may return within 2.5 s; a different colour distribution means a new identity; an ambiguous crossing ends both histories. |
+| Between analyses | `src/item-follow.mjs` | Every item is looked up again in each camera frame, in the page itself. Not found: hidden. Something with other markings in its place: a new number. |
+| Off the page's thread | `src/surface-worker.js`, `src/barcode-worker.js` | Contours and barcodes, with the same code as the page. One request out; for barcodes at most one waiting, the newest. No worker, or a silent one: the page does it. |
 | Overlay | `src/instance-surface.mjs` | The production colour surface and landmark fit always win when valid. Otherwise the item, its neighbours and the background compete for pixels along the observed image gradient; without an observed boundary there is no overlay. |
 | Input | `src/instance-input.mjs`, `sampling.py` | One resampler in browser and offline code, so both see the same pixels (at most 1 grey level apart). |
 
@@ -284,16 +295,20 @@ development) were tried and dropped.
 | Source | Use | Terms |
 | --- | --- | --- |
 | [Open Images](https://storage.googleapis.com/openimages/web/index.html) train / validation / test | fit / development / holdout; boxes, group flags, human-verified absence, masks | annotations CC BY 4.0; only photos listed as CC BY 2.0 |
-| [D-FINE](https://github.com/Peterande/D-FINE) `dfine_n_coco` | detector, unchanged | Apache-2.0 |
-| [AugReg ViT](https://github.com/google-research/vision_transformer) Ti/16 | crop feature, unchanged | Apache-2.0 |
+| [D-FINE](https://github.com/Peterande/D-FINE) `dfine_n_coco` | detector, unchanged | code Apache-2.0; **weights Apache-2.0, confirmed by the author** for the COCO-only checkpoints in [issue #357](https://github.com/Peterande/D-FINE/issues/357). Not for the Objects365 variants, which are not used. |
+| [AugReg ViT](https://github.com/google-research/vision_transformer) Ti/16 | crop feature, converted to ONNX | code Apache-2.0; **right to redistribute the weights: not established** |
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.22.0 | browser runtime | MIT |
 
-The licences above are those of the published weights. COCO and ImageNet-21k photos have their own
-terms; whether that matters for a product is a legal question this work does not answer.
+A licence on code is not by itself permission to pass on weights. For the detector that permission was
+given in writing. For AugReg it is unresolved: the repository is Apache-2.0 and lists the checkpoint, but no statement
+covers the file itself, its ImageNet-21k lineage or our conversion of it. The field `license` in the model locks names the
+licence of the *repository*; the locks are frozen and were not reworded. Until this is settled the weights stay private.
+COCO and ImageNet-21k photos have their own terms; whether that matters for a product is a legal question this work does not answer.
 
 Fit: 7,444 proposals from 1,742 photos, 771 with a state label. No author occurs in two splits, and
 COCO 2017 photos and ids from earlier research here are removed (`plan_splits.py`).
 Round 2 adds 9,915 proposals from new photos (`plan_round2.py`), without state labels: 17,359 proposals from 4,102 photos.
+Round 3 uses 19,627 of the labelled proposals, from 3,134 photos (`fit_scene.py`), and the state head of round 2.
 `form_labels.json` holds image ids and labels only.
 
 ## Checks
