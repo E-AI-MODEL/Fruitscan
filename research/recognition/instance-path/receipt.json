@@ -1,0 +1,395 @@
+{
+ "protocolCommit": "23abbf0571eb220a0f4ca5d3f5a11506c70a265c",
+ "models": {
+  "detector.onnx": {
+   "sha256": "558a0c66c688c46a70900f6c8cf7817feea38d8433fad5d4168bdab6790ba195"
+  },
+  "verifier.onnx": {
+   "sha256": "781c1ea06ce2d1d541ed8973b0e412b7c39b7648f992fa3bdd25b1f52e03547b"
+  },
+  "heads.json": {
+   "sha256": "c76bad5e6d12d94950046de31323ca9e0d2b6668bf064e4b769c4b057584ded6"
+  }
+ },
+ "plan": "3e80a53905262a3e32d627034d8fa0a569f4a3d3bcafb408e1c768b14369b98f",
+ "qualified": "a9fef761efe64f5f1f748801396f58cb4632810af7b6955a880b405d8c7e70bb",
+ "holdout": {
+  "split": "test",
+  "scenes": 769,
+  "systems": {
+   "live": {
+    "counts": {
+     "scenes": 769,
+     "targets": 651,
+     "others": 1073,
+     "proposals": 1214,
+     "rawLocated": 208,
+     "rawLocatedOthers": 155,
+     "admitted": 840,
+     "acceptedLocated": 187,
+     "acceptedLocatedOthers": 128,
+     "correct": 183,
+     "wrongTarget": 4,
+     "wrongOther": 128,
+     "unmatched": 525,
+     "unmatchedInGroup": 409,
+     "unmatchedInOtherGroup": 77,
+     "unmatchedVerifiedAbsent": 3,
+     "unmatchedUnknown": 36,
+     "falseScenes": 141,
+     "form": {
+      "truth": {
+       "whole": 295,
+       "prepared": 208,
+       "unknown": 148
+      },
+      "pairs": {
+       "whole>unknown": 120,
+       "prepared>unknown": 53,
+       "unknown>unknown": 10
+      }
+     }
+    },
+    "rates": {
+     "rawGeometryRecall": 0.3195084485407066,
+     "acceptedGeometryRecall": 0.2872503840245776,
+     "correctRecall": 0.28110599078341014,
+     "nameAccuracyGivenLocated": 0.9786096256684492,
+     "conservativePrecision": 0.21785714285714286,
+     "verifiedPrecision": 0.46329113924050636
+    },
+    "correctByClass": {
+     "apple": 75,
+     "banana": 10,
+     "orange": 86,
+     "carrot": 12
+    },
+    "interval95": {
+     "rawGeometryRecall": [
+      0.271,
+      0.375
+     ],
+     "correctRecall": [
+      0.234,
+      0.335
+     ],
+     "conservativePrecision": [
+      0.182,
+      0.255
+     ],
+     "verifiedPrecision": [
+      0.403,
+      0.531
+     ]
+    }
+   },
+   "instance": {
+    "counts": {
+     "scenes": 769,
+     "targets": 651,
+     "others": 1073,
+     "proposals": 28572,
+     "rawLocated": 575,
+     "rawLocatedOthers": 776,
+     "admitted": 3144,
+     "acceptedLocated": 318,
+     "acceptedLocatedOthers": 123,
+     "correct": 317,
+     "wrongTarget": 1,
+     "wrongOther": 123,
+     "unmatched": 2703,
+     "unmatchedInGroup": 2230,
+     "unmatchedInOtherGroup": 158,
+     "unmatchedVerifiedAbsent": 7,
+     "unmatchedUnknown": 308,
+     "falseScenes": 93,
+     "form": {
+      "truth": {
+       "whole": 295,
+       "prepared": 208,
+       "unknown": 148
+      },
+      "pairs": {
+       "whole>whole": 134,
+       "prepared>unknown": 33,
+       "prepared>prepared": 59,
+       "unknown>unknown": 31,
+       "whole>prepared": 3,
+       "whole>unknown": 41,
+       "prepared>whole": 7,
+       "unknown>whole": 6,
+       "unknown>prepared": 3
+      }
+     }
+    },
+    "rates": {
+     "rawGeometryRecall": 0.8832565284178188,
+     "acceptedGeometryRecall": 0.48847926267281105,
+     "correctRecall": 0.4869431643625192,
+     "nameAccuracyGivenLocated": 0.9968553459119497,
+     "conservativePrecision": 0.10082697201017812,
+     "verifiedPrecision": 0.523102310231023
+    },
+    "correctByClass": {
+     "apple": 130,
+     "banana": 24,
+     "orange": 132,
+     "carrot": 31
+    },
+    "interval95": {
+     "rawGeometryRecall": [
+      0.84,
+      0.922
+     ],
+     "correctRecall": [
+      0.435,
+      0.543
+     ],
+     "conservativePrecision": [
+      0.08,
+      0.124
+     ],
+     "verifiedPrecision": [
+      0.435,
+      0.624
+     ]
+    }
+   }
+  },
+  "pairedCorrectDifference": {
+   "systems": [
+    "live",
+    "instance"
+   ],
+   "interval95": [
+    82,
+    192
+   ],
+   "scenesBetter": 84,
+   "scenesWorse": 43
+  }
+ },
+ "holdoutOverlays": {
+  "live": {
+   "IoU>=.5": 101,
+   "IoU>=.7": 88,
+   "admitted": 224,
+   "admitted prepared": 71,
+   "admitted unknown": 10,
+   "admitted whole": 143,
+   "good: right name, whole, IoU>=.5": 83,
+   "masked targets": 564,
+   "origin colour": 102,
+   "overlay": 102,
+   "overlay on prepared": 16,
+   "overlay on unknown": 1,
+   "overlay on whole": 85,
+   "overlay wrong name": 1,
+   "meanIoU": 0.821
+  },
+  "instance": {
+   "IoU>=.5": 121,
+   "IoU>=.7": 100,
+   "admitted": 323,
+   "admitted prepared": 112,
+   "admitted unknown": 36,
+   "admitted whole": 175,
+   "good: right name, whole, IoU>=.5": 116,
+   "masked targets": 564,
+   "origin colour": 93,
+   "origin observed-boundary": 36,
+   "overlay": 129,
+   "overlay on prepared": 5,
+   "overlay on unknown": 3,
+   "overlay on whole": 121,
+   "overlay wrong name": 0,
+   "meanIoU": 0.771
+  }
+ },
+ "blindedReviewOfUnexplained": {
+  "live": {
+   "right": 20,
+   "wrong": 11,
+   "cannotTell": 5
+  },
+  "instance": {
+   "right": 34,
+   "wrong": 13,
+   "cannotTell": 13
+  }
+ },
+ "development": {
+  "split": "validation",
+  "scenes": 337,
+  "systems": {
+   "live": {
+    "counts": {
+     "scenes": 337,
+     "targets": 198,
+     "others": 408,
+     "proposals": 434,
+     "rawLocated": 56,
+     "rawLocatedOthers": 46,
+     "admitted": 271,
+     "acceptedLocated": 48,
+     "acceptedLocatedOthers": 32,
+     "correct": 47,
+     "wrongTarget": 1,
+     "wrongOther": 32,
+     "unmatched": 191,
+     "unmatchedInGroup": 132,
+     "unmatchedInOtherGroup": 42,
+     "unmatchedVerifiedAbsent": 0,
+     "unmatchedUnknown": 17,
+     "falseScenes": 56,
+     "form": {
+      "truth": {
+       "whole": 88,
+       "prepared": 46,
+       "unknown": 64
+      },
+      "pairs": {
+       "unknown>unknown": 4,
+       "prepared>unknown": 15,
+       "whole>unknown": 28
+      }
+     }
+    },
+    "rates": {
+     "rawGeometryRecall": 0.2828282828282828,
+     "acceptedGeometryRecall": 0.24242424242424243,
+     "correctRecall": 0.23737373737373738,
+     "nameAccuracyGivenLocated": 0.9791666666666666,
+     "conservativePrecision": 0.17343173431734318,
+     "verifiedPrecision": 0.38524590163934425
+    },
+    "correctByClass": {
+     "apple": 23,
+     "banana": 0,
+     "orange": 22,
+     "carrot": 2
+    },
+    "interval95": {
+     "rawGeometryRecall": [
+      0.207,
+      0.386
+     ],
+     "correctRecall": [
+      0.167,
+      0.335
+     ],
+     "conservativePrecision": [
+      0.119,
+      0.241
+     ],
+     "verifiedPrecision": [
+      0.284,
+      0.493
+     ]
+    }
+   },
+   "instance": {
+    "counts": {
+     "scenes": 337,
+     "targets": 198,
+     "others": 408,
+     "proposals": 10779,
+     "rawLocated": 180,
+     "rawLocatedOthers": 278,
+     "admitted": 876,
+     "acceptedLocated": 97,
+     "acceptedLocatedOthers": 24,
+     "correct": 97,
+     "wrongTarget": 0,
+     "wrongOther": 24,
+     "unmatched": 755,
+     "unmatchedInGroup": 567,
+     "unmatchedInOtherGroup": 49,
+     "unmatchedVerifiedAbsent": 4,
+     "unmatchedUnknown": 135,
+     "falseScenes": 31,
+     "form": {
+      "truth": {
+       "whole": 88,
+       "prepared": 46,
+       "unknown": 64
+      },
+      "pairs": {
+       "unknown>unknown": 20,
+       "unknown>whole": 3,
+       "whole>whole": 41,
+       "whole>unknown": 6,
+       "prepared>prepared": 16,
+       "prepared>unknown": 6,
+       "unknown>prepared": 1,
+       "whole>prepared": 1,
+       "prepared>whole": 3
+      }
+     }
+    },
+    "rates": {
+     "rawGeometryRecall": 0.9090909090909091,
+     "acceptedGeometryRecall": 0.4898989898989899,
+     "correctRecall": 0.4898989898989899,
+     "nameAccuracyGivenLocated": 1,
+     "conservativePrecision": 0.11073059360730593,
+     "verifiedPrecision": 0.5574712643678161
+    },
+    "correctByClass": {
+     "apple": 57,
+     "banana": 4,
+     "orange": 22,
+     "carrot": 14
+    },
+    "interval95": {
+     "rawGeometryRecall": [
+      0.86,
+      0.957
+     ],
+     "correctRecall": [
+      0.389,
+      0.604
+     ],
+     "conservativePrecision": [
+      0.073,
+      0.16
+     ],
+     "verifiedPrecision": [
+      0.421,
+      0.698
+     ]
+    }
+   }
+  },
+  "pairedCorrectDifference": {
+   "systems": [
+    "live",
+    "instance"
+   ],
+   "interval95": [
+    24,
+    83
+   ],
+   "scenesBetter": 22,
+   "scenesWorse": 7
+  }
+ },
+ "simulatedCamera": {
+  "crossing": {
+   "analyses": 12,
+   "medianMs": 494
+  },
+  "occlusion": {
+   "analyses": 8,
+   "medianMs": 421
+  },
+  "replacement": {
+   "analyses": 10,
+   "medianMs": 344
+  }
+ },
+ "files": {
+  "holdoutLive": "c97c6ce99952cf4c6e5fbe2a5279732e7b5cce63501b742c816dcd190e6cdda6",
+  "holdoutInstance": "b572e5fab459595ececb4b991160b5d7065a3b46427a58929dd374ef6e5e8cd1"
+ }
+}

@@ -37,15 +37,16 @@ export function scoreScene({truths,proposals,absent=[]},threshold=.5,into=emptyC
  for(const x of [...truths,...proposals])if(x.form!=null&&!FORMS.includes(x.form))throw TypeError('Unknown form label');
  c.scenes++;c.targets+=real.filter(target).length;c.others+=real.filter(t=>!target(t)).length;c.proposals+=proposals.length;c.admitted+=accepted.length;
  for(const m of matchBoxes(real.map(t=>t.box),proposals.map(p=>p.box),threshold))target(real[m.truth])?c.rawLocated++:c.rawLocatedOthers++;
- const pairs=matchBoxes(real.map(t=>t.box),accepted.map(p=>p.box),threshold),used=new Set();let bad=0;
+ const pairs=matchBoxes(real.map(t=>t.box),accepted.map(p=>p.box),threshold),used=new Set(),loose=[];let bad=0;
  for(const m of pairs){const t=real[m.truth],p=accepted[m.prediction];used.add(m.prediction);
   if(target(t)){c.acceptedLocated++;if(p.label===t.label){c.correct++;const k=`${t.form??'unknown'}>${p.form??'unknown'}`;c.form.pairs[k]=(c.form.pairs[k]??0)+1;}else{c.wrongTarget++;bad++;}}
   else{c.acceptedLocatedOthers++;c.wrongOther++;bad++;}}
  for(const t of real)if(target(t))c.form.truth[t.form??'unknown']++;
  accepted.forEach((p,i)=>{if(used.has(i))return;c.unmatched++;
   const g=regions.filter(r=>inside(p.box,r.box)>=.5);
-  if(g.some(r=>r.label===p.label))c.unmatchedInGroup++;else if(g.length){c.unmatchedInOtherGroup++;bad++;}else if(absent.includes(p.label)){c.unmatchedVerifiedAbsent++;bad++;}else c.unmatchedUnknown++;});
- if(bad)c.falseScenes++;return {counts:c,pairs:pairs.map(m=>({...m,label:accepted[m.prediction].label,truthLabel:real[m.truth].label}))};
+  const why=g.some(r=>r.label===p.label)?'group':g.length?'other group':absent.includes(p.label)?'verified absent':'unknown';loose.push({prediction:i,why});
+  c[{group:'unmatchedInGroup','other group':'unmatchedInOtherGroup','verified absent':'unmatchedVerifiedAbsent',unknown:'unmatchedUnknown'}[why]]++;if(why==='other group'||why==='verified absent')bad++;});
+ if(bad)c.falseScenes++;return {counts:c,pairs:pairs.map(m=>({...m,label:accepted[m.prediction].label,truthLabel:real[m.truth].label})),unmatched:loose};
 }
 export function summary(c){const d=(a,b)=>b?a/b:null;return {rawGeometryRecall:d(c.rawLocated,c.targets),acceptedGeometryRecall:d(c.acceptedLocated,c.targets),correctRecall:d(c.correct,c.targets),nameAccuracyGivenLocated:d(c.correct,c.acceptedLocated),conservativePrecision:d(c.correct,c.admitted),
  verifiedPrecision:d(c.correct,c.correct+c.wrongTarget+c.wrongOther+c.unmatchedInOtherGroup+c.unmatchedVerifiedAbsent)};}

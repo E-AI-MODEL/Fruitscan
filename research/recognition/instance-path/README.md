@@ -1,0 +1,208 @@
+# Per-instance recognition path
+
+**Research only.** Opt-in on a loopback page with `?instance-recognition=1`; ordinary sessions
+are unchanged and request none of these files. No weights or photos are in Git.
+Protocol, fixed and pushed before holdout inference (commit `23abbf0`; later commits add results and report fields, no change to either system): [PROTOCOL.md](PROTOCOL.md).
+
+## Result on the fresh holdout
+
+769 photos, 651 individual targets, each photo run once per system in Chromium.
+
+| | Shipped detector | This path |
+| --- | ---: | ---: |
+| Targets located by any proposal | 208 (32%) | 575 (88%) |
+| Targets located by an admitted object | 187 (29%) | 318 (49%) |
+| **Located and correctly named** | **183 (28%)** | **317 (49%)** |
+| Admitted on another target / another annotated product | 4 / 128 | 1 / 123 |
+| Admitted in a pile of another product / product verified absent | 77 / 3 | 158 / 7 |
+| Admitted in a pile of the same product | 409 | 2230 |
+| Admitted without any explaining annotation | 36 | 308 |
+| All admissions | 840 | 3144 |
+| Verified precision (95% interval) | .463 (.403-.531) | .523 (.435-.624) |
+| Conservative precision (95% interval) | .218 (.182-.255) | .101 (.080-.124) |
+
+* **Primary measure:** 134 more correct targets, 95% interval 82 to 192 (photos resampled). Per
+  product, shipped to this path: apple 75 to 130 of 223, banana 10 to 24 of 35, orange 86 to
+  132 of 339, carrot 12 to 31 of 54.
+* **The predeclared rule is met, not generously.** Verified precision is higher as a point value, but
+  the intervals overlap. Improved precision is not shown; improved recall is.
+* **43 photos got worse**, 84 got better. Of the 63 targets that only the shipped detector had
+  right, 42 were withheld by the new product head, 9 were paired otherwise, 8 were withheld as
+  group or fragment and 4 were not located.
+* **Conservative precision is lower.** It counts every admission in an un-itemised pile as wrong.
+  In the blinded review of unexplained admissions the named product was there / not there /
+  unclear in 20 / 11 / 5 (shipped) and 34 / 13 / 13 (this path, sample of 60 from 308).
+* **Half of the targets are still missed**: 128 rejected as another product, 116 not located,
+  37 uncertain, 33 admitted but not as a correct pair, 20 withheld as group or fragment.
+
+State, for correctly named targets (rows: reviewer, columns: this path; the shipped detector has no state):
+
+| | whole | prepared | unknown |
+| --- | ---: | ---: | ---: |
+| whole | 134 | 3 | 41 |
+| prepared | 7 | 59 | 33 |
+| unknown | 6 | 3 | 31 |
+
+Overlays against 564 published masks: right name, whole item and IoU >= .5 in 83 (shipped) and
+116 (this path). Overlays on prepared items fell from 16 to 5. Mean IoU over all
+overlays fell from .821 to .771: 36 of the 129 come from the new boundary recovery, on
+items that got no overlay before.
+
+Development gave the same picture (47 to 97 of 198 correct). All counts: [receipt.json](receipt.json).
+
+## What runs
+
+```
+frame -> detector (one 640x640 pass) -> class-blind proposals
+      -> crop per proposal -> product head: apple / banana / orange / carrot / other
+                           -> state head:   whole / prepared / unknown
+      -> admit or abstain with a reason -> one instance per physical object
+      -> identity over time -> overlay for whole items only
+```
+
+| Step | Code | Behaviour |
+| --- | --- | --- |
+| Locate | `src/instance-recognition.mjs` | D-FINE-N, unchanged public COCO weights. Competing names at one place are merged into one proposal. |
+| Decide | same | Two linear heads over 5 detector scores, the detector's 128-value query and a 192-value crop feature. Lemons, tomatoes, leaves and so on are training data for `other`. Weak evidence is an explicit abstention; `unknown` state is never turned into `prepared`. |
+| One object, one instance | same | A box around several found members, a fragment and a second box are withheld. |
+| Budget | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis. An item without its own evidence abstains. |
+| Identity | `src/instance-tracks.mjs` | The production matcher, plus: hidden items are not drawn and may return within 2.5 s; a different colour distribution means a new identity; an ambiguous crossing ends both histories. |
+| Overlay | `src/instance-surface.mjs` | The production colour surface and landmark fit always win when valid. Otherwise the item, its neighbours and the background compete for pixels along the observed image gradient; without an observed boundary there is no overlay. |
+| Input | `src/instance-input.mjs`, `sampling.py` | One resampler in browser and offline code, so both see the same pixels (at most 1 grey level apart). |
+
+Reused without a copy: `matchFruitDetections`, `surfaceMask`, `selectRoiSurface`, `boundaryEvidence`,
+`maskGeometry`, `registerBanana`, `registerSurface`. Not reused: hand and head models; their
+fixed anatomy (one hand, known joints) has no counterpart in a loose set of fruit.
+
+## Why this candidate
+
+Two separate failures had to be addressed: objects not located, and located objects not named.
+Development photos (337 scenes, 198 individual targets):
+
+| Locator | Targets located by any proposal | Cost (2 threads) |
+| --- | ---: | ---: |
+| Shipped COCO-SSD Lite | 56 | - |
+| YOLOX-Tiny (Apache-2.0) | 135 | - |
+| **D-FINE-N (Apache-2.0)** | **180** | about 41 ms |
+| D-FINE-S | 179 | about 200 ms |
+| D-FINE-N plus four tiles | 179 | five passes |
+
+The earlier round here rejected D-FINE-S (Objects365) because it *named* items confidently wrong.
+That is why the detector only proposes places here, and a separately fitted head decides.
+Not measured: RF-DETR and EfficientDet. Not used: AGPL detectors (Ultralytics YOLO), SAM-type
+models (too large, and they do not name or reject), and generative models.
+
+Naming, author-grouped cross-validation on the fit split, share of targets kept at a given precision:
+
+| Evidence | at 95% | at 90% | at 80% |
+| --- | ---: | ---: | ---: |
+| Detector scores | .32 | .41 | .61 |
+| + detector query | .38 | .48 | .68 |
+| Crop feature (ViT-Ti/16, ImageNet-21k) | .50 | .68 | .85 |
+| **All** | **.58** | **.74** | **.905** |
+
+Pooled detector features (about .50 at 90%) and an int8 crop model (105 instead of 115 correct on
+development) were tried and dropped.
+
+## Data and sources
+
+| Source | Use | Terms |
+| --- | --- | --- |
+| [Open Images](https://storage.googleapis.com/openimages/web/index.html) train / validation / test | fit / development / holdout; boxes, group flags, human-verified absence, masks | annotations CC BY 4.0; only photos listed as CC BY 2.0 |
+| [D-FINE](https://github.com/Peterande/D-FINE) `dfine_n_coco` | detector, unchanged | Apache-2.0 |
+| [AugReg ViT](https://github.com/google-research/vision_transformer) Ti/16 | crop feature, unchanged | Apache-2.0 |
+| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.22.0 | browser runtime | MIT |
+
+The licences above are those of the published weights. COCO and ImageNet-21k photos have their own
+terms; whether that matters for a product is a legal question this work does not answer.
+
+Fit: 7,444 proposals from 1,742 photos, 771 with a state label. No author occurs in two splits, and
+COCO 2017 photos and ids from earlier research here are removed (`plan_splits.py`).
+`form_labels.json` holds image ids and labels only.
+
+## Checks
+
+```bash
+npm test
+```
+
+```bash
+npm run build
+```
+
+```bash
+EAI_INSTANCE_WEIGHTS=<weights> EAI_ORT_DIST=<onnxruntime-web 1.22.0>/dist node scripts/prepare_instance_research.mjs --local
+```
+
+```bash
+EAI_CHROMIUM=<chromium> node tests/instance-recognition-browser.mjs
+```
+
+| Requested check | Where |
+| --- | --- |
+| A rejected overlapping proposal cannot take an accepted match; a wrong class cannot change pairs; assignment equals exhaustive search | `tests/instance-evaluation.test.mjs` |
+| `unknown` is not `prepared`; abstention reasons; stale or foreign evidence is not reused | `tests/instance-recognition.test.mjs` |
+| Crossing, merged frame, replacement, occlusion, ambiguity, slow analyses | `tests/instance-tracking.test.mjs` |
+| Production fit always kept; touching items; no boundary, no overlay | `tests/instance-surface.test.mjs` |
+| Shipped page with real models and known item positions: crossing, occlusion, replacement; ordinary session requests nothing; missing models are reported | `tests/instance-recognition-browser.mjs` |
+| Browser input equals offline input | `check_sampling.mjs <photo> [python]` |
+
+`npm test` picks up the first four; the browser test needs the weights and is not in CI.
+
+## Reproduce
+
+Python 3 with torch, timm, onnx, onnxruntime, numpy, pillow and scipy; `R` is this directory.
+The Open Images CSV and mask files come from the official download page.
+
+```bash
+python3 $R/plan_splits.py oi coco_flickr_ids.json research/recognition plan.json && python3 $R/fetch_images.py plan.json images qualified.json && python3 $R/apply_form_labels.py qualified.json
+```
+
+```bash
+python3 $R/build_models.py <D-FINE checkout> dfine_n_coco.pth <Ti_16 checkpoint>.npz weights <any photo>
+```
+
+```bash
+python3 $R/extract_features.py detect weights qualified.json images train raw && node $R/build_table.mjs qualified.json raw train oi/train-imagelabels.csv tab && python3 $R/extract_features.py crops weights tab.json images train crop && python3 $R/fit_heads.py tab.json tab.f32 crop qualified.json weights/heads.json
+```
+
+```bash
+EAI_TFJS_WASM=<tfjs-backend-wasm 4.22.0> node $R/browser-benchmark.mjs live qualified.json images test live.json
+```
+
+```bash
+EAI_INSTANCE_WEIGHTS=weights node $R/browser-benchmark.mjs instance qualified.json images test instance.json
+```
+
+```bash
+node $R/evaluate.mjs qualified.json test oi/test-imagelabels.csv report.json live=live.json instance=instance.json
+```
+
+```bash
+python3 $R/score_overlays.py qualified.json masks.json masks test instance.json
+```
+
+`prepare_masks.py` builds `masks.json`, `calibrate_identity.py` repeats the colour rule and
+`review_unmatched.py` the blinded review.
+
+## Limits
+
+* **Speed is the main obstacle.** On this container's CPU, one thread, one page at a time: about 350 ms
+  for the detector pass plus 95 ms per crop, so about 0.7 s per live analysis; the shipped
+  detector took 181 ms per photo (median). A page without cross-origin isolation, such as
+  GitHub Pages, gets one thread. No physical phone was measured.
+* **Download:** 38 MB of models plus 11 MB runtime.
+* **Identity is not proven on real video.** Unit tests use synthetic positions; the browser test moves
+  cut-outs of real photos. The colour rule keeps 97% of same items and rejects 74% of different
+  items of the same product in simulated motion of 160 fit photos. So a look-alike put at the same place
+  can inherit an identity about one time in four, and crossings often end identities.
+* The browser test found that failure: the first version compared crop features and let a replaced
+  apple keep its identity. The colour rule was calibrated on the fit split only, before the holdout.
+* In that test an orange cut from a crate photo was rejected as another product; the test uses another orange photo.
+* State labels and the blinded review were made by the AI assistant that also wrote this code (blind
+  to predictions and to system name respectively). No person has checked them yet. Open Images labels
+  contain errors, such as lemons marked as oranges.
+* Only four products. The earlier 52-photo holdout is private and was not rerun.
+* After a model or worker failure the research page stays without recognition until it is reloaded.
+
+This supports further testing (phone timing, real video, an independent reviewer). It does not support a release.
