@@ -47,6 +47,8 @@ export class InstanceTracker{
   const by=new Map(memory.map(t=>[t.id,t])),other=new Set(replaced.map(t=>t.id));
   for(const t of out){const p=other.has(t.id)?null:by.get(t.id);
    t.observedForm=t.form;t.sightings=(p?.sightings??0)+1;t.returned=!!p&&this.hidden.includes(p);
+   // The last picture that was judged in time. Only that may keep a name on the screen; null: never yet.
+   t.timely=completed-time<=this.rule.matcherMs?time:p?.timely??null;
    // One contradicting state observation is not a state change.
    if(p&&p.observedForm!==t.form)t.form='unknown';
   }

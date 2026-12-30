@@ -52,3 +52,16 @@ test('the time limit is about the pinned frame: a new pin after a lost one works
 test('a slow answer inside the limit is brought up to date, one past it is refused',()=>{
  for(const [late,ok] of [[1080,true],[1480,true],[1560,false]]){const at=t=>[disc(60+t*.05,90)],f=new ItemFollower();f.see(frame(at(0)),0,K);f.pin();for(let t=40;t<=late;t+=40)f.see(frame(at(t)),t,K);assert.equal(f.anchor([{id:1,bbox:box(at(0)[0])}]),ok,`${late} ms`);if(ok)assert.ok(iou(f.now(1).bbox,box(at(late)[0]))>.8);else assert.equal(f.now(1),null);}
 });
+test('a late analysis keeps a name that was given in time, never renews it and never shows a new one',async()=>{
+ const {InstanceTracker}=await import('../src/instance-tracks.mjs'),{lateItems}=await import('../src/item-follow.mjs');
+ const see=(at,x=100)=>[{class:'apple',score:.9,bbox:[x,100,80,80],form:'whole',colour:[1],observedAt:at}],late=(k,now,o)=>lateItems(k.active,k.active.filter(t=>now-t.seen<=1100),{pinned:()=>[100,100,80,80],now,...o});
+ const k=new InstanceTracker();const [a]=k.update(see(0),700,0);assert.equal(a.timely,0);
+ assert.equal(k.update(see(900),2200,900).length,0,'too late to be admitted, as before');
+ let [t]=late(k,2200);assert.equal(t.id,a.id);assert.equal(t.seen,0,'only as recent as the last picture judged in time');assert.equal(k.active[0].seen,900,'the memory itself is unchanged');
+ assert.equal(late(k,HELD_MS+1).length,0);assert.equal(late(k,2200,{pinned:()=>null}).length,0,'its patch was not found in that picture');
+ // The next one overlooks it: the late picture still may not count as evidence for the screen.
+ k.update([],2400,2300);assert.equal(k.hidden[0].seen,900);const held=now=>heldItems(k.hidden,{pinned:()=>[100,100,80,80],instances:[],withheld:[],now});assert.equal(held(2400)[0].seen,0);assert.equal(held(HELD_MS+1).length,0);
+ // In time again: renewed.
+ const [b]=k.update(see(2500),3000,2500);assert.equal(b.id,a.id);assert.equal(b.timely,2500);
+ const n=new InstanceTracker();n.update(see(0),1300,0);assert.equal(n.active[0].timely,null);assert.equal(late(n,1300).length,0,'never named in time: not shown');n.update([],1500,1400);assert.equal(heldItems(n.hidden,{pinned:()=>[100,100,80,80],instances:[],withheld:[],now:1500}).length,0);
+});

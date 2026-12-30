@@ -6,7 +6,7 @@ import {coverRect,track,visibleSurface,surfaceMask} from './engine.js';
 import {appearanceSignature,appearanceDistance} from './identity-tracking.mjs';
 import {checkSurfaceContinuity,hasObservableContrast} from './surface-continuity.mjs';
 import {seedMotion,transportMotion} from './motion-registration.mjs';
-import {maskGeometry,renderSection,moleculeGlyph,peelMeter,peelColours} from './xray.js';
+import {maskGeometry,visibleShape,renderSection,moleculeGlyph,peelMeter,peelColours} from './xray.js';
 import {references,exteriorReferences,referenceImage,referenceName,ReferenceViewer} from './references.js';
 import {layerNames,partColours,fruitLabels,anchorPoint,placeLabel} from './overlay-labels.js';
 import {validGTIN,lookupProduct,labelledCompounds,LocalBarcodeReader} from './products.js';
@@ -18,7 +18,7 @@ import {InstanceTracker} from './instance-tracks.mjs';
 import {fitItem,wideBox,surfaceCondition} from './surface-fit.mjs';
 import {workerCall} from './worker-rpc.mjs';
 import {rebind} from './item-identity.mjs';
-import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,replacedItems} from './item-follow.mjs';
+import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,lateItems,replacedItems} from './item-follow.mjs';
 import {adaptiveObservedEnabled,makeAdaptiveInfer,AdaptiveObservationScheduler} from './adaptive-observation-client.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const propertyRoot=document.createElement('div');propertyRoot.id='property-labels';stage.append(propertyRoot);
@@ -91,12 +91,18 @@ function drawFeed(){if(video.hidden||video.readyState<2)return;const c=$('feed-c
  if(follower){const key=[roiFrameAt,cw,ch].join();if(key===feedKey)return;feedKey=key;}
  c.getContext('2d').drawImage(roiFrame,r.x,r.y,r.width,r.height);
 }
+// The clock of a live camera runs on between two pictures, so at 60 refreshes a second currentTime makes every
+// picture of a 30-a-second camera look new twice. The research path counts the pictures really presented. Without
+// that signal, or when it stays away for 200 ms while the clock runs, the clock decides as before.
+let presented=0,presentedAt=-Infinity,taken=-1;
+if(follower&&video.requestVideoFrameCallback){const count=()=>{presented++;presentedAt=performance.now();video.requestVideoFrameCallback(count);};video.requestVideoFrameCallback(count);}
+const samePicture=()=>roiFrameTimestamp===video.currentTime||taken===presented&&performance.now()-presentedAt<200;
 function snapshotFrame(){
  const changed=roiFrame.width!==video.videoWidth||roiFrame.height!==video.videoHeight;
  if(changed){roiFrame.width=video.videoWidth;roiFrame.height=video.videoHeight;}
  // A single native snapshot serves both the displayed frame and its measurements.
  // Reuse it for repeated RAFs within one camera frame (including a freeze).
- if(changed||roiFrameGeneration!==generation||roiFrameTimestamp!==video.currentTime){roiFrame.getContext('2d').drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();if(follower)followItems();}
+ if(changed||roiFrameGeneration!==generation||!samePicture()){taken=presented;roiFrame.getContext('2d').drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();if(follower)followItems();}
 }
 let realOpacity=1,xrayOpacity=1;function applyView(){
  const active=xrayOpacity>0;overlay.style.opacity=String(xrayOpacity);$('feed-canvas').style.opacity=String(realOpacity);photo.style.opacity=String(realOpacity);$('photo-matte').style.opacity=String(realOpacity);
@@ -189,7 +195,8 @@ async function detectInstances(token){
   if(known)for(const id of replacedItems([...tracks,...instanceTracker.hidden].filter(t=>!follower.known(t.id)),follower,named))instanceTracker.forget(id);
   tracks=instanceTracker.update(named,done,source===video?observedAt:done,links);for(const t of tracks)t.neighbours=others.filter(b=>b.some((v,i)=>v!==t.bbox[i]));
   // The picture has moved on since the analysed frame: go to where each item is now.
-  if(known){const held=heldItems(instanceTracker.hidden,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:done});follower.anchor(tracks,held,instanceTracker.hidden);tracks=[...tracks,...held];for(const t of tracks)placeFollowed(t);}
+  if(known){const held=heldItems(instanceTracker.hidden,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:done}).concat(lateItems(instanceTracker.active,tracks,{pinned:id=>follower.pinnedBox(id),now:done}));follower.anchor(tracks,held,instanceTracker.hidden);tracks=[...tracks,...held];for(const t of tracks)placeFollowed(t);}
+  if(source===video)answerAge=done-observedAt;
   // While names are only held, the next analysis is what they wait for.
   const waiting=known&&(tracks.some(t=>t.seen<observedAt)||!!links.wait.size);
   // With a worker the page measures no contour itself: seven new items at once would stop the picture for a
@@ -366,6 +373,8 @@ function leader(g,a,p,colour){
 // The research path lays labels out at most once per frame, however many answers came in.
 let layoutDue=false;
 function renderSoon(){if(follower&&mode==='live')layoutDue=true;else renderTargets();}
+// The research path has the measured shape already and only looks for the best point that is on the screen.
+function cutShape(t,surf,aspect,inset,key){return follower&&t.class!=='banana'&&surf.shape?key==='0.00:0.00:1.00:1.00'?surf.shape:visibleShape(surf.mask,surf.shape,inset):maskGeometry(surf.mask,aspect,inset);}
 function renderTargets(){
  layoutDue=false;const source=getSource();if(!source)return;
  const [iw,ih]=intrinsic(source),[vw,vh]=stageSize(),r=sourceRect(source,vw,vh);if(!r)return;
@@ -395,7 +404,7 @@ function renderTargets(){
   }
   const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((vw-18-left)/fw,0,1),cap((vh-90-top)/fh,0,1)];
   // The same contour in the same view has the same shape; only a new one or another cut-off is worked out.
-  if(surf?.mask){const key=inset.map(v=>v.toFixed(2)).join(':');if(!follower||!surf.sectionShape||surf.visibleKey!==key)surf.sectionShape=follower&&t.class!=='banana'&&surf.shape&&key==='0.00:0.00:1.00:1.00'?surf.shape:maskGeometry(surf.mask,fw/fh,inset);surf.visibleKey=key;}
+  if(surf?.mask){const key=inset.map(v=>v.toFixed(2)).join(':');if(!follower||!surf.sectionShape||surf.visibleKey!==key)surf.sectionShape=cutShape(t,surf,fw/fh,inset,key);surf.visibleKey=key;}
   const a=surf?.registration?.valid?surf.registration.anchors.center:surf?.sectionShape?.anchor||[.5,.55],anchor=[left+a[0]*fw,top+a[1]*fh];
   const radius=surf?.sectionShape?cap(Math.min(fw,fh)*surf.sectionShape.peak/surf.side,12,110):18;
   const options=[[anchor[0]+radius+cw/2+8,anchor[1]],[anchor[0]-radius-cw/2-8,anchor[1]],[anchor[0],anchor[1]+radius+ch/2+8],[anchor[0],anchor[1]-radius-ch/2-8]];
@@ -441,7 +450,7 @@ function drawOverlay(time){
   if(sliced&&surf.sectionKey!==sectionKey&&surfaceCall&&!(surf.job?.key===sectionKey&&surf.job.work)){ready=false;wanted.push({surf,key:sectionKey,image:img,kind:t.class,fit:surf.registration,width:ew,height:eh,options:{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class}});}
   else if(sliced&&surf.sectionKey!==sectionKey&&(finished||drawUntil<=performance.now()))ready=false;else if(sliced&&surf.sectionKey!==sectionKey){if(surf.job?.key!==sectionKey)surf.job={key:sectionKey,work:warpReferenceJob(img,surf.registration,ew,eh,{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class})};ready=!surf.job.work||surf.job.work.step(Math.max(1,drawUntil-performance.now()));}
   if(surf.sectionKey!==sectionKey&&ready){finished++;
-   const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:maskGeometry(surf.mask,fw/fh,inset);if(!shape)continue;
+   const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:cutShape(t,surf,fw/fh,inset);if(!shape)continue;
    surf.sectionShape=shape;surf.section=document.createElement('canvas');surf.section.width=ew;surf.section.height=eh;
    const g=surf.section.getContext('2d');if(data.fruits[t.class].referenceKind==='exterior'){g.clearRect(0,0,ew,eh);g.strokeStyle='#c2eff6dc';g.lineWidth=1.5;const pts=surf.registration.boundary||surf.registration.points.map(p=>p.left).concat([...surf.registration.points].reverse().map(p=>p.right));if(pts.length){g.beginPath();for(let i=0;i<pts.length;i++){const [x,y]=pts[i];if(i===0)g.moveTo(x*ew,y*eh);else g.lineTo(x*ew,y*eh);}g.closePath();g.stroke();}}else if((t.class==='banana'||!img||(!tinted&&active&&layer==='structure'&&part>=0))&&data.fruits[t.class])renderSection(g,maskCanvas,surf.mask,shape,t.class,ew,eh,active,part,surf.registration);else if(img){
     g.globalAlpha=.88;if(sliced&&surf.job?.work)g.putImageData(new ImageData(surf.job.work.data,ew,eh),0,0);else warpReference(g,img,surf.registration,ew,eh,{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class});g.globalAlpha=1;
@@ -584,15 +593,19 @@ let lastOverlay=0,placedFrame=-1;function loop(t){frameSize=[stage.clientWidth,s
 // meet in one frame, and the one that has waited longest beyond its own rest goes first, so none starves.
 // On a slow device a frame without any larger work follows each one with, except for an analysis that names
 // on the screen are waiting for.
-let heavyAt=0,frameCost=0,previousFrame=0;
+let heavyAt=0,frameCost=0,previousFrame=0,answerAge=0;
 function followLoop(t){
  const begun=performance.now(),fresh=roiFrameAt!==placedFrame;frameCost+=(Math.min(400,t-previousFrame)-frameCost)*.2;previousFrame=t;
  if(layoutDue){renderTargets();placedFrame=roiFrameAt;}else if(fresh){placedFrame=roiFrameAt;moveLabels();}
  if(fresh||t-lastOverlay>=32){drawOverlay(t);drawMolecule(t);lastOverlay=t;}
  const jobs=[];
- const oldest=Math.max(0,...tracks.map(k=>t-k.seen));if(!busy&&!modelError&&t-lastScan>scanPause)jobs.push({late:.5+(t-lastScan-scanPause)/300+(scanPause&&oldest<900?0:9),run:()=>{detect(generation);}});
- const first=unmeasured();
- if(!surfaceOut&&(first||t-lastGeometry>=geometryRest))jobs.push({late:first?1.5:(t-lastGeometry-geometryRest)/Math.max(120,geometryRest),run(){const before=lastGeometry;if(first)lastGeometry=-Infinity;refreshGeometry(t);if(!surfaceCall&&lastGeometry!==before)geometryRest=measureRest(performance.now()-begun);}});
+ // An answer describes a picture that is `answerAge` old by then. On a slow device the next analysis therefore
+ // starts at once: a name must be confirmed well before it is too old to be shown.
+ const oldest=Math.max(0,...tracks.map(k=>t-k.seen)),urgent=!scanPause||oldest>=900||!!tracks.length&&oldest+answerAge>1200;if(!busy&&!modelError&&(urgent||t-lastScan>scanPause))jobs.push({late:urgent?9.5:.5+(t-lastScan-scanPause)/300,run:()=>{detect(generation);}});
+ // A contour moves with its item, so measuring it again can wait; where the item is cannot. When frames take
+ // longer than a camera picture lasts, the rest between two measurements grows with them, up to 1.2 s.
+ const first=unmeasured(),rest=Math.min(1200,geometryRest*Math.max(1,(frameCost/40)**2));
+ if(!surfaceOut&&(first||t-lastGeometry>=rest))jobs.push({late:first?1.5:(t-lastGeometry-rest)/Math.max(120,rest),run(){const before=lastGeometry;if(first)lastGeometry=-Infinity;refreshGeometry(t);if(!surfaceCall&&lastGeometry!==before)geometryRest=measureRest(performance.now()-begun);}});
  if(t-autoBarcodeAt>barcodeRest)jobs.push({late:(t-autoBarcodeAt-barcodeRest)/barcodeRest,run(){const start=performance.now();discoverBarcode();barcodeRest=cap(Math.max((performance.now()-start)*15,(barcodeReader?.workMs??0)*5),650,4000);}});
  jobs.sort((a,b)=>b.late-a.late);const job=jobs[0];if(job&&(frameCost<50||heavyAt!==1||job.late>=9)){job.run();heavyAt=1;}else heavyAt=0;
  frameSize=null;requestAnimationFrame(loop);

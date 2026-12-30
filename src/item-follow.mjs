@@ -18,9 +18,14 @@ export function movedBox([x,y,w,h],from,to){const s=to[2]/from[2],t=to[3]/from[3
 // found in that same frame. Such an item stays, unless the analysis says something else about that
 // place: another named item, or an object that was looked at and judged not to be this product.
 export function heldItems(hidden,{pinned,instances,withheld,now}){
- return hidden.filter(t=>{const b=pinned(t.id);if(!b||now-t.seen>HELD_MS)return false;
-  return !instances.some(i=>iou(i.bbox,b)>=.3)&&!withheld.some(w=>w.reason==='other product or background'&&iou(w.bbox,b)>=.45);});
+ return hidden.flatMap(t=>{const b=pinned(t.id);if(!b||!inTime(t,now))return [];
+  return instances.some(i=>iou(i.bbox,b)>=.3)||withheld.some(w=>w.reason==='other product or background'&&iou(w.bbox,b)>=.45)?[]:[asOf(t)];});
 }
+// An analysis that comes too late to be admitted, but finds an item that was already named. It may not renew
+// the name: the item stays as old as its last timely picture and goes when that one is HELD_MS old, as if this
+// analysis had overlooked it. An item that no analysis named in time is not shown by it.
+export function lateItems(active,current,{pinned,now}){return active.filter(t=>!current.some(c=>c.id===t.id)&&pinned(t.id)&&inTime(t,now)).map(asOf);}
+const timely=t=>t.timely===undefined?t.seen:t.timely,inTime=(t,now)=>timely(t)!==null&&now-timely(t)<=HELD_MS,asOf=t=>timely(t)===t.seen?t:{...t,seen:timely(t)};
 // Numbers that may not go on: the item was looked for and not found, and in its place an analysis names
 // something with other markings. A place that another followed item explains is only covered, not replaced.
 export function replacedItems(tracks,follower,instances){
