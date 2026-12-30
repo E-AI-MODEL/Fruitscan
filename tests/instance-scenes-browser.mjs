@@ -21,6 +21,7 @@ async function open(discs,fault={}){const p=await browser.newPage({viewport:{wid
   w.look=()=>({t:performance.now(),labels:[...document.querySelectorAll('.target')].filter(e=>!e.hidden&&e.dataset.metricBox).map(e=>{const b=JSON.parse(e.dataset.metricBox);return {id:+e.dataset.id,x:(b[0]+b[2]/2)*960,y:(b[1]+b[3]/2)*720,contour:e.dataset.registration==='registered'};})});
   w.watch=(ms,act,until)=>new Promise((done,fail)=>{const out=[],from=performance.now();if(act)new Function(act)();const ready=until&&new Function('from','return '+until),step=()=>{let ok;try{out.push(w.look());ok=!!ready?.(from);}catch(e){return fail(e);}performance.now()-from<ms&&!ok?requestAnimationFrame(step):done({from,out,done:ok,earlier:w.answers.filter(a=>a.ready<from),answers:w.answers.filter(a=>a.ready>=from)});};step();});
  },{discs,fault});
+ if(process.env.EAI_SLOW)await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate',{rate:+process.env.EAI_SLOW});
  await p.goto(url);await p.locator('#start').click();const n=discs.filter(d=>!d.unknown).length;if(discs.length<4)await p.waitForFunction(n=>globalThis.look().labels.filter(l=>l.contour).length>=n,n,{timeout:15000});return {p,errors,watch:(ms,act,until)=>p.evaluate(([ms,act,until])=>globalThis.watch(ms,act,until),[ms,act,until]),traffic:()=>p.evaluate(()=>globalThis.traffic)};}
 const O='#e08a20',disc=(x,y,s,c=O,r=80)=>({x,y,r,s,c}),near=(s,d,far=30)=>s.labels.find(l=>Math.hypot(l.x-d.x,l.y-d.y)<far),failed=[];
 const scenes={

@@ -28,7 +28,8 @@ try{for(const slow of speeds){let row;
       const q=globalThis.path.findLast(q=>q[3]===n);if(q&&s.age!==undefined){s.off=d2(q);s.picture=s.t-q[0];}}
      // How many items have a contour, and how many of those a section drawn in it.
      s.contours=document.querySelectorAll('.target[data-registration=registered]').length;out.push(s);performance.now()<end?requestAnimationFrame(step):done(out);};step();});},items-1);
- await p.goto(url);await p.locator('#start').click();await p.waitForFunction(()=>document.querySelector('.target'),null,{timeout:15000});
+ // EAI_WARM: the page has been open before in this browser, so its code is in the cache.
+ for(let round=process.env.EAI_WARM?0:1;round<2;round++){await p.goto(url);await p.locator('#start').click();await p.waitForFunction(()=>document.querySelector('.target'),null,{timeout:15000});if(!round)await p.waitForTimeout(1500);}
  // How busy the page's own thread is in these five seconds, and its tasks over 50 ms.
  const cdp=await p.context().newCDPSession(p),busy=async()=>(await cdp.send('Performance.getMetrics')).metrics.find(m=>m.name==='TaskDuration').value;await cdp.send('Performance.enable');await p.evaluate(()=>{globalThis.long=[];new PerformanceObserver(l=>globalThis.long.push(...l.getEntries().map(e=>e.duration))).observe({type:'longtask'});});const busyFrom=await busy();
  const live=await p.evaluate(()=>globalThis.watch(5000)),busyFor=await busy()-busyFrom,long=await p.evaluate(()=>globalThis.long),shown=live.filter(s=>s.shown),q=(k,f)=>{const v=shown.map(s=>s[k]).filter(v=>v!==undefined).sort((a,b)=>a-b);return v[Math.min(v.length-1,Math.floor(v.length*f))];},phases=await p.evaluate(()=>globalThis.phases),mid=k=>{const v=phases.map(f=>f[k]).filter(Number.isFinite).sort((a,b)=>a-b);return Math.round(v[v.length>>1]);};
