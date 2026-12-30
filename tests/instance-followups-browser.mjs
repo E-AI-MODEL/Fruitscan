@@ -9,7 +9,7 @@ await new Promise(k=>server.listen(0,'127.0.0.1',k));const url=`http://127.0.0.1
 async function open(){const p=await browser.newPage({viewport:{width:390,height:844}});
  await p.addInitScript(()=>{globalThis.present=true;const c=document.createElement('canvas');c.width=960;c.height=720;const g=c.getContext('2d');setInterval(()=>{g.fillStyle='#889';g.fillRect(0,0,960,720);if(globalThis.present){g.fillStyle='#c22';g.beginPath();g.arc(480,360,110,0,7);g.fill();}},33);navigator.mediaDevices.getUserMedia=async()=>c.captureStream(30);
   const Real=Worker;globalThis.asked=[];globalThis.Worker=function(u,o){if(!/instance-worker/.test(String(u)))return new Real(u,o);const t=new EventTarget();t.terminate=()=>{};
-   t.postMessage=m=>{const {pixels,width,height}=m.frame,i=4*((height>>1)*width+(width>>1)),red=pixels[i]>150&&pixels[i+1]<100;globalThis.asked.push({red,live:m.live,time:m.time,done:false,answer(){this.done=true;const s=width/960;t.dispatchEvent(new MessageEvent('message',{data:{id:m.id,result:{instances:red||!m.live?[{class:'apple',score:.9,confidence:.9,form:'whole',colour:[1],bbox:[370,250,220,220].map(v=>v*s)}]:[],withheld:[],located:[],verified:1,ms:1}}}));}});};return t;};});
+   t.postMessage=m=>{const {pixels,width,height}=m.frame,i=4*((height>>1)*width+(width>>1)),red=pixels[i]>150&&pixels[i+1]<100;globalThis.asked.push({red,reset:m.reset,live:m.live,time:m.time,done:false,answer(){this.done=true;const s=width/960;t.dispatchEvent(new MessageEvent('message',{data:{id:m.id,result:{instances:red||!m.live?[{class:'apple',score:.9,confidence:.9,form:'whole',colour:[1],bbox:[370,250,220,220].map(v=>v*s)}]:[],withheld:[],located:[],verified:1,ms:1}}}));}});};return t;};});
  await p.goto(url);return p;}
 const start=async p=>{await p.locator('#start').click();await asked(p,1);},asked=(p,n)=>p.waitForFunction(n=>globalThis.asked.length>=n,n),press=p=>p.evaluate(()=>document.querySelector('#freeze').click()),answer=(p,n)=>p.evaluate(n=>globalThis.asked[n].answer(),n);
 const seen=p=>p.evaluate(()=>({stats:JSON.parse(document.querySelector('#stage').dataset.instanceStats||'null'),targets:document.querySelectorAll('.target').length,asked:globalThis.asked.length}));
@@ -21,7 +21,11 @@ try{
  // Removed during the pause. The long pause fails on age too, the short one only on the pause itself.
  for(const ms of [3000,120]){const p=await open();await start(p);await press(p);await p.evaluate(()=>{globalThis.present=false;});await p.waitForTimeout(ms);await press(p);await answer(p,0);await p.waitForTimeout(120);
   const s=await seen(p);assert.equal(s.stats,null,`pause of ${ms} ms: the result from before it is dropped`);assert.equal(s.targets,0);
-  await asked(p,2);const next=await p.evaluate(()=>globalThis.asked[1].red);assert.equal(next,false,`pause of ${ms} ms: the first analysis after it sees a new picture`);await p.close();}
+  await asked(p,2);assert.equal(await p.evaluate(()=>globalThis.asked[1].reset),true,'fresh camera epoch must reset the worker evidence after pause');const next=await p.evaluate(()=>globalThis.asked[1].red);assert.equal(next,false,`pause of ${ms} ms: the first analysis after it sees a new picture`);await p.close();}
+ // A previously shown label must not persist across a pause/resume when the new frame is pending.
+ {const p=await open();await start(p);await answer(p,0);await p.waitForTimeout(100);assert.equal((await seen(p)).targets,1);await asked(p,2);
+  await press(p);await p.evaluate(()=>{globalThis.present=false;});await p.waitForTimeout(120);await press(p);assert.equal((await seen(p)).targets,0,'resume clears previously shown labels before a new analysis');
+  await answer(p,1);await asked(p,3);assert.equal(await p.evaluate(()=>globalThis.asked[2].reset),true,'old in-flight worker state must be reset');assert.equal(await p.evaluate(()=>globalThis.asked[2].red),false);await p.close();}
  // Idle at the moment of pausing, so the first analysis after resuming starts at once. Repeated,
  // because the old picture stays on the element for only one or two frames.
  {const p=await open();await start(p);let n=0;
