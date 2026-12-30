@@ -241,13 +241,60 @@ the visible part; one layout reading per frame; and catching up with an analysis
 `tests/instance-scenes-browser.mjs` runs the real app with these workers: crossing, 3 -> 4 -> 3, four that stay, a replacement of the same colour,
 covered and back, a pause while an answer is out, and workers that are blocked, silent or broken. All ten pass at full speed.
 
-**With the real models a crossing does not keep all numbers.** Two apples pass each other and an orange lies beside them. The apple that
+**With the real models a crossing did not keep all numbers** (`37a8311`; now it does, see the next section). Two apples pass each other and an orange lies beside them. The apple that
 goes behind came back with a new number in every run, before (4 of 4) and after (5 of 5); the one in front in 3 of 4 and 2 of 5.
 The orange kept its number, and no number ever moved to another fruit. In the scene test above the recogniser is simulated and
 always sees both, which is why numbers stay there.
 
 Known faults: after one overlooked analysis at 4x on one core the number changed in 1 of 4 runs, before and after alike. A turned
 fruit can get a new number, because it shows other markings.
+
+### Own numbers and one larger job per frame
+
+Frozen in [RUNTIME-PROTOCOL.md](RUNTIME-PROTOCOL.md) (`5674fba`), code of `654314d`, every run in `receipt-runtime.json`.
+**Speed is not solved: on the reviewer's machine the same code failed the unchanged follow test in all five runs, also at full speed.**
+
+**Identity on new cut-outs** (split `extra`, simulated, one run per rule; 60 runs with two alike items each):
+
+| Kept its own number, of 120 | Before | Now | Wrong number, before | Now |
+| --- | ---: | ---: | ---: | ---: |
+| Crossing | 12 | **111** | 10 | 0 |
+| Covered and back | 80 | **111** | 0 | 0 |
+| Changed places under one cover | 2 | **114** | 3 | 0 |
+| Replaced under a cover | | | 1 | 0 |
+| Replaced behind the other one | | | 19 | **1** |
+
+The criterion of no wrong number at all is **not met**. With the real models both apples and the orange kept their number in 6 of 6
+crossings, and the replacement got its own; that was 0 of 5 for the hidden apple on `37a8311`.
+
+**Speed here**, runs that met every limit; time shown and place age (p95) and all contours after the first answer are medians:
+
+| Series | Items | Page slowed | `37a8311` | Now |
+| --- | ---: | ---: | --- | --- |
+| first visit | 1 | 1x | 5 of 5; 100%; 31 ms; 110 ms | 5 of 5; 100%; 31 ms; 84 ms |
+| first visit | 1 | 4x | 5 of 5; 100%; 116 ms; 392 ms | 5 of 5; 100%; 100 ms; 299 ms |
+| first visit | 1 | 6x | 5 of 5; 100%; 193 ms; 615 ms | 5 of 5; 100%; 166 ms; 483 ms |
+| first visit | 7 | 1x | 5 of 5; 100%; 32 ms; 241 ms | 5 of 5; 100%; 32 ms; 291 ms |
+| first visit | 7 | 4x | 5 of 5; 100%; 176 ms; 831 ms | 5 of 5; 100%; 151 ms; 1027 ms |
+| first visit | 7 | 6x | 0 of 5; 97%; 307 ms; 1340 ms | 3 of 5; 100%; 234 ms; 1618 ms |
+| second visit | 1 | 1x | 5 of 5; 100%; 32 ms; 108 ms | 5 of 5; 100%; 32 ms; 76 ms |
+| second visit | 1 | 4x | 5 of 5; 100%; 129 ms; 330 ms | 5 of 5; 100%; 98 ms; 278 ms |
+| second visit | 7 | 1x | 5 of 5; 100%; 33 ms; 243 ms | 5 of 5; 100%; 32 ms; 307 ms |
+| second visit | 7 | 4x | 3 of 5; 100%; 201 ms; 881 ms | 5 of 5; 100%; 146 ms; 1080 ms |
+| 1 core | 1 | 1x | 3 of 3; 100%; 48 ms; 246 ms | 3 of 3; 100%; 56 ms; 307 ms |
+| 1 core | 1 | 4x | 3 of 3; 100%; 204 ms; 743 ms | 3 of 3; 100%; 192 ms; 551 ms |
+| 1 core | 7 | 1x | 3 of 3; 100%; 86 ms; 754 ms | 3 of 3; 100%; 100 ms; 1130 ms |
+| 1 core | 7 | 4x | 0 of 3; 88%; 323 ms; 1579 ms | 2 of 3; 100%; 254 ms; 1881 ms |
+| half a core | 1 | 1x | 3 of 3; 100%; 127 ms; 949 ms | 3 of 3; 100%; 200 ms; 752 ms |
+| half a core | 1 | 4x | 0 of 3; 86%; 449 ms; 2060 ms | 0 of 3; 95%; 567 ms; 2361 ms |
+| half a core | 7 | 1x | 0 of 3; 88%; 262 ms; 1817 ms | 1 of 3; 100%; 268 ms; 2696 ms |
+| half a core | 7 | 4x | 0 of 3; 11%; 1841 ms; 3204 ms | 0 of 3; 68%; 580 ms; not in 5 s |
+
+* **Reviewer's machine, `654314d`:** one item at 1x shown in 77.2% of the samples, at 4x 30.0% (picture 1555 ms old); seven items at 1x 96.6%,
+  4x 59.2%, 6x 42.3%. All below the limit of 98%. This machine does not show that fault, so its good rows prove little about others.
+* **Worse than before:** all seven contours come later in most rows, the longest frame is often longer, and with one item on
+  half a core the shown place is older. Labels come earlier in nearly every row.
+* Light commands ran next to about the first 14 rows of the first series; they were kept (see `deviations`).
 
 ## What runs
 
