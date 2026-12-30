@@ -204,11 +204,45 @@ number; since the worker change it gets its own (`replacedItems`).
 
 ### Work outside the page, after round 3
 
-Contours and barcode search run in workers; following stays in the page. In a worker, following took about 1 ms, but its
-answer waited 31 ms (4x) to 54 ms (6x) for the busy page, median, so the picture on the screen became older. That variant is
-commit "Contours, barcode search and following in workers (measured variant)". Recognition is unchanged.
-The before/after series (`measure-mobile.mjs`; 1x, 4x, 6x; two processor budgets; one and seven items) is not finished;
-its receipt and table follow here.
+Contours and barcode search now run in workers; following stays in the page. Recognition is unchanged. The limits are those of
+`a445f29`. Each cell: runs that met every limit; time the label was visible; age of the shown place, p95; longest frame.
+The last three are medians of three runs. All 108 runs are in `receipt-workers.json`. **Simulated camera, no GPU, no phone.**
+
+| Items | Processor | Page slowed | Before | Following in a worker too | **After** |
+| ---: | --- | ---: | --- | --- | --- |
+| 1 | 4 cores | 1x | 3 of 3; 100%; 44 ms; 51 ms | 3 of 3; 100%; 48 ms; 25 ms | 3 of 3; 100%; 32 ms; 24 ms |
+| 1 | 4 cores | 4x | 3 of 3; 100%; 216 ms; 160 ms | 3 of 3; 100%; 165 ms; 89 ms | 3 of 3; 100%; 156 ms; 101 ms |
+| 1 | 4 cores | 6x | 0 of 3; 96%; 272 ms; 247 ms | 2 of 3; 100%; 220 ms; 133 ms | 3 of 3; 100%; 190 ms; 138 ms |
+| 1 | 1 core | 1x | 3 of 3; 100%; 54 ms; 112 ms | 3 of 3; 100%; 93 ms; 72 ms | 3 of 3; 100%; 51 ms; 77 ms |
+| 1 | 1 core | 4x | 2 of 3; 100%; 243 ms; 243 ms | 2 of 3; 100%; 250 ms; 140 ms | 1 of 3; 100%; 192 ms; 131 ms |
+| 1 | 1 core | 6x | 0 of 3; 100%; 397 ms; 346 ms | 0 of 3; 74%; 324 ms; 237 ms | 1 of 3; 100%; 333 ms; 204 ms |
+| 7 | 4 cores | 1x | 3 of 3; 100%; 64 ms; 78 ms | 3 of 3; 100%; 48 ms; 29 ms | 3 of 3; 100%; 32 ms; 25 ms |
+| 7 | 4 cores | 4x | 0 of 3; 98%; 375 ms; 444 ms | 2 of 3; 100%; 211 ms; 112 ms | 1 of 3; 98%; 283 ms; 163 ms |
+| 7 | 4 cores | 6x | 0 of 3; 70%; 586 ms; 617 ms | 0 of 3; 88%; 426 ms; 184 ms | 0 of 3; 82%; 320 ms; 318 ms |
+| 7 | 1 core | 1x | 3 of 3; 100%; 105 ms; 123 ms | 1 of 3; 83%; 146 ms; 112 ms | 3 of 3; 100%; 90 ms; 96 ms |
+| 7 | 1 core | 4x | 0 of 3; 84%; 512 ms; 405 ms | 0 of 3; 73%; 532 ms; 315 ms | 0 of 3; 86%; 297 ms; 283 ms |
+| 7 | 1 core | 6x | 0 of 3; 51%; 1021 ms; 909 ms | 0 of 3; 87%; 399 ms; 188 ms | 0 of 3; 74%; 701 ms; 557 ms |
+
+"Page slowed" is Chromium's throttle: it slows the page and **not** the workers, which flatters them. "1 core" limits the whole
+browser, workers included. A real slow phone is slow in both ways.
+
+* **Better:** met in 21 of 36 runs against 17. One item at 6x on four cores went from 0 to 3 of 3. In all
+  twelve rows the shown place is younger and the longest frame shorter than before (medians).
+* **Not solved:** seven items at 4x (1 of 3), at 6x (0 of 3), and nearly everything slowed on one core. One item at 4x on one core
+  was not better than before (1 of 3 against 2 of 3). The reviewer's machine was not measured again.
+* **Following in a worker was measured and not kept.** The work took about 1 ms with one item, but its answer waited 31 ms (4x) to 54 ms (6x),
+  median, for the busy page. With seven items on one core it failed at full speed (1 of 3), where the page does not. With seven items
+  at 6x on one core it was the better one, and at 4x on four cores it met the limits once more (2 of 3), so this choice can turn on a phone. Commit `7d854b2` has that variant.
+* Three runs per cell are few, and 6x varies much from run to run.
+
+What made the difference, by profile: contours one after another in a worker instead of all at once after an analysis; no drawing outside
+the visible part; one layout reading per frame; and catching up with an analysis at the known place (median 8.4 to 2.4 ms on simulated clips, same places).
+
+`tests/instance-scenes-browser.mjs` runs the real app with these workers: crossing, 3 -> 4 -> 3, four that stay, a replacement of the same colour,
+covered and back, a pause while an answer is out, and workers that are blocked, silent or broken. All ten pass at full speed.
+
+Known faults: after one overlooked analysis at 4x on one core the number changed in 1 of 4 runs, before and after alike. A turned
+fruit can get a new number, because it shows other markings.
 
 ## What runs
 

@@ -21,7 +21,7 @@ Results: [README.md](README.md), round 3. Nothing here activates anything.
 | 2 | **Test on real phones.** Everything on motion and speed here is simulated or on a desktop processor, also the slowed one. | owner, one mid-range Android and one iPhone | `instanceStats` recorded; analysis under 1.1 s from capture in nearly all cases; no visible blinking or trailing |
 | 3 | **Real video with several items** (kitchen table, bowl, hand in view). None was lawfully available here. | owner | recorded once with consent, scored with the frozen rules |
 | 4 | **Threads.** The runtime uses several threads only on a cross-origin isolated page (COOP/COEP headers). Without them each analysis takes longer. | site owner | headers checked against all product routes, or single-thread speed accepted |
-| 5 | **Slow devices.** The label test is not met from about 6 times slower than this processor, nor on the reviewer's machine: the picture shown is too old. | code: following and barcode search to a worker; then 2 | `tests/instance-follow-browser.mjs` met on the slowest supported phone |
+| 5 | **Slow devices and full tables.** Better since the worker change, not solved: seven items at 4x met the limits in 1 of 3 runs, at 6x in none. The reviewer's machine failed before and was not measured again. | reviewer: repeat on `37a8311`; then 2 | `tests/instance-follow-browser.mjs`, also with `EAI_ITEMS=7`, met on the slowest supported phone |
 | 6 | **A grapefruit must not be called an orange.** Round 3: 187 definitely wrong orange names against 191 correct. The present labels cannot teach the difference. | owner: verified photos; then code | [PLAN-4.md](PLAN-4.md) carried out, with its fresh test |
 
 ## To activate, after 1 to 6
