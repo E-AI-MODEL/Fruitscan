@@ -210,6 +210,19 @@ EAI_CHROMIUM=<chromium> node tests/instance-recognition-browser.mjs
 
 `npm test` picks up the first four; the browser test needs the weights and is not in CI.
 
+### Open findings from the independent audit
+
+Reproduced and recorded after the frozen run; **not fixed**, so the measured code is still the code here.
+The unit cases are marked `todo`: they fail visibly without failing the suite.
+
+| Finding | Observed on the frozen code | Case |
+| --- | --- | --- |
+| An analysis that finishes late admits its old frame as current: `seen` is the completion time and the age of `observedAt` is not checked | captured at 0 s, finished at 5 s: admitted; also after a removal and after a replacement | `tests/instance-followups.test.mjs` (3 open) |
+| Same, over a pause and resume: resuming does not start a new generation | an item removed during a 3 s pause is shown from a 3.5 s old frame | `node tests/instance-followups-browser.mjs` after `npm run build`; exits 1 while open, not in CI |
+| Five visible items, 4 crops per analysis: the memory expires after 2.5 s, so on a slower cadence the same four are chosen each time | 5 of 5 examined up to 2,500 ms between analyses, 4 of 5 from 2,600 ms | `tests/instance-followups.test.mjs` (1 open, 1 passing boundary) |
+
+The holdout does not cover these: it scores photos and evenly timed clips, 500 ms apart.
+
 ## Reproduce
 
 Python 3 with torch, timm, onnx, onnxruntime, numpy, pillow and scipy; `R` is this directory.
