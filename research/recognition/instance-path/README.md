@@ -241,6 +241,11 @@ the visible part; one layout reading per frame; and catching up with an analysis
 `tests/instance-scenes-browser.mjs` runs the real app with these workers: crossing, 3 -> 4 -> 3, four that stay, a replacement of the same colour,
 covered and back, a pause while an answer is out, and workers that are blocked, silent or broken. All ten pass at full speed.
 
+**With the real models a crossing does not keep all numbers.** Two apples pass each other and an orange lies beside them. The apple that
+goes behind came back with a new number in every run, before (4 of 4) and after (5 of 5); the one in front in 3 of 4 and 2 of 5.
+The orange kept its number, and no number ever moved to another fruit. In the scene test above the recogniser is simulated and
+always sees both, which is why numbers stay there.
+
 Known faults: after one overlooked analysis at 4x on one core the number changed in 1 of 4 runs, before and after alike. A turned
 fruit can get a new number, because it shows other markings.
 
