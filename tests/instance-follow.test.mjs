@@ -65,3 +65,12 @@ test('a late analysis keeps a name that was given in time, never renews it and n
  const [b]=k.update(see(2500),3000,2500);assert.equal(b.id,a.id);assert.equal(b.timely,2500);
  const n=new InstanceTracker();n.update(see(0),1300,0);assert.equal(n.active[0].timely,null);assert.equal(late(n,1300).length,0,'never named in time: not shown');n.update([],1500,1400);assert.equal(heldItems(n.hidden,{pinned:()=>[100,100,80,80],instances:[],withheld:[],now:1500}).length,0);
 });
+test('the comparison in one go gives, to the last bit, what the plain steps give',async()=>{
+ const {likeness}=await import('../src/item-follow.mjs');let seed=3;const r=()=>((seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff),W=64,H=48,data=Uint8ClampedArray.from({length:W*H*4},(_,i)=>i%4===3?255:128+60*Math.sin(i/90)+60*r()),grid=Float32Array.from({length:392},()=>r()-.5),n=grid.length/2;
+ // As it was: sample all, then take the mean out of each colour, then multiply.
+ const plain=(cx,cy,w,h)=>{const v=new Float32Array(3*n);for(let i=0,k=0;i<grid.length;i+=2,k+=3){let x=cx+grid[i]*w-.5,y=cy+grid[i+1]*h-.5;x=x<0?0:x>W-1.001?W-1.001:x;y=y<0?0:y>H-1.001?H-1.001:y;const x0=x|0,y0=y|0,a=x-x0,b=y-y0,p=(y0*W+x0)*4,q=p+W*4,s=(1-a)*(1-b),t=a*(1-b),u=(1-a)*b,z=a*b;for(let c=0;c<3;c++)v[k+c]=data[p+c]*s+data[p+4+c]*t+data[q+c]*u+data[q+4+c]*z;}
+  const mean=[0,0,0];for(let i=0;i<v.length;i++)mean[i%3]+=v[i]/n;let e=0;for(let i=0;i<v.length;i++){v[i]-=mean[i%3];e+=v[i]*v[i];}return {v,mean,energy:Math.sqrt(e)};};
+ for(let k=0;k<200;k++){const patch=plain(W*r(),H*r(),6+30*r(),6+30*r()),[x,y,w,h]=[W*r(),H*r(),4+40*r(),4+40*r()],b=plain(x,y,w,h),out=new Float32Array(3*n),mean=[0,0,0];let s=0;for(let i=0;i<3*n;i++)s+=patch.v[i]*b.v[i];
+  assert.equal(likeness({data,width:W,height:H},x,y,w,h,grid,out,patch,mean),s/patch.energy/b.energy);assert.deepEqual(mean,b.mean);assert.deepEqual(out,b.v);}
+ const flat={data:new Uint8ClampedArray(W*H*4).fill(90),width:W,height:H};assert.equal(likeness(flat,20,20,10,10,grid,new Float32Array(3*n),plain(30,20,20,20),[0,0,0]),0,'nothing to compare');
+});

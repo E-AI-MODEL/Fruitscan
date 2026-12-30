@@ -44,7 +44,24 @@ function sample({data,width,height},cx,cy,w,h,grid,out){
 }
 // Zero-mean per colour plane, so light may change; `mean` keeps the colour itself for a separate check.
 function describe(v){const mean=[0,0,0],n=v.length/3;for(let i=0;i<v.length;i++)mean[i%3]+=v[i]/n;let e=0;for(let i=0;i<v.length;i++){v[i]-=mean[i%3];e+=v[i]*v[i];}return {v,mean,energy:Math.sqrt(e)};}
-function similarity(a,b){if(a.energy<1||b.energy<1)return 0;let s=0;for(let i=0;i<a.v.length;i++)s+=a.v[i]*b.v[i];return s/a.energy/b.energy;}
+// sample(), describe() and similarity() in two passes over one buffer, with the same sums in the same order. Following
+// does little else: some twenty of these for every item in every camera picture.
+export function likeness({data,width,height},cx,cy,w,h,grid,out,patch,mean){
+ const n=grid.length/2,xm=width-1.001,ym=height-1.001,row=width*4;let r=0,g=0,l=0;
+ for(let i=0,k=0;k<3*n;i+=2,k+=3){
+  let x=cx+grid[i]*w-.5,y=cy+grid[i+1]*h-.5;x=x<0?0:x>xm?xm:x;y=y<0?0:y>ym?ym:y;
+  const x0=x|0,y0=y|0,a=x-x0,b=y-y0,p=(y0*width+x0)*4,q=p+row,s=(1-a)*(1-b),t=a*(1-b),u=(1-a)*b,v=a*b;
+  r+=(out[k]=data[p]*s+data[p+4]*t+data[q]*u+data[q+4]*v,out[k])/n;
+  g+=(out[k+1]=data[p+1]*s+data[p+5]*t+data[q+1]*u+data[q+5]*v,out[k+1])/n;
+  l+=(out[k+2]=data[p+2]*s+data[p+6]*t+data[q+2]*u+data[q+6]*v,out[k+2])/n;
+ }
+ mean[0]=r;mean[1]=g;mean[2]=l;const {v:then,energy}=patch;let e=0,s=0;
+ for(let k=0;k<3*n;k+=3){
+  out[k]-=r;out[k+1]-=g;out[k+2]-=l;const a=out[k],b=out[k+1],c=out[k+2];
+  e+=a*a;e+=b*b;e+=c*c;s+=then[k]*a;s+=then[k+1]*b;s+=then[k+2]*c;
+ }
+ e=Math.sqrt(e);return energy<1||e<1?0:s/energy/e;
+}
 // The markings inside, apart from the outline: two apples share an outline, not their markings.
 // null when the inside is plain; then it says nothing.
 function markings(grid,a,b,plain){
@@ -139,14 +156,15 @@ export class ItemFollower{
  // {bbox,score,lost} in source pixels of the newest frame, or null when this item is not followed.
  now(id){const t=this.items.get(id),f=this.frames.at(-1);return t&&f?{bbox:this.#box(t,f),score:t.score,lost:t.lost}:null;}
  #box(t,{k}){const w=t.w*t.s*k[0],h=t.h*t.s*k[1];return [t.cx*k[0]-w/2,t.cy*k[1]-h/2,w,h];}
- #fit(t,f,x,y,s){if(x<0||y<0||x>f.frame.width||y>f.frame.height)return -1;const d=describe(sample(f.frame,x,y,t.w*s,t.h*s,this.grid,this.buffer));this.mean=d.mean;return similarity(t.patch,d);}
+ #fit(t,f,x,y,s){if(x<0||y<0||x>f.frame.width||y>f.frame.height)return -1;return likeness(f.frame,x,y,t.w*s,t.h*s,this.grid,this.buffer,t.patch,this.mean=[0,0,0]);}
  #climb(t,f,x,y,s){
   const size=Math.sqrt(t.w*t.h)*s;let best=this.#fit(t,f,x,y,s);
   // Already on the item: only a last small correction. Most items lie still most of the time.
   let step=Math.max(1,size*(best>=.9?.05:.14)),zoom=best>=.9?.02:.05;
-  for(let n=0;n<40&&step>.2;n++){let to=null;
-   for(const [a,b,c] of [[step,0,1],[-step,0,1],[0,step,1],[0,-step,1],[0,0,1+zoom],[0,0,1/(1+zoom)]]){const q=s*c;if(q>this.rule.scale||q<1/this.rule.scale)continue;const v=this.#fit(t,f,x+a,y+b,q);if(v>best+1e-4){best=v;to=[x+a,y+b,q];}}
-   if(to)[x,y,s]=to;else{step/=2;zoom/=2;}}
+  // The way back from the last step was just seen to be worse; it is not tried again.
+  for(let n=0,back=-1;n<40&&step>.2;n++){let to=null,way=-1;
+   for(let k=0;k<6;k++){if(k===back)continue;const a=k===0?step:k===1?-step:0,b=k===2?step:k===3?-step:0,c=k===4?1+zoom:k===5?1/(1+zoom):1,q=s*c;if(q>this.rule.scale||q<1/this.rule.scale)continue;const v=this.#fit(t,f,x+a,y+b,q);if(v>best+1e-4){best=v;to=[x+a,y+b,q];way=k;}}
+   back=way<0?-1:way^1;if(to)[x,y,s]=to;else{step/=2;zoom/=2;}}
   return {x,y,s,score:best};
  }
  // Searching starts where the item should be by now. Not there: every place it can have reached

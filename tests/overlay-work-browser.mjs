@@ -1,0 +1,27 @@
+// Between two camera pictures nothing is drawn again, and what stands there is what drawing it again would give.
+// node tests/overlay-work-browser.mjs (npm run build first). It counts work; it measures no speed.
+// SIMULATED camera of 10 pictures a second and a stand-in recogniser. Pictures are saved for a comparison of two
+// builds when EAI_PIXELS names a file.
+import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import {fileURLToPath} from 'node:url';
+const root=process.env.EAI_DIST?path.resolve(process.env.EAI_DIST)+path.sep:fileURLToPath(new URL('../dist/',import.meta.url)),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
+const server=http.createServer((q,r)=>{const f=path.join(root,path.normalize(decodeURIComponent(new URL(q.url,'http://x').pathname)).replace(/\/$/,'/index.html'));if(!f.startsWith(root)||!fs.existsSync(f)||!fs.statSync(f).isFile())return r.writeHead(404).end();r.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
+await new Promise(k=>server.listen(0,'127.0.0.1',k));const browser=await chromium.launch(process.env.EAI_CHROMIUM?{executablePath:process.env.EAI_CHROMIUM}:{});
+try{const p=await browser.newPage({viewport:{width:390,height:844}}),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ await p.addInitScript(()=>{const c=Object.assign(document.createElement('canvas'),{width:960,height:720}),g=c.getContext('2d'),items=[['apple',330,300,85,'#a22c22','#d8b060'],['orange',600,450,75,'#e08a20','#9c4a10']];
+  setInterval(()=>{g.fillStyle='#889';g.fillRect(0,0,960,720);for(const [,x,y,r,a,b] of items){g.fillStyle=a;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle=b;for(const [u,v,q] of [[-.4,-.3,.16],[.25,-.45,.12],[.3,.3,.2]]){g.beginPath();g.arc(x+u*r,y+v*r,q*r,0,7);g.fill();}}},100);
+  navigator.mediaDevices.getUserMedia=async()=>c.captureStream(10);globalThis.still=false;const Real=Worker;globalThis.Worker=function(u,o){if(!/instance-worker/.test(String(u))){const w=new Real(u,o);w.addEventListener('message',e=>{globalThis.news+=(e.data?.result?.fits??e.data?.fits??[]).length;});return w;}const t=new EventTarget();t.terminate=()=>{};
+   t.postMessage=m=>setTimeout(()=>{if(globalThis.still)return;globalThis.news++;const s=m.frame.width/960;t.dispatchEvent(new MessageEvent('message',{data:{id:m.id,result:{instances:items.map(([cls,x,y,r],i)=>({class:cls,score:.9,confidence:.9,form:'whole',colour:i?[0,1]:[1],bbox:[x-r,y-r,2*r,2*r].map(v=>v*s)})),withheld:[],located:[],verified:2,ms:300}}}));},300);return t;};
+  globalThis.drawn=0;globalThis.news=0;const clear=CanvasRenderingContext2D.prototype.clearRect;CanvasRenderingContext2D.prototype.clearRect=function(...a){if(this.canvas.id==='overlay')globalThis.drawn++;return clear.apply(this,a);};});
+ await p.goto(`http://127.0.0.1:${server.address().port}/?instance-recognition=1&adaptive-metrics=1`);await p.locator('#start').click();
+ await p.waitForFunction(()=>document.querySelectorAll('.target[data-registration=registered]').length===2,null,{timeout:15000});await p.waitForTimeout(1500);
+ // `news`: answers and contours that came in; each may ask for a drawing of its own.
+ const row=await p.evaluate(async()=>{const v=document.querySelector('#camera');let pictures=0,frames=0;const cb=()=>{pictures++;v.requestVideoFrameCallback(cb);};v.requestVideoFrameCallback(cb);globalThis.drawn=globalThis.news=0;const end=performance.now()+2000;await new Promise(r=>{const s=()=>{frames++;performance.now()<end?requestAnimationFrame(s):r();};s();});return {pictures,frames,news:globalThis.news,drawn:globalThis.drawn};});
+ console.log(JSON.stringify(row));assert.ok(row.pictures>=15&&row.frames>2.5*row.pictures,'the screen refreshes much more often than the camera');assert.ok(row.drawn>=row.pictures-2,'every picture is drawn');
+ if(!process.env.EAI_PIXELS)assert.ok(row.drawn<=row.pictures+row.news+3,'and nothing without a reason');
+ // No answers any more: what is on the screen now, and the same drawn anew.
+ await p.evaluate(()=>{globalThis.still=true;});await p.waitForTimeout(350);const same=await p.evaluate(async()=>{const o=document.querySelector('#overlay'),a=o.toDataURL();dispatchEvent(new Event('resize'));await new Promise(r=>setTimeout(r,250));return [a.length>5000,a===o.toDataURL()];});assert.deepEqual(same,[true,true],'drawing it again gives the same');
+ if(process.env.EAI_PIXELS)fs.writeFileSync(process.env.EAI_PIXELS,JSON.stringify(await p.evaluate(()=>['#overlay','#feed-canvas'].map(q=>{const c=document.querySelector(q),d=Object.assign(document.createElement('canvas'),{width:c.width,height:c.height}),g=d.getContext('2d');g.drawImage(c,0,0);return d.toDataURL();}))));
+ // Names without a new analysis go when they are too old, although no drawing was asked for.
+ const gone=await p.evaluate(()=>new Promise(r=>{const from=performance.now(),s=()=>{const l=[...document.querySelectorAll('.target')].filter(e=>!e.hidden).length;if(!l||performance.now()-from>5000)r([l,performance.now()-from]);else requestAnimationFrame(s);};s();}));assert.equal(gone[0],0,'old names are taken away');assert.ok(gone[1]<2500,`after ${gone[1]} ms`);
+ assert.deepEqual(errors,[]);console.log('overlay: once per camera picture, the same as drawn anew, old names leave: ok');
+}finally{await browser.close();server.close();}

@@ -87,11 +87,13 @@ function show(){
 // Contours and barcodes, whose answer may come a little later, are worked out in workers where possible.
 let surfaceCall=follower&&typeof Worker==='function'?workerCall(()=>new Worker(new URL('./surface-worker.js',import.meta.url),{type:'module'}),{timeout:2500}):null;
 let feedKey=null;
+// A camera picture covers its canvas and has nothing behind it; an opaque canvas need not be blended.
+const PICTURE=follower?{alpha:false}:undefined;
 function drawFeed(){if(video.hidden||video.readyState<2)return;const c=$('feed-canvas'),[w,h]=stageSize(),d=Math.min(devicePixelRatio||1,2),cw=Math.round(w*d),ch=Math.round(h*d);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}const r=coverRect(video.videoWidth,video.videoHeight,cw,ch);if(!r)return;
  snapshotFrame();
  // Between two camera pictures the one on the screen is still right.
  if(follower){const key=[roiFrameAt,cw,ch].join();if(key===feedKey)return;feedKey=key;}
- c.getContext('2d').drawImage(roiFrame,r.x,r.y,r.width,r.height);
+ c.getContext('2d',PICTURE).drawImage(roiFrame,r.x,r.y,r.width,r.height);
 }
 // The clock of a live camera runs on between two pictures, so at 60 refreshes a second currentTime makes every
 // picture of a 30-a-second camera look new twice. The research path counts the pictures really presented. Without
@@ -104,7 +106,7 @@ function snapshotFrame(){
  if(changed){roiFrame.width=video.videoWidth;roiFrame.height=video.videoHeight;}
  // A single native snapshot serves both the displayed frame and its measurements.
  // Reuse it for repeated RAFs within one camera frame (including a freeze).
- if(changed||roiFrameGeneration!==generation||!samePicture()){taken=presented;roiFrame.getContext('2d').drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();if(follower)followItems();}
+ if(changed||roiFrameGeneration!==generation||!samePicture()){taken=presented;roiFrame.getContext('2d',PICTURE).drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();if(follower)followItems();}
 }
 let realOpacity=1,xrayOpacity=1;function applyView(){
  const active=xrayOpacity>0;overlay.style.opacity=String(xrayOpacity);$('feed-canvas').style.opacity=String(realOpacity);photo.style.opacity=String(realOpacity);$('photo-matte').style.opacity=String(realOpacity);
@@ -347,7 +349,7 @@ function updateProperties(items){
  const old=new Map([...propertyRoot.children].map(el=>[el.dataset.key,el]));const present=new Set();
  for(const item of items){
   let b=old.get(item.key);if(!b){b=document.createElement('button');b.type='button';b.className='property-label';b.dataset.key=item.key;b.append(document.createElement('span'),document.createElement('small'));propertyRoot.append(b);}
-  present.add(item.key);b.dataset.track=String(item.track??'product');b.style.setProperty('--property',item.colour);b.style.translate='';b.style.left=item.point[0]+'px';b.style.top=item.point[1]+'px';b.firstChild.textContent=item.name;b.lastChild.textContent=item.detail;b.lastChild.hidden=!item.detail;b.onclick=item.onClick;b.setAttribute('aria-label',item.name+(item.detail?', '+item.detail:''));
+  present.add(item.key);b.dataset.track=String(item.track??'product');b.style.setProperty('--property',item.colour);b.style.translate='';b.style.left=item.point[0]+'px';b.style.top=item.point[1]+'px';say(b.firstChild,item.name);say(b.lastChild,item.detail??'');b.lastChild.hidden=!item.detail;b.onclick=item.onClick;b.setAttribute('aria-label',item.name+(item.detail?', '+item.detail:''));
  }
  for(const [key,b] of old)if(!present.has(key))b.remove();
  propertyRoot.hidden=!scanOn;
@@ -382,8 +384,10 @@ let layoutDue=false;
 function renderSoon(){if(follower&&mode==='live')layoutDue=true;else renderTargets();}
 // The research path has the measured shape already and only looks for the best point that is on the screen.
 function cutShape(t,surf,aspect,inset,key){return follower&&t.class!=='banana'&&surf.shape?key==='0.00:0.00:1.00:1.00'?surf.shape:visibleShape(surf.mask,surf.shape,inset):maskGeometry(surf.mask,aspect,inset);}
+// Writing the same words again would still make the browser lay out the page again.
+const say=(el,text)=>{if(el.textContent!==text)el.textContent=text;};
 function renderTargets(){
- layoutDue=false;const source=getSource();if(!source)return;
+ layoutDue=false;overlayOpen=true;const source=getSource();if(!source)return;
  const [iw,ih]=intrinsic(source),[vw,vh]=stageSize(),r=sourceRect(source,vw,vh);if(!r)return;
  projection={...r,scale:r.width/iw};targetRoot.hidden=!scanOn;
  const old=new Map([...targetRoot.children].map(b=>[Number(b.dataset.id),b])),present=new Set(),occupied=[];
@@ -397,8 +401,8 @@ function renderTargets(){
    el=document.createElement('button');el.className='target';el.dataset.id=t.id;el.innerHTML='<span class="target-name"></span><span class="target-anatomy"></span><span class="target-compound"></span><span class="target-meter-title"><span>Versheid</span><strong></strong></span><span class="target-meter"><i></i><i></i><i></i><i></i></span>';
    el.onclick=()=>pick(t.id);targetRoot.append(el);
   }
-  present.add(t.id);el.dataset.contourSource=t.surface?.origin||'none';el.dataset.identityAssociation=t.identityAssociation||'manual';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);el.querySelector('.target-name').textContent=f.label+(t.manual?' · zelf':'');el.querySelector('.target-anatomy').textContent=anatomyText[t.class]||'Structuur';el.querySelector('.target-compound').textContent=(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water');
-  el.querySelector('.target-meter-title strong').textContent=meter.stage===null?'Onbekend':meter.label;el.querySelector('.target-meter').dataset.unknown=String(meter.stage===null);
+  present.add(t.id);el.dataset.contourSource=t.surface?.origin||'none';el.dataset.identityAssociation=t.identityAssociation||'manual';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);say(el.querySelector('.target-name'),f.label+(t.manual?' · zelf':''));say(el.querySelector('.target-anatomy'),anatomyText[t.class]||'Structuur');say(el.querySelector('.target-compound'),(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water'));
+  say(el.querySelector('.target-meter-title strong'),meter.stage===null?'Onbekend':meter.label);el.querySelector('.target-meter').dataset.unknown=String(meter.stage===null);
   [...el.querySelectorAll('.target-meter i')].forEach((b,i)=>{b.style.flexBasis=meter.parts&&meter.stage!==null?meter.parts[i]*100+'%':'0%';b.style.background=peelColours[i]});
   el.setAttribute('aria-label',f.label+(t.manual?' zelf gekozen':'')+', versheidsindicatie: '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));
   const cw=136,ch=44,surf=t.surface;
@@ -456,6 +460,7 @@ function drawOverlay(time){
   const sliced=follower&&t.followedAt>=t.seen&&(surf.section||surfaceCall)&&surf.sectionShape&&!interactive&&img&&t.class!=='banana'&&!(!tinted&&active&&layer==='structure'&&part>=0)&&data.fruits[t.class].referenceKind!=='exterior';let ready=true;
   if(sliced&&surf.sectionKey!==sectionKey&&surfaceCall&&!(surf.job?.key===sectionKey&&surf.job.work)){ready=false;wanted.push({surf,key:sectionKey,image:img,kind:t.class,fit:surf.registration,width:ew,height:eh,options:{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class}});}
   else if(sliced&&surf.sectionKey!==sectionKey&&(finished||drawUntil<=performance.now()))ready=false;else if(sliced&&surf.sectionKey!==sectionKey){if(surf.job?.key!==sectionKey)surf.job={key:sectionKey,work:warpReferenceJob(img,surf.registration,ew,eh,{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class})};ready=!surf.job.work||surf.job.work.step(Math.max(1,drawUntil-performance.now()));}
+  if(!ready)overlayOpen=true;
   if(surf.sectionKey!==sectionKey&&ready){finished++;
    const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:cutShape(t,surf,fw/fh,inset);if(!shape)continue;
    surf.sectionShape=shape;surf.section=document.createElement('canvas');surf.section.width=ew;surf.section.height=eh;
@@ -611,11 +616,20 @@ let lastOverlay=0,placedFrame=-1;function loop(t){frameSize=[stage.clientWidth,s
 // On a slow device a frame without any larger work follows each one with, except for an analysis that names
 // on the screen are waiting for.
 let heavyAt=0,frameCost=0,previousFrame=0,answerAge=0;
+// overlayOpen: a section still has to be drawn, or the labels were placed anew.
+let overlayOpen=true,overlayDrawn='',lastMolecule=0;
+function overlayState(){const now=performance.now();let s=scanOn+'|'+layer+'|'+part+'|'+selected+'|'+stageSize().join('x');for(const t of tracks)s+='|'+t.id+(t.identityLostAt===t.seen||t.unseen||!isCurrent(t,now,1250)?'-':'+')+(t.surface?.section?t.surface.sectionKey:'')+(t.surface?.registration?.valid?'r':'');return s;}
+const toRead=['apple','orange','carrot'].filter(k=>references[k]?.fallback);
 function followLoop(t){
  const begun=performance.now(),fresh=roiFrameAt!==placedFrame;frameCost+=(Math.min(400,t-previousFrame)-frameCost)*.2;previousFrame=t;
  if(layoutDue){renderTargets();placedFrame=roiFrameAt;}else if(fresh){placedFrame=roiFrameAt;moveLabels();}
- if(fresh||t-lastOverlay>=32){drawOverlay(t);drawMolecule(t);lastOverlay=t;}
+ // Between two camera pictures the drawing on the screen is still right, unless something else in it changed. Whether
+ // a name is still recent enough is looked at in every frame.
+ if(fresh||t-lastOverlay>=32&&(overlayOpen||layer==='molecules'||!refViewer.root.hidden||overlayState()!==overlayDrawn)){overlayOpen=false;drawOverlay(t);overlayDrawn=overlayState();lastOverlay=t;}
+ if(t-lastMolecule>=32){drawMolecule(t);lastMolecule=t;}
  const jobs=[];
+ // The reference pictures are read once. Before the first name there is time for it; afterwards it holds up a frame.
+ if(toRead.length&&surfaceCall&&!tracks.length){const img=referenceImage(toRead[0]);if(img){toRead.shift();texture(img);}}
  // An answer describes a picture that is `answerAge` old by then. On a slow device the next analysis therefore
  // starts at once: a name must be confirmed well before it is too old to be shown.
  const oldest=Math.max(0,...tracks.map(k=>t-k.seen)),urgent=!scanPause||oldest>=900||!!tracks.length&&oldest+answerAge>1200;if(!busy&&!modelError&&(urgent||t-lastScan>scanPause))jobs.push({late:urgent?9.5:.5+(t-lastScan-scanPause)/300,run:()=>{detect(generation);}});
