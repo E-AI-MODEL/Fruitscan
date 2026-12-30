@@ -4,14 +4,14 @@ import {decodeView,mergeProposals,classify,decide,resolveInstances,ADMISSION} fr
 import {iou} from './identity-tracking.mjs';
 import {colourDistance,TRACK_RULE} from './instance-tracks.mjs';
 import {itemColour} from './instance-input.mjs';
-// Repeated observations, as in the hand filter of Anatomiespiegel (hand-validation.mjs):
-// evidence for one located object is combined over sightings, and on live video a name is
-// shown only after `confirm` crops of it. Sightings are counted, not frames per second,
-// so a slow phone needs no other rule. A known object is re-examined when `dueMs` passed
-// (compare headPoseDue there), which leaves the crop budget for new objects.
+// Repeated observations, after the hand filter of Anatomiespiegel (hand-validation.mjs):
+// evidence for one located object is combined over sightings, so live video needs few crops
+// per frame. A known object is re-examined when `dueMs` passed (compare headPoseDue there),
+// which leaves the crop budget for new objects. Waiting for a second sighting before showing
+// a name was measured and dropped: fewer correct names and no better precision.
 // `forgetMs` counts from the last time the object was located, not from its last crop: in a
 // crowded scene a visible item may wait longer than that for its next turn.
-export const SIGHTINGS=Object.freeze({overlap:.45,margin:.7,reach:1,forgetMs:2500,dueMs:900,confirm:2,window:4});
+export const SIGHTINGS=Object.freeze({overlap:.45,margin:.7,reach:1,forgetMs:2500,dueMs:900,window:4});
 const logs=p=>p.map(v=>Math.log(Math.max(v,1e-4)));
 export function combine(before,now,count,window=SIGHTINGS.window){
  if(!before)return now;const a=1/Math.min(count,window),mix=k=>{const l=logs(before[k]),n=logs(now[k]),e=l.map((v,i)=>Math.exp((1-a)*v+a*n[i])),s=e.reduce((x,y)=>x+y,0);return e.map(v=>v/s);};
@@ -42,15 +42,14 @@ export class InstanceRecognizer{
   const memory=this.memory.filter(m=>time>=m.seen&&time-m.seen<=this.sightings.forgetMs);
   for(const c of candidates){c.count=0;c.colour=this.colour(frame,c.bbox);}
   const pairs=handover(memory,candidates,this.sightings),used=new Set(pairs.values());for(const [j,i] of pairs){const {evidence,count,at}=memory[i];Object.assign(candidates[j],{evidence,count,at});}
-  const need=c=>c.count<this.sightings.confirm?c.count:this.sightings.confirm;
-  const queue=candidates.filter(c=>!live||need(c)<this.sightings.confirm||time-c.at>=this.sightings.dueMs).sort((a,b)=>need(a)-need(b)||(a.at??0)-(b.at??0)||b.score-a.score).slice(0,budget);
+  const queue=candidates.filter(c=>!live||!c.count||time-c.at>=this.sightings.dueMs).sort((a,b)=>(a.count?a.at:-Infinity)-(b.count?b.at:-Infinity)||b.score-a.score).slice(0,budget);
   if(queue.length){const features=await this.verify(frame,queue.map(c=>c.bbox));
    queue.forEach((c,i)=>{const now=classify(c,features[i],this.heads);if(!now)return;c.count++;c.evidence=combine(c.evidence,now,c.count,this.sightings.window);c.at=time;});}
   this.memory=candidates.filter(c=>c.evidence).map(({bbox,colour,evidence,count,at})=>({bbox,colour,evidence,count,at,seen:time}));
   // Not located in this frame: remembered for a moment, unless something else is there now.
   this.memory.push(...memory.filter((m,i)=>!used.has(i)&&!candidates.some(c=>iou(c.bbox,m.bbox)>=.2)));
   const none=reason=>({label:null,confidence:0,form:'unknown',reason});
-  const judged=candidates.map(c=>{const d=c.evidence?decide(c,c.evidence,this.rule):none('not verified yet');return {...c,...(live&&d.label&&c.count<this.sightings.confirm?none('seen once'):d)};});
+  const judged=candidates.map(c=>{return {...c,...(c.evidence?decide(c,c.evidence,this.rule):none('not verified yet'))};});
   const {instances,withheld}=resolveInstances(judged.filter(c=>c.label));
   const view=c=>({bbox:c.bbox,detectorScore:c.score,confidence:c.confidence,form:c.form,reason:c.reason??null});
   return {instances:instances.map(c=>({...view(c),class:c.label,score:c.confidence,colour:c.colour,sightings:c.count})),

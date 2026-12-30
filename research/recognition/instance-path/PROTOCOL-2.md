@@ -2,8 +2,8 @@
 
 Written and committed before any system ran on `holdout2`. The first holdout
 ([PROTOCOL.md](PROTOCOL.md)) is used up: nothing here was fitted, chosen or tuned on it.
-The model lock may still change once, when the heads are rebuilt with the final detector graph; the
-run starts only from a later commit that says it freezes both. Below, "this commit" is that one.
+This commit freezes the systems, the model lock and these rules; the run starts from it. An earlier
+draft (`fc8dc04`) had another rule for live video, changed on development clips before any holdout inference.
 Results are added to `README.md` afterwards, whatever they are.
 
 ## What changed since round 1
@@ -11,7 +11,7 @@ Results are added to `README.md` afterwards, whatever they are.
 | change | chosen on |
 | --- | --- |
 | Product head fitted on 17,359 proposals (was 7,444); same features, same regularisation, same gates | development split |
-| Repeated observations on live video: a name is shown after two crops, evidence is averaged over at most four | design (after the hand filter of Anatomiespiegel); not tuned |
+| Live video: evidence averaged over at most four crops of one item, after shared camera movement is taken out | development clips; a rule that waited for two sightings was dropped there |
 | GPU used when the device proves equal output and lower time; pause between analyses follows measured load | not part of this accuracy test, which runs on the CPU |
 
 Tried on development and dropped: fine-tuning the crop network (twice; one epoch each, both
@@ -50,7 +50,7 @@ on the same draws). No predictions are reviewed by hand in this round.
 * `round2` replaces `round1` as the research configuration only if the 95% interval of the verified
   precision difference in (2) is above zero **and** it keeps at least 95% of the correct targets of `round1`.
 * Better precision than the shipped detector is claimed only if the interval in (1) is above zero.
-* The repeated-observation rule is called an accuracy gain only if (3) shows one without
-  losing more than 5% of the correct targets. Otherwise it is reported as a stability rule with its cost.
+* Live mode is called equal to judging every item in every frame only if `clip` keeps at least 95% of the
+  correct targets of `single` and the interval in (3) for verified precision includes or exceeds zero.
 
 Neither outcome authorises a release.

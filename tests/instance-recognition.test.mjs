@@ -85,10 +85,8 @@ test('a crop feature is not reused for another object at the same place',async()
  assert.equal((await r.observe(frame,{budget:0,time:20})).withheld[0].reason,'not verified yet');
 });
 const one=(shift=0)=>raw([{box:[.5+shift,.5,.2,.4],scores:{[APPLE]:3}}]),live=time=>({budget:4,time,live:true});
-test('live: one sighting is not shown, two are; sightings count, not milliseconds',async()=>{
- for(const step of [60,1200]){const {r}=recogniser(()=>[1],()=>one()),a=await r.observe(frame,live(0));assert.equal(a.instances.length,0);assert.equal(a.withheld[0].reason,'seen once');
-  const b=await r.observe(frame,live(step));assert.equal(b.instances.length,1);assert.equal(b.instances[0].sightings,2);}
- assert.equal((await recogniser(()=>[1],()=>one()).r.observe(frame,{time:0})).instances.length,1,'a photo is judged at once');
+test('live: a name is shown at the first crop and its sightings are counted',async()=>{
+ const {r}=recogniser(()=>[1],()=>one());assert.equal((await r.observe(frame,live(0))).instances[0].sightings,1);assert.equal((await r.observe(frame,live(1200))).instances[0].sightings,2);
 });
 test('live: one deviating crop neither removes nor renames a confirmed item; lasting change does',async()=>{
  let f=[.3];const {r}=recogniser(()=>f,()=>one());let t=0;const go=()=>r.observe(frame,live(t+=1000));await go();await go();await go();
@@ -96,15 +94,15 @@ test('live: one deviating crop neither removes nor renames a confirmed item; las
  f=[-.6];let n=0;while((await go()).instances.length)assert(++n<4);
 });
 test('live: a known item is re-examined only when due, a replaced one at once and from zero',async()=>{
- let look=[1,0];const {r}=recogniser(()=>[1],()=>one(),()=>look);await r.observe(frame,live(0));await r.observe(frame,live(100));
+ let look=[1,0];const {r}=recogniser(()=>[1],()=>one(),()=>look);await r.observe(frame,live(0));
  const steady=await r.observe(frame,live(200));assert.equal(steady.verified,0);assert.equal(steady.instances.length,1);
- assert.equal((await r.observe(frame,live(1100))).verified,1);look=[0,1];const other=await r.observe(frame,live(1200));assert.equal(other.verified,1);assert.equal(other.withheld[0].reason,'seen once');
+ assert.equal((await r.observe(frame,live(1100))).verified,1);look=[0,1];const other=await r.observe(frame,live(1200));assert.equal(other.verified,1);assert.equal(other.instances[0].sightings,1);
 });
 test('live: visible items in a crowded, slow scene keep their name while they wait for a crop',async()=>{
  const crowd=Array.from({length:20},(_,i)=>({box:[.06+.18*(i%5),.14+.24*Math.floor(i/5),.1,.16],scores:{[APPLE]:3}})),{r}=recogniser(()=>[1],()=>raw(crowd));let t=0,out;
  for(let n=0;n<10;n++)out=await r.observe(frame,live(t+=1000));assert.equal(out.instances.length,20);
  for(let n=0;n<10;n++){out=await r.observe(frame,live(t+=1000));assert.equal(out.instances.length,20);assert.equal(out.verified,4);}
- out=await r.observe(frame,live(t+=3000));assert.equal(out.instances.length,0,'not located for 3 s: evidence is gone');
+ out=await r.observe(frame,live(t+=3000));assert.deepEqual(out.instances.map(i=>i.sightings),[1,1,1,1],'not located for 3 s: evidence is gone, only the 4 new crops count');
 });
 const same=[1,0],mem=(...b)=>b.map(bbox=>({bbox,colour:same})),pairs=(a,b)=>Object.fromEntries(handover(a,b,SIGHTINGS));
 test('camera movement does not break the history of a row of equal items',()=>{
@@ -119,8 +117,8 @@ test('no history for another colour, for two equal rivals or for a far item',()=
 });
 test('live: one missed detection does not erase what was seen, a long absence does',async()=>{
  let on=true;const {r}=recogniser(()=>[1],()=>on?one():raw([]));await r.observe(frame,live(0));await r.observe(frame,live(500));
- on=false;assert.equal((await r.observe(frame,live(1000))).instances.length,0,'not located, so not shown');on=true;assert.equal((await r.observe(frame,live(1500))).instances.length,1);
- on=false;await r.observe(frame,live(2000));on=true;assert.equal((await r.observe(frame,live(4600))).instances.length,0);
+ on=false;assert.equal((await r.observe(frame,live(1000))).instances.length,0,'not located, so not shown');on=true;assert.equal((await r.observe(frame,live(1500))).instances[0].sightings,2);
+ on=false;await r.observe(frame,live(2000));on=true;assert.equal((await r.observe(frame,live(4600))).instances[0].sightings,1);
 });
 test('combined evidence is a distribution, independent of the first sighting later on',()=>{
  const a={identity:[1,0,0,0,0],form:[1,0,0]},b={identity:[0,0,0,0,1],form:[0,1,0]};assert.equal(combine(null,a,1),a);let e=a;for(let k=2;k<30;k++)e=combine(e,b,k);

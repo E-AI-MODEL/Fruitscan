@@ -65,7 +65,7 @@ frame -> detector (one 640x640 pass) -> class-blind proposals
 | Locate | `src/instance-recognition.mjs` | D-FINE-N, unchanged public COCO weights. Competing names at one place are merged into one proposal. |
 | Decide | same | Two linear heads over 5 detector scores, the detector's 128-value query and a 192-value crop feature. Lemons, tomatoes, leaves and so on are training data for `other`. Weak evidence is an explicit abstention; `unknown` state is never turned into `prepared`. |
 | One object, one instance | same | A box around several found members, a fragment and a second box are withheld. |
-| Repeated observations | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis: new items first, known items when due. A name is shown after two crops of the same item; evidence is averaged over at most four. A changed colour or a rival at the same place starts from zero. A photo is judged at once. |
+| Repeated observations | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis: new items first, known items when due. Evidence is averaged over at most four crops of the same item. Shared camera movement is taken out before items are matched; a changed colour or an equal rival starts from zero. A photo is judged at once. |
 | GPU | `src/backend-choice.mjs` | WebGPU is used per model only when the device returns the same output as the CPU on a probe input, and faster. Any failure means the CPU. |
 | Model files | `src/model-files.mjs` | Downloaded once and kept in browser storage per checksum, after the example of EAI Studio's service worker; checked on every start. |
 | Identity | `src/instance-tracks.mjs` | The production matcher, plus: hidden items are not drawn and may return within 2.5 s; a different colour distribution means a new identity; an ambiguous crossing ends both histories. |
@@ -78,10 +78,19 @@ Read at `a89e7d5` of [E-AI-MODEL/website](https://github.com/E-AI-MODEL/website/
 
 | There | Here |
 | --- | --- |
-| `hand-validation.mjs`: a detection is a proposal; confirm sightings, not a frame rate; empty results clear them | a name after two crops, at any analysis speed |
+| `hand-validation.mjs`: a detection is a proposal; count sightings, not a frame rate | evidence is combined over sightings, at any analysis speed. Its waiting rule (show only after repeated sightings) was tried and dropped, see below |
 | same file: an ambiguous pairing is withheld | evidence is not handed over when two items compete for one place |
 | `head-registration.mjs`, `headPoseDue`: the second model runs when due | known items are re-examined every 900 ms, so crops go to new items |
 | `index.template.html`: GPU first, one retry without it; the pause follows measured load | GPU with an added equality check; shorter pause when an analysis is fast |
+
+On clips made from the 63 development photos with individual targets (6 frames, 4 crops per frame; last frame scored, 198 targets):
+
+| Rule | correct | verified precision |
+| --- | ---: | ---: |
+| last frame alone, no crop limit | 92 | .829 |
+| two sightings before a name, matching by place only | 53 | .803 |
+| two sightings, camera movement taken out | 69 | .812 |
+| **name at first sight, evidence averaged, camera movement taken out** | **95** | .826 |
 
 Not used: joint and skull geometry, eye anchors and the hand/wrist distances. They describe fixed anatomy.
 
