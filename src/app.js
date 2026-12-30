@@ -13,6 +13,9 @@ import {validGTIN,lookupProduct,labelledCompounds,LocalBarcodeReader} from './pr
 import {RoiScheduler,ROI_SIDE} from './roi-scheduler.mjs';
 import {MotionRoiScheduler} from './motion-scheduler.mjs';
 import {researchRoiEnabled,makeRoiInfer} from './roi-client.js';
+import {instanceRecognitionEnabled,makeInstanceObserver,FRAME_SIDE} from './instance-client.mjs';
+import {InstanceTracker} from './instance-tracks.mjs';
+import {registerInstance} from './instance-surface.mjs';
 import {adaptiveObservedEnabled,makeAdaptiveInfer,AdaptiveObservationScheduler} from './adaptive-observation-client.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const propertyRoot=document.createElement('div');propertyRoot.id='property-labels';stage.append(propertyRoot);
@@ -38,11 +41,14 @@ let manualBox=null,manualActive=false,modelPromise=null,modelState='idle',modelP
 const setStatus=t=>{$('status').textContent=t;stage.dataset.statusAlert=String(t==='Camera niet beschikbaar'||t==='Foto maximaal 20 MB');};
 function modelStatus(){if(!productMode&&!manualActive&&!manualBox&&(mode==='idle'||waitingModel)){if(modelState==='loading')setStatus(modelProgress===0?'Herkenning voorbereiden…':modelProgress<100?'Herkenning laden '+modelProgress+'%…':'Herkenning starten…');else if(modelState==='ready'&&mode==='idle')setStatus('Klaar');else if(modelState==='failed')setStatus('Herkenning niet beschikbaar');}$('retry').hidden=modelState!=='failed';}
 const rel=p=>new URL(p,document.baseURI).href;
-const adaptiveObserved=adaptiveObservedEnabled();
+// Research alternative for the detector call below; null in every ordinary session.
+const instanceObserver=instanceRecognitionEnabled()?makeInstanceObserver(rel('research-weights/')):null,instanceTracker=instanceObserver?new InstanceTracker():null;
+if(instanceObserver)stage.dataset.instanceRecognition='enabled';
+const adaptiveObserved=!instanceObserver&&adaptiveObservedEnabled();
 const adaptiveScheduler=adaptiveObserved?new AdaptiveObservationScheduler({infer:makeAdaptiveInfer(),cadenceMs:120,maxAgeMs:120}):null;
 if(adaptiveObserved)stage.dataset.adaptiveObserved='enabled';
 let adaptiveCursor=0;
-const roiResearch=!adaptiveObserved&&researchRoiEnabled();
+const roiResearch=!instanceObserver&&!adaptiveObserved&&researchRoiEnabled();
 const motionResearch=roiResearch&&new URLSearchParams(location.search).get('research-motion')!=='0';
 const RoiClass=motionResearch?MotionRoiScheduler:RoiScheduler;
 const roiScheduler=roiResearch?new RoiClass({infer:makeRoiInfer(rel('research-weights/')),cadenceMs:100,maxAgeMs:200}):null;
@@ -86,7 +92,7 @@ $('view-back').onclick=hideViewDock;$('source-switch').onclick=()=>openDock('sou
 function setMenu(closed){menuClosed=closed;stage.dataset.menuHidden=String(closed);$('panel-toggle').setAttribute('aria-expanded',String(!closed));$('panel-toggle').setAttribute('aria-label',closed?'Menu openen':'Menu verbergen');openDock();}
 $('panel-toggle').onclick=()=>setMenu(!menuClosed);
 function dismiss(){stage.dataset.inspectorTop='false';refViewer.hide();manualBox=null;$('manual-pane').hidden=true;selected=null;$('inspector').hidden=true;renderTargets();}
-function clear(){adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
+function clear(){instanceTracker?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
 function stopStream(){if(stream)for(const track of stream.getTracks())track.stop();stream=null;video.srcObject=null;}
 function model(){
  if(modelPromise)return modelPromise;
@@ -103,7 +109,7 @@ function model(){
  })().catch(e=>{modelPromise=null;modelState='failed';modelError=true;modelStatus();throw e;}).finally(()=>clearTimeout(timeout));
  return modelPromise;
 }
-function warmModel(){if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
+function warmModel(){if(instanceObserver){modelState='ready';modelStatus();return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
 function retryModel(){modelError=false;lastScan=0;if(manualActive||manualBox)clear();if(mode==='paused')pause();if(mode==='idle')warmModel();else detect(generation);}
 async function switchCamera(){const token=++generation;stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();await detect(token);}catch(e){if(token!==generation)return;stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}}
 function setPhotoMatte(){const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});try{g.drawImage(photo,0,0,12,12);const a=g.getImageData(0,0,12,12).data,tot=[0,0,0];let n=0;for(let y=0;y<12;y++)for(let x=0;x<12;x++)if(x===0||x===11||y===0||y===11){const i=(y*12+x)*4;if(a[i+3]<128)continue;for(let j=0;j<3;j++)tot[j]+=a[i+j];n++;}if(n)$('photo-matte').style.backgroundColor='rgb('+tot.map(v=>Math.round(v/n)).join(',')+')';}catch{$('photo-matte').style.backgroundColor='#222a2e';}}
@@ -117,7 +123,7 @@ function detectedAppearance(p){
  const pixels=appearanceCtx.getImageData(0,0,32,32).data,mask=surfaceMask(pixels,32,32,p.class);return appearanceSignature(pixels,32,32,mask);
  }catch{return null;}
 }
-async function detect(token=generation){if(productMode){scanBarcode();return;}if(busy||modelError||manualActive)return;const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH)return;busy=true;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||productMode)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));let shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,detectCanvas.width,detectCanvas.height);let observedAt=shown===roiFrame?roiFrameAt:performance.now();const predictions=await m.detect(detectCanvas,20,.50);if(token!==generation||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
+async function detect(token=generation){if(productMode){scanBarcode();return;}if(busy||modelError||manualActive)return;if(instanceObserver)return detectInstances(token);const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH)return;busy=true;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||productMode)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));let shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,detectCanvas.width,detectCanvas.height);let observedAt=shown===roiFrame?roiFrameAt:performance.now();const predictions=await m.detect(detectCanvas,20,.50);if(token!==generation||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
  // Only when the full frame has no confident supported fruit, try a bounded
  // central crop with the same model. Keep source-pixel coordinates; a cropped
  // visual prior never creates an identity without an actual model detection.
@@ -125,7 +131,23 @@ async function detect(token=generation){if(productMode){scanBarcode();return;}if
  const prior=new Map(tracks.map(t=>[t.id,t.adaptiveBase||t.surface]));tracks=track(tracks,normalized,performance.now(),.58);for(const t of tracks){t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);}if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
  lastScan=performance.now();setStatus(tracks.length===1&&tracks[0].class==='banana'&&!tracks[0].surface?.registration?.valid?'Richt op één banaan':tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderTargets();
  }catch(e){if(token===generation){console.warn(e);if(!manualActive&&!manualBox)setStatus('Tik op een object of laad opnieuw');lastScan=performance.now()+4000;}}finally{waitingModel=false;busy=false;if(token!==generation&&mode!=='idle'&&mode!=='paused')queueMicrotask(()=>detect(generation));}}
+// Same frame snapshot, guards and track contract as detect(); only the recogniser and
+// the identity memory differ. Items that are not whole keep their name without a fit.
+async function detectInstances(token){
+ const source=getSource();if(!source||token!==generation)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;busy=true;
+ try{setStatus('Scannen…');const scale=Math.min(1,FRAME_SIDE/Math.max(iw,ih)),width=Math.max(1,Math.round(iw*scale)),height=Math.max(1,Math.round(ih*scale));detectCanvas.width=width;detectCanvas.height=height;
+  const shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,width,height);const observedAt=shown===roiFrame?roiFrameAt:performance.now(),pixels=detectCtx.getImageData(0,0,width,height).data;
+  const r=await instanceObserver.observe({pixels,width,height},{sourceWidth:iw,sourceHeight:ih,live:mode==='live',time:observedAt,generation:token});
+  if(token!==generation||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;
+  const named=r.instances.map(p=>({...p,observedAt,signature:detectedAppearance({class:p.class,bbox:p.bbox.map((v,i)=>v*(i%2?height/ih:width/iw))})})),prior=new Map(tracks.map(t=>[t.id,t.surface])),others=[...named,...r.withheld.filter(p=>p.detectorScore>=.3)].map(p=>p.bbox);
+  tracks=instanceTracker.update(named,performance.now());for(const t of tracks){t.neighbours=others.filter(b=>b.some((v,i)=>v!==t.bbox[i]));t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);}
+  if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
+  stage.dataset.instanceStats=JSON.stringify({at:Math.round(observedAt),ms:Math.round(r.ms),verified:r.verified,located:r.located.length,withheld:r.withheld.length,instances:tracks.map(t=>({id:t.id,class:t.class,form:t.form,confidence:+t.confidence.toFixed(3),bbox:t.bbox.map(Math.round),overlay:t.surface?.origin??null}))});
+  lastScan=performance.now();setStatus(tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderTargets();
+ }catch(e){if(token===generation){console.warn(e);modelError=true;modelState='failed';setStatus('Herkenning niet beschikbaar');}}finally{busy=false;if(token!==generation&&mode!=='idle'&&mode!=='paused')queueMicrotask(()=>detect(generation));}
+}
 function extractSurface(source,t,previous=null){
+ if(t.neighbours&&t.form!=='whole')return null;
  if(!source||t.geometryAmbiguous||t.identityLostAt===t.seen)return null;
  const [iw,ih]=intrinsic(source);const [x,y,w,h]=t.bbox;
  // The crop is fixed in source-pixel projection until another real detection.
@@ -156,6 +178,10 @@ function extractSurface(source,t,previous=null){
  }else if(mode==='live'&&!t.manual&&oldSeed?.key===key&&fitTime-oldSeed.at<=200){
   const moved=transportMotion(oldSeed.direct,pixels);
   if(moved.valid){const fit=makeFit(moved.mask);if(fit.registration?.valid){mask=moved.mask;shape=fit.shape;registration=fit.registration;origin='colour-motion';seed=oldSeed;}}
+ }
+ if(t.neighbours&&!registration?.valid){
+  const part=document.createElement('canvas');part.width=part.height=side;const g=part.getContext('2d',{willReadFrequently:true}),fit=registerInstance({side,bbox:t.bbox,kind:t.class,width:iw,height:ih,neighbours:t.neighbours,crop:b=>{g.drawImage(shown,...b,0,0,side,side);return g.getImageData(0,0,side,side).data;}});
+  if(fit.valid)return {pixels:fit.pixels,mask:fit.mask,side,box:fit.box,shape:fit.shape,registration:fit.registration,fitTime,origin:fit.origin,motionSeed:null,identityKey:key,observedFrame:source===video?roiFrameTimestamp:generation};
  }
  return {pixels,mask,side,box,shape,registration,fitTime,origin,motionSeed:seed,identityKey:key,observedFrame:source===video?roiFrameTimestamp:generation};
 }
