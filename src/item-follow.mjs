@@ -136,7 +136,9 @@ export class ItemFollower{
  #box(t,{k}){const w=t.w*t.s*k[0],h=t.h*t.s*k[1];return [t.cx*k[0]-w/2,t.cy*k[1]-h/2,w,h];}
  #fit(t,f,x,y,s){if(x<0||y<0||x>f.frame.width||y>f.frame.height)return -1;const d=describe(sample(f.frame,x,y,t.w*s,t.h*s,this.grid,this.buffer));this.mean=d.mean;return similarity(t.patch,d);}
  #climb(t,f,x,y,s){
-  const size=Math.sqrt(t.w*t.h)*s;let best=this.#fit(t,f,x,y,s),step=Math.max(1,size*.14),zoom=.05;
+  const size=Math.sqrt(t.w*t.h)*s;let best=this.#fit(t,f,x,y,s);
+  // Already on the item: only a last small correction. Most items lie still most of the time.
+  let step=Math.max(1,size*(best>=.9?.05:.14)),zoom=best>=.9?.02:.05;
   for(let n=0;n<40&&step>.2;n++){let to=null;
    for(const [a,b,c] of [[step,0,1],[-step,0,1],[0,step,1],[0,-step,1],[0,0,1+zoom],[0,0,1/(1+zoom)]]){const q=s*c;if(q>this.rule.scale||q<1/this.rule.scale)continue;const v=this.#fit(t,f,x+a,y+b,q);if(v>best+1e-4){best=v;to=[x+a,y+b,q];}}
    if(to)[x,y,s]=to;else{step/=2;zoom/=2;}}

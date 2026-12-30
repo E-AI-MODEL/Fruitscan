@@ -87,7 +87,9 @@ export function registerSurface(mask,shape,aspect,kind='fruit'){
 // Map reference alpha contour to the registered visible contour. This is a
 // display deformation of a known model, not recovered tissue.
 const textureCache=new WeakMap();
-function texture(img){
+// The page makes it; a worker is given the finished one, so that both draw from the same pixels.
+export function texture(img){
+ if(img.raw)return img;
  const cache=textureCache.get(img);if(cache&&img.tagName!=='CANVAS')return cache;
  const c=document.createElement('canvas'),sw=Math.min(280,img.width),sh=Math.min(280,img.height);c.width=sw;c.height=sh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,sw,sh);
  const raw=x.getImageData(0,0,sw,sh).data;let minX=sw,minY=sh,maxX=0,maxY=0,count=0;
@@ -115,7 +117,7 @@ function tint(data,at,rho,part,kind){
 export function warpReference(g,img,fit,w,h,options){const job=warpReferenceJob(img,fit,w,h,options);if(!job)return false;job.step(Infinity);g.putImageData(new ImageData(job.data,w,h),0,0);return true;}
 // The same picture in pieces: step(ms) works for about that long and tells whether it is finished.
 export function warpReferenceJob(img,fit,w,h,{palette=false,part=-1,kind='apple'}={}){
- if(!fit?.valid||fit.kind!=='radial'||!img?.width||!img?.height)return null;
+ if(!fit?.valid||fit.kind!=='radial'||!img?.raw&&(!img?.width||!img?.height))return null;
  const src=texture(img);if(!src)return null;
  const {raw,sw,sh,center,radii}=src,n=fit.boundary.length,data=new Uint8ClampedArray(w*h*4),bx=Float64Array.from(fit.boundary,p=>p[0]),by=Float64Array.from(fit.boundary,p=>p[1]),[fx,fy]=fit.center;
  // The fit angles were estimated in source-pixel aspect; compensate for any
