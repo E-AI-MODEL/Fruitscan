@@ -1,0 +1,1 @@
+import fs from 'node:fs';import {registerPrediction} from './register.mjs';const rows=JSON.parse(fs.readFileSync(process.argv[2]));console.log(JSON.stringify(rows.map(r=>r.predictions.map(p=>registerPrediction(p,r.frame)))));

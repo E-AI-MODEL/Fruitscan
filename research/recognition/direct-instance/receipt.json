@@ -1,0 +1,473 @@
+{
+  "release": "rejected",
+  "production_changed": false,
+  "sources": {
+    "fruitseg30": "Reviewed only; binary background-removal masks, not admitted as new instance annotations.",
+    "OI": {
+      "selected": 271,
+      "qualified": 205,
+      "fit": 125,
+      "development": 28,
+      "fresh": 52,
+      "source_plan_sha256": "cac8a8ca1ec20e361fe2c1c4ed6170ced27085299f91a26c12d49ec0ecf14bdb",
+      "qualification_sha256": "855039182b9a413b17826428fdba2d5922d47d3abc82b643568435c15fde2fa7"
+    },
+    "COCO": {
+      "selected": 430,
+      "qualified_train": 408,
+      "annotation_sha256": "b18d960f2093fd8b729c71bdc6d871a9f1fa5fc28719baff661ee70a5523fb11",
+      "qualified_plan_sha256": "9bf66d228d43ffa8ea7dacb807ee0bb601ef2f1cad10fa2d6d70d736ad16a3db",
+      "qualification_sha256": "a433cac7f1929f0efd7952816b5fbf0df7cb762158a07479fb8c5d777a7f62ec",
+      "licenses": {
+        "CC BY 2.0": 256,
+        "CC BY-SA 2.0": 152
+      },
+      "raw_publication": false
+    },
+    "total_new_qualified": 613,
+    "source_contract_sha256": "0e070697b5f1ac5f84be98b71c5ae70435b5312fa8c018d22d11fc3281b6c75d"
+  },
+  "first": {
+    "summary": {
+      "train": 676,
+      "development": 28,
+      "model_sha256": "da7f6ab13f58b6b1aaa33eea97e0aaaf273d32833334f3d37ed53a91a14f8760",
+      "onnx_sha256": "72e53c557054ddc26e09d3057b5409b93c031d21165d1722159fcc7e51a13406",
+      "threshold": {
+        "score": 0.35,
+        "whole": 0.55,
+        "targets": 35,
+        "others": 34,
+        "proposals": 199,
+        "located": 9,
+        "raw_correct": 6,
+        "raw_mask_iou_sum": 1.4252537548269255,
+        "raw_mask_fit_05": 0,
+        "abstained": 16,
+        "correct": 0,
+        "wrong": 0,
+        "unknown_admitted": 0,
+        "admitted": 0,
+        "mask_fit_05": 0,
+        "conservative_precision": 0.0,
+        "recall": 0.0,
+        "mask_iou_correct_mean": 0.0
+      },
+      "eligible_development": false,
+      "elapsed": 231.18889737129211,
+      "results": {
+        "fresh": {
+          "targets": 59,
+          "others": 58,
+          "proposals": 398,
+          "located": 11,
+          "abstained": 19,
+          "raw_correct": 4,
+          "raw_mask_iou_sum": 0.9784252523689143,
+          "raw_mask_fit_05": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown_admitted": 0,
+          "admitted": 0,
+          "mask_fit_05": 0,
+          "scenes": 52,
+          "conservative_precision": 0.0,
+          "mask_iou_correct_mean": 0.0
+        },
+        "regression19": {
+          "targets": 25,
+          "others": 24,
+          "proposals": 148,
+          "located": 3,
+          "abstained": 8,
+          "raw_correct": 2,
+          "raw_mask_iou_sum": 0.6260617158887244,
+          "raw_mask_fit_05": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown_admitted": 0,
+          "admitted": 0,
+          "mask_fit_05": 0,
+          "scenes": 19,
+          "conservative_precision": 0.0,
+          "mask_iou_correct_mean": 0.0
+        },
+        "regression56": {
+          "targets": 99,
+          "others": 49,
+          "proposals": 424,
+          "located": 27,
+          "abstained": 38,
+          "raw_correct": 9,
+          "raw_mask_iou_sum": 2.4739319705999177,
+          "raw_mask_fit_05": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown_admitted": 0,
+          "admitted": 0,
+          "mask_fit_05": 0,
+          "scenes": 56,
+          "conservative_precision": 0.0,
+          "mask_iou_correct_mean": 0.0
+        },
+        "regression69": {
+          "targets": 69,
+          "others": 19,
+          "proposals": 128,
+          "located": 18,
+          "abstained": 19,
+          "raw_correct": 7,
+          "raw_mask_iou_sum": 2.586094674722559,
+          "raw_mask_fit_05": 1,
+          "correct": 0,
+          "wrong": 0,
+          "unknown_admitted": 0,
+          "admitted": 0,
+          "mask_fit_05": 0,
+          "scenes": 20,
+          "conservative_precision": 0.0,
+          "mask_iou_correct_mean": 0.0
+        }
+      }
+    },
+    "best_epoch": {
+      "epoch": 12,
+      "development": {
+        "targets": 35,
+        "others": 34,
+        "proposals": 199,
+        "located": 9,
+        "raw_correct": 6,
+        "raw_mask_iou_sum": 1.4252537548269255,
+        "raw_mask_fit_05": 0,
+        "abstained": 16,
+        "correct": 0,
+        "wrong": 0,
+        "unknown_admitted": 0,
+        "admitted": 0,
+        "mask_fit_05": 0,
+        "conservative_precision": 0.0,
+        "recall": 0.0,
+        "mask_iou_correct_mean": 0.0
+      },
+      "sha256": "da7f6ab13f58b6b1aaa33eea97e0aaaf273d32833334f3d37ed53a91a14f8760"
+    },
+    "browser": {
+      "ok": true,
+      "results": [
+        {
+          "ms": 146.20000000298023,
+          "decodeMs": 3.699999999254942,
+          "maxTensorAbs": 0.0001678466796875,
+          "maxbox": 0.00014426037178338902,
+          "maxscore": 1.5146137526400594e-05,
+          "errors": [],
+          "proposals": 8,
+          "maskSame": 8
+        },
+        {
+          "ms": 58.30000000074506,
+          "decodeMs": 2,
+          "maxTensorAbs": 3.24249267578125e-05,
+          "maxbox": 1.316980919341404e-05,
+          "maxscore": 1.9748148100406926e-06,
+          "errors": [],
+          "proposals": 8,
+          "maskSame": 8
+        },
+        {
+          "ms": 53.399999998509884,
+          "decodeMs": 6,
+          "maxTensorAbs": 4.9591064453125e-05,
+          "maxbox": 4.699720663303708e-05,
+          "maxscore": 8.7421021410794e-07,
+          "errors": [],
+          "proposals": 8,
+          "maskSame": 8
+        }
+      ],
+      "outside": [],
+      "errors": [],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "registration": {
+      "admitted": 0,
+      "correct_admitted": 0,
+      "registered": 0,
+      "registered_correct": 0,
+      "registered_wrong": 0,
+      "registered_unmatched": 0,
+      "registered_correct_iou05": 0,
+      "registered_correct_iou_mean": 0.0
+    },
+    "contract_sha256": "f67d6925be14cef04afce56d15a24ebb6342a9e989519a9a5d700a64d3859be5"
+  },
+  "continued": {
+    "summary": {
+      "train": 676,
+      "development": 28,
+      "model_sha256": "aa63d337f8cd09dac3cc241c4fb7e0cb46483896bef4f93b1b50a92f5746491e",
+      "onnx_sha256": "cbc99c009a3a8981d87859aa4abc8e0bee68a447a38a2daa29ec54b27bd0ee7e",
+      "threshold": {
+        "score": 0.35,
+        "whole": 0.55,
+        "targets": 35,
+        "others": 34,
+        "proposals": 224,
+        "located": 11,
+        "admitted": 30,
+        "unknown_admitted": 24,
+        "wrong": 5,
+        "abstained": 14,
+        "raw_correct": 6,
+        "raw_mask_iou_sum": 2.321754995551843,
+        "raw_mask_fit_05": 3,
+        "correct": 1,
+        "mask_iou_sum": 0.6515151515151515,
+        "mask_fit_05": 1,
+        "conservative_precision": 0.03333333333333333,
+        "recall": 0.02857142857142857,
+        "mask_iou_correct_mean": 0.6515151515151515
+      },
+      "eligible_development": false,
+      "elapsed": 560.3881659507751,
+      "results": {
+        "fresh": {
+          "targets": 59,
+          "others": 58,
+          "proposals": 416,
+          "located": 17,
+          "admitted": 41,
+          "unknown_admitted": 32,
+          "raw_correct": 11,
+          "raw_mask_iou_sum": 4.130746363016084,
+          "raw_mask_fit_05": 4,
+          "abstained": 25,
+          "wrong": 5,
+          "correct": 4,
+          "mask_iou_sum": 3.094272030651341,
+          "mask_fit_05": 4,
+          "scenes": 52,
+          "conservative_precision": 0.0975609756097561,
+          "mask_iou_correct_mean": 0.7735680076628353
+        },
+        "regression19": {
+          "targets": 25,
+          "others": 24,
+          "proposals": 152,
+          "located": 6,
+          "raw_correct": 4,
+          "raw_mask_iou_sum": 0.978106990703342,
+          "raw_mask_fit_05": 1,
+          "abstained": 15,
+          "admitted": 11,
+          "unknown_admitted": 9,
+          "correct": 1,
+          "mask_iou_sum": 0.696969696969697,
+          "mask_fit_05": 1,
+          "wrong": 1,
+          "scenes": 19,
+          "conservative_precision": 0.09090909090909091,
+          "mask_iou_correct_mean": 0.696969696969697
+        },
+        "regression56": {
+          "targets": 99,
+          "others": 49,
+          "proposals": 448,
+          "located": 39,
+          "admitted": 44,
+          "unknown_admitted": 29,
+          "abstained": 44,
+          "wrong": 8,
+          "raw_correct": 21,
+          "raw_mask_iou_sum": 7.2213021846519885,
+          "raw_mask_fit_05": 8,
+          "correct": 7,
+          "mask_iou_sum": 4.72640535725904,
+          "mask_fit_05": 6,
+          "scenes": 56,
+          "conservative_precision": 0.1590909090909091,
+          "mask_iou_correct_mean": 0.67520076532272
+        },
+        "regression69": {
+          "targets": 69,
+          "others": 19,
+          "proposals": 160,
+          "located": 22,
+          "admitted": 18,
+          "wrong": 4,
+          "unknown_admitted": 9,
+          "abstained": 18,
+          "raw_correct": 14,
+          "raw_mask_iou_sum": 4.245983284908931,
+          "raw_mask_fit_05": 5,
+          "correct": 5,
+          "mask_iou_sum": 1.6877419612861941,
+          "mask_fit_05": 2,
+          "scenes": 20,
+          "conservative_precision": 0.2777777777777778,
+          "mask_iou_correct_mean": 0.3375483922572388
+        }
+      }
+    },
+    "best_epoch": {
+      "epoch": 11,
+      "development": {
+        "targets": 35,
+        "others": 34,
+        "proposals": 224,
+        "located": 11,
+        "admitted": 30,
+        "unknown_admitted": 24,
+        "wrong": 5,
+        "abstained": 14,
+        "raw_correct": 6,
+        "raw_mask_iou_sum": 2.321754995551843,
+        "raw_mask_fit_05": 3,
+        "correct": 1,
+        "mask_iou_sum": 0.6515151515151515,
+        "mask_fit_05": 1,
+        "conservative_precision": 0.03333333333333333,
+        "recall": 0.02857142857142857,
+        "mask_iou_correct_mean": 0.6515151515151515
+      },
+      "sha256": "aa63d337f8cd09dac3cc241c4fb7e0cb46483896bef4f93b1b50a92f5746491e"
+    },
+    "browser": {
+      "ok": true,
+      "results": [
+        {
+          "ms": 78,
+          "decodeMs": 2.699999999254942,
+          "maxTensorAbs": 0.0004564523696899414,
+          "maxbox": 0.0001955386685104088,
+          "maxscore": 2.4888355756313985e-05,
+          "errors": [],
+          "proposals": 8,
+          "maskSame": 8
+        },
+        {
+          "ms": 167.59999999776483,
+          "decodeMs": 5.800000000745058,
+          "maxTensorAbs": 3.4332275390625e-05,
+          "maxbox": 5.430569822806319e-05,
+          "maxscore": 2.0582805839164386e-06,
+          "errors": [],
+          "proposals": 8,
+          "maskSame": 8
+        },
+        {
+          "ms": 49.600000001490116,
+          "decodeMs": 1.699999999254942,
+          "maxTensorAbs": 3.750622272491455e-05,
+          "maxbox": 4.085080323079637e-05,
+          "maxscore": 4.01948741657332e-06,
+          "errors": [],
+          "proposals": 8,
+          "maskSame": 8
+        }
+      ],
+      "outside": [],
+      "errors": [],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "registration": {
+      "admitted": 41,
+      "registered": 24,
+      "registered_unmatched": 16,
+      "registered_wrong": 5,
+      "correct_admitted": 4,
+      "registered_correct": 3,
+      "registered_correct_iou_sum": 2.193888888888889,
+      "registered_correct_iou05": 3,
+      "registered_correct_iou_mean": 0.7312962962962963
+    },
+    "contract_sha256": "e957952452839e12d18e9e116027b348fa6fe33dba0133ab89221bf9995296b9"
+  },
+  "previous": {
+    "base": {
+      "targets": 59,
+      "annotated_others": 58,
+      "proposals": 341,
+      "localized": 25,
+      "correct": 5,
+      "wrong": 2,
+      "abstained": 41,
+      "unknown_admitted": 16
+    },
+    "hybrid": {
+      "targets": 59,
+      "annotated_others": 58,
+      "proposals": 381,
+      "localized": 21,
+      "correct": 5,
+      "wrong": 2,
+      "abstained": 36,
+      "unknown_admitted": 31
+    }
+  },
+  "locked_live": {
+    "scope": "Static exact locked COCO-SSD asset and current main single-frame 640px + conditional central crop + .58 tracker admission; software browser; no physical camera or final app overlay. No new model fit.",
+    "backend": "webgl",
+    "scenes": 52,
+    "median_detector_ms": 1339.25,
+    "min_detector_ms": 572.8999999985099,
+    "max_detector_ms": 4970.5,
+    "crop_used": 27,
+    "summary": {
+      "targets": 59,
+      "others": 58,
+      "admitted": 37,
+      "located": 15,
+      "geometry_ambiguous": 2,
+      "unknown_admitted": 14,
+      "correct": 15,
+      "wrong": 8,
+      "conservative_precision": 0.40540540540540543,
+      "recall": 0.2542372881355932
+    }
+  },
+  "development_oracle": {
+    "first": {
+      "targets": 35,
+      "oracle_center_top_correct": 8,
+      "oracle_center_box_ge05": 14,
+      "oracle_center_both": 5,
+      "oracle_mask_semantic_top_correct": 1,
+      "median_correct_class_score_at_given_center": 0.0869995653629303
+    },
+    "continued": {
+      "targets": 35,
+      "oracle_center_top_correct": 12,
+      "oracle_center_box_ge05": 16,
+      "oracle_center_both": 6,
+      "oracle_mask_semantic_top_correct": 9,
+      "median_correct_class_score_at_given_center": 0.06161254271864891
+    }
+  },
+  "fusion": {
+    "chosen": null,
+    "development_live_empty": 15,
+    "fresh_live_empty": 24,
+    "modified_live": false,
+    "fresh_additions": {
+      "added": 0,
+      "correct": 0,
+      "correct_registration05": 0,
+      "wrong": 0,
+      "unmatched": 0
+    }
+  },
+  "tests": {
+    "decoder": 4,
+    "registration": 2,
+    "failed": 0
+  },
+  "limits": "Static image tests only; source masks used only for scoring; unmatched is unknown; no physical camera/temporal tracking, no full end-to-end live UI; no pretrained direct weights."
+}
