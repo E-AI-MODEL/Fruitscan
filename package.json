@@ -9,7 +9,7 @@
     "test": "node --test tests/*.test.mjs && python scripts/build_data.py",
     "prebuild": "python3 scripts/fetch_model.py",
     "predev": "python3 scripts/fetch_model.py",
-    "test:browser": "node tests/interface-browser.mjs && node tests/browser.mjs && node tests/registration-browser.mjs && node tests/product-tracking-browser.mjs && node tests/instance-followups-browser.mjs && node tests/instance-worker-browser.mjs && node tests/surface-worker-browser.mjs && node tests/instance-scenes-browser.mjs && node tests/instance-follow-browser.mjs"
+    "test:browser": "node tests/interface-browser.mjs && node tests/browser.mjs && node tests/registration-browser.mjs && node tests/product-tracking-browser.mjs && node tests/barcode-pause-browser.mjs && node tests/instance-followups-browser.mjs && node tests/instance-worker-browser.mjs && node tests/surface-worker-browser.mjs && node tests/instance-scenes-browser.mjs && node tests/instance-follow-browser.mjs"
   },
   "dependencies": {
     "@tensorflow-models/coco-ssd": "2.2.3",
