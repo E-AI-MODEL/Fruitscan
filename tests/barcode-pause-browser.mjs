@@ -19,7 +19,9 @@ async function open({explicit,research,pages,first=A}){
  },{A,B,first});
  await p.goto(`http://127.0.0.1:${server.address().port}/${research?'?instance-recognition=1':''}`);await p.locator('#start').click();if(explicit)await p.locator('#product-mode').click();
  await p.waitForFunction(()=>globalThis.reads.length>0,null,{timeout:15000});
- return {p,errors,asked,release:()=>waiting.splice(0).forEach(f=>f()),waiting,answer:()=>p.evaluate(()=>globalThis.reads.splice(0).forEach(r=>r.answer())),freeze:()=>p.locator('#freeze').click(),
+ return {p,errors,asked,release:()=>waiting.splice(0).forEach(f=>f()),waiting,
+  // Every picture of A that was taken, also one that still waits for its turn behind another.
+  answer:async()=>{for(let i=0;i<5;i++){await p.evaluate(A=>{const w=globalThis,old=w.reads.filter(r=>r.text===A);w.reads=w.reads.filter(r=>r.text!==A);old.forEach(r=>r.answer());},A);await p.waitForTimeout(40);}},freeze:()=>p.locator('#freeze').click(),
   look:()=>p.evaluate(()=>({product:document.querySelector('#stage,.stage')?.classList.contains('product-active')??document.querySelector('.product-active')!==null,pane:!document.querySelector('#product-pane').hidden,name:document.querySelector('#fruit-label').textContent,tag:!document.querySelector('#product-tag').hidden,tagText:document.querySelector('#product-tag').textContent,input:document.querySelector('#barcode-input').value,status:document.querySelector('#product-status').textContent})),
   // From here on every reading is answered at once.
   flow:()=>p.evaluate(()=>{globalThis.holdReads=false;globalThis.reads.splice(0).forEach(r=>r.answer());}),named:code=>p.waitForFunction(n=>document.querySelector('#fruit-label').textContent===n&&document.querySelector('#product-status').textContent.startsWith('Bron'),'Product '+code,{timeout:9000})};
