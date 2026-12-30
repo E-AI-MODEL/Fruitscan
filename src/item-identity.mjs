@@ -19,8 +19,9 @@ function mutual(pairs,clearly){
 }
 // known: every item with a number, shown or hidden. instances: what the analysis of the pinned frame named.
 // bound: instance -> number. wait: instances not to be numbered yet. refuted: 'number:instance' that cannot be.
+// fresh: instances that get a new number whatever else fits. ended: numbers that were disputed; nobody gets them again.
 export function rebind({known,instances,follower,time,rule=REBIND}){
- const bound=new Map(),wait=new Set(),refuted=new Set(),fresh=new Set(),taken=new Set(),items=[...new Map(known.map(t=>[t.id,t])).values()],at=new Map(items.map(t=>[t.id,follower.pinnedBox(t.id)])),pairs=[];
+ const bound=new Map(),wait=new Set(),refuted=new Set(),fresh=new Set(),ended=new Set(),taken=new Set(),items=[...new Map(known.map(t=>[t.id,t])).values()],at=new Map(items.map(t=>[t.id,follower.pinnedBox(t.id)])),pairs=[];
  for(const t of items){const b=at.get(t.id);if(b)instances.forEach((p,i)=>{const v=p.class===t.class?iou(b,p.bbox):0;if(v>=rule.place)pairs.push({id:t.id,i,v});});}
  for(const p of mutual(pairs,(a,b)=>b<rule.rival*a).sure){bound.set(p.i,p.id);taken.add(p.id);}
  const covers=items.filter(t=>at.get(t.id)).map(t=>({id:t.id,box:at.get(t.id)})),looks=[];
@@ -31,7 +32,10 @@ export function rebind({known,instances,follower,time,rule=REBIND}){
    if(is==='same')looks.push({id:t.id,i,v:r.score});else if(is==='part')wait.add(i);else if(is==='other')refuted.add(t.id+':'+i);});}
  const {sure,unsure}=mutual(looks,(a,b)=>a-b>=rule.margin);
  for(const p of sure){bound.set(p.i,p.id);taken.add(p.id);wait.delete(p.i);}
- // Alike to two, or two alike to one: neither continues it.
- for(const p of looks)if(!bound.has(p.i)&&unsure.some(q=>q.i===p.i||q.id===p.id)){fresh.add(p.i);wait.delete(p.i);refuted.add(p.id+':'+p.i);}
- return {bound,wait,refuted,fresh};
+ // Alike to two, or two alike to one: neither continues it, nor does anything connected with them. One of the
+ // numbers is certainly the wrong one, and which one stays unknown, so those numbers end here.
+ const open=looks.filter(p=>!bound.has(p.i)&&!taken.has(p.id));for(const p of unsure){fresh.add(p.i);ended.add(p.id);}
+ for(let more=true;more;){more=false;for(const p of open)if(fresh.has(p.i)!==ended.has(p.id)){fresh.add(p.i);ended.add(p.id);more=true;}}
+ for(const i of fresh)wait.delete(i);
+ return {bound,wait,refuted,fresh,ended};
 }
