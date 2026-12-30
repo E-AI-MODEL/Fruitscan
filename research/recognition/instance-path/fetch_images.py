@@ -11,7 +11,7 @@ def one(r):
     if not p.exists():
         for k in range(4):
             try:
-                with urllib.request.urlopen(f"https://s3.amazonaws.com/open-images-dataset/{r['split']}/{r['id']}.jpg",timeout=40) as q:b=q.read(20_000_000)
+                with urllib.request.urlopen(f"https://s3.amazonaws.com/open-images-dataset/{r.get('partition',r['split'])}/{r['id']}.jpg",timeout=40) as q:b=q.read(20_000_000)
                 p.write_bytes(b);break
             except Exception as e:
                 if k==3:return dict(r,status='retrieval '+type(e).__name__)
@@ -25,7 +25,7 @@ def one(r):
 rows=[r for s in P['splits'].values() for r in s]
 with cf.ThreadPoolExecutor(32) as ex:res=list(ex.map(one,rows))
 seen={}
-for r in sorted(res,key=lambda r:['test','validation','train'].index(r['split'])):
+for r in sorted(res,key=lambda r:['test','holdout2','validation','train','extra'].index(r['split'])):
     if r['status']!='ok':continue
     if r['sha256'] in seen:r['status']='duplicate bytes'
     seen[r['sha256']]=1
