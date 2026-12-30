@@ -18,7 +18,7 @@ async function open({explicit,research,pages,first=A,camera}){
    t.postMessage=m=>{const d=new Uint8ClampedArray(m.data),i=4*(Math.floor(m.height/2)*m.width+Math.floor(m.width/2)),text=d[i]>150&&d[i+2]<90?A:d[i+2]>150&&d[i]<90?B:null,read={text,answer(){t.dispatchEvent(new MessageEvent('message',{data:{id:m.id,result:text&&{text,bbox:{x:200,y:180,width:200,height:90}},ms:1}}));}};if(w.holdReads)w.reads.push(read);else setTimeout(read.answer,5);};return t;};
  },{A,B,first});
  // A camera that says when it took each picture, and after a resume first shows some that it took before.
- if(camera)await p.addInitScript(()=>{const V=HTMLVideoElement.prototype,real=V.requestVideoFrameCallback,play=V.play;let resumed=Infinity;V.play=function(){resumed=performance.now();return play.call(this);};globalThis.late=400;V.requestVideoFrameCallback=function(f){return real.call(this,(now,m)=>f(now,{...m,captureTime:performance.now()-resumed<globalThis.late?resumed-20:performance.now()-10}));};});
+ if(camera)await p.addInitScript(()=>{const V=HTMLVideoElement.prototype,real=V.requestVideoFrameCallback,play=V.play;let resumed=Infinity;V.play=function(){resumed=performance.now();return play.call(this);};globalThis.late=1500;V.requestVideoFrameCallback=function(f){return real.call(this,(now,m)=>f(now,{...m,captureTime:performance.now()-resumed<globalThis.late?resumed-20:performance.now()-10}));};});
  await p.goto(`http://127.0.0.1:${server.address().port}/${research?'?instance-recognition=1':''}`);await p.locator('#start').click();if(explicit)await p.locator('#product-mode').click();
  await p.waitForFunction(()=>globalThis.reads.length>0,null,{timeout:15000});
  return {p,errors,asked,release:()=>waiting.splice(0).forEach(f=>f()),waiting,
@@ -40,9 +40,9 @@ for(const research of [false,true])for(const explicit of [true,false]){const kin
  cases[`${kind}: looked up before the pause, product arrives after a quick resume`]=async pages=>{const t=await open({explicit,research,pages});t.p.hold=true;await t.answer();await until(()=>t.waiting.length);assert.deepEqual(t.asked,[A]);await t.p.evaluate(B=>{const f=document.querySelector('#freeze');f.click();globalThis.shown=B;f.click();},B);t.release();await t.p.waitForTimeout(150);clean(await t.look(),true,'resumed');
   t.p.hold=false;await t.flow();await t.named(B);assert.deepEqual(t.asked,[A,B]);return t;};
 }
-// After the resume the camera still shows A, taken before it, for 400 ms.
+// After the resume the camera still shows A, taken before it, for 1.3 seconds.
 for(const research of [false,true])for(const explicit of [true,false])cases[`${explicit?'explicit':'automatic'}${research?', research path':''}: pictures from before the pause are shown after a quick resume`]=async pages=>{const t=await open({explicit,research,pages,camera:true});t.p.hold=true;await t.answer();await until(()=>t.waiting.length);
- await t.p.evaluate(B=>{const f=document.querySelector('#freeze');f.click();f.click();setTimeout(()=>{globalThis.shown=B;},250);},B);t.release();t.p.hold=false;await t.flow();await t.named(B);assert.deepEqual(t.asked,[A,B]);return t;};
+ await t.p.evaluate(B=>{const f=document.querySelector('#freeze');f.click();f.click();setTimeout(()=>{globalThis.shown=B;},1300);},B);t.release();t.p.hold=false;await t.flow();await t.named(B);assert.deepEqual(t.asked,[A,B]);return t;};
 const type=async(t,code)=>{await t.p.locator('#barcode-input').fill(code);await t.p.locator('#barcode-form').evaluate(f=>f.requestSubmit());};
 cases['typed in while frozen: looked up and shown']=async pages=>{const t=await open({explicit:true,pages});await t.freeze();await type(t,C);await t.named(C);await t.answer();await t.p.waitForTimeout(200);assert.equal((await t.look()).name,'Product '+C);assert.deepEqual(t.asked,[C]);return t;};
 cases['typed in, then paused and resumed: the answer still counts']=async pages=>{const t=await open({explicit:true,pages});t.p.hold=true;await type(t,C);await until(()=>t.waiting.length);await t.freeze();await t.freeze();await t.p.waitForTimeout(150);t.release();await t.named(C);assert.deepEqual(t.asked,[C]);return t;};
