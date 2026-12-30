@@ -1,5 +1,5 @@
-// One request in flight per call, one lazy worker. Any failure is final and visible to
-// the caller; it never falls back to a guessed result.
+// One request in flight per call, one lazy worker. A failure is visible to the caller and
+// lasts until an explicit restart(); it never falls back to a guessed result.
 export function workerCall(createWorker,{timeout=20000}={}){let worker=null,sequence=0,broken=false;
  return Object.assign((payload,transfer=[],limit=timeout)=>new Promise((resolve,reject)=>{
   if(broken)return reject(Error('Worker unavailable'));
@@ -9,5 +9,5 @@ export function workerCall(createWorker,{timeout=20000}={}){let worker=null,sequ
   const onMessage=e=>{if(e.data.id===id)finish(e.data.error?Error(e.data.error):null,e.data.result);},onError=e=>finish(Error(e.message||'Worker failed'));
   w.addEventListener('message',onMessage);w.addEventListener('error',onError);timer=setTimeout(()=>finish(Error('Worker timeout')),limit);
   try{w.postMessage({id,...payload},transfer);}catch(e){finish(e);}
- }),{dispose(){broken=true;worker?.terminate();worker=null;}});
+ }),{restart(){worker?.terminate();worker=null;broken=false;},dispose(){broken=true;worker?.terminate();worker=null;}});
 }

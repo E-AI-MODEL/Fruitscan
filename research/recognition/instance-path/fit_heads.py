@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fit the two linear heads on the frozen fit split. Deterministic, CPU, seconds.
 
-  fit_heads.py <table.json> <query.f32> <crop-features-prefix> <qualified.json> <out.json>
+  fit_heads.py <out.json> <table.json> <query.f32> <crop-features-prefix> <qualified.json> [four more per extra source]
 
 identity: apple / banana / orange / carrot / other   (lemons, tomatoes, ... are data)
 form:     whole / prepared / unknown                 (reviewed target crops only)
@@ -39,7 +39,9 @@ def predict(X,h):z=X@h[0]+h[1];z=np.exp(z-z.max(1,keepdims=True));return z/z.sum
 def fit_both(m,X,f):
     y=np.array([IDENTITY.index(a['label']) for a in m]);k=f>=0;cw=np.array([1/(f==c).sum() for c in range(3)]);return fit(X,y,weights(m),L2['identity'],5),fit(X[k],f[k],cw[f[k]],L2['form'],3)
 if __name__=='__main__':
-    tab,query,prefix,qualified,out=sys.argv[1:6];m,X=table(tab,query,prefix);f=forms(m,qualified);i,g=fit_both(m,X,f)
+    out,*rest=sys.argv[1:];m,X,f=[],[],[];assert rest and len(rest)%4==0,__doc__
+    for k in range(0,len(rest),4):a,b=table(*rest[k:k+3]);m+=a;X.append(b);f.append(forms(a,rest[k+3]))
+    X,f=np.concatenate(X),np.concatenate(f);i,g=fit_both(m,X,f)
     pack=lambda h,c:dict(classes=c,weight=[[float(f'{v:.6g}') for v in r] for r in h[0].T],bias=[float(f'{v:.6g}') for v in h[1]])
     d=dict(version=1,inputs=dict(detector=5,query=Q,crop=X.shape[1]-Q-5),fit=dict(rows=len(m),scenes=len({a['id'] for a in m}),formRows=int((f>=0).sum()),l2=L2),identity=pack(i,IDENTITY),form=pack(g,FORM))
     b=json.dumps(d,separators=(',',':')).encode();pathlib.Path(out).write_bytes(b);print(d['fit'],len(b),'bytes sha256',hashlib.sha256(b).hexdigest())

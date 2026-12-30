@@ -4,7 +4,8 @@
   build_models.py <d-fine checkout> <dfine_n_coco.pth> <Ti_16 ... .npz> <out-dir> <sample.jpg>
 
 Detector: official D-FINE-N deploy graph; the 128-value query embedding that already
-feeds its class head is exposed as a third output. Verifier: official AugReg ViT-Ti/16
+feeds its class head is exposed as a third output, and gpu_graph.py rewrites two operator
+forms that the WebGPU backend rejects (same output). Verifier: official AugReg ViT-Ti/16
 pre-logits. Nothing is retrained. The heads are fitted separately by fit_heads.py.
 """
 import sys,json,hashlib,pathlib,numpy as np
@@ -23,6 +24,7 @@ class Detector(nn.Module):
 d=Detector().eval();x=torch.from_numpy(np.asarray(Image.open(sample).convert('RGB').resize((640,640),Image.Resampling.BILINEAR),np.float32).transpose(2,0,1)[None]/255)
 with torch.no_grad():a=[t[0].numpy() for t in d(x)]
 torch.onnx.export(d,(x,),str(out/'detector.onnx'),input_names=['images'],output_names=['logits','boxes','embeddings'],opset_version=17,do_constant_folding=True,dynamo=False)
+sys.path.insert(0,str(pathlib.Path(__file__).parent));from gpu_graph import portable;portable(str(out/'detector.onnx'))
 b=[t[0] for t in ort.InferenceSession(str(out/'detector.onnx')).run(None,{'images':x.numpy()})];top=lambda l:l.max(1).argsort()[::-1][:20]
 assert max(abs(p[top(a[0])]-q[top(b[0])]).max() for p,q in zip(a,b))<1e-2,'Detector export mismatch'
 v=timm.create_model('vit_tiny_patch16_224',num_classes=0);v.load_pretrained(vit);v.eval()

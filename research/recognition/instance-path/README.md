@@ -65,10 +65,24 @@ frame -> detector (one 640x640 pass) -> class-blind proposals
 | Locate | `src/instance-recognition.mjs` | D-FINE-N, unchanged public COCO weights. Competing names at one place are merged into one proposal. |
 | Decide | same | Two linear heads over 5 detector scores, the detector's 128-value query and a 192-value crop feature. Lemons, tomatoes, leaves and so on are training data for `other`. Weak evidence is an explicit abstention; `unknown` state is never turned into `prepared`. |
 | One object, one instance | same | A box around several found members, a fragment and a second box are withheld. |
-| Budget | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis. An item without its own evidence abstains. |
+| Repeated observations | `src/instance-recognizer.mjs` | Live video spends 4 crops per analysis: new items first, known items when due. A name is shown after two crops of the same item; evidence is averaged over at most four. A changed colour or a rival at the same place starts from zero. A photo is judged at once. |
+| GPU | `src/backend-choice.mjs` | WebGPU is used per model only when the device returns the same output as the CPU on a probe input, and faster. Any failure means the CPU. |
 | Identity | `src/instance-tracks.mjs` | The production matcher, plus: hidden items are not drawn and may return within 2.5 s; a different colour distribution means a new identity; an ambiguous crossing ends both histories. |
 | Overlay | `src/instance-surface.mjs` | The production colour surface and landmark fit always win when valid. Otherwise the item, its neighbours and the background compete for pixels along the observed image gradient; without an observed boundary there is no overlay. |
 | Input | `src/instance-input.mjs`, `sampling.py` | One resampler in browser and offline code, so both see the same pixels (at most 1 grey level apart). |
+
+### What Anatomiespiegel contributed
+
+Read at `a89e7d5` of [E-AI-MODEL/website](https://github.com/E-AI-MODEL/website/tree/a89e7d521c2939df43678ffed02b1c2f3ea0ca71/content/anatomie/labs/anatomiespiegel); nothing was changed there. Design ideas, written anew for loose items:
+
+| There | Here |
+| --- | --- |
+| `hand-validation.mjs`: a detection is a proposal; confirm sightings, not a frame rate; empty results clear them | a name after two crops, at any analysis speed |
+| same file: an ambiguous pairing is withheld | evidence is not handed over when two items compete for one place |
+| `head-registration.mjs`, `headPoseDue`: the second model runs when due | known items are re-examined every 900 ms, so crops go to new items |
+| `index.template.html`: GPU first, one retry without it; the pause follows measured load | GPU with an added equality check; shorter pause when an analysis is fast |
+
+Not used: joint and skull geometry, eye anchors and the hand/wrist distances. They describe fixed anatomy.
 
 Reused without a copy: `matchFruitDetections`, `surfaceMask`, `selectRoiSurface`, `boundaryEvidence`,
 `maskGeometry`, `registerBanana`, `registerSurface`. Not reused: hand and head models; their
@@ -163,7 +177,23 @@ python3 $R/build_models.py <D-FINE checkout> dfine_n_coco.pth <Ti_16 checkpoint>
 ```
 
 ```bash
-python3 $R/extract_features.py detect weights qualified.json images train raw && node $R/build_table.mjs qualified.json raw train oi/train-imagelabels.csv tab && python3 $R/extract_features.py crops weights tab.json images train crop && python3 $R/fit_heads.py tab.json tab.f32 crop qualified.json weights/heads.json
+python3 $R/extract_features.py detect weights qualified.json images train raw && node $R/build_table.mjs qualified.json raw train oi/train-imagelabels.csv tab && python3 $R/extract_features.py crops weights tab.json images train crop && python3 $R/fit_heads.py weights/heads-round1.json tab.json tab.f32 crop qualified.json
+```
+
+The same four steps for the `extra` split of round 2 (prefix `x`), then both together:
+
+```bash
+python3 $R/plan_round2.py oi coco_flickr_ids.json research/recognition plan.json plan2.json && python3 $R/fetch_images.py plan2.json images qualified2.json
+```
+
+```bash
+python3 $R/extract_features.py detect weights qualified2.json images extra rawx && node $R/build_table.mjs qualified2.json rawx extra oi/train-imagelabels.csv tabx && python3 $R/extract_features.py crops weights tabx.json images extra cropx && python3 $R/fit_heads.py weights/heads.json tab.json tab.f32 crop qualified.json tabx.json tabx.f32 cropx qualified2.json
+```
+
+GPU and CPU output side by side:
+
+```bash
+EAI_CHROMIUM=<chromium> node $R/check-gpu.mjs weights <onnxruntime-web 1.22.0>/dist <photo>
 ```
 
 ```bash
@@ -203,6 +233,6 @@ python3 $R/score_overlays.py qualified.json masks.json masks test instance.json
   to predictions and to system name respectively). No person has checked them yet. Open Images labels
   contain errors, such as lemons marked as oranges.
 * Only four products. The earlier 52-photo holdout is private and was not rerun.
-* After a model or worker failure the research page stays without recognition until it is reloaded.
+* After a model or worker failure recognition stays off until the retry button is used.
 
 This supports further testing (phone timing, real video, an independent reviewer). It does not support a release.

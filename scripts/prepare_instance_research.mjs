@@ -9,5 +9,5 @@ if(!fs.existsSync(path.join(source,'index.html')))throw Error('Run the ordinary 
 if(JSON.parse(fs.readFileSync(path.join(ort,'..','package.json'))).version!==lock.runtime['onnxruntime-web'])throw Error('Unexpected onnxruntime-web version');
 const files=Object.entries(lock.files).map(([name,{sha256}])=>{const b=fs.readFileSync(path.join(from,name));if(crypto.createHash('sha256').update(b).digest('hex')!==sha256)throw Error('Checksum mismatch: '+name);return [name,b];});
 fs.rmSync(target,{recursive:true,force:true});fs.cpSync(source,target,{recursive:true});fs.mkdirSync(weights);for(const [name,b] of files)fs.writeFileSync(path.join(weights,name),b);
-for(const n of ['ort.wasm.min.mjs','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm'])fs.copyFileSync(path.join(ort,n),path.join(weights,n));
+for(const n of ['ort.wasm.min.mjs','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm','ort.webgpu.min.mjs','ort-wasm-simd-threaded.jsep.mjs','ort-wasm-simd-threaded.jsep.wasm'])fs.copyFileSync(path.join(ort,n),path.join(weights,n));
 console.log('research-local-dist is ready. Serve it on 127.0.0.1 and open ?instance-recognition=1');

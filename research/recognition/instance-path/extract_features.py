@@ -12,9 +12,9 @@ sys.path.insert(0,str(pathlib.Path(__file__).parent));from sampling import resam
 step,weights,rows,images,split,out=sys.argv[1:7];k,n=map(int,(sys.argv[7] if len(sys.argv)>7 else '0/1').split('/'));o=ort.SessionOptions();o.intra_op_num_threads=1
 open_=lambda i:Image.open(f'{images}/{i}.jpg').convert('RGB')
 if step=='detect':
-    s=ort.InferenceSession(weights+'/detector.onnx',o);out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
+    s=ort.InferenceSession(weights+'/detector.onnx',o);side=s.get_inputs()[0].shape[2];out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
     for r in [r for r in json.load(open(rows)) if r['status']=='ok' and r['split']==split][k::n]:
-        im=open_(r['id']);l,b,e=(a[0] for a in s.run(None,{'images':resample(im,(0,0,im.width,im.height),640).transpose(2,0,1)[None].astype(np.float32)/255}))
+        im=open_(r['id']);l,b,e=(a[0] for a in s.run(None,{'images':resample(im,(0,0,im.width,im.height),side).transpose(2,0,1)[None].astype(np.float32)/255}))
         q=np.nonzero(l[:,[47,46,49,51]].max(1)>=-2.9445)[0];np.concatenate([l[q],b[q],e[q]],1).astype('<f4').tofile(out/(r['id']+'.bin'))
 else:
     s=ort.InferenceSession(weights+'/verifier.onnx',o);M=json.load(open(rows));used=collections.Counter();by=collections.defaultdict(list)

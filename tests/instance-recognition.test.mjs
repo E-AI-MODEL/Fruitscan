@@ -1,9 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {decodeView,mergeProposals,validateHeads,classify,decide,resolveInstances,COCO_ROWS,COCO_COUNT} from '../src/instance-recognition.mjs';
 import {resample,cropRect,detectorInput,itemColour,PAD} from '../src/instance-input.mjs';
-import {InstanceRecognizer} from '../src/instance-recognizer.mjs';
+import {InstanceRecognizer,combine} from '../src/instance-recognizer.mjs';
 import {instanceRecognitionEnabled,makeInstanceObserver} from '../src/instance-client.mjs';
 import {colourDistance,TRACK_RULE} from '../src/instance-tracks.mjs';
+import {chooseSession} from '../src/backend-choice.mjs';
 import {workerCall} from '../src/worker-rpc.mjs';
 const [APPLE,,ORANGE]=COCO_ROWS,size=[1000,500],full=[0,0,1000,500];
 // rows: {box:[cx,cy,w,h] normalised, scores:{cocoIndex:logit}, e:embedding}
@@ -83,6 +84,40 @@ test('a crop feature is not reused for another object at the same place',async()
  await r.observe(frame,{budget:1,time:10});assert.equal((await r.observe(frame,{budget:0,time:15})).instances.length,1);look=[0,1];
  assert.equal((await r.observe(frame,{budget:0,time:20})).withheld[0].reason,'not verified yet');
 });
+const one=(shift=0)=>raw([{box:[.5+shift,.5,.2,.4],scores:{[APPLE]:3}}]),live=time=>({budget:4,time,live:true});
+test('live: one sighting is not shown, two are; sightings count, not milliseconds',async()=>{
+ for(const step of [60,1200]){const {r}=recogniser(()=>[1],()=>one()),a=await r.observe(frame,live(0));assert.equal(a.instances.length,0);assert.equal(a.withheld[0].reason,'seen once');
+  const b=await r.observe(frame,live(step));assert.equal(b.instances.length,1);assert.equal(b.instances[0].sightings,2);}
+ assert.equal((await recogniser(()=>[1],()=>one()).r.observe(frame,{time:0})).instances.length,1,'a photo is judged at once');
+});
+test('live: one deviating crop neither removes nor renames a confirmed item; lasting change does',async()=>{
+ let f=[.3];const {r}=recogniser(()=>f,()=>one());let t=0;const go=()=>r.observe(frame,live(t+=1000));await go();await go();await go();
+ f=[-.1];assert.equal((await go()).instances.length,1);f=[.3];assert.equal((await go()).instances.length,1);
+ f=[-.6];let n=0;while((await go()).instances.length)assert(++n<4);
+});
+test('live: a known item is re-examined only when due, a replaced one at once and from zero',async()=>{
+ let look=[1,0];const {r}=recogniser(()=>[1],()=>one(),()=>look);await r.observe(frame,live(0));await r.observe(frame,live(100));
+ const steady=await r.observe(frame,live(200));assert.equal(steady.verified,0);assert.equal(steady.instances.length,1);
+ assert.equal((await r.observe(frame,live(1100))).verified,1);look=[0,1];const other=await r.observe(frame,live(1200));assert.equal(other.verified,1);assert.equal(other.withheld[0].reason,'seen once');
+});
+test('live: visible items in a crowded, slow scene keep their name while they wait for a crop',async()=>{
+ const crowd=Array.from({length:20},(_,i)=>({box:[.06+.18*(i%5),.14+.24*Math.floor(i/5),.1,.16],scores:{[APPLE]:3}})),{r}=recogniser(()=>[1],()=>raw(crowd));let t=0,out;
+ for(let n=0;n<10;n++)out=await r.observe(frame,live(t+=1000));assert.equal(out.instances.length,20);
+ for(let n=0;n<10;n++){out=await r.observe(frame,live(t+=1000));assert.equal(out.instances.length,20);assert.equal(out.verified,4);}
+ out=await r.observe(frame,live(t+=3000));assert.equal(out.instances.length,0,'not located for 3 s: evidence is gone');
+});
+test('combined evidence is a distribution, independent of the first sighting later on',()=>{
+ const a={identity:[1,0,0,0,0],form:[1,0,0]},b={identity:[0,0,0,0,1],form:[0,1,0]};assert.equal(combine(null,a,1),a);let e=a;for(let k=2;k<30;k++)e=combine(e,b,k);
+ assert(Math.abs(e.identity.reduce((x,y)=>x+y)-1)<1e-9);assert(e.identity[4]>.99&&e.form[1]>.99);
+});
+test('GPU only with the same output and a lower time; every failure means the CPU',async()=>{
+ let clock=0;const session=(value,ms,fail)=>({run:async()=>{if(fail)throw Error('device lost');clock+=ms;return {o:{data:Float32Array.from(value)}};}}),pick=(gpu,o)=>chooseSession(async p=>{if(p==='wasm')return session([1,2,3],50);if(!gpu)throw Error('no device');return gpu;},{},['webgpu','wasm'],{now:()=>clock,...o});
+ const error=console.warn;console.warn=()=>{};try{
+ assert.equal((await pick(session([1,2,3.001],5))).backend,'webgpu');assert.equal((await pick(session([1,2,9],5))).backend,'wasm','other numbers');assert.equal((await pick(session([1,2,NaN],5))).backend,'wasm');
+ assert.equal((await pick(session([1,2,3],80))).backend,'wasm','slower');assert.equal((await pick(session([1,2,3],5,true))).backend,'wasm');assert.equal((await pick(null)).backend,'wasm');
+ assert.equal((await pick(session([3,1,2],5))).backend,'wasm');assert.equal((await pick(session([3,1,2],5),{unordered:true})).backend,'webgpu');}finally{console.warn=error;}
+ let made=[];await chooseSession(async p=>{made.push(p);return session([1],1);},{},['wasm']);assert.deepEqual(made,['wasm'],'no GPU is tried without an adapter');
+});
 test('background crops are withheld with a reason; no proposals means no verifier call',async()=>{
  const {r}=recogniser(()=>[-1]);const x=await r.observe(frame);assert.equal(x.instances.length,0);assert(x.withheld.every(w=>w.reason==='other product or background'));
  const none=recogniser(()=>[1],()=>raw([]));assert.deepEqual((await none.r.observe(frame)).instances,[]);assert.equal(none.calls.length,0);
@@ -100,7 +135,8 @@ test('client maps boxes to source pixels and resets once per new source',async()
  assert.deepEqual((await go(1,true)).instances[0].bbox,[20,80,60,160]);await go(1,false);await go(2,true);
  assert.deepEqual(w.sent.map(m=>[m.reset,m.budget]),[[true,4],[false,Infinity],[true,4]]);
 });
-test('worker failure and timeout are final and visible',async()=>{
+test('worker failure and timeout are visible and last until an explicit restart',async()=>{
  const w=new FakeWorker(()=>({error:'checksum'})),call=workerCall(()=>w);await assert.rejects(call({}),/checksum/);assert(w.dead);await assert.rejects(call({}),/unavailable/);
+ let n=0;const flaky=workerCall(()=>new FakeWorker(()=>n++?{result:7}:{error:'offline'}));await assert.rejects(flaky({}),/offline/);await assert.rejects(flaky({}),/unavailable/);flaky.restart();assert.equal(await flaky({}),7);
  const silent=new FakeWorker(()=>null);await assert.rejects(workerCall(()=>silent,{timeout:5})({}),/timeout/);assert(silent.dead);
 });

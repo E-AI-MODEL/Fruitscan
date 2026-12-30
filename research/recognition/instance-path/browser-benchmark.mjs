@@ -1,10 +1,10 @@
-// node browser-benchmark.mjs live|instance <qualified.json> <image-dir> <split> <out.json> [limit] [pages]
+// node browser-benchmark.mjs live|instance|video <qualified.json> <image-dir> <split> <out.json> [limit] [pages]
 // EAI_INSTANCE_WEIGHTS: directory with the locked files + onnxruntime-web 1.22.0 assets (instance)
 // EAI_TFJS_WASM: @tensorflow/tfjs-backend-wasm@4.22.0 package directory (live; without it the
 //                production WebGL backend is used, which is ~15x slower in a headless browser)
 import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import {fileURLToPath} from 'node:url';import {chromium} from 'playwright';import {build} from 'esbuild';
 const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../../..'),[mode,list,images,split,out,limit='0',pages='4']=process.argv.slice(2),wasm=process.env.EAI_TFJS_WASM&&path.resolve(process.env.EAI_TFJS_WASM),weights=process.env.EAI_INSTANCE_WEIGHTS&&path.resolve(process.env.EAI_INSTANCE_WEIGHTS);
-if(!['live','instance'].includes(mode)||!out||mode==='instance'&&!weights)throw Error('See usage in the first lines of this file');
+if(!['live','instance','video'].includes(mode)||!out||mode!=='live'&&!weights)throw Error('See usage in the first lines of this file');
 const entry=mode==='live'?`import * as tf from '@tensorflow/tfjs';import * as coco from '@tensorflow-models/coco-ssd';${wasm?`import {setWasmPaths} from ${JSON.stringify(wasm)};globalThis.benchWasmPaths=setWasmPaths;`:''}globalThis.benchTf=tf;globalThis.benchCoco=coco;import './benchmark-page.mjs';`:`import './benchmark-page.mjs';`;
 const pack=async o=>(await build({bundle:true,write:false,format:'esm',target:'es2022',logLevel:'error',alias:{'@tensorflow/tfjs-core':path.join(root,'node_modules/@tensorflow/tfjs-core')},...o})).outputFiles[0].contents;
 const page=await pack({stdin:{contents:entry,resolveDir:here,loader:'js'}}),worker=await pack({entryPoints:[path.join(root,'src/instance-worker.js')]});
@@ -16,6 +16,6 @@ const all=JSON.parse(fs.readFileSync(list)).filter(r=>r.status==='ok'&&r.split==
 const browser=await chromium.launch(process.env.EAI_CHROMIUM?{executablePath:process.env.EAI_CHROMIUM}:{});
 await Promise.all(Array.from({length:+pages},async()=>{const p=await browser.newPage();p.on('request',q=>{if(!/^(blob|data):/.test(q.url())&&!q.url().startsWith(base))outside.push(q.url());});p.on('pageerror',e=>{throw e;});await p.goto(base,{waitUntil:'load'});
  const want=mode==='live'?(wasm?'wasm':'webgl'):'wasm',got=await p.evaluate(([m,b])=>m==='live'?prepareLive(b):prepareInstance(),[mode,want]);if(got!==want)throw Error('Backend '+got);
- while(next<rows.length){const r=rows[next++];results[r.id]=await p.evaluate(([m,u])=>m==='live'?live(u):instance(u),[mode,`/images/${r.id}.jpg`]);}}));
+ while(next<rows.length){const r=rows[next++];results[r.id]=await p.evaluate(([m,u])=>globalThis[m](u),[mode,`/images/${r.id}.jpg`]);}}));
 await browser.close();server.close();if(outside.length)throw Error('External request '+outside[0]);
 fs.writeFileSync(out,JSON.stringify(results));const ms=Object.values(results).map(r=>r.ms).sort((a,b)=>a-b);console.log(mode,split,rows.length,'scenes; per scene median',ms[ms.length>>1].toFixed(0),'ms, p95',ms[Math.floor(ms.length*.95)].toFixed(0),'ms; external requests 0');

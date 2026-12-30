@@ -7,7 +7,7 @@ export function makeInstanceObserver(base,{createWorker=()=>new Worker(new URL('
  const call=workerCall(createWorker,{timeout:60000});let epoch=null;
  // Boxes come back in the pixels of the original source, not of the reduced frame.
  return {async observe({pixels,width,height},{sourceWidth,sourceHeight,live,time,generation}){
-   const reset=epoch!==generation;epoch=generation;const r=await call({base,reset,time,budget:live?LIVE_BUDGET:Infinity,frame:{pixels,width,height}},[pixels.buffer]),sx=sourceWidth/width,sy=sourceHeight/height,map=p=>({...p,bbox:p.bbox.map((v,i)=>v*(i%2?sy:sx))});
+   const reset=epoch!==generation;epoch=generation;const r=await call({base,reset,time,live:!!live,budget:live?LIVE_BUDGET:Infinity,frame:{pixels,width,height}},[pixels.buffer]),sx=sourceWidth/width,sy=sourceHeight/height,map=p=>({...p,bbox:p.bbox.map((v,i)=>v*(i%2?sy:sx))});
    return {...r,instances:r.instances.map(map),withheld:r.withheld.map(map),located:r.located.map(map)};
-  },dispose:call.dispose};
+  },restart(){epoch=null;call.restart();},dispose:call.dispose};
 }

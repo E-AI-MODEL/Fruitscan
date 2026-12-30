@@ -6,5 +6,5 @@
     "heads": {"model": "Two linear heads fitted here", "code": "research/recognition/instance-path/fit_heads.py", "data": "Open Images V4/V5 train boxes (annotations CC BY 4.0, photos CC BY 2.0)"}
   },
   "runtime": {"onnxruntime-web": "1.22.0"},
-  "files": {"detector.onnx": {"sha256": "558a0c66c688c46a70900f6c8cf7817feea38d8433fad5d4168bdab6790ba195"}, "verifier.onnx": {"sha256": "781c1ea06ce2d1d541ed8973b0e412b7c39b7648f992fa3bdd25b1f52e03547b"}, "heads.json": {"sha256": "c76bad5e6d12d94950046de31323ca9e0d2b6668bf064e4b769c4b057584ded6"}}
+  "files": {"detector.onnx": {"sha256": "573aa26939db4e93cffc8232cccff29a927d85f8d19b3c2c14107c21f59409ec"}, "verifier.onnx": {"sha256": "781c1ea06ce2d1d541ed8973b0e412b7c39b7648f992fa3bdd25b1f52e03547b"}, "heads.json": {"sha256": "b509fb18e24f4c21e45d0b9684de2c2a548d96e84563756db01c3280e27e4694"}}
 }
