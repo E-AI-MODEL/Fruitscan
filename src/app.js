@@ -390,8 +390,11 @@ function drawOverlay(time){
   const tagElement=targetRoot.querySelector('[data-id="'+t.id+'"]');const stale=t.identityLostAt===t.seen||t.unseen||mode==='live'&&!isCurrent(t,time,1250);for(const b of propertyRoot.querySelectorAll('[data-track="'+t.id+'"]'))b.hidden=stale;if(stale){if(tagElement)tagElement.hidden=true;continue;}if(tagElement)tagElement.hidden=false;
   const surf=t.surface,active=t.id===selected,[x,y,bw,bh]=surf?.box||t.bbox,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
   if(fw<14||fh<14||!surf?.mask||!surf.shape||!surf.registration?.valid)continue;
-  const ew=Math.round(Math.max(28,Math.min(280,fw))),eh=Math.round(Math.max(28,Math.min(280,fh)));
-  const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)];
+  // A followed contour moves every frame. Its picture is drawn once per measured contour and then
+  // only placed and scaled; drawing it anew for each pixel of movement costs more than the rest.
+  let raster=t.followedAt>=t.seen&&Math.abs(fw/surf.raster?.fw-1)<.1?surf.raster:null;
+  if(!raster)raster=surf.raster={fw,ew:Math.round(Math.max(28,Math.min(280,fw))),eh:Math.round(Math.max(28,Math.min(280,fh))),inset:[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)]};
+  const {ew,eh,inset}=raster;
   const interactive=t.class!=='banana'&&active&&layer==='structure'&&!refViewer.root.hidden&&['ct','slices','mesh'].includes(refViewer.canvas.dataset.mode)&&refViewer.render&&refViewer.root.dataset.kind===t.class;const img=interactive?refViewer.canvas:referenceImage(t.class,()=>{for(const t1 of tracks)if(t1.surface)t1.surface.sectionKey=null;});const tinted=['apple','pear','lemon'].includes(t.class);const sectionKey=[ew,eh,active,part,!!img,interactive?refViewer.version:0,...inset.map(v=>v.toFixed(2))].join(':');
   if(surf.sectionKey!==sectionKey){
    const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:maskGeometry(surf.mask,fw/fh,inset);if(!shape)continue;
@@ -443,7 +446,7 @@ function drawMolecule(time){if($('molecule-pane').hidden||$('inspector').hidden|
 moleculeCanvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];spin=false;moleculeCanvas.setPointerCapture?.(e.pointerId)});moleculeCanvas.addEventListener('pointermove',e=>{if(!drag)return;angleY+=(e.clientX-drag[0])*.012;angleX+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY]});for(const evt of ['pointerup','pointercancel','lostpointercapture'])moleculeCanvas.addEventListener(evt,()=>{drag=null});
 let lastGeometry=0;
 function refreshGeometry(time){
- if(mode!=='live'||productMode||time-lastGeometry<120)return;
+ if(mode!=='live'||productMode||time-lastGeometry<geometryRest)return;
  lastGeometry=time;const source=getSource();if(!source||busy&&tracks.length===0)return;
  let touched=false;for(const t of tracks.slice(0,3)){
   if(!isCurrent(t,time,1100))continue;
@@ -458,7 +461,10 @@ function refreshGeometry(time){
  }
  if(touched)renderTargets();
 }
-let lastOverlay=0;function loop(t){if(mode==='live'||mode==='paused')drawFeed();if(t-lastOverlay>=32){refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>650)discoverBarcode();if(!busy&&!modelError&&t-lastScan>scanPause)detect(generation);}requestAnimationFrame(loop);}
+// Followed contours stay in place without being measured anew, so on a slow phone measuring takes at
+// most about a quarter of the time and leaves the rest to following. Other paths keep 120 ms.
+let geometryRest=120;const measureRest=ms=>cap(.5*geometryRest+.5*ms*4,120,600);
+let lastOverlay=0;function loop(t){if(mode==='live'||mode==='paused')drawFeed();if(t-lastOverlay>=32){const start=performance.now(),before=lastGeometry;refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();drawOverlay(t);if(follower&&lastGeometry!==before)geometryRest=measureRest(performance.now()-start);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>650)discoverBarcode();if(!busy&&!modelError&&t-lastScan>scanPause)detect(generation);}requestAnimationFrame(loop);}
 // Just after play() the element still holds the picture from before the pause while its clock
 // already runs. The research path waits for the first newly presented frame.
 function awaitFrame(){

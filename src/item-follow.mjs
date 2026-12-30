@@ -6,7 +6,7 @@
 // It never names anything and never creates an item. Pure calculation on reduced frames.
 import {iou} from './identity-tracking.mjs';
 export const FOLLOW_SIDE=256;
-export const FOLLOW_RULE=Object.freeze({grid:14,keep:.76,regain:.84,colour:46,inner:.5,plain:7,stepMs:70,historyMs:1500,scale:1.35,clash:.5});
+export const FOLLOW_RULE=Object.freeze({grid:14,keep:.76,regain:.84,colour:46,inner:.5,plain:7,reach:4,most:1.4,stepMs:70,historyMs:1500,scale:1.35,clash:.5});
 // How long an analysis may support what is on screen. Without current evidence the released limit
 // applies. An item that is measured in the newest frame may stay up to the tracker's own memory:
 // it is then no older than that frame, only its name is. Never longer, and never when lost.
@@ -50,7 +50,10 @@ export class ItemFollower{
   if(this.frames.at(-1)?.at===at)return;const f={frame,at,k:[kx,ky]},n=this.frames.length;
   // Older frames only serve to catch up with a finished analysis: a few per second is enough.
   if(n>1&&this.frames[n-1].at-this.frames[n-2].at<this.rule.stepMs&&this.frames[n-1]!==this.pinned?.f)this.frames.pop();
-  this.frames.push(f);while(this.frames[0].at<at-this.rule.historyMs&&this.frames[0]!==this.pinned?.f)this.frames.shift();
+  this.frames.push(f);while(this.frames[0].at<at-this.rule.historyMs)this.frames.shift();
+  // An analysis that takes longer than this can no longer be brought up to date, and must not keep
+  // the picture or anything after it in memory. (The app refuses its result earlier, at 1.1 s.)
+  if(this.pinned&&this.pinned.f.at<at-this.rule.historyMs)this.pinned=null;
   for(const t of this.items.values())this.#move(t,f);this.#exclusive();
  }
  // An analysis starts on the newest frame: keep it, and where the known items were in it.
@@ -61,7 +64,7 @@ export class ItemFollower{
  // `held` items were not in it and keep the patch they had.
  anchor(items,held=[]){
   const p=this.pinned?.f,kept=new Set(held.map(t=>t.id));for(const id of this.items.keys())if(!kept.has(id))this.items.delete(id);if(!p){this.items.clear();return false;}const from=this.frames.indexOf(p);if(from<0){this.items.clear();return false;}const fresh=[];
-  for(const {id,bbox:[x,y,w,h]} of items){const [kx,ky]=p.k,t={id,x0:x/kx,y0:y/ky,cx:(x+w/2)/kx,cy:(y+h/2)/ky,w:w/kx,h:h/ky,s:1,vx:0,vy:0,at:p.at,score:1,lost:false};if(t.w<6||t.h<6)continue;t.patch=describe(Float32Array.from(sample(p.frame,t.cx,t.cy,t.w,t.h,this.grid,this.buffer)));this.items.set(id,t);fresh.push(t);}
+  for(const {id,bbox:[x,y,w,h]} of items){const [kx,ky]=p.k,t={id,x0:x/kx,y0:y/ky,cx:(x+w/2)/kx,cy:(y+h/2)/ky,w:w/kx,h:h/ky,s:1,vx:0,vy:0,at:p.at,found:p.at,score:1,lost:false};if(t.w<6||t.h<6)continue;t.patch=describe(Float32Array.from(sample(p.frame,t.cx,t.cy,t.w,t.h,this.grid,this.buffer)));this.items.set(id,t);fresh.push(t);}
   for(const f of this.frames.slice(from+1))for(const t of fresh)this.#move(t,f);
   this.#exclusive();return true;
  }
@@ -76,14 +79,20 @@ export class ItemFollower{
    if(to)[x,y,s]=to;else{step/=2;zoom/=2;}}
   return {x,y,s,score:best};
  }
+ // Searching starts where the item should be by now. Not there: every place it can have reached
+ // since it was last found, nearest first. A second place that fits as well is no answer.
  #move(t,f){
-  const dt=Math.max(1,f.at-t.at),size=Math.sqrt(t.w*t.h)*t.s,others=[...this.items.values()].filter(o=>o!==t&&!o.lost&&o.at===f.at),mid=a=>a.sort((p,q)=>p-q)[a.length>>1];
-  let r=this.#climb(t,f,t.cx+t.vx*dt,t.cy+t.vy*dt,t.s);
-  // Lost its place: start again from standing still, from what the other items did, and from a ring around.
-  if(r.score<this.rule.regain){const starts=[[t.cx,t.cy]];if(others.length)starts.push([t.cx+mid(others.map(o=>o.vx))*dt,t.cy+mid(others.map(o=>o.vy))*dt]);for(let a=0;a<8;a++)starts.push([t.cx+Math.cos(a*Math.PI/4)*size*.35,t.cy+Math.sin(a*Math.PI/4)*size*.35]);
-   for(const [x,y] of starts){if(this.#fit(t,f,x,y,t.s)<r.score-.35)continue;const q=this.#climb(t,f,x,y,t.s);if(q.score>r.score+.01)r=q;if(r.score>=this.rule.regain)break;}}
-  this.#fit(t,f,r.x,r.y,r.s);const inner=markings(this.grid,t.patch.v,this.buffer,this.rule.plain),shift=Math.max(...this.mean.map((m,c)=>Math.abs(m-t.patch.mean[c]))),good=r.score>=(t.lost?this.rule.regain:this.rule.keep)&&shift<=this.rule.colour&&(inner===null||inner>=this.rule.inner)&&Math.hypot(r.x-t.cx,r.y-t.cy)<=size*1.2;
-  t.score=r.score;t.lost=!good;if(good){const a=Math.min(1,dt/80);t.vx+=a*((r.x-t.cx)/dt-t.vx);t.vy+=a*((r.y-t.cy)/dt-t.vy);t.cx=r.x;t.cy=r.y;t.s=r.s;}else{t.vx=t.vy=0;}
+  const gone=Math.max(1,f.at-t.found),size=Math.sqrt(t.w*t.h)*t.s,others=[...this.items.values()].filter(o=>o!==t&&!o.lost&&o.at===f.at),mid=a=>a.sort((p,q)=>p-q)[a.length>>1],{regain,keep,reach,most}=this.rule;
+  let r=this.#climb(t,f,t.cx+t.vx*gone,t.cy+t.vy*gone,t.s),twin=false;
+  if(r.score<regain){
+   const limit=Math.min(most,.35+reach*gone/1000),starts=[[t.cx,t.cy]];if(others.length)starts.push([t.cx+mid(others.map(o=>o.vx))*gone,t.cy+mid(others.map(o=>o.vy))*gone]);
+   for(let d=.35;d<=limit+1e-9;d+=.35){const n=Math.round(8*d/.35);for(let a=0;a<n;a++)starts.push([t.cx+Math.cos(a*2*Math.PI/n)*size*d,t.cy+Math.sin(a*2*Math.PI/n)*size*d]);}
+   const found=starts.map(([x,y])=>({x,y,v:this.#fit(t,f,x,y,t.s)})).sort((a,b)=>b.v-a.v).slice(0,5).map(p=>this.#climb(t,f,p.x,p.y,t.s)).sort((a,b)=>b.score-a.score);
+   if(found[0].score>r.score+.01)r=found[0];twin=found.some(q=>q.score>=r.score-.03&&Math.hypot(q.x-r.x,q.y-r.y)>size*.4);
+  }
+  this.#fit(t,f,r.x,r.y,r.s);const inner=markings(this.grid,t.patch.v,this.buffer,this.rule.plain),shift=Math.max(...this.mean.map((m,c)=>Math.abs(m-t.patch.mean[c]))),far=Math.hypot(r.x-t.cx,r.y-t.cy);
+  const good=!twin&&r.score>=(t.lost||far>size*.7?regain:keep)&&shift<=this.rule.colour&&(inner===null||inner>=this.rule.inner)&&far<=size*Math.min(most,.35+reach*gone/1000)+1;
+  t.score=r.score;t.lost=!good;if(good){const a=Math.min(1,gone/80);t.vx+=a*((r.x-t.cx)/gone-t.vx);t.vy+=a*((r.y-t.cy)/gone-t.vy);t.cx=r.x;t.cy=r.y;t.s=r.s;t.found=f.at;}else if(gone>250)t.vx=t.vy=0;
   t.at=f.at;
  }
  // Two items can not be in one place: the weaker fit gives way.

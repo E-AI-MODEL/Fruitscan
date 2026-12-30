@@ -40,3 +40,15 @@ test('an overlooked item stays only without a contradiction',()=>{
  assert.equal(ask({instances:[{bbox:[110,100,80,80]}]}),0);assert.equal(ask({withheld:[{bbox:b,reason:'other product or background'}]}),0);assert.equal(ask({withheld:[{bbox:b,reason:'identity uncertain'}]}),1);assert.equal(ask({now:HELD_MS+1}),0);
 });
 test('a contour moves and grows with its item',()=>{assert.deepEqual(movedBox([90,90,120,120],[100,100,100,100],[200,50,200,200]),[180,30,240,240]);});
+const bytes=f=>new Set([...f.frames.map(q=>q.frame),f.pinned?.f.frame].filter(Boolean)).values().reduce((s,q)=>s+q.data.byteLength,0);
+test('an analysis that never answers does not keep pictures: bounded over 60 s',()=>{
+ for(const step of [16,100,400]){const f=new ItemFollower();f.see(frame([]),0,K);f.pin();let most=0,peak=0;for(let t=step;t<=60000;t+=step){f.see({data:new Uint8ClampedArray(W*H*4),width:W,height:H},t,K);most=Math.max(most,f.frames.length);peak=Math.max(peak,bytes(f));}
+  assert.ok(most<=25,`${most} frames at ${step} ms`);assert.ok(peak<=25*W*H*4,`${peak} bytes`);assert.equal(f.pinned,null,'the pin has expired');assert.equal(f.anchor([{id:1,bbox:[300,300,200,200]}]),false);assert.equal(f.items.size,0);}
+});
+test('the time limit is about the pinned frame: a new pin after a lost one works',()=>{
+ const at=t=>[disc(70+(t%4000)*.02,90)],f=new ItemFollower();f.see(frame(at(0)),0,K);f.pin();for(let t=40;t<=3000;t+=40)f.see(frame(at(t)),t,K);assert.equal(f.pinned,null);
+ assert.equal(f.pin(),3000);for(let t=3040;t<=3600;t+=40)f.see(frame(at(t)),t,K);assert.equal(f.anchor([{id:1,bbox:box(at(3000)[0])}]),true);const n=f.now(1);assert.equal(n.lost,false);assert.ok(iou(n.bbox,box(at(3600)[0]))>.85);
+});
+test('a slow answer inside the limit is brought up to date, one past it is refused',()=>{
+ for(const [late,ok] of [[1080,true],[1480,true],[1560,false]]){const at=t=>[disc(60+t*.05,90)],f=new ItemFollower();f.see(frame(at(0)),0,K);f.pin();for(let t=40;t<=late;t+=40)f.see(frame(at(t)),t,K);assert.equal(f.anchor([{id:1,bbox:box(at(0)[0])}]),ok,`${late} ms`);if(ok)assert.ok(iou(f.now(1).bbox,box(at(late)[0]))>.8);else assert.equal(f.now(1),null);}
+});
