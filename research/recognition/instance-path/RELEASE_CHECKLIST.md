@@ -9,6 +9,7 @@ Results: [README.md](README.md), round 3. Nothing here activates anything.
 - [x] Product, barcode, photo, manual choice, pause and inspector routes keep working (`npm run test:browser`).
 - [x] Labels, lines and contour move with every camera frame; no result older than 1.1 s is admitted.
 - [x] An item that is covered or replaced loses its label without waiting for the next analysis.
+- [x] A pause ends every barcode reading and lookup of the camera (`tests/barcode-pause-browser.mjs`).
 - [x] Memory of the follower is bounded, also when an analysis hangs (`tests/instance-follow.test.mjs`).
 - [x] CPU/WASM path complete. A GPU is optional, for the crop network only, after an equality check.
 - [x] Model files are checked against `data/instance-model-lock-3.json` at every start.
@@ -21,10 +22,11 @@ Results: [README.md](README.md), round 3. Nothing here activates anything.
 | 2 | **Test on real phones.** Everything on motion and speed here is simulated or on a desktop processor, also the slowed one. | owner, one mid-range Android and one iPhone | `instanceStats` recorded; analysis under 1.1 s from capture in nearly all cases; no visible blinking or trailing |
 | 3 | **Real video with several items** (kitchen table, bowl, hand in view). None was lawfully available here. | owner | recorded once with consent, scored with the frozen rules |
 | 4 | **Threads.** The runtime uses several threads only on a cross-origin isolated page (COOP/COEP headers). Without them each analysis takes longer. | site owner | headers checked against all product routes, or single-thread speed accepted |
-| 5 | **Slow devices and full tables.** Better since the worker change, not solved: seven items at 4x met the limits in 1 of 3 runs, at 6x in none. The reviewer's machine failed before and was not measured again. | reviewer: repeat on `37a8311`; then 2 | `tests/instance-follow-browser.mjs`, also with `EAI_ITEMS=7`, met on the slowest supported phone |
+| 5 | **Slow devices and full tables.** Met here at 1x and 4x with one, three and seven items (30 of 30); at 6x with seven items 3 of 5; with a third of a core or less for the whole browser never. The reviewer's machine failed on `654314d` in 5 of 5 runs and has not measured the later code. | reviewer: repeat on the newest commit and note the Chrome version; then 2 | `tests/instance-follow-browser.mjs`, also with `EAI_ITEMS=7`, met on the slowest supported phone |
 | 6 | **A grapefruit must not be called an orange.** Round 3: 187 definitely wrong orange names against 191 correct. The present labels cannot teach the difference. | owner: verified photos; then code | [PLAN-4.md](PLAN-4.md) carried out, with its fresh test |
+| 7 | **No wrong number.** On the identity holdout one item continued with a wrong number; the criterion was none. The rule was made stricter afterwards, without a new holdout. | code: unseen cut-outs, one run | no wrong number on images not used before |
 
-## To activate, after 1 to 6
+## To activate, after 1 to 7
 
 1. Host the three model files and the runtime next to the app; the paths are in `src/instance-worker.js`.
 2. Widen the loopback guard on purpose, first as an opt-in beta next to the shipped recogniser.

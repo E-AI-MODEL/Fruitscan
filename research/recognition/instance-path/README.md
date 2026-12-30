@@ -296,6 +296,48 @@ crossings, and the replacement got its own; that was 0 of 5 for the hidden apple
   half a core the shown place is older. Labels come earlier in nearly every row.
 * Light commands ran next to about the first 14 rows of the first series; they were kept (see `deviations`).
 
+### One pass per camera picture
+
+Frozen in [RUNTIME-PROTOCOL-2.md](RUNTIME-PROTOCOL-2.md), code of `df64ab5` against `7a4db55`, all 150 runs in `receipt-runtime-2.json`.
+**Fast enough on this machine at 1x and 4x with all cores. Not on a third of a core or less, and not measured on the reviewer's machine.**
+
+The reviewer's outcome can be imitated here by giving the whole browser about a quarter of a core; whether that is the cause there
+is not known. Runs that met every limit; place age (p95); frames per second; median time shown (lowest run):
+
+| Processor | Items | Page slowed | `7a4db55` | `df64ab5` |
+| --- | ---: | ---: | --- | --- |
+| all | 1 | 1x | 5 of 5; 32 ms; 60; 100% (100%) | 5 of 5; 33 ms; 60; 100% (100%) |
+| all | 1 | 4x | 5 of 5; 129 ms; 24; 100% (100%) | 5 of 5; 103 ms; 37; 100% (100%) |
+| all | 1 | 6x | 5 of 5; 214 ms; 14; 100% (100%) | 5 of 5; 180 ms; 21; 100% (100%) |
+| all | 3 | 1x | 5 of 5; 32 ms; 60; 100% (100%) | 5 of 5; 33 ms; 60; 100% (100%) |
+| all | 3 | 4x | 5 of 5; 115 ms; 23; 100% (100%) | 5 of 5; 111 ms; 37; 100% (100%) |
+| all | 3 | 6x | 4 of 5; 204 ms; 14; 100% (100%) | 5 of 5; 176 ms; 23; 100% (100%) |
+| all | 7 | 1x | 5 of 5; 32 ms; 60; 100% (100%) | 5 of 5; 34 ms; 60; 100% (100%) |
+| all | 7 | 4x | 5 of 5; 197 ms; 17; 100% (100%) | 5 of 5; 148 ms; 27; 100% (100%) |
+| all | 7 | 6x | 0 of 5; 278 ms; 10; 100% (100%) | 3 of 5; 229 ms; 16; 100% (100%) |
+| 0.5 core | 1 | 1x | 4 of 5; 181 ms; 20; 100% (95%) | 5 of 5; 132 ms; 28; 100% (100%) |
+| 0.5 core | 7 | 1x | 4 of 5; 209 ms; 18; 100% (100%) | 5 of 5; 179 ms; 23; 100% (100%) |
+| 0.35 core | 1 | 1x | 0 of 5; 351 ms; 12; 100% (100%) | 0 of 5; 322 ms; 15; 100% (90%) |
+| 0.35 core | 7 | 1x | 0 of 5; 410 ms; 10; 100% (75%) | 0 of 5; 318 ms; 13; 100% (94%) |
+| 0.3 core | 3 | 1x | 0 of 5; 622 ms; 8; 100% (95%) | 0 of 5; 451 ms; 11; 100% (83%) |
+| 0.25 core | 1 | 1x | 0 of 5; 794 ms; 7; 98% (69%) | 0 of 5; 390 ms; 12; 100% (82%) |
+
+* **Depends on the browser.** Pictures were handled twice because the video clock runs on between two pictures. That is so in the
+  Chrome 159 used here and not in the Chrome 145 of CI. There this part of the gain does not exist.
+* **Worse:** the lowest time shown at 0.35 core with one item and at 0.3 core. On all cores at 1x the place is 1 to 2 ms older.
+* **The machine varies between series:** half a core with seven items met the limits in 1 of 3 runs before, now 4 of 5 with nearly the same code.
+* A late analysis no longer removes a name that was given in time, and does not renew it. A name never given in time is not shown;
+  before, it could appear when the next analysis overlooked the item.
+
+### After a pause, and a fresh number
+
+* **Barcodes** (`4c0de4a`, `8b698cc`): an answer or a product from before a pause starts nothing after it, in both scan modes. A picture
+  taken before the resume does not count either, also for recognition. `tests/barcode-pause-browser.mjs`, 24 cases.
+* **A fresh decision is final** (`7a4db55`): an item that got a new number cannot fall back to the old one by place. On development images
+  1 of 300 items more was renumbered and none wrongly. The identity table above was measured before this; its holdout is used
+  up, so this change has no fresh proof.
+* **Not changed:** the shipped recogniser, `detect()` in `src/app.js`, does not check for a pause while its answer is on the way.
+
 ## What runs
 
 ```
