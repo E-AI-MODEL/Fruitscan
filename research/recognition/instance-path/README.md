@@ -4,7 +4,7 @@
 are unchanged and request none of these files. No weights or photos are in Git.
 Protocol, fixed and pushed before holdout inference (commit `23abbf0`; later commits add results and report fields, no change to either system): [PROTOCOL.md](PROTOCOL.md).
 
-## Result on the fresh holdout
+## Round 1: the first fresh holdout
 
 769 photos, 651 individual targets, each photo run once per system in Chromium.
 
@@ -49,6 +49,42 @@ overlays fell from .821 to .771: 36 of the 129 come from the new boundary recove
 items that got no overlay before.
 
 Development gave the same picture (47 to 97 of 198 correct). All counts: [receipt.json](receipt.json).
+
+## Round 2: a second fresh holdout
+
+853 other photos, 1,120 individual targets, authors that occur nowhere else. Rules, code and model lock
+were frozen in `9fef61f` ([PROTOCOL-2.md](PROTOCOL-2.md)); each system ran once and nothing was changed afterwards.
+The box source is less complete than in round 1, so compare systems within this table, not with the table above.
+
+| | Shipped | Round 1 | Round 2 | Item by item, last clip frame | Live mode, last clip frame |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Targets located by any proposal | 273 | 956 | 956 | 925 | 925 |
+| Targets located by an admitted object | 239 | 615 | 585 | 550 | 562 |
+| **Located and correctly named** | **235** | **613** | **584** | 549 | 561 |
+| Wrong: on another target / another annotated product | 4 / 90 | 2 / 104 | 1 / 95 | 1 / 85 | 1 / 85 |
+| Wrong: in a pile of another product / product verified absent | 14 / 1 | 122 / 12 | 94 / 6 | 100 / 7 | 94 / 5 |
+| Admitted in a pile of the same product | 133 | 1129 | 1081 | 1064 | 1014 |
+| Admitted without any explaining annotation | 73 | 727 | 597 | 551 | 518 |
+| All admissions | 550 | 2709 | 2458 | 2357 | 2278 |
+| Verified precision (95% interval) | .683 (.621-.741) | .719 (.641-.786) | .749 (.668-.822) | .740 (.651-.814) | .752 (.670-.821) |
+| Conservative precision (95% interval) | .427 (.377-.481) | .226 (.196-.258) | .238 (.205-.273) | .233 (.200-.267) | .246 (.214-.281) |
+
+| Paired comparison (photos resampled) | Correct targets, 95% interval | Verified precision, 95% interval | Photos better / worse |
+| --- | ---: | ---: | ---: |
+| Round 2 minus shipped | +349 (285 to 416) | +.066 (-.017 to .147) | 208 / 23 |
+| Round 2 minus round 1 | -29 (-49 to -12) | +.030 (.006 to .059) | 13 / 32 |
+| Live mode minus item by item | +12 (0 to 25) | +.012 (-.005 to .029) | 25 / 14 |
+
+What the fixed rules say:
+
+* **Round 2 replaces round 1 as the research configuration, narrowly.** The precision interval is above zero and
+  95.3% of the correct targets are kept; the limit was 95%. The price is real: 29 fewer correct targets.
+* **Better precision than the shipped detector is not claimed.** That interval includes zero, as in round 1.
+* **Live mode equals judging every item in every frame** on these synthetic clips, with at most 4 crops per frame.
+
+Also true: round 2 makes **more wrong admissions in absolute number** than the shipped detector (196 against 109), because it
+admits more, and its **conservative precision is clearly lower**. The 597 unexplained admissions were not reviewed.
+State and overlays were not scored: this split has no state labels or masks.
 
 ## What runs
 
@@ -142,6 +178,7 @@ terms; whether that matters for a product is a legal question this work does not
 
 Fit: 7,444 proposals from 1,742 photos, 771 with a state label. No author occurs in two splits, and
 COCO 2017 photos and ids from earlier research here are removed (`plan_splits.py`).
+Round 2 adds 9,915 proposals from new photos (`plan_round2.py`), without state labels: 17,359 proposals from 4,102 photos.
 `form_labels.json` holds image ids and labels only.
 
 ## Checks
@@ -242,6 +279,8 @@ python3 $R/score_overlays.py qualified.json masks.json masks test instance.json
 * State labels and the blinded review were made by the AI assistant that also wrote this code (blind
   to predictions and to system name respectively). No person has checked them yet. Open Images labels
   contain errors, such as lemons marked as oranges.
+* **GPU speed is unknown.** Equal output was checked with a software adapter only; no real device was measured.
+  Where a GPU is used the runtime download is about 22 MB instead of 11 MB.
 * Only four products. The earlier 52-photo holdout is private and was not rerun.
 * After a model or worker failure recognition stays off until the retry button is used.
 
