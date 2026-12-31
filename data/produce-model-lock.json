@@ -1,5 +1,5 @@
 {
- "purpose": "The models of the product engine (src/product-engine.mjs) and their runtime. contour: shipped detector with the outline model. combined: also the second detector. A build with none of them in public/produce-model keeps the shipped detector and colour rule. No weights in Git.",
+ "purpose": "The models of the product engine (src/product-engine.mjs) and their runtime. contour: shipped detector with the outline model. combined: also the second detector. A build with none of them in public/produce-model keeps the shipped detector and colour rule. Of the weights only outline.onnx, trained here, is in Git (models/).",
  "model": {
   "name": "D-FINE-N, COCO 2017 only",
   "checkpoint": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth",
@@ -42,6 +42,7 @@
   "name": "EAI outline, 247,241 parameters, trained from nothing",
   "data": "Open Images V7 outline masks (annotations CC BY 4.0) and their photos (CC BY 2.0)",
   "code": "research/recognition/outline",
+  "file": "models/outline.onnx",
   "changed": "Own training; no other weights went in."
  },
  "engines": {

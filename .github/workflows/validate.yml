@@ -7,6 +7,26 @@ on:
 permissions:
   contents: read
 jobs:
+  # The engine that is published: the same browser tests, on a build with the outline model.
+  product-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PRODUCT_ENGINE: contour
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build:contour
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y -qq ffmpeg
+      - run: npm run test:browser
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

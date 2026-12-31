@@ -37,8 +37,9 @@ the picture: [RESULTS](../research/recognition/detector-pair/RESULTS.md). H1 is 
 
 Every build prints which engine it carries and writes it, with the hashes, to `product-engine.json`; H0 and H1 also get
 `product-engine-licenses.txt`. A release of H0 or H1 is made with its own command, never with `build`. The folder is ignored by Git.
+`npm run build:contour` fills it: the outline model comes from `models/` in this repository, the runtime from its npm package (`scripts/fetch_product_model.py`).
 In the browser the files are checked against the same hashes before use. `python scripts/build_produce_model.py` makes the detector file from its
-official source byte for byte; `outline.onnx` is this project's own training result and is delivered apart.
+official source byte for byte; `outline.onnx` is this project's own training result.
 
 **Rights.** Shipped detector: unchanged, as in the published scanner. Second detector (H1 only): D-FINE-N, checkpoint trained on COCO 2017 only, code and weights published under Apache-2.0; the checkpoints that saw
 Objects365 are not used, as their own README warns against assuming commercial use. Its backbone started from the publisher's own

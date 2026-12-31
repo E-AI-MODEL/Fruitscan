@@ -37,7 +37,7 @@ The adaptive and per-instance recognition paths remain local research options. N
 
 ## Product engine
 
-One engine gives names and contours to this page and to the mirror's product view: [docs/product-engine.md](docs/product-engine.md). It names the same four kinds as before: apple, banana, orange and carrot. Other produce can still be called one of those four by mistake. The candidate, H0, keeps the shipped detector and adds an outline model and tracking (`npm run build:contour`). The model files are not in Git. An ordinary build without them is the shipped scanner; a build with an incomplete or altered set stops.
+One engine gives names and contours to this page and to the mirror's product view: [docs/product-engine.md](docs/product-engine.md). It names the same four kinds as before: apple, banana, orange and carrot. Other produce can still be called one of those four by mistake. The candidate, H0, keeps the shipped detector and adds an outline model and tracking (`npm run build:contour`). That command brings in every file it needs. An ordinary build is the shipped scanner; a build with an incomplete or altered set stops.
 
 ## 2. Current coverage
 
