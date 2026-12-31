@@ -1,5 +1,5 @@
 {
- "purpose": "Opt-in detector for the concurrent mirror. Not requested by any page of the app; no weights in Git.",
+ "purpose": "The two models of the product engine (src/product-engine.mjs) and their runtime. A build without them in public/produce-model keeps the shipped detector and colour rule. No weights in Git.",
  "model": {
   "name": "D-FINE-N, COCO 2017 only",
   "checkpoint": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth",
@@ -21,6 +21,10 @@
    "sha256": "79977400e521c89dc21948bfad45dc866fad50bfbf6db198fe106b17c6523215",
    "bytes": 15306983
   },
+  "outline.onnx": {
+   "sha256": "6f182c4a49f9b0d735aff7ee0921df4e28f4667cf5f2abe95d1d22b8558bcbc4",
+   "bytes": 994540
+  },
   "ort.wasm.min.mjs": {
    "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265",
    "bytes": 48259
@@ -33,5 +37,11 @@
    "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
    "bytes": 20856
   }
+ },
+ "outline": {
+  "name": "EAI outline, 247,241 parameters, trained from nothing",
+  "data": "Open Images V7 outline masks (annotations CC BY 4.0) and their photos (CC BY 2.0)",
+  "code": "research/recognition/outline",
+  "changed": "Own training; no other weights went in."
  }
 }

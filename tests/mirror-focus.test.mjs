@@ -24,6 +24,13 @@ test('recognition holds through a missed detector turn only with current pixel e
  for(let at=180;at<=580;at+=80)t.see(picture(60+(at-100)/40),at,[1,1]);t.pin();assert.ok(t.accept([],580,580));assert.equal(t.current(580)[0].id,id);assert.ok(t.current(580)[0].bbox[0]>44);
  t.see(picture(90,null),660,[1,1]);assert.equal(t.current(660).length,0);assert.deepEqual(mirrorObservations(t.current(660),data,W,H,660),[]);assert.equal(t.current(1000).length,0);
 });
+test('an item that stayed in view keeps its number when the detector names it again after more than a second',()=>{
+ const t=new MirrorTracker();t.see(picture(60),100,[1,1]);t.pin();assert.ok(t.accept([p(60)],100,100));const id=t.current(100)[0].id;
+ for(let at=180;at<=1780;at+=80)t.see(picture(60+(at-100)/40),at,[1,1]);t.pin();assert.ok(t.accept([],1780,1780));assert.equal(t.current(1780)[0].id,id);
+ t.see(picture(103),1860,[1,1]);t.pin();assert.ok(t.accept([p(103)],1860,1860));assert.deepEqual(t.current(1860).map(q=>[q.id,q.seen]),[[id,1860]]);
+ // Another kind at that place is another item.
+ t.see(picture(103),1940,[1,1]);t.pin();assert.ok(t.accept([{...p(103),class:'orange'}],1940,1940));assert.deepEqual(t.current(1940).map(q=>[q.class,q.id!==id]),[['orange',true]]);
+});
 test('old inference and weak detections cannot display a product',()=>{
  const t=new MirrorTracker();t.see(picture(60),100,[1,1]);t.pin();assert.ok(!t.accept([p(60)],100,2300));assert.equal(t.current(2300).length,0);
  t.see(picture(60),2400,[1,1]);t.pin();assert.ok(t.accept([p(60,.57)],2400,2400));assert.equal(t.current(2400).length,0);

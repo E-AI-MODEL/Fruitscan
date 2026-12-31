@@ -21,3 +21,10 @@ Labels are incomplete, so all wrong names of both are also judged by eye, mixed,
 
 **Decides.** Held items on test, whole picture against whole picture, 95% interval over photographers. Shown if it is above zero
 and there are not more wrong names. The test photos are run once; nothing changes afterwards.
+
+## Moving pictures, fixed before the test clips are run
+
+Each photo with a held item becomes a clip of 6 seconds at 30 pictures a second: shifted, turned a little and scaled as by a hand (`clips.mjs`).
+Synthetic motion on real photos, not video. It goes through the real iframe, workers and tracker of the mirror. Counted: share of time that
+the right name is on the held item, share of time that any wrong name is shown, share of time with measured colours, changes of number. Shipped main
+f7ee2f5 against this engine; on development 45% against 65% of the time, colours 25% against 48%. Test clips are run once.
