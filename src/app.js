@@ -24,7 +24,7 @@ import {KINDS} from './outline.mjs';
 import {TRAINED,MISSES,makeProductObserver,contourWorker,contourView,contourJob,steadyContour,itemLook} from './product-engine.mjs';
 import {workerCall} from './worker-rpc.mjs';
 import {rebind} from './item-identity.mjs';
-import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,lateItems,replacedItems,mayHaveContour} from './item-follow.mjs';
+import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,Streaks,lateItems,replacedItems,mayHaveContour} from './item-follow.mjs';
 import {adaptiveObservedEnabled,makeAdaptiveInfer,AdaptiveObservationScheduler} from './adaptive-observation-client.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const mirror=mirrorSession();
@@ -84,7 +84,7 @@ const rel=p=>new URL(p,document.baseURI).href;
 const verifier=instanceRecognitionEnabled(),engine=TRAINED&&!verifier&&!adaptiveObservedEnabled()&&!researchRoiEnabled();
 // The product engine (product-engine.mjs) and the research recogniser give the same answers in form, so what follows an
 // item, keeps it through a hand and measures it is one and the same.
-const instanceObserver=verifier?makeInstanceObserver(rel('research-weights/')):engine?makeProductObserver(document.baseURI):null,instanceTracker=instanceObserver?new InstanceTracker():null,follower=instanceObserver?new ItemFollower():null,followCanvas=follower?document.createElement('canvas'):null;let scanPause=260,pauses=0;
+const instanceObserver=verifier?makeInstanceObserver(rel('research-weights/')):engine?makeProductObserver(document.baseURI):null,instanceTracker=instanceObserver?new InstanceTracker():null,follower=instanceObserver?new ItemFollower():null,streaks=new Streaks(),followCanvas=follower?document.createElement('canvas'):null;let scanPause=260,pauses=0;
 if(verifier)stage.dataset.instanceRecognition='enabled';if(engine)stage.dataset.productEngine='enabled';
 const adaptiveObserved=!instanceObserver&&adaptiveObservedEnabled();
 const adaptiveScheduler=adaptiveObserved?new AdaptiveObservationScheduler({infer:makeAdaptiveInfer(),cadenceMs:120,maxAgeMs:120}):null;
@@ -181,7 +181,7 @@ function clear(){
  quick.reset();returnToLive=false;
  $('scan-note').hidden=$('change-kind').hidden=true;
  stage.dataset.inspectorTop='false';
- instanceTracker?.reset();follower?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
+ instanceTracker?.reset();streaks.reset();follower?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
 function stopStream(){if(stream)for(const track of stream.getTracks())track.stop();stream=null;video.srcObject=null;}
 function model(){
  if(modelPromise)return modelPromise;
@@ -201,7 +201,7 @@ function model(){
 // The engine is opened when it is first needed, as the shipped detector is, not when somebody opens the page.
 async function openEngine(){
  busy=waitingModel=true;modelError=false;modelState='loading';modelStatus();
- try{await instanceObserver.ready();modelState='ready';}catch(e){console.warn('Herkenning:',String(e));modelError=true;modelState='failed';}
+ try{await instanceObserver.ready();modelState='ready';practise();}catch(e){console.warn('Herkenning:',String(e));modelError=true;modelState='failed';}
  modelStatus();busy=waitingModel=false;if(!modelError&&!['idle','paused'].includes(mode))detect(generation);
 }
 function warmModel(){if(engine){if(modelState!=='ready'&&!waitingModel)openEngine();return;}if(instanceObserver){if(!modelError){modelState='ready';modelStatus();}return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
@@ -213,7 +213,7 @@ function retryModel(){recoverObserver();lastScan=0;if(manualActive||manualBox)cl
 let practised=false;function practise(){if(practised||!surfaceCall)return;practised=true;surfaceCall({rounds:6},[],20000).catch(e=>{contourFailed(e);});}
 async function openCamera(){if(mirror){const media=mirror.borrow();if(!media?.active)throw Error('Camera niet beschikbaar');return media;}if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
 function cameraFailed(e){stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}
-async function switchCamera(){const token=++generation;resetSource();stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();else if(modelError)recoverObserver();practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
+async function switchCamera(){const token=++generation;resetSource();stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();else if(modelError)recoverObserver();if(!engine)practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
 function setPhotoMatte(){const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});try{g.drawImage(photo,0,0,12,12);const a=g.getImageData(0,0,12,12).data,tot=[0,0,0];let n=0;for(let y=0;y<12;y++)for(let x=0;x<12;x++)if(x===0||x===11||y===0||y===11){const i=(y*12+x)*4;if(a[i+3]<128)continue;for(let j=0;j<3;j++)tot[j]+=a[i+j];n++;}if(n)$('photo-matte').style.backgroundColor='rgb('+tot.map(v=>Math.round(v/n)).join(',')+')';}catch{$('photo-matte').style.backgroundColor='#222a2e';}}
 async function usePhoto(url,objectUrl=false){const token=++generation;resetSource(url===rel('fixtures/banana-single.jpg'));stopStream();clear();if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=objectUrl?url:null;mode='photo';setMenu(false);show();setStatus('Foto openen…');try{await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;photo.src=url;if(photo.complete&&photo.naturalWidth)resolve();});if(generation!==token)return;setPhotoMatte();
  $('photo-matte').style.backgroundImage='url("'+photo.src+'")';
@@ -280,7 +280,7 @@ async function detectInstances(token){
   // The very first analysis needs a frame of its own too, or its items cannot be followed.
   if(source===video&&detectionSource(source,iw,ih)!==roiFrame)drawFeed();
   const shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,width,height);const observedAt=shown===roiFrame?roiFrameAt:performance.now(),pixels=detectCtx.getImageData(0,0,width,height).data;if(shown===roiFrame)follower.pin();
-  const r=await instanceObserver.observe({pixels,width,height},{sourceWidth:iw,sourceHeight:ih,live:mode==='live',time:observedAt,generation:owner,middle:middleOf(shown,iw,ih),known:()=>tracks.filter(t=>!t.unseen&&follower.pinnedBox(t.id)).map(t=>({class:t.class,bbox:follower.pinnedBox(t.id)}))});
+  const r=await instanceObserver.observe({pixels,width,height},{sourceWidth:iw,sourceHeight:ih,live:mode==='live',time:observedAt,generation:owner,middle:middleOf(shown,iw,ih)});
   // A picture from before a pause, another source or the product scan says nothing about what is there after it.
   if(owner!==pictureOwner()||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;
   const named=r.instances.map(p=>({...p,observedAt,signature:detectedAppearance({class:p.class,bbox:p.bbox.map((v,i)=>v*(i%2?height/ih:width/iw))})})),prior=new Map(tracks.map(t=>[t.id,t.surface])),others=[...named,...r.withheld.filter(p=>p.detectorScore>=.3)].map(p=>p.bbox);
@@ -296,7 +296,7 @@ async function detectInstances(token){
   if(known)for(const id of replacedItems([...tracks,...instanceTracker.hidden].filter(t=>!follower.known(t.id)),follower,named))instanceTracker.forget(id);
   tracks=instanceTracker.update(named,done,source===video?observedAt:done,links);for(const t of tracks)t.neighbours=others.filter(b=>b.some((v,i)=>v!==t.bbox[i]));
   // The picture has moved on since the analysed frame: go to where each item is now.
-  if(known){const held=heldItems(instanceTracker.hidden,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:done}).concat(lateItems(instanceTracker.active,tracks,{pinned:id=>follower.pinnedBox(id),now:done}));follower.anchor(tracks,held,instanceTracker.hidden);tracks=[...tracks,...held];for(const t of tracks)placeFollowed(t);}
+  if(known){const lost=instanceTracker.hidden,held=heldItems(engine?lost.filter(t=>streaks.firm(t.id)):lost,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:done}).concat(lateItems(instanceTracker.active,tracks,{pinned:id=>follower.pinnedBox(id),now:done}));streaks.note(tracks,lost);follower.anchor(tracks,held,instanceTracker.hidden);tracks=[...tracks,...held];for(const t of tracks)placeFollowed(t);}
   if(source===video)answerAge=done-observedAt;
   // While names are only held, the next analysis is what they wait for.
   const waiting=known&&(tracks.some(t=>t.seen<observedAt)||!!links.wait.size);

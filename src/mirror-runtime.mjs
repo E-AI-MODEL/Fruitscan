@@ -1,4 +1,4 @@
-import {TRAINED,MISSES,confirmKnown,nameWorker,contourWorker,contourView,contourJob,steadyContour,itemLook} from './product-engine.mjs';
+import {TRAINED,MISSES,nameWorker,contourWorker,contourView,contourJob,steadyContour,itemLook} from './product-engine.mjs';
 import {movedBox} from './item-follow.mjs';
 import {mirrorRegion,sourcePrediction} from './mirror-focus.mjs';
 import {MirrorTracker} from './mirror-tracker.mjs';
@@ -55,7 +55,7 @@ export async function startMirrorScanner(session,video,data,base){
      const done=performance.now();rest=Math.max(160,Math.min(800,(done-started)*.28));
      if(barcode){const r=result.barcode,code=validGTIN(r?.text);if(code&&r.bbox&&done-captured<1000){const {x,y,width,height}=r.bbox,anchor=[(x+width/2)/frame.width,(y+height/2)/frame.height];if(anchor.every(v=>Number.isFinite(v)&&v>=0&&v<=1)){
        if(lastLookup?.code!==code){lastLookup={code,promise:lookupProduct(code).catch(()=>null)};}lastLookup.promise.then(p=>{if(p&&active()&&lastLookup?.code===code&&performance.now()-captured<950&&performance.now()-lastPicture<250)barcodeItem={at:captured,id:'barcode',name:p.name,anchor,properties:p.ingredientNames.slice(0,3).map(name=>({name,detail:'Ingrediënt'})),condition:{label:'',parts:[],colours:[]}};});
-     }}}else{const predictions=(result.predictions??[]).map(p=>TRAINED?{...p,signature:itemLook(vg,large,p)}:p).map(p=>sourcePrediction(p,region,w,h,frame.width,frame.height)).filter(Boolean);tracker.accept(TRAINED?confirmKnown(predictions,tracker.pinned()):predictions,captured,done);}
+     }}}else{const predictions=(result.predictions??[]).map(p=>TRAINED?{...p,signature:itemLook(vg,large,p)}:p).map(p=>sourcePrediction(p,region,w,h,frame.width,frame.height)).filter(Boolean);tracker.accept(predictions,captured,done);}
     }).catch(()=>{report('failed');stop();}).finally(()=>{last=performance.now();busy=false;});
    }
   }

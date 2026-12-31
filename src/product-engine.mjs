@@ -13,16 +13,11 @@ import {MARGIN} from './outline.mjs';
 import {surfaceBox} from './instance-surface.mjs';
 import {surfaceMask} from './engine.js';
 import {pairNames} from './detector-pair.mjs';
-import {iou,appearanceSignature} from './identity-tracking.mjs';
+import {appearanceSignature} from './identity-tracking.mjs';
 export const ENGINE=typeof __PRODUCT_ENGINE__!=='undefined'?__PRODUCT_ENGINE__:'shipped',TRAINED=ENGINE!=='shipped';
 export const FRAME=640,ADMIT=.58;
 const KNOWN=['apple','banana','orange','carrot'];
-// A new name needs ADMIT. A name that is there already, at that place, is confirmed by the same name from less: a hand
-// that turns or a blur lowers a score without making it something else. It never makes a name or changes one.
-export const CONFIRM=.5,SAME=.5;
-export function confirmKnown(predictions,known){
- return predictions.map(p=>p.score>=ADMIT||p.score<CONFIRM||!known.some(k=>k.class===p.class&&iou(k.bbox,p.bbox)>=SAME)?p:{...p,score:ADMIT,confirmed:true});
-}
+// A name needs ADMIT every time. A lower score that kept a name that was there already left wrong names on the screen longer.
 // How far around its box an item is looked at.
 export const margin=kind=>TRAINED||kind==='banana'?MARGIN:0;
 // How a followed item is put to contours(), the same for both: which rectangle, how large, compared with what. The side is
@@ -70,12 +65,11 @@ export function contourWorker(base,options={}){
 // The same engine in the form the page's follower and tracker take (makeInstanceObserver in instance-client.mjs).
 export function makeProductObserver(base,options){
  const worker=nameWorker(base,options);
- return {side:FRAME,ready:worker.ready,async observe({pixels,width,height},{sourceWidth,sourceHeight,known=()=>[],middle=null}){
+ return {side:FRAME,ready:worker.ready,async observe({pixels,width,height},{sourceWidth,sourceHeight,middle=null}){
   const map=(p,[x,y,w,h],fw,fh)=>({...p,bbox:[x+p.bbox[0]*w/fw,y+p.bbox[1]*h/fh,p.bbox[2]*w/fw,p.bbox[3]*h/fh]}),whole=[0,0,sourceWidth,sourceHeight],form=(p,seen,fw,fh)=>({class:p.class,score:p.score,confidence:p.score,detectorScore:p.score,form:'whole',reason:null,bbox:p.bbox,colour:itemColour(seen,fw,fh,p.bbox)});
   let seen=pixels.slice(),r=await worker.names({pixels,width,height}),ms=r.ms,all=r.predictions.filter(p=>KNOWN.includes(p.class)).map(p=>map(form(p,seen,width,height),whole,width,height));
   // As the page always did: when the whole picture gives nothing, its middle is looked at larger, where the caller gives one.
   if(middle&&!all.some(p=>p.score>=ADMIT)){const m=middle;seen=m.pixels.slice();const q=await worker.names(m);ms+=q.ms;const near=q.predictions.filter(p=>KNOWN.includes(p.class)).map(p=>map(form(p,seen,m.width,m.height),m.box,m.width,m.height));if(near.some(p=>p.score>=ADMIT))all=near;}
-  all=confirmKnown(all,known());
   return {ms,backend:r.backend,verified:0,instances:all.filter(p=>p.score>=ADMIT),withheld:all.filter(p=>p.score<ADMIT).map(p=>({...p,reason:'not sure enough'})),located:all};
  },restart:worker.restart,dispose:worker.dispose};
 }

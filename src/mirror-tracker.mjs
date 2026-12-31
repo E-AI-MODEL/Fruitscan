@@ -6,8 +6,6 @@ export class MirrorTracker{
  constructor(){this.follower=new ItemFollower({historyMs:2500});this.tracks=[];this.at=-Infinity;}
  reset(){this.follower.reset();this.tracks=[];this.at=-Infinity;}
  see(frame,at,k){this.at=at;this.follower.see(frame,at,k);this.place();}
- // The names of now, where they were in the picture that is being analysed.
- pinned(){return this.tracks.flatMap(({id,class:kind})=>{const bbox=this.follower.pinnedBox(id);return bbox?[{class:kind,bbox}]:[];});}
  pin(){return this.follower.pin();}
  place(){for(const t of this.tracks){const f=this.follower.now(t.id);t.unseen=!f||f.lost;if(t.unseen)continue;const from=t.bbox,to=f.bbox;if(t.surface?.box)t.surface.box=movedBox(t.surface.box,from,to);t.bbox=to;t.followedAt=this.at;}}
  accept(predictions,captured,now){

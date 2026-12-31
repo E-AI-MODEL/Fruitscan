@@ -12,7 +12,8 @@ follower and the screen; the engine keeps the models, in workers of one CPU thre
 | May a section be drawn on it? | a fit on that same outline | `ribbon.mjs` `fitMask` |
 
 A name never makes a contour, a contour never makes a name. An outline that is not sure gives no colours and no overlay; a sure outline
-whose shape does not fit gives colours and no overlay. A lower score can confirm a name that is there, at that place; it cannot make one.
+whose shape does not fit gives colours and no overlay. A name needs the full score every time.
+When an analysis misses an item, the page keeps a name only if the detector had given it twice in a row; the number stays either way.
 
 **One way to ask.** Sharing the calculation does not by itself give the same answer. Both entrances therefore also share how an item is put to it:
 `contourView` (rectangle, side, key), `contourJob` (time, the look of the item, the contour before it) and `steadyContour` (a jump gets no section). The side

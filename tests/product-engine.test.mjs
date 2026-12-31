@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {confirmKnown,contourJob,contourView,contourWorker,makeProductObserver,steadyContour,ADMIT,CONTOUR_SIDE} from '../src/product-engine.mjs';
+import {contourJob,contourView,contourWorker,makeProductObserver,steadyContour,ADMIT,CONTOUR_SIDE} from '../src/product-engine.mjs';
 import {outlineBox,outlineInput,outlineMask,outlineSpread,SIDE,OUTLINE} from '../src/outline.mjs';
 import {fitMask,fitRibbon} from '../src/ribbon.mjs';import {fitItem,surfaceCondition} from '../src/surface-fit.mjs';
 const S=64,mask=f=>{const m=new Uint8Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(f(x-31.5,y-31.5))m[y*S+x]=255;return {mask:m,width:S,height:S};};
@@ -26,10 +26,6 @@ test('visible colours need a sure surface, an overlay also a shape',()=>{
  const sure=fitItem({...job,outline:outlineMask(logits(m))});assert.equal(sure.registration.valid,false);assert.equal(surfaceCondition(sure,'banana').state,'observed');
  const unsure=fitItem({...job,outline:null});assert.equal(unsure.mask,null);assert.equal(surfaceCondition(unsure,'banana').state,'unknown');
  assert.equal(surfaceCondition(fitItem(job),'banana').state,'unknown','without the model a refused shape still shows no colours');
-});
-test('a lower score confirms the name that is there, and makes none',()=>{
- const p=(kind,score,x=0)=>({class:kind,score,bbox:[x,0,10,10]}),known=[{class:'banana',bbox:[1,0,10,10]}],scores=confirmKnown([p('banana',.52),p('apple',.55),p('banana',.55,40),p('banana',.4),p('orange',.9,60)],known).map(q=>q.score);
- assert.deepEqual(scores,[ADMIT,.55,.55,.4,.9]);assert.deepEqual(confirmKnown([p('banana',.52)],[]).map(q=>q.score),[.52]);
 });
 test('the page gets names in the pixels of its own source, and what is not sure enough apart',async()=>{
  const createWorker=()=>{const l=new Map();return {addEventListener:(k,f)=>l.set(k,f),removeEventListener(){},terminate(){},postMessage({id}){queueMicrotask(()=>l.get('message')({data:{id,result:{ms:1,backend:'wasm',predictions:[{class:'banana',score:.9,bbox:[10,10,20,20]},{class:'apple',score:.52,bbox:[40,10,20,20]}]}}}));}};};

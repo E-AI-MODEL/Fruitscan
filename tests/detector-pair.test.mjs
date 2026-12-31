@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {pairNames} from '../src/detector-pair.mjs';import {confirmKnown,makeProductObserver,nameWorker} from '../src/product-engine.mjs';
+import {pairNames} from '../src/detector-pair.mjs';import {makeProductObserver,nameWorker} from '../src/product-engine.mjs';
 const p=(kind,score,bbox=[100,100,200,200])=>({class:kind,score,bbox}),names=(a,b)=>pairNames(a,b,640,480).filter(q=>q.score>=.58).map(q=>[q.class,q.by]);
 test('what the shipped detector names stays, unless the other sees nothing of it there',()=>{
  assert.deepEqual(names([p('apple',.6)],[p('apple',.25)]),[['apple','shipped']]);assert.deepEqual(names([p('apple',.9)],[p('apple',.9)]),[['apple','both']]);
@@ -9,8 +9,8 @@ test('the other detector alone names small fruit, or what it is very sure of; tw
  const small=[10,10,60,60];assert.deepEqual(names([],[p('orange',.6,small)]),[['orange','other']]);assert.deepEqual(names([],[p('orange',.7)]),[]);assert.deepEqual(names([],[p('orange',.83)]),[['orange','other']]);
  assert.deepEqual(names([p('banana',.52)],[p('banana',.51)]),[['banana','both']]);assert.deepEqual(names([p('banana',.52)],[p('apple',.51)]),[]);assert.deepEqual(names([p('banana',.52)],[p('banana',.45)]),[]);
 });
-test('what is not admitted never reaches the threshold, but confirms a name that is there',()=>{
- const r=pairNames([],[p('orange',.7)],640,480);assert.equal(r.length,1);assert.ok(r[0].score<.58);assert.equal(confirmKnown(r,[p('orange',1)])[0].score,.58);assert.equal(confirmKnown(r,[])[0].score,.57);assert.deepEqual(pairNames([p('apple',.9)],[p('apple',.1)],640,480),[],'a contradicted name confirms nothing');
+test('what is not admitted never reaches the threshold',()=>{
+ const r=pairNames([],[p('orange',.7)],640,480);assert.equal(r.length,1);assert.ok(r[0].score<.58);assert.deepEqual(pairNames([p('apple',.9)],[p('apple',.1)],640,480),[],'a contradicted name is gone');
 });
 const worker=answer=>kind=>{const l=new Map();return {addEventListener:(k,f)=>l.set(k,f),removeEventListener(){},terminate(){},postMessage({id,frame}){queueMicrotask(()=>l.get('message')({data:{id,result:frame?{ms:5,backend:'wasm',predictions:answer(kind,frame)}:{backend:'wasm'}}}));}};};
 test('the shipped detector alone where only the contour model is in the build; both on the same picture otherwise',async()=>{

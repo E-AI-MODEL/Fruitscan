@@ -28,3 +28,16 @@ Each photo with a held item becomes a clip of 6 seconds at 30 pictures a second:
 Synthetic motion on real photos, not video. It goes through the real iframe, workers and tracker of the mirror. Counted: share of time that
 the right name is on the held item, share of time that any wrong name is shown, share of time with measured colours, changes of number. Shipped main
 f7ee2f5 against this engine; on development 45% against 65% of the time, colours 25% against 48%. Test clips are run once.
+
+## Second round of clips: wrong names stayed too long
+
+Written before the runs. On test clips H0 kept wrong names on the screen longer than the scanner of today. The cause was looked for on development clips only:
+22 clips of other produce that the shipped detector gives one of the four names, and the 37 held ones.
+
+*Choice, on development:* of the variants with right names and colours at least as often as today, the one with the least time of wrong names.
+
+*Check:* test photos of other produce that were never used as a clip and to which the shipped detector gives a name of .5 or more in a view. Once, today's scanner and H0
+in the same round, both entrances. The 41 held test clips are run again; that is a second use of them, and it chose nothing.
+
+*H0 is good enough when,* against today: wrong names on the new clips not proven longer (95% interval over photographers holds zero), and on the held clips right
+names and colours not fewer by more than 3 points. Whatever comes out is reported, and nothing is changed after it.
