@@ -332,7 +332,7 @@ is not known. Runs that met every limit; place age (p95); frames per second; med
 ### Less work per picture
 
 Frozen in [RUNTIME-PROTOCOL-3.md](RUNTIME-PROTOCOL-3.md), code of `11d7c18` against `b013946`, all 60 runs in `receipt-runtime-3.json`.
-**A fresher place in five of six rows and equal in the sixth, but not enough on a weak processor, and not measured on the reviewer's machine.**
+**A fresher place in five of six rows and equal in the sixth, but not enough on a weak processor, and still not enough on the reviewer's machine.**
 
 Why: the reviewer's machine (Chromium 158) met the unchanged test on `a9458ab` with one item at 1x and 4x and with seven at 1x. With seven
 at 4x the place was 283 ms old (limit 260) and the longest frame 490 ms; at 6x items were shown in 44% of the samples (63.3% of the time),
@@ -350,22 +350,26 @@ Runs that met every limit; median place age (p95); median longest frame; frames 
 | 0.7 core | 7 | 4x | 3 of 5; 259 ms; 200 ms; 13 | 3 of 5; 215 ms; 159 ms; 16 |
 
 * **Criterion 2 of the protocol was not met in full:** with five items on 0.7 core the longest frame became longer.
+* **Reviewer's machine, `11d7c18`:** met with one item at 1x and 4x and seven at 1x. **Not met with seven at 4x** (place error .196, limit .15; place
+  334 ms old, limit 260) **or 6x** (shown in 64.9% of the samples, 84.6% of the time; no p95 for the place error; place 437 ms old).
 * **Seven items on 0.7 core still fail 2 of 5**, both on the age of the place (260 and 273 ms); one of them showed the items 98.5% of the time.
 * Following gives the same places to the last bit (8,892 compared) and the drawing the same pixels (`tests/overlay-work-browser.mjs`).
 
 ### After a pause, and a fresh number
 
 * **Barcodes** (`4c0de4a`, `8b698cc`): an answer or a product from before a pause starts nothing after it, in both scan modes. A picture
-  taken before the resume does not count either, also for recognition. `tests/barcode-pause-browser.mjs`, 24 cases.
+  taken before the resume does not count either, also for recognition. `tests/barcode-pause-browser.mjs`, 26 cases.
 * **A fresh decision is final** (`7a4db55`): an item that got a new number cannot fall back to the old one by place. On development images
   1 of 300 items more was renumbered and none wrongly. The identity table above was measured before this; its holdout is used
   up, so this change has no fresh proof.
 * **The shipped recogniser** (`c3c141a`), `detect()` in `src/app.js`, now drops an answer from before a pause, a camera switch, a new photo or
-  another product, and looks again. `tests/shipped-pause-browser.mjs`, 20 cases without the flag. Names already on the screen before a
+  another product, and looks again. `tests/shipped-pause-browser.mjs`, 27 cases without the flag. Names already on the screen before a
   quick pause can stay until their own limit of 1.25 s, as before.
 * **What counts as a new picture** (`b013946`, `src/new-picture.mjs`): a picture whose capture time is not after the resume is refused, however
   long that takes. A clock is only disbelieved after at least 10 pictures over at least 1 s that would all be more than 5 s old; then two
   further pictures are required. Without frame callbacks the browser's count of decoded pictures decides; a frozen camera gives nothing.
+  Without a count either, the clock of the video is no evidence: the camera is opened again, once per resume, and its first picture counts.
+  That is also the way out for a scene that stands still. No camera or no picture within 8 s is reported, and nothing is read.
 
 ## What runs
 

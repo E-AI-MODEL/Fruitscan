@@ -6,7 +6,7 @@ import {chromium} from 'playwright';import assert from 'node:assert/strict';impo
 const root=process.env.EAI_DIST?path.resolve(process.env.EAI_DIST)+path.sep:fileURLToPath(new URL('../dist/',import.meta.url)),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'};
 const server=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end();}r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r);});await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 const A='3017620422003',B='4006381333931',C='5000112637922',browser=await chromium.launch({executablePath:process.env.EAI_CHROMIUM||process.env.FRUITSCAN_CHROMIUM_BIN||undefined});
-async function open({explicit,research,pages,first=A,camera}){
+async function open({explicit,research,pages,first=A,camera,blind}){
  const p=await browser.newPage({viewport:{width:390,height:844}}),errors=[],asked=[],waiting=[];p.setDefaultTimeout(9000);pages?.push(p);p.on('pageerror',e=>errors.push(e.message));
  await p.route('https://world.openfoodfacts.org/**',async r=>{const code=/product\/(\d+)/.exec(r.request().url())[1];asked.push(code);const answer=()=>r.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify({status:'success',code,product:{code,product_name:'Product '+code,product_type:'food',nutriments:{}}})}).catch(()=>{});if(p.hold)waiting.push(answer);else await answer();});
  // The fruit model never arrives: compiling it would only take time from what is tested here.
@@ -19,6 +19,8 @@ async function open({explicit,research,pages,first=A,camera}){
  },{A,B,first});
  // A camera that says when it took each picture, and after a resume first shows some that it took before.
  if(camera)await p.addInitScript(()=>{const V=HTMLVideoElement.prototype,real=V.requestVideoFrameCallback,play=V.play;let resumed=Infinity;V.play=function(){resumed=performance.now();return play.call(this);};globalThis.late=1500;V.requestVideoFrameCallback=function(f){return real.call(this,(now,m)=>f(now,{...m,captureTime:performance.now()-resumed<globalThis.late?resumed-20:performance.now()-10}));};});
+ // A browser that neither reports nor counts pictures.
+ if(blind)await p.addInitScript(()=>{const V=HTMLVideoElement.prototype;delete V.requestVideoFrameCallback;delete V.getVideoPlaybackQuality;});
  await p.goto(`http://127.0.0.1:${server.address().port}/${research?'?instance-recognition=1':''}`);await p.locator('#start').click();if(explicit)await p.locator('#product-mode').click();
  await p.waitForFunction(()=>globalThis.reads.length>0,null,{timeout:15000});
  return {p,errors,asked,release:()=>waiting.splice(0).forEach(f=>f()),waiting,
@@ -46,6 +48,8 @@ for(const research of [false,true])for(const explicit of [true,false])cases[`${e
 const type=async(t,code)=>{await t.p.locator('#barcode-input').fill(code);await t.p.locator('#barcode-form').evaluate(f=>f.requestSubmit());};
 cases['typed in while frozen: looked up and shown']=async pages=>{const t=await open({explicit:true,pages});await t.freeze();await type(t,C);await t.named(C);await t.answer();await t.p.waitForTimeout(200);assert.equal((await t.look()).name,'Product '+C);assert.deepEqual(t.asked,[C]);return t;};
 cases['typed in, then paused and resumed: the answer still counts']=async pages=>{const t=await open({explicit:true,pages});t.p.hold=true;await type(t,C);await until(()=>t.waiting.length);await t.freeze();await t.freeze();await t.p.waitForTimeout(150);t.release();await t.named(C);assert.deepEqual(t.asked,[C]);return t;};
+for(const research of [false,true])cases[`no signal for pictures${research?', research path':''}: the camera opens again, a typed product stays, the next code is read`]=async pages=>{const t=await open({explicit:true,research,pages,blind:true});await type(t,C);await t.named(C);await t.p.evaluate(()=>{const f=document.querySelector('#freeze');f.click();globalThis.shown='';f.click();});await t.answer();await t.p.waitForTimeout(900);
+ assert.equal((await t.look()).name,'Product '+C);assert.deepEqual(t.asked,[C]);await t.p.evaluate(B=>{globalThis.shown=B;},B);await t.flow();await t.named(B);assert.deepEqual(t.asked,[C,B]);return t;};
 for(const explicit of [true,false])cases[`photo with a barcode, ${explicit?'explicit':'automatic'}: looked up as before`]=async pages=>{const t=await open({explicit,pages,first:''});const png=await t.p.evaluate(()=>{const c=Object.assign(document.createElement('canvas'),{width:640,height:480}),g=c.getContext('2d');g.fillStyle='#1010e0';g.fillRect(0,0,640,480);return c.toDataURL('image/png').split(',')[1];});
  await t.flow();await t.p.locator('#file').setInputFiles({name:'b.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});await t.named(B);assert.deepEqual(t.asked,[B]);assert.equal((await t.look()).product,true);return t;};
 const only=process.env.EAI_CASE,list=Object.entries(cases).filter(([n])=>!only||n.includes(only)),failed=[];

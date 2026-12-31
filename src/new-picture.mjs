@@ -6,7 +6,7 @@
 //                 That is another clock, or one that stands still. It is remembered for that source.
 //   then          two pictures without a believable time, and 150 ms, are needed instead
 // So a wrong clock delays the scan by about six seconds at most, once; it never opens it to a believable old picture.
-export const PICTURE_RULE=Object.freeze({ahead:50,old:5000,row:10,rowMs:1000,pictures:2,settleMs:150,silentMs:1000});
+export const PICTURE_RULE=Object.freeze({ahead:50,old:5000,row:10,rowMs:1000,pictures:2,settleMs:150,silentMs:1000,openMs:8000});
 export class PictureClock{
  constructor(rule=PICTURE_RULE){this.rule=rule;this.source=undefined;this.start();}
  start(){this.row=0;this.since=0;this.wrong=false;}
