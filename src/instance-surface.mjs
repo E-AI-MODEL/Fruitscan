@@ -7,12 +7,11 @@
 import {surfaceMask} from './engine.js';
 import {selectRoiSurface} from './roi-adapter.mjs';
 import {boundaryEvidence} from './frontier-fusion.mjs';
-import {maskGeometry} from './xray.js';
-import {registerBanana,registerSurface} from './registration.js';
+import {fitMask as fitSurface} from './ribbon.mjs';
 export const SURFACE_RULE=Object.freeze({gradient:1,minStrong:.12,context:.12});
 const BACKGROUND=254;
 export function surfaceBox(bbox,width,height,pad){const [x,y,w,h]=bbox,x0=Math.max(0,x-w*pad),y0=Math.max(0,y-h*pad),x1=Math.min(width,x+w*(1+pad)),y1=Math.min(height,y+h*(1+pad));return x1-x0<12||y1-y0<12?null:[x0,y0,x1-x0,y1-y0];}
-export function fitSurface(mask,box,kind){const aspect=box[2]/box[3],shape=maskGeometry(mask,aspect,[0,0,1,1],kind==='banana'?42:18);return {shape,registration:kind==='banana'?registerBanana(mask,shape,aspect):registerSurface(mask,shape,aspect,kind)};}
+export {fitSurface};
 // Owner per pixel: 0 = this instance, 1.. = neighbours, 254 = background, 255 = unreached.
 export function observedOwnership(pixels,side,box,own,neighbours,{gradient}=SURFACE_RULE){
  const n=side*side,owner=new Uint8Array(n).fill(255),cost=new Float64Array(n).fill(Infinity),buckets=[],step=.25,boxes=[own,...neighbours];
