@@ -28,3 +28,11 @@ test('old inference and weak detections cannot display a product',()=>{
  const t=new MirrorTracker();t.see(picture(60),100,[1,1]);t.pin();assert.ok(!t.accept([p(60)],100,2300));assert.equal(t.current(2300).length,0);
  t.see(picture(60),2400,[1,1]);t.pin();assert.ok(t.accept([p(60,.57)],2400,2400));assert.equal(t.current(2400).length,0);
 });
+import {MirrorFrameClock,mirrorSurface} from '../src/mirror-frame.mjs';
+test('a running media clock does not refresh a stalled presented camera frame',()=>{
+ const clock=new MirrorFrameClock();assert.equal(clock.next({presented:0,count:0,mediaTime:0}),false);assert.equal(clock.next({presented:1,count:1,mediaTime:.1}),true);assert.equal(clock.next({presented:1,count:1,mediaTime:.8}),false);assert.equal(clock.next({presented:2,count:2,mediaTime:.9}),true);
+ const other=new MirrorFrameClock();assert.equal(other.next({count:1,mediaTime:1}),true);assert.equal(other.next({count:1,mediaTime:2}),false);
+});
+test('a blank or unsupported surface cannot create geometry or a colour bar',()=>{
+ const s=64,p=new Uint8ClampedArray(s*s*4).fill(128);assert.equal(mirrorSurface(p,s,'banana',[0,0,100,60],100),null);
+});
