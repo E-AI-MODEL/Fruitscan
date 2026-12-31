@@ -25,6 +25,14 @@ export function heldItems(hidden,{pinned,instances,withheld,now}){
  return hidden.flatMap(t=>{const b=pinned(t.id);if(!b||!inTime(t,now))return [];
   return instances.some(i=>iou(i.bbox,b)>=.3)||withheld.some(w=>w.reason==='other product or background'&&iou(w.bbox,b)>=.45)?[]:[asOf(t)];});
 }
+// Only a name that the detector gave in two analyses in a row is held through one that misses it. A look-alike is often named once and then
+// not again: that name goes at once. Its number stays, for when it is named again.
+export class Streaks{
+ constructor(least=2){this.least=least;this.of=new Map();}
+ reset(){this.of.clear();}
+ firm(id){return (this.of.get(id)?.n??0)>=this.least;}
+ note(seen,missed){const next=new Map();for(const {id} of seen){const o=this.of.get(id);next.set(id,{n:o&&!o.missed?o.n+1:1,missed:false});}for(const {id} of missed)if(!next.has(id)&&this.of.has(id))next.set(id,{n:this.of.get(id).n,missed:true});this.of=next;}
+}
 // An analysis that comes too late to be admitted, but finds an item that was already named. It may not renew
 // the name: the item stays as old as its last timely picture and goes when that one is HELD_MS old, as if this
 // analysis had overlooked it. An item that no analysis named in time is not shown by it.

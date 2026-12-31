@@ -1,0 +1,63 @@
+{
+ "purpose": "The models of the product engine (src/product-engine.mjs) and their runtime. contour: shipped detector with the outline model. combined: also the second detector. A build with none of them in public/produce-model keeps the shipped detector and colour rule. Of the weights only outline.onnx, trained here, is in Git (models/).",
+ "model": {
+  "name": "D-FINE-N, COCO 2017 only",
+  "checkpoint": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth",
+  "sha256": "41973938d2784d38a9836990d805b8392855ebf611aba55f0f7add90e110744c",
+  "code": "https://github.com/Peterande/D-FINE",
+  "revision": "c09540b2475cc6eff45b1e1322bbb28eea19bb26",
+  "license": "Apache-2.0",
+  "changed": "Exported for 384x512 and 512x384 with four of the 80 class scores. Nothing retrained.",
+  "build": "scripts/build_produce_model.py"
+ },
+ "runtime": {
+  "name": "onnxruntime-web",
+  "version": "1.22.0",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0.tgz"
+ },
+ "files": {
+  "produce.onnx": {
+   "sha256": "79977400e521c89dc21948bfad45dc866fad50bfbf6db198fe106b17c6523215",
+   "bytes": 15306983
+  },
+  "outline.onnx": {
+   "sha256": "6f182c4a49f9b0d735aff7ee0921df4e28f4667cf5f2abe95d1d22b8558bcbc4",
+   "bytes": 994540
+  },
+  "ort.wasm.min.mjs": {
+   "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265",
+   "bytes": 48259
+  },
+  "ort-wasm-simd-threaded.wasm": {
+   "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+   "bytes": 11210254
+  },
+  "ort-wasm-simd-threaded.mjs": {
+   "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+   "bytes": 20856
+  }
+ },
+ "outline": {
+  "name": "EAI outline, 247,241 parameters, trained from nothing",
+  "data": "Open Images V7 outline masks (annotations CC BY 4.0) and their photos (CC BY 2.0)",
+  "code": "research/recognition/outline",
+  "file": "models/outline.onnx",
+  "changed": "Own training; no other weights went in."
+ },
+ "engines": {
+  "contour": [
+   "outline.onnx",
+   "ort.wasm.min.mjs",
+   "ort-wasm-simd-threaded.wasm",
+   "ort-wasm-simd-threaded.mjs"
+  ],
+  "combined": [
+   "produce.onnx",
+   "outline.onnx",
+   "ort.wasm.min.mjs",
+   "ort-wasm-simd-threaded.wasm",
+   "ort-wasm-simd-threaded.mjs"
+  ]
+ }
+}

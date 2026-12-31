@@ -5,8 +5,8 @@ import './style.css';
 import './interface.css';
 import data from '../data/fruit-knowledge.json';
 import {texture,registerBanana,cameraPoint,registerSurface,warpReference,warpReferenceJob,stabilizeObservedFit} from './registration.js';
-import {coverRect,track,visibleSurface,surfaceMask} from './engine.js';
-import {appearanceSignature,appearanceDistance} from './identity-tracking.mjs';
+import {coverRect,track,visibleSurface} from './engine.js';
+import {appearanceDistance} from './identity-tracking.mjs';
 import {checkSurfaceContinuity,hasObservableContrast} from './surface-continuity.mjs';
 import {seedMotion,transportMotion} from './motion-registration.mjs';
 import {maskGeometry,visibleShape,renderSection,moleculeGlyph,peelMeter} from './xray.js';
@@ -19,10 +19,12 @@ import {researchRoiEnabled,makeRoiInfer} from './roi-client.js';
 import {instanceRecognitionEnabled,makeInstanceObserver,FRAME_SIDE} from './instance-client.mjs';
 import {InstanceTracker} from './instance-tracks.mjs';
 import {PictureClock,PICTURE_RULE} from './new-picture.mjs';
-import {fitItem,wideBox,surfaceCondition} from './surface-fit.mjs';
+import {fitItem,wideBox,surfaceCondition,measured} from './surface-fit.mjs';
+import {KINDS} from './outline.mjs';
+import {TRAINED,MISSES,makeProductObserver,contourWorker,contourView,contourJob,steadyContour,itemLook} from './product-engine.mjs';
 import {workerCall} from './worker-rpc.mjs';
 import {rebind} from './item-identity.mjs';
-import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,lateItems,replacedItems,mayHaveContour} from './item-follow.mjs';
+import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,Streaks,lateItems,replacedItems,mayHaveContour} from './item-follow.mjs';
 import {adaptiveObservedEnabled,makeAdaptiveInfer,AdaptiveObservationScheduler} from './adaptive-observation-client.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const mirror=mirrorSession();
@@ -53,7 +55,7 @@ const anatomyText={apple:'Klokhuis · pitten',banana:'Vaatbundels · vruchtvlees
 let lastCropScan=-Infinity;
 let photoFill=false,example=false,manualId=0;
 // The separate localhost benchmark measures raw detector output.
-const suggested=t=>!instanceObserver&&!reviewed(t,example);
+const suggested=t=>!verifier&&!reviewed(t,example);
 const canDescribe=t=>!suggested(t)||!!t.preview;
 // A recognised current object can receive species-level reference information without
 // a human approval. This does not certify identity or spatial registration.
@@ -79,8 +81,11 @@ const setStatus=t=>{$('status').textContent=t;stage.dataset.statusAlert=String(t
 function modelStatus(){if(!productMode&&!manualActive&&!manualBox&&(mode==='idle'||waitingModel)){if(modelState==='loading')setStatus(modelProgress===0?'Herkenning voorbereiden…':modelProgress<100?'Herkenning laden '+modelProgress+'%…':'Herkenning starten…');else if(modelState==='ready'&&mode==='idle')setStatus('Klaar');else if(modelState==='failed')setStatus('Herkenning niet beschikbaar');}$('retry').hidden=modelState!=='failed';}
 const rel=p=>new URL(p,document.baseURI).href;
 // Research alternative for the detector call below; null in every ordinary session.
-const instanceObserver=instanceRecognitionEnabled()?makeInstanceObserver(rel('research-weights/')):null,instanceTracker=instanceObserver?new InstanceTracker():null,follower=instanceObserver?new ItemFollower():null,followCanvas=follower?document.createElement('canvas'):null;let scanPause=260,pauses=0;
-if(instanceObserver)stage.dataset.instanceRecognition='enabled';
+const verifier=instanceRecognitionEnabled(),engine=TRAINED&&!verifier&&!adaptiveObservedEnabled()&&!researchRoiEnabled();
+// The product engine (product-engine.mjs) and the research recogniser give the same answers in form, so what follows an
+// item, keeps it through a hand and measures it is one and the same.
+const instanceObserver=verifier?makeInstanceObserver(rel('research-weights/')):engine?makeProductObserver(document.baseURI):null,instanceTracker=instanceObserver?new InstanceTracker():null,follower=instanceObserver?new ItemFollower():null,streaks=new Streaks(),followCanvas=follower?document.createElement('canvas'):null;let scanPause=260,pauses=0;
+if(verifier)stage.dataset.instanceRecognition='enabled';if(engine)stage.dataset.productEngine='enabled';
 const adaptiveObserved=!instanceObserver&&adaptiveObservedEnabled();
 const adaptiveScheduler=adaptiveObserved?new AdaptiveObservationScheduler({infer:makeAdaptiveInfer(),cadenceMs:120,maxAgeMs:120}):null;
 if(adaptiveObserved)stage.dataset.adaptiveObserved='enabled';
@@ -112,7 +117,7 @@ function show(){
 // Following itself stays in the page. In a worker it was measured to cost freshness: the work takes about
 // a millisecond, but its answer waits for the busy page, so every picture was shown a frame later.
 // Contours and barcodes, whose answer may come a little later, are worked out in workers where possible.
-let surfaceCall=follower&&typeof Worker==='function'?workerCall(()=>new Worker(new URL('./surface-worker.js',import.meta.url),{type:'module'}),{timeout:2500}):null;
+let surfaceCall=follower&&typeof Worker==='function'?engine?contourWorker(document.baseURI):workerCall(()=>new Worker(new URL('./surface-worker.js',import.meta.url),{type:'module'}),{timeout:2500}):null;
 let feedKey=null;
 // A camera picture covers its canvas and has nothing behind it; an opaque canvas need not be blended.
 const PICTURE=follower?{alpha:false}:undefined;
@@ -176,7 +181,7 @@ function clear(){
  quick.reset();returnToLive=false;
  $('scan-note').hidden=$('change-kind').hidden=true;
  stage.dataset.inspectorTop='false';
- instanceTracker?.reset();follower?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
+ instanceTracker?.reset();streaks.reset();follower?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
 function stopStream(){if(stream)for(const track of stream.getTracks())track.stop();stream=null;video.srcObject=null;}
 function model(){
  if(modelPromise)return modelPromise;
@@ -193,16 +198,22 @@ function model(){
  })().catch(e=>{modelPromise=null;modelState='failed';modelError=true;modelStatus();throw e;}).finally(()=>clearTimeout(timeout));
  return modelPromise;
 }
-function warmModel(){if(instanceObserver){if(!modelError){modelState='ready';modelStatus();}return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
+// The engine is opened when it is first needed, as the shipped detector is, not when somebody opens the page.
+async function openEngine(){
+ busy=waitingModel=true;modelError=false;modelState='loading';modelStatus();
+ try{await instanceObserver.ready();modelState='ready';practise();}catch(e){console.warn('Herkenning:',String(e));modelError=true;modelState='failed';}
+ modelStatus();busy=waitingModel=false;if(!modelError&&!['idle','paused'].includes(mode))detect(generation);
+}
+function warmModel(){if(engine){if(modelState!=='ready'&&!waitingModel)openEngine();return;}if(instanceObserver){if(!modelError){modelState='ready';modelStatus();}return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
 // Research path: a worker that failed stays broken until it is replaced. The button goes at once, so that a second
 // press cannot end the new worker while it is at work.
-function recoverObserver(){modelError=false;if(!instanceObserver)return;instanceObserver.restart();modelState='ready';modelStatus();}
+function recoverObserver(){modelError=false;if(!instanceObserver)return;instanceObserver.restart();modelState=engine?'idle':'ready';modelStatus();}
 function retryModel(){recoverObserver();lastScan=0;if(manualActive||manualBox)clear();if(mode==='paused')pause();if(mode==='idle')warmModel();else detect(generation);}
 // While the first analysis is still on its way the surface worker gets its code ready.
-let practised=false;function practise(){if(practised||!surfaceCall)return;practised=true;surfaceCall({rounds:6},[],20000).catch(e=>{console.warn(e);surfaceCall=null;});}
+let practised=false;function practise(){if(practised||!surfaceCall)return;practised=true;surfaceCall({rounds:6},[],20000).catch(e=>{contourFailed(e);});}
 async function openCamera(){if(mirror){const media=mirror.borrow();if(!media?.active)throw Error('Camera niet beschikbaar');return media;}if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
 function cameraFailed(e){stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}
-async function switchCamera(){const token=++generation;resetSource();stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();else if(modelError)recoverObserver();practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
+async function switchCamera(){const token=++generation;resetSource();stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();else if(modelError)recoverObserver();if(!engine)practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
 function setPhotoMatte(){const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});try{g.drawImage(photo,0,0,12,12);const a=g.getImageData(0,0,12,12).data,tot=[0,0,0];let n=0;for(let y=0;y<12;y++)for(let x=0;x<12;x++)if(x===0||x===11||y===0||y===11){const i=(y*12+x)*4;if(a[i+3]<128)continue;for(let j=0;j<3;j++)tot[j]+=a[i+j];n++;}if(n)$('photo-matte').style.backgroundColor='rgb('+tot.map(v=>Math.round(v/n)).join(',')+')';}catch{$('photo-matte').style.backgroundColor='#222a2e';}}
 async function usePhoto(url,objectUrl=false){const token=++generation;resetSource(url===rel('fixtures/banana-single.jpg'));stopStream();clear();if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=objectUrl?url:null;mode='photo';setMenu(false);show();setStatus('Foto openen…');try{await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;photo.src=url;if(photo.complete&&photo.naturalWidth)resolve();});if(generation!==token)return;setPhotoMatte();
  $('photo-matte').style.backgroundImage='url("'+photo.src+'")';
@@ -225,13 +236,7 @@ function placeFollowed(t){
  const f=t.manual?null:follower.now(t.id);if(!f)return;t.unseen=f.lost;if(f.lost)return;t.followedAt=roiFrameAt;const from=t.bbox,to=f.bbox;
  if(t.surface?.box)t.surface.box=movedBox(t.surface.box,from,to);if(t.neighbours)t.neighbours=t.neighbours.map(b=>movedBox(b,from,to));t.bbox=to;
 }
-function detectedAppearance(p){
- if(!['apple','banana','orange','carrot'].includes(p.class)||!p.bbox?.every(Number.isFinite))return null;
- const [x,y,w,h]=p.bbox;if(w<10||h<10)return null;
- try{appearanceCtx.clearRect(0,0,32,32);appearanceCtx.drawImage(detectCanvas,x,y,w,h,0,0,32,32);
- const pixels=appearanceCtx.getImageData(0,0,32,32).data,mask=surfaceMask(pixels,32,32,p.class);return appearanceSignature(pixels,32,32,mask);
- }catch{return null;}
-}
+const detectedAppearance=p=>itemLook(appearanceCtx,detectCanvas,p);
 // Research path: the photo that was asked for while another analysis was still on its way.
 let photoDue=null;
 async function detect(token=generation){if(productMode){scanBarcode();return;}if(instanceObserver&&busy&&mode==='photo')photoDue=pictureOwner();if(busy||modelError||manualActive||mode==='photo'&&manualBox)return;if(instanceObserver)return detectInstances(token);const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH||awaiting()&&source===video)return;busy=true;let taken=null;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||mode==='photo'&&manualBox||productMode||awaiting()&&source===video)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;
@@ -258,21 +263,31 @@ async function detect(token=generation){if(productMode){scanBarcode();return;}if
  if(token!==generation&&mode!=='idle'&&mode!=='paused'||mode==='photo'&&!productMode&&!manualActive&&!manualBox&&taken!==null&&taken!==pictureOwner())queueMicrotask(()=>detect(generation));}}
 // Same frame snapshot, guards and track contract as detect(); only the recogniser and
 // the identity memory differ. Items that are not whole keep their name without a fit.
+// The middle of the same picture, larger, for when the whole gives nothing: cut now, because the camera goes on. Live at most once
+// a second and only while there is no name.
+let middleAt=-Infinity;const middleCanvas=document.createElement('canvas');
+function middleOf(shown,iw,ih){
+ if(!engine||tracks.length||Math.max(iw,ih)<420||mode==='live'&&performance.now()-middleAt<1000)return null;middleAt=performance.now();
+ const w=iw*.68,h=ih*.68,box=[(iw-w)/2,(ih-h)/2,w,h],k=Math.min(1,640/Math.max(w,h)),width=middleCanvas.width=Math.round(w*k),height=middleCanvas.height=Math.round(h*k),g=middleCanvas.getContext('2d',{willReadFrequently:true});
+ g.drawImage(shown,...box,0,0,width,height);return {pixels:g.getImageData(0,0,width,height).data,width,height,box};
+}
 async function detectInstances(token){
+ if(engine&&modelState!=='ready')return openEngine();
  const source=getSource(),owner=pictureOwner();if(!source||token!==generation||awaiting()&&source===video)return;
  // Until a new photo has loaded, the element still holds the one before it; usePhoto asks again when it is there.
  if(source===photo&&!photo.complete)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;busy=true;
- try{setStatus('Scannen…');const scale=Math.min(1,FRAME_SIDE/Math.max(iw,ih)),width=Math.max(1,Math.round(iw*scale)),height=Math.max(1,Math.round(ih*scale));detectCanvas.width=width;detectCanvas.height=height;
+ try{setStatus('Scannen…');const scale=Math.min(1,(instanceObserver.side??FRAME_SIDE)/Math.max(iw,ih)),width=Math.max(1,Math.round(iw*scale)),height=Math.max(1,Math.round(ih*scale));detectCanvas.width=width;detectCanvas.height=height;
   // The very first analysis needs a frame of its own too, or its items cannot be followed.
   if(source===video&&detectionSource(source,iw,ih)!==roiFrame)drawFeed();
   const shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,width,height);const observedAt=shown===roiFrame?roiFrameAt:performance.now(),pixels=detectCtx.getImageData(0,0,width,height).data;if(shown===roiFrame)follower.pin();
-  const r=await instanceObserver.observe({pixels,width,height},{sourceWidth:iw,sourceHeight:ih,live:mode==='live',time:observedAt,generation:owner});
+  const r=await instanceObserver.observe({pixels,width,height},{sourceWidth:iw,sourceHeight:ih,live:mode==='live',time:observedAt,generation:owner,middle:middleOf(shown,iw,ih)});
   // A picture from before a pause, another source or the product scan says nothing about what is there after it.
   if(owner!==pictureOwner()||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;
   const named=r.instances.map(p=>({...p,observedAt,signature:detectedAppearance({class:p.class,bbox:p.bbox.map((v,i)=>v*(i%2?height/ih:width/iw))})})),prior=new Map(tracks.map(t=>[t.id,t.surface])),others=[...named,...r.withheld.filter(p=>p.detectorScore>=.3)].map(p=>p.bbox);
+  if(engine&&mode==='live')quick.observe(r.located.map(p=>({...p,observedAt})),performance.now());
   // A photo does not age; a camera frame counts from its capture, not from the end of the analysis.
   const done=performance.now(),known=source===video&&follower.pinnedAt===observedAt;
-  const placed=new Map(tracks.map(t=>[t.id,{class:t.class,bbox:t.bbox,askedAt:t.askedAt,box:t.surface?.registration?.valid&&!t.unseen&&t.identityLostAt!==t.seen?t.surface.box:null,condition:t.condition}]));
+  const placed=new Map(tracks.map(t=>[t.id,{class:t.class,bbox:t.bbox,askedAt:t.askedAt,box:measured(t.surface)&&!t.unseen&&t.identityLostAt!==t.seen?t.surface.box:null,condition:t.condition}]));
   // Match place with place at the same moment: where was each known item in the analysed frame?
   if(known)for(const t of tracks){const b=follower.pinnedBox(t.id);if(b){t.bbox=t.observedBox=b;t.velocity=[0,0];}}
   // Who is who, on what the analysed picture itself shows; only items that were never seen free of others,
@@ -281,7 +296,7 @@ async function detectInstances(token){
   if(known)for(const id of replacedItems([...tracks,...instanceTracker.hidden].filter(t=>!follower.known(t.id)),follower,named))instanceTracker.forget(id);
   tracks=instanceTracker.update(named,done,source===video?observedAt:done,links);for(const t of tracks)t.neighbours=others.filter(b=>b.some((v,i)=>v!==t.bbox[i]));
   // The picture has moved on since the analysed frame: go to where each item is now.
-  if(known){const held=heldItems(instanceTracker.hidden,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:done}).concat(lateItems(instanceTracker.active,tracks,{pinned:id=>follower.pinnedBox(id),now:done}));follower.anchor(tracks,held,instanceTracker.hidden);tracks=[...tracks,...held];for(const t of tracks)placeFollowed(t);}
+  if(known){const lost=instanceTracker.hidden,held=heldItems(engine?lost.filter(t=>streaks.firm(t.id)):lost,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:done}).concat(lateItems(instanceTracker.active,tracks,{pinned:id=>follower.pinnedBox(id),now:done}));streaks.note(tracks,lost);follower.anchor(tracks,held,instanceTracker.hidden);tracks=[...tracks,...held];for(const t of tracks)placeFollowed(t);}
   if(source===video)answerAge=done-observedAt;
   // While names are only held, the next analysis is what they wait for.
   const waiting=known&&(tracks.some(t=>t.seen<observedAt)||!!links.wait.size);
@@ -291,12 +306,14 @@ async function detectInstances(token){
    if(on?.class===t.class)t.askedAt=on.askedAt;
    if(on?.box&&on.class===t.class&&t.form==='whole'&&!t.geometryAmbiguous&&!t.unseen){t.surface=old;t.condition=on.condition;old.box=movedBox(on.box,on.bbox,t.bbox);carried++;continue;}
    if(known&&surfaceCall){t.surface=null;t.condition=surfaceCondition(null);carried++;continue;}
+   if(engine&&surfaceCall){t.surface=null;t.condition=surfaceCondition(null);continue;}
    t.surface=extractSurface(source,t,old);t.condition=measureSurface(source,t);if(known&&old?.section&&t.surface)keepPicture(t.surface,old);}
+  if(engine&&source===photo&&!await measurePhoto(source,owner))return;
   if(selected&&!tracks.some(t=>t.id===selected&&canVisualize(t)&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
   if(known)lastGeometry=carried?-Infinity:performance.now();
   // Rest in proportion to the measured load, as the Anatomiespiegel frame scheduler does.
   scanPause=waiting?0:Math.min(260,Math.max(30,r.ms*.25));stage.dataset.instanceStats=JSON.stringify({backend:r.backend,at:Math.round(known?roiFrameAt:observedAt),captured:Math.round(observedAt),ms:Math.round(r.ms),verified:r.verified,located:r.located.length,withheld:r.withheld.length,reasons:r.withheld.filter(p=>p.detectorScore>=.3).map(p=>[p.reason,+p.confidence.toFixed(2),...p.bbox.map(Math.round)]),instances:tracks.filter(t=>!t.unseen).map(t=>({id:t.id,class:t.class,form:t.form,confidence:+t.confidence.toFixed(3),bbox:t.bbox.map(Math.round),overlay:t.surface?.origin??null}))});
-  lastScan=performance.now();setStatus(tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderSoon();
+  lastScan=performance.now();setStatus(engine?mode==='live'?'Live':tracks.length?'Herkend':'Tik op een vrucht':tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderSoon();
  }catch(e){console.warn(e);
   // The failure of an analysis that no longer counts is not one of what is on the screen now: that gets a new worker.
   if(owner!==pictureOwner())instanceObserver.restart();else{modelError=true;modelState='failed';modelStatus();setStatus('Herkenning niet beschikbaar');}
@@ -305,23 +322,26 @@ async function detectInstances(token){
   const again=mode==='photo'?!productMode&&!manualActive&&!manualBox&&owner!==pictureOwner()&&(token===generation||photoDue===pictureOwner()):token!==generation&&mode!=='idle'&&mode!=='paused';
   photoDue=null;if(again)queueMicrotask(()=>detect(generation));}
 }
+// A photo stands still: all its contours at once, by the same worker as in the camera. False: overtaken.
+async function measurePhoto(source,owner){
+ const asked=tracks.map(t=>({t,view:surfaceView(source,t)})).filter(q=>q.view).slice(0,12);if(!asked.length||!surfaceCall)return true;
+ try{const jobs=asked.map(({t,view:{crop,...rest}})=>({...contourJob(rest,{...t,surface:null},{...rest,fitTime:performance.now()}),crops:[{box:rest.box,pixels:crop(rest.box)}]})),{fits}=await surfaceCall({jobs},jobs.map(j=>j.crops[0].pixels.buffer));
+  if(owner!==pictureOwner())return false;asked.forEach(({t},i)=>{const {surface,condition}=fits[i];if(!surface.lost){t.surface=surface;t.condition=condition;}});
+ }catch(e){contourFailed(e);return owner===pictureOwner();}
+ return true;
+}
 // What a contour is measured from: the pixels of the item in the picture on the screen.
 function surfaceView(source,t){
  if(!source||!mayHaveContour(t))return null;
- const [iw,ih]=intrinsic(source);const [x,y,w,h]=t.bbox;
- // The crop is fixed in source-pixel projection until another real detection.
- // Preserve a small motion budget around banana tips and radial fruit contours.
- const pad=t.class==='banana'?.13:0;
- const x0=cap(x-w*pad,0,iw),y0=cap(y-h*pad,0,ih),x1=cap(x+w*(1+pad),0,iw),y1=cap(y+h*(1+pad),0,ih);
- if(x1-x0<12||y1-y0<12||w<12||h<12)return null;const side=ROI_SIDE;
+ const [iw,ih]=intrinsic(source),view=contourView(t,{width:iw,height:ih,epoch:[generation,productGeneration,mode],...(engine?{}:{pad:t.class==='banana'?.13:0})});if(!view)return null;const {side}=view;
  const shown=source===video?roiFrameGeneration===generation&&roiFrame.width===iw&&roiFrame.height===ih?roiFrame:null:source;
  if(!shown)return null;
- // A followed crop moves with the item, so two of them compare like with like.
- const box=[x0,y0,x1-x0,y1-y0],key=JSON.stringify([generation,productGeneration,mode,t.id,t.class,t.seen,...(t.followedAt>=t.seen?['followed']:box)]);
  const pixels=b=>{crop.width=side;crop.height=side;cropCtx.drawImage(shown,...b,0,0,side,side);return cropCtx.getImageData(0,0,side,side).data;};
- return {side,box,key,width:iw,height:ih,crop:pixels,mode,observedFrame:source===video?roiFrameTimestamp:generation};
+ return {...view,crop:pixels,mode,observedFrame:source===video?roiFrameTimestamp:generation};
 }
 function extractSurface(source,t,previous=null){
+ // The page itself has only the colour rule. For what the outline model knows that is no second opinion.
+ if(engine&&!t.manual&&KINDS.includes(t.class))return null;
  const view=surfaceView(source,t);if(!view)return null;const pixels=view.crop(view.box),fit=fitItem({...view,pixels,item:t,previous,fitTime:performance.now()});
  if(fit.lost){t.identityLostAt=t.seen;return null;}return fit;
 }
@@ -657,7 +677,7 @@ function renderTargets(){
   const a=surf?.registration?.valid?surf.registration.anchors.center:surf?.sectionShape?.anchor||[.5,.55],anchor=[left+a[0]*fw,top+a[1]*fh];
   const radius=surf?.sectionShape?cap(Math.min(fw,fh)*surf.sectionShape.peak/surf.side,12,110):18;
   const options=[[anchor[0]+radius+cw/2+8,anchor[1]],[anchor[0]-radius-cw/2-8,anchor[1]],[anchor[0],anchor[1]+radius+ch/2+8],[anchor[0],anchor[1]-radius-ch/2-8]];
-  const candidates=options.map(([a,b])=>[cap(a,cw/2+6,vw-cw/2-6),cap(b,63+ch/2,vh-(!example&&!instanceObserver&&layer==='scan'&&$('inspector').hidden?154:82)-ch/2)]);
+  const candidates=options.map(([a,b])=>[cap(a,cw/2+6,vw-cw/2-6),cap(b,63+ch/2,vh-(!example&&!verifier&&layer==='scan'&&$('inspector').hidden?154:82)-ch/2)]);
   const cost=([a,b])=>{const dx=Math.max(0,Math.abs(a-anchor[0])-cw/2),dy=Math.max(0,Math.abs(b-anchor[1])-ch/2);return occupied.reduce((v,o)=>v+Math.max(0,cw-Math.abs(a-o[0]))*Math.max(0,ch-Math.abs(b-o[1]))*10,0)+Math.max(0,radius-Math.hypot(dx,dy))*55+Math.hypot(a-anchor[0],b-anchor[1])};
   // A followed label keeps its side of the item unless another one is clearly better.
   const usual=follower&&t.side!==undefined?candidates[t.side]:null,ranked=[...candidates].sort((a,b)=>cost(a)-(a===usual?30:0)-cost(b)+(b===usual?30:0)),point=ranked[0];if(follower)t.side=candidates.indexOf(point);occupied.push(point);t.tag=point;
@@ -668,7 +688,7 @@ function renderTargets(){
  quick.invalidate();updateQuick(performance.now());
 }
 function updateQuick(time){
- if(instanceObserver||example||productMode||!scanOn||manualBox||!$('inspector').hidden||
+ if(verifier||example||productMode||!scanOn||manualBox||!$('inspector').hidden||
     layer!=='scan'||!projection||awaiting()||!['photo','paused','live'].includes(mode))return quick.hide();
  const [w,h]=stageSize();
  const targets=tracks.filter(t=>t.place&&t.tag&&!t.unseen&&t.identityLostAt!==t.seen&&
@@ -760,7 +780,7 @@ async function drawApart(wanted){
  try{const picture=first?texture(now[0].image):null,answer=await surfaceCall({draws:now.map(({fit,width,height,options,kind})=>({fit,width,height,options,kind})),...(picture?{reference:{kind,picture}}:{})});
   sentReferences.add(kind);if(token!==generation||since!==pauses)return;
   now.forEach((d,i)=>{const data=answer.drawn[i];d.surf.job={key:d.key,work:data?{data,step:()=>true}:null};if(!data)d.surf.sectionKey=d.key;});
- }catch(e){console.warn(e);surfaceCall=null;}finally{surfaceOut=false;}
+ }catch(e){contourFailed(e);}finally{surfaceOut=false;}
 }
 function openProduct(){
  $('scan-note').hidden=$('change-kind').hidden=true;
@@ -833,11 +853,7 @@ function refreshGeometry(time){
 }
 function placeSurface(t,prev,newSurf,condition){
  if(!newSurf){if(t.identityLostAt===t.seen)t.confirmed=false;t.surface=null;t.condition={state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};if(t.identityLostAt===t.seen&&selected===t.id){selected=null;refViewer.hide();$('inspector').hidden=true;}return;}
- if(prev?.registration?.valid&&newSurf.registration?.valid){
-  const image=(s,p)=>[s.box[0]+p[0]*s.box[2],s.box[1]+p[1]*s.box[3]];
-  const a=image(prev,prev.registration.anchors.center),b=image(newSurf,newSurf.registration.anchors.center);
-  if(Math.hypot(a[0]-b[0],a[1]-b[1])>Math.max(t.bbox[2],t.bbox[3])*.32)newSurf.registration={valid:false,reason:'identity-jump',points:[],anchors:{}};
- }
+ steadyContour(prev,newSurf,t.bbox);
  if(follower&&prev?.section&&t.followedAt>=t.seen)keepPicture(newSurf,prev);
  t.surface=newSurf;t.condition=condition();
 }
@@ -845,20 +861,21 @@ function inSight(t,source){const [w,h]=stageSize(),r=sourceRect(source,w,h),[iw]
 // The same measurement in a worker, one at a time. Its answer belongs to the picture it was taken from:
 // the contour moves with the item to where that is by now. It is dropped when the item has been analysed
 // anew, lost or measured otherwise in the meantime, or after a pause or another source.
-let surfaceOut=false;
+let surfaceOut=false,contoursMissed=0;
+// The engine asks again, in a new worker without the reference pictures; elsewhere the page measures by itself from here on.
+function contourFailed(e){console.warn(e);sentReferences.clear();if(!engine||++contoursMissed>=MISSES)surfaceCall=null;}
 async function measureApart(time){
  if(surfaceOut)return;const source=getSource(),token=generation,since=pauses,jobs=[];if(source!==video||busy&&!tracks.length)return;const began=performance.now();lastGeometry=time;
  // In turns, the longest ago first. What lies outside the visible part of the picture can wait.
  const due=tracks.filter(t=>isCurrent(t,time,1100)&&!t.unseen&&inSight(t,source)).sort((a,b)=>(a.askedAt??-1)-(b.askedAt??-1)),most=workerDraws?Math.max(3,due.filter(t=>t.askedAt===undefined).length):3;due.length=Math.min(due.length,most);
  for(const t of due){t.askedAt=time;const prev=t.surface,view=surfaceView(source,t);if(!view){placeSurface(t,prev,null);jobs.push({t,gone:true});continue;}
   const {crop,...rest}=view,wide=t.neighbours&&wideBox(t.bbox,view.width,view.height),crops=[view.box,...wide?[wide]:[]].map(box=>workerDraws?{box}:{box,pixels:crop(box)});
-  const old=prev&&{pixels:prev.pixels,mask:prev.mask,registration:prev.registration,box:prev.box,fitTime:prev.fitTime,origin:prev.origin,motionSeed:prev.motionSeed,identityKey:prev.identityKey};
-  jobs.push({t,prev,seen:t.seen,bbox:t.bbox,job:{...rest,crops,fitTime:performance.now(),previous:old,item:{class:t.class,bbox:t.bbox,signature:t.signature,manual:t.manual,neighbours:t.neighbours}}});
+  jobs.push({t,prev,seen:t.seen,bbox:t.bbox,job:{...contourJob(rest,t,{...rest,fitTime:performance.now()}),crops}});
  }
  if(jobs.some(j=>j.gone))renderSoon();const asked=jobs.filter(j=>j.job);if(!asked.length)return;surfaceOut=true;
  // One copy of the picture as it is now, taken before anything can change it; the worker cuts the items out.
  try{const picture=workerDraws?createImageBitmap(roiFrame):null,sent=performance.now()-began,image=await picture,answer=await surfaceCall({jobs:asked.map(j=>j.job),...(image?{picture:image}:{})},image?[image]:asked.flatMap(j=>j.job.crops.map(c=>c.pixels.buffer)));
-  if(answer.unsupported){workerDraws=false;lastGeometry=-Infinity;return;}const {fits,ms}=answer;if(token!==generation||since!==pauses||mode!=='live'||productMode)return;
+  contoursMissed=0;if(answer.unsupported){workerDraws=false;lastGeometry=-Infinity;return;}const {fits,ms}=answer;if(token!==generation||since!==pauses||mode!=='live'||productMode)return;
   // One new contour per frame: each brings a layout and a first drawing. What changed meanwhile is asked again.
   let spent=0;for(let i=0;i<asked.length;i++){let {t,prev,seen,bbox}=asked[i];
    if(i){await new Promise(requestAnimationFrame);if(token!==generation||since!==pauses||mode!=='live'||productMode)return;}
@@ -868,11 +885,11 @@ async function measureApart(time){
    if(!tracks.includes(t)&&!prev&&!t.unseen){const next=tracks.find(k=>k.id===t.id);if(next&&!next.surface&&next.class===t.class&&mayHaveContour(next)&&isCurrent(next,performance.now(),1100)){t=next;seen=t.seen;}}
    if(!tracks.includes(t)||t.seen!==seen||(t.surface??null)!==(prev??null)||t.unseen){const next=tracks.find(k=>k.id===t.id);if(next&&!next.surface)next.askedAt=undefined;continue;}const start=performance.now(),{surface,condition}=fits[i];
    if(surface.lost){t.identityLostAt=t.seen;placeSurface(t,prev,null);}
-   else{surface.box=movedBox(surface.box,bbox,t.bbox);placeSurface(t,prev,surface,()=>surface.registration?.valid?condition:surfaceCondition(null));}
+   else{surface.box=movedBox(surface.box,bbox,t.bbox);placeSurface(t,prev,surface,()=>measured(surface)?condition:surfaceCondition(null));}
    renderSoon();spent+=performance.now()-start;
   }
   geometryRest=measureRest(Math.max(sent+spent,ms/2));
- }catch(e){console.warn(e);surfaceCall=null;}finally{surfaceOut=false;}
+ }catch(e){contourFailed(e);}finally{surfaceOut=false;}
 }
 // Followed contours stay in place without being measured anew, so on a slow phone measuring takes at
 // most about a quarter of the time and leaves the rest to following. Other paths keep 120 ms.
@@ -915,13 +932,15 @@ function followLoop(t){
  // A contour moves with its item, so measuring it again can wait; where the item is cannot. When frames take
  // longer than a camera picture lasts, the rest between two measurements grows with them, up to 1.2 s.
  const first=unmeasured(),rest=Math.min(1200,geometryRest*Math.max(1,(frameCost/40)**2));
- if(!surfaceOut&&(first||t-lastGeometry>=rest))jobs.push({late:first?1.5:(t-lastGeometry-rest)/Math.max(120,rest),run(){const before=lastGeometry;if(first)lastGeometry=-Infinity;refreshGeometry(t);if(!surfaceCall&&lastGeometry!==before)geometryRest=measureRest(performance.now()-begun);}});
+ // Without an item there is nothing to measure, and nothing that may hold up the search for a barcode.
+ if(!surfaceOut&&tracks.length&&(first||t-lastGeometry>=rest))jobs.push({late:first?1.5:(t-lastGeometry-rest)/Math.max(120,rest),run(){const before=lastGeometry;if(first)lastGeometry=-Infinity;refreshGeometry(t);if(!surfaceCall&&lastGeometry!==before)geometryRest=measureRest(performance.now()-begun);}});
  if(t-autoBarcodeAt>barcodeRest)jobs.push({late:(t-autoBarcodeAt-barcodeRest)/barcodeRest,run(){const start=performance.now();discoverBarcode();barcodeRest=cap(Math.max((performance.now()-start)*15,(barcodeReader?.workMs??0)*5),650,4000);}});
  jobs.sort((a,b)=>b.late-a.late);const job=jobs[0];if(job&&(frameCost<50||heavyAt!==1||job.late>=9)){job.run();heavyAt=1;}else heavyAt=0;
  frameSize=null;requestAnimationFrame(loop);
 }
 function pause(){resetAdaptiveContour();resetResearchContour();for(const t of tracks){t.lastDirectRoi=null;if(t.surface)t.surface.motionSeed=null;}if(mode==='paused'&&(manualActive||manualBox||tracks.some(t=>t.confirmed||t.preview||t.patch))){clear();}if(mode==='live'){mode='paused';pauses++;dropCameraLookup();video.pause();drawFeed();
- if(!productMode){for(const t of tracks){t.surface=extractSurface(video,t);t.condition=measureSurface(video,t);}if(selected&&!tracks.some(t=>t.id===selected&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}renderTargets();}
+ // The engine's contours moved with the picture that now stands still; measuring them by colour would replace them by worse.
+ if(!productMode){if(!engine)for(const t of tracks){t.surface=extractSurface(video,t);t.condition=measureSurface(video,t);}if(selected&&!tracks.some(t=>t.id===selected&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}renderTargets();}
  setStatus('Gepauzeerd');}else if(mode==='paused'){if(productMode)productBox=null;productLines=[];renderProductProperties();mode='live';quick.reset();if(instanceObserver)follower.reset();if(instanceObserver&&!productMode){instanceTracker.reset();tracks=[];selected=null;lastCondition=null;projection=null;refViewer.hide();$('inspector').hidden=true;stage.dataset.inspectorTop='false';targetRoot.replaceChildren();propertyRoot.replaceChildren();delete stage.dataset.instanceStats;}awaitPicture();video.play().catch(()=>{});lastScan=0;setStatus('Scannen…');}show();}
 $('product-mode').onclick=()=>toggleProduct(false); $('barcode-reset').onclick=resetProduct; $('barcode-form').onsubmit=e=>{e.preventDefault();const code=validGTIN($('barcode-input').value); if(!code){$('product-status').textContent='Controleer de barcode';return;}loadProduct(code,null);};
 $('retry').onclick=retryModel;$('start').onclick=()=>{if(modelError)recoverObserver();switchCamera()};$('rail-camera').onclick=switchCamera;$('freeze').onclick=pause;$('sample').onclick=$('sample-scan').onclick=()=>usePhoto(rel('fixtures/banana-single.jpg'));$('upload').onclick=$('upload-start').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files?.[0];if(f){if(f.size>20*1024*1024){setStatus('Foto maximaal 20 MB');return;}usePhoto(URL.createObjectURL(f),true)}e.target.value=''};$('scan-layer').onclick=()=>openDock('view-dock');$('close-inspector').onclick=()=>{if(productMode){$('inspector').hidden=true;renderProductProperties();return;}closeDetails()};for(const el of document.querySelectorAll('[data-layer]'))el.onclick=()=>setLayer(el.dataset.layer);$('info').onclick=$('start-info').onclick=()=>$('about').showModal();$('close-about').onclick=()=>{$('about').close();try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}};
@@ -931,7 +950,7 @@ $('home').onclick=()=>{resetSource();automaticProduct=false;sessionProducts.clea
 show();if(!mirror?.concurrent)requestAnimationFrame(loop);
 // The opt-in localhost observer still initializes its readiness indicator.
 // Production fetches COCO only after a camera / photo action.
-if(instanceObserver)setTimeout(warmModel,100);
+if(instanceObserver&&!engine)setTimeout(warmModel,100);
 // Embed only in the same-origin Anatomiespiegel host. The standalone app
 // keeps its normal camera, photo, gallery and barcode controls.
 if(mirror?.concurrent){

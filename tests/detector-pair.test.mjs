@@ -1,0 +1,25 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {pairNames} from '../src/detector-pair.mjs';import {makeProductObserver,nameWorker} from '../src/product-engine.mjs';
+const p=(kind,score,bbox=[100,100,200,200])=>({class:kind,score,bbox}),names=(a,b)=>pairNames(a,b,640,480).filter(q=>q.score>=.58).map(q=>[q.class,q.by]);
+test('what the shipped detector names stays, unless the other sees nothing of it there',()=>{
+ assert.deepEqual(names([p('apple',.6)],[p('apple',.25)]),[['apple','shipped']]);assert.deepEqual(names([p('apple',.9)],[p('apple',.9)]),[['apple','both']]);
+ assert.deepEqual(names([p('apple',.9)],[]),[]);assert.deepEqual(names([p('apple',.9)],[p('apple',.9,[400,100,200,200])]),[['apple','other']],'elsewhere is not there');assert.deepEqual(names([p('apple',.7)],[p('apple',.3),p('orange',.9,[105,100,200,200])]),[['apple','shipped']],'one name for one place');
+});
+test('the other detector alone names small fruit, or what it is very sure of; two doubts at one place are a name',()=>{
+ const small=[10,10,60,60];assert.deepEqual(names([],[p('orange',.6,small)]),[['orange','other']]);assert.deepEqual(names([],[p('orange',.7)]),[]);assert.deepEqual(names([],[p('orange',.83)]),[['orange','other']]);
+ assert.deepEqual(names([p('banana',.52)],[p('banana',.51)]),[['banana','both']]);assert.deepEqual(names([p('banana',.52)],[p('apple',.51)]),[]);assert.deepEqual(names([p('banana',.52)],[p('banana',.45)]),[]);
+});
+test('what is not admitted never reaches the threshold',()=>{
+ const r=pairNames([],[p('orange',.7)],640,480);assert.equal(r.length,1);assert.ok(r[0].score<.58);assert.deepEqual(pairNames([p('apple',.9)],[p('apple',.1)],640,480),[],'a contradicted name is gone');
+});
+const worker=answer=>kind=>{const l=new Map();return {addEventListener:(k,f)=>l.set(k,f),removeEventListener(){},terminate(){},postMessage({id,frame}){queueMicrotask(()=>l.get('message')({data:{id,result:frame?{ms:5,backend:'wasm',predictions:answer(kind,frame)}:{backend:'wasm'}}}));}};};
+test('the shipped detector alone where only the contour model is in the build; both on the same picture otherwise',async()=>{
+ const asked=[],createWorker=worker((kind,f)=>{asked.push([kind,f.pixels[0],f.pixels.length]);return kind==='shipped'?[p('apple',.8)]:[];});const f=()=>({data:new Uint8ClampedArray(640*480*4).fill(9),width:640,height:480});
+ assert.equal((await nameWorker('http://x/',{engine:'contour',createWorker}).names(f())).predictions.length,1);assert.deepEqual(asked,[['shipped',9,1228800]]);asked.length=0;
+ assert.equal((await nameWorker('http://x/',{engine:'combined',createWorker}).names(f())).predictions.length,0);assert.deepEqual(asked,[['shipped',9,1228800],['other',9,1228800]]);
+});
+test('the middle of the picture is only looked at when the whole gives no name, and lands in its own place',async()=>{
+ let n=0;const at=first=>makeProductObserver('http://x/',{engine:'contour',createWorker:worker((_,f)=>{n++;return f.width===640?first:[p('banana',.7,[10,20,30,40]),p('person',.9)];})}),frame=()=>({pixels:new Uint8ClampedArray(640*480*4),width:640,height:480}),middle=()=>({pixels:new Uint8ClampedArray(320*240*4),width:320,height:240,box:[200,150,640,480]}),o={sourceWidth:1280,sourceHeight:960};
+ const r=await at([]).observe(frame(),{...o,middle:middle()});assert.equal(n,2);assert.deepEqual(r.instances.map(q=>[q.class,q.bbox]),[['banana',[220,190,60,80]]]);n=0;
+ assert.deepEqual((await at([p('apple',.7,[1,1,20,20])]).observe(frame(),{...o,middle:middle()})).instances.map(q=>q.bbox),[[2,2,40,40]]);assert.equal(n,1);await at([]).observe(frame(),o);assert.equal(n,2);
+});
