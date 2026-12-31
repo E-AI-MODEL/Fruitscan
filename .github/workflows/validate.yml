@@ -7,12 +7,12 @@ on:
 permissions:
   contents: read
 jobs:
-  # The engine that is published: the same browser tests, on a build with the outline model.
+  # The engine that is published: the same browser tests, on a build with both detectors and the outline model.
   product-engine:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      PRODUCT_ENGINE: contour
+      PRODUCT_ENGINE: combined
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
-      - run: npm run build:contour
+      - run: npm run build:combined
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get install -y -qq ffmpeg
       - run: npm run test:browser

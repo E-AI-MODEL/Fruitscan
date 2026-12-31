@@ -23,3 +23,14 @@ test('the middle of the picture is only looked at when the whole gives no name, 
  const r=await at([]).observe(frame(),{...o,middle:middle()});assert.equal(n,2);assert.deepEqual(r.instances.map(q=>[q.class,q.bbox]),[['banana',[220,190,60,80]]]);n=0;
  assert.deepEqual((await at([p('apple',.7,[1,1,20,20])]).observe(frame(),{...o,middle:middle()})).instances.map(q=>q.bbox),[[2,2,40,40]]);assert.equal(n,1);await at([]).observe(frame(),o);assert.equal(n,2);
 });
+const stuck=(how)=>kind=>{const l=new Map();return {addEventListener:(k,f)=>l.set(k,f),removeEventListener(){},terminate(){},postMessage({id,frame}){const say=result=>l.get('message')?.({data:{id,result}});
+ if(kind==='shipped')return void queueMicrotask(()=>say(frame?{ms:5,predictions:[p('apple',.8)]}:{backend:'wasm'}));if(how==='opening')return;if(how==='broken')return void queueMicrotask(()=>l.get('message')({data:{id,error:'no'}}));
+ if(!frame)return void queueMicrotask(()=>say({}));if(how==='slow')setTimeout(()=>say({ms:9,predictions:[]}),1700);}};};
+test('a second detector that is not there yet, broken or late never keeps the shipped one from naming; a photo waits for it',async()=>{
+ const f=()=>({data:new Uint8ClampedArray(64),width:4,height:4}),n=how=>nameWorker('http://x/',{engine:'combined',createWorker:stuck(how)});
+ let w=n('opening'),r=await w.names(f(),{live:true});assert.deepEqual([r.predictions.length,r.second],[1,'none']);w.dispose();
+ w=n('broken');r=await w.names(f());assert.deepEqual([r.predictions.length,r.second],[1,'failed']);
+ w=n('slow');await w.names(f(),{live:true});await new Promise(ok=>setTimeout(ok,5));const at=performance.now();r=await w.names(f(),{live:true});assert.deepEqual([r.predictions.length,r.second],[1,'late']);assert.ok(performance.now()-at<1600);
+ r=await w.names(f(),{live:true});assert.equal(r.second,'late','not asked again while it still works on the last one');
+ r=await w.names(f());assert.deepEqual([r.predictions.length,r.second],[0,'ready'],'a photo gets the answer of both');
+});

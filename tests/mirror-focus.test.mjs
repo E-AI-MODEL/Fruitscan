@@ -7,7 +7,9 @@ const data=JSON.parse(fs.readFileSync(new URL('../data/fruit-knowledge.json',imp
 test('hand coordinates aim at both margins without losing whole-frame discovery',()=>{
  let left=[.03,.22,.11,.24],right=[.84,.22,.11,.24];
  assert.deepEqual(mirrorRegion(0,[left,right]),[0,0,1,1]);
- let a=mirrorRegion(1,[left,right]),b=mirrorRegion(4,[left,right]);assert.equal(a[0],0);assert.ok(a[2]>=.6);assert.ok(b[0]>=.39);assert.ok(b[0]+b[2]<=1);
+ let a=mirrorRegion(1,[left,right]),b=mirrorRegion(4,[left,right]);assert.equal(a[0],0);assert.ok(a[2]<=.5&&a[3]<=.5,'the view is really closer');assert.ok(b[0]>=.39);assert.ok(b[0]+b[2]<=1);
+ // A square in the camera picture, whatever its shape, with the whole hand in it.
+ for(const aspect of [9/16,1,16/9])for(const hand of [[.4,.4,.1,.12],[.02,.8,.2,.15],[.1,.1,.8,.8]]){const [x,y,w,h]=mirrorRegion(1,[hand],[],aspect);assert.ok(Math.abs(w*aspect-h)<1e-9);assert.ok(x>=0&&y>=0&&x+w<=1+1e-9&&y+h<=1+1e-9);if(hand[2]<.5)assert.ok(x<=hand[0]+1e-9&&y<=hand[1]+1e-9&&x+w>=hand[0]+hand[2]-1e-9&&y+h>=hand[1]+hand[3]-1e-9);}
  for(let t=0;t<45;t++){let r=mirrorRegion(t,[left,right]);assert.ok(r.every(v=>Number.isFinite(v)&&v>=0&&v<=1));assert.ok(r[0]+r[2]<=1.00001&&r[1]+r[3]<=1.00001);}
  assert.notDeepEqual(mirrorRegion(1),mirrorRegion(2));
 });

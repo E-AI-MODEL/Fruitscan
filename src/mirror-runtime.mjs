@@ -45,12 +45,12 @@ export async function startMirrorScanner(session,video,data,base){
   if(w&&h&&video.readyState>=2&&clock.next({presented,count,mediaTime:video.currentTime})){lastPicture=now;const f=read(small,sg,[0,0,1,1],w,h,256);tracker.see(f,now,[w/f.width,h/f.height]);
    const tracks=tracker.current(now);if(contours){if(tracks.length&&!measuring&&missed<MISSES&&now-lastCondition>=120){lastCondition=now;outline(tracks,w,h,now);}}else if(tracks.length&&now-lastCondition>=160){lastCondition=now;condition(tracks[conditionTurn++%Math.min(tracks.length,4)],w,h,now);}
    if(ready&&!busy&&now-last>=rest){
-    const barcode=now-lastBarcode>2500&&turn>0&&turn%4===0,region=barcode?[0,0,1,1]:mirrorRegion(turn,session.regions?.()??[],tracks.map(t=>t.bbox.map((n,i)=>n/(i%2?h:w))));
+    const barcode=now-lastBarcode>2500&&turn>0&&turn%4===0,region=barcode?[0,0,1,1]:mirrorRegion(turn,session.regions?.()??[],tracks.map(t=>t.bbox.map((n,i)=>n/(i%2?h:w))),w/h);
     if(barcode)lastBarcode=now;else turn++;
     // Barcode runs in a separate turn, not concurrently with the detector.
     if(barcode)turn++;
     const frame=read(large,lg,region,w,h,640),captured=tracker.pin();busy=true;let started=performance.now();
-    (barcode?engine.barcode(frame):engine.names(frame)).then(result=>{
+    (barcode?engine.barcode(frame):engine.names(frame,{live:true})).then(result=>{if(result.second)video.dataset.productSecond=result.second;
      if(!active()||w!==video.videoWidth||h!==video.videoHeight)return;
      const done=performance.now();rest=Math.max(160,Math.min(800,(done-started)*.28));
      if(barcode){const r=result.barcode,code=validGTIN(r?.text);if(code&&r.bbox&&done-captured<1000){const {x,y,width,height}=r.bbox,anchor=[(x+width/2)/frame.width,(y+height/2)/frame.height];if(anchor.every(v=>Number.isFinite(v)&&v>=0&&v<=1)){

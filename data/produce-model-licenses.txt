@@ -4,8 +4,8 @@ The product engine carries these parts. product-engine.json beside this file say
    CHANGED: exported to ONNX for 384x512 and 512x384 pictures, with four of its 80 class scores. The weights are as published.
    Trained by its publishers on COCO 2017 (annotations CC BY 4.0, https://cocodataset.org).
 2. outline.onnx, in "contour" and "combined": EAI outline model, trained from nothing on Open Images V7 (https://storage.googleapis.com/openimages/web/index.html):
-   outline masks by Google LLC, CC BY 4.0; photos listed there as CC BY 2.0. The list of every photo with its maker and address goes with
-   the model files (attribution-training.csv). No photo is part of the model file or of this application.
+   outline masks by Google LLC, CC BY 4.0; photos listed there as CC BY 2.0. The list of every photo with its maker and address is
+   product-engine-attribution.csv, beside this file. No photo is part of the model file or of this application.
 3. ort.wasm.min.mjs, ort-wasm-simd-threaded.wasm and .mjs: onnxruntime-web 1.22.0, unchanged, MIT License (text below).
    Notices of what is in it: https://github.com/microsoft/onnxruntime/blob/v1.22.0/ThirdPartyNotices.txt
 

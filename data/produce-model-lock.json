@@ -1,5 +1,5 @@
 {
- "purpose": "The models of the product engine (src/product-engine.mjs) and their runtime. contour: shipped detector with the outline model. combined: also the second detector. A build with none of them in public/produce-model keeps the shipped detector and colour rule. Of the weights only outline.onnx, trained here, is in Git (models/).",
+ "purpose": "The models of the product engine (src/product-engine.mjs) and their runtime. contour: shipped detector with the outline model. combined: also the second detector. A build with none of them in public/produce-model keeps the shipped detector and colour rule. outline.onnx, trained here, and produce.onnx, made from the checkpoint below, are in models/.",
  "model": {
   "name": "D-FINE-N, COCO 2017 only",
   "checkpoint": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth",
@@ -8,7 +8,8 @@
   "revision": "c09540b2475cc6eff45b1e1322bbb28eea19bb26",
   "license": "Apache-2.0",
   "changed": "Exported for 384x512 and 512x384 with four of the 80 class scores. Nothing retrained.",
-  "build": "scripts/build_produce_model.py"
+  "build": "scripts/build_produce_model.py",
+  "file": "models/produce.onnx"
  },
  "runtime": {
   "name": "onnxruntime-web",
