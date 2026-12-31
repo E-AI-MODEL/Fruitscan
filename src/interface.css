@@ -134,3 +134,12 @@ header{top:max(9px,env(safe-area-inset-top));left:12px;right:12px;align-items:fl
 /* Concurrent product engine has no second visible camera or second rail. */
 #stage[data-mirror-concurrent=true]{background:transparent}
 #stage[data-mirror-concurrent=true] :is(header,#rail,#welcome,#feed-canvas,#overlay,#targets,#property-labels,#reticle,#peel-spots,#quick,#inspector){visibility:hidden!important}
+
+/* A recognised individual must retain its live colour readout. Group markers
+   are deliberately still compact; no separate condition is invented for them. */
+#stage[data-mode=live][data-overview] .target:not([data-group=true]){
+ width:136px;min-height:62px;border-radius:12px;justify-items:stretch;gap:3px;
+ background:rgba(9,24,32,.45)
+}
+#stage[data-mode=live] .target:not([data-group=true]) :is(.target-meter,.target-meter-title){display:flex}
+#stage[data-mode=live] .target:not([data-group=true]) .target-meter[data-unknown=true]{opacity:.64}
