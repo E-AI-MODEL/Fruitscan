@@ -15,19 +15,26 @@ try{
  await p.goto(url);await click('#models-start');await p.waitForTimeout(900);assert.equal(model.length,0);await click('#models-back');
  for(const [kind,label] of Object.entries({pear:'Peer',lemon:'Citroen',avocado:'Avocado',orange:'Sinaasappel',apple:'Appel'})){
   await p.setInputFiles('#file','tests/fixtures/isolated-fruits/'+kind+'.jpg');
-  await p.waitForFunction(()=>['Tik op de naam','Tik op een vrucht'].includes(document.querySelector('#status').textContent),null,{timeout:65000});
+  await p.waitForFunction(()=>['Herkend','Tik op een vrucht'].includes(document.querySelector('#status').textContent),null,{timeout:65000});
   const proposed=p.locator('.target[data-proposal=true]');
   assert.equal(await p.locator('.property-label:visible').count(),0);
   assert.equal(await p.locator('#reference-canvas').isVisible(),false);
   if(await proposed.count()){
    console.log(kind,'proposal',await proposed.first().locator('.target-name').innerText());
-   await click('#layer-switch');await click('[data-rail-layer=structure]');
-   if(!await p.locator('#manual-pane').isVisible())await proposed.first().click();
+   assert.ok(await p.locator('#quick').isVisible());
+   assert.match(await p.locator('.quick-fact').innerText(),/kcal.*100 g/);
+   if(kind==='pear')await shot('first-info');
+   if(kind==='apple')await click('.quick-action');
+   else await proposed.first().click();
+   assert.equal(await p.locator('#manual-pane').isVisible(),false);
+   assert.equal(await p.locator('[data-layer=structure]').getAttribute('aria-pressed'),'true');
+   assert.match(await p.locator('#fruit-science').innerText(),/Voorbeeld/);
+   await click('#change-kind');
   }else await p.mouse.click(195,422);
   assert.ok(await p.locator('#manual-pane').isVisible());
   assert.equal(await p.locator('#nutrition-pane').isVisible(),false);
   assert.equal(await p.locator('#reference-canvas').isVisible(),false);
-  if(kind==='pear')await shot('confirm-pear');
+  if(kind==='pear')await shot('change-pear');
   await click('[data-manual='+kind+']');
   assert.equal(await p.locator('#fruit-label').innerText(),label);
   const target=p.locator('.target[data-proposal=false]').first();
@@ -58,7 +65,7 @@ try{
   const before=await ids();assert.equal(await p.locator('.property-label:visible').count(),0);
   if(file==='banana_orange'){
    assert.ok(before.length>=2);
-   await p.locator('.target').filter({hasText:'Sinaasappel'}).first().click();await click('[data-manual=orange]');
+   await p.locator('.target').filter({hasText:'Sinaasappel'}).first().click();assert.ok(!await p.locator('#manual-pane').isVisible());await click('#change-kind');await click('[data-manual=orange]');
    assert.deepEqual(await ids(),before);assert.equal(await p.locator('.target[data-proposal=true]').count(),before.length-1);
   }
   console.log('PASS neighbouring tracks',file,before);
