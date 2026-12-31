@@ -329,6 +329,30 @@ is not known. Runs that met every limit; place age (p95); frames per second; med
 * A late analysis no longer removes a name that was given in time, and does not renew it. A name never given in time is not shown;
   before, it could appear when the next analysis overlooked the item.
 
+### Less work per picture
+
+Frozen in [RUNTIME-PROTOCOL-3.md](RUNTIME-PROTOCOL-3.md), code of `11d7c18` against `b013946`, all 60 runs in `receipt-runtime-3.json`.
+**A fresher place in five of six rows and equal in the sixth, but not enough on a weak processor, and not measured on the reviewer's machine.**
+
+Why: the reviewer's machine (Chromium 158) met the unchanged test on `a9458ab` with one item at 1x and 4x and with seven at 1x. With seven
+at 4x the place was 283 ms old (limit 260) and the longest frame 490 ms; at 6x items were shown in 44% of the samples (63.3% of the time),
+the place 932 ms old, the longest frame 979 ms.
+
+Runs that met every limit; median place age (p95); median longest frame; frames per second:
+
+| Processor | Items | Page slowed | `b013946` | `11d7c18` |
+| --- | ---: | ---: | --- | --- |
+| all | 1 | 1x | 5 of 5; 33 ms; 34 ms; 60 | 5 of 5; 33 ms; 26 ms; 60 |
+| all | 1 | 4x | 5 of 5; 91 ms; 61 ms; 45 | 5 of 5; 76 ms; 53 ms; 49 |
+| all | 7 | 4x | 5 of 5; 124 ms; 87 ms; 33 | 5 of 5; 110 ms; 87 ms; 36 |
+| all | 7 | 6x | 5 of 5; 202 ms; 160 ms; 19 | 5 of 5; 176 ms; 114 ms; 22 |
+| 0.7 core | 5 | 4x | 1 of 5; 263 ms; 180 ms; 14 | 5 of 5; 217 ms; 190 ms; 17 |
+| 0.7 core | 7 | 4x | 3 of 5; 259 ms; 200 ms; 13 | 3 of 5; 215 ms; 159 ms; 16 |
+
+* **Criterion 2 of the protocol was not met in full:** with five items on 0.7 core the longest frame became longer.
+* **Seven items on 0.7 core still fail 2 of 5**, both on the age of the place (260 and 273 ms); one of them showed the items 98.5% of the time.
+* Following gives the same places to the last bit (8,892 compared) and the drawing the same pixels (`tests/overlay-work-browser.mjs`).
+
 ### After a pause, and a fresh number
 
 * **Barcodes** (`4c0de4a`, `8b698cc`): an answer or a product from before a pause starts nothing after it, in both scan modes. A picture
@@ -336,7 +360,12 @@ is not known. Runs that met every limit; place age (p95); frames per second; med
 * **A fresh decision is final** (`7a4db55`): an item that got a new number cannot fall back to the old one by place. On development images
   1 of 300 items more was renumbered and none wrongly. The identity table above was measured before this; its holdout is used
   up, so this change has no fresh proof.
-* **Not changed:** the shipped recogniser, `detect()` in `src/app.js`, does not check for a pause while its answer is on the way.
+* **The shipped recogniser** (`c3c141a`), `detect()` in `src/app.js`, now drops an answer from before a pause, a camera switch, a new photo or
+  another product, and looks again. `tests/shipped-pause-browser.mjs`, 20 cases without the flag. Names already on the screen before a
+  quick pause can stay until their own limit of 1.25 s, as before.
+* **What counts as a new picture** (`b013946`, `src/new-picture.mjs`): a picture whose capture time is not after the resume is refused, however
+  long that takes. A clock is only disbelieved after at least 10 pictures over at least 1 s that would all be more than 5 s old; then two
+  further pictures are required. Without frame callbacks the browser's count of decoded pictures decides; a frozen camera gives nothing.
 
 ## What runs
 
@@ -424,12 +453,16 @@ development) were tried and dropped.
 | --- | --- | --- |
 | [Open Images](https://storage.googleapis.com/openimages/web/index.html) train / validation / test | fit / development / holdout; boxes, group flags, human-verified absence, masks | annotations CC BY 4.0; only photos listed as CC BY 2.0 |
 | [D-FINE](https://github.com/Peterande/D-FINE) `dfine_n_coco` | detector, unchanged | code Apache-2.0; **weights Apache-2.0, confirmed by the author** for the COCO-only checkpoints in [issue #357](https://github.com/Peterande/D-FINE/issues/357). Not for the Objects365 variants, which are not used. |
-| [AugReg ViT](https://github.com/google-research/vision_transformer) Ti/16 | crop feature, converted to ONNX | code Apache-2.0; **right to redistribute the weights: not established** |
+| [AugReg ViT](https://github.com/google-research/vision_transformer) Ti/16 | crop feature, converted to ONNX | code Apache-2.0; weights declared Apache-2.0 by a distributor (below); **right to redistribute: not established** |
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.22.0 | browser runtime | MIT |
 
 A licence on code is not by itself permission to pass on weights. For the detector that permission was
 given in writing. For AugReg it is unresolved: the repository is Apache-2.0 and lists the checkpoint, but no statement
-covers the file itself, its ImageNet-21k lineage or our conversion of it. The field `license` in the model locks names the
+by its authors covers the file itself, its ImageNet-21k lineage or our conversion of it. The distributor timm does declare Apache-2.0
+for it. Our checkpoint, written in timm's format, has exactly the checksum of timm's public file (`check_distributor.py`), and on 3,447
+development crops our ONNX file and that model give the same names and states, also the 22 names within .001 of the limit
+(`receipt-provenance.json`). So it is the same network. But in timm's code the licence is a default for a whole family of models, and timm's
+README calls the consequences of ImageNet's non-commercial terms unclear. That is a declaration, not a clearance. The field `license` in the model locks names the
 licence of the *repository*; the locks are frozen and were not reworded. Until this is settled the weights stay private.
 COCO and ImageNet-21k photos have their own terms; whether that matters for a product is a legal question this work does not answer.
 
