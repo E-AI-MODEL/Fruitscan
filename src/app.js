@@ -1,3 +1,4 @@
+import {mirrorSession} from './mirror-session.mjs';
 import {liveView} from './live-view.js';
 import {reviewed,atPoint,replaceOne,fitChoice,slideValue} from './selection.mjs';
 import './style.css';
@@ -24,6 +25,7 @@ import {rebind} from './item-identity.mjs';
 import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,lateItems,replacedItems,mayHaveContour} from './item-follow.mjs';
 import {adaptiveObservedEnabled,makeAdaptiveInfer,AdaptiveObservationScheduler} from './adaptive-observation-client.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
+const mirror=mirrorSession();
 const propertyRoot=document.createElement('div');propertyRoot.id='property-labels';stage.append(propertyRoot);
 const detectCanvas=document.createElement('canvas'),detectCtx=detectCanvas.getContext('2d',{willReadFrequently:true});
 const appearanceCanvas=document.createElement('canvas'),appearanceCtx=appearanceCanvas.getContext('2d',{willReadFrequently:true});appearanceCanvas.width=appearanceCanvas.height=32;
@@ -194,7 +196,7 @@ function recoverObserver(){modelError=false;if(!instanceObserver)return;instance
 function retryModel(){recoverObserver();lastScan=0;if(manualActive||manualBox)clear();if(mode==='paused')pause();if(mode==='idle')warmModel();else detect(generation);}
 // While the first analysis is still on its way the surface worker gets its code ready.
 let practised=false;function practise(){if(practised||!surfaceCall)return;practised=true;surfaceCall({rounds:6},[],20000).catch(e=>{console.warn(e);surfaceCall=null;});}
-async function openCamera(){if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
+async function openCamera(){if(mirror){const media=mirror.borrow();if(!media?.active)throw Error('Camera niet beschikbaar');return media;}if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
 function cameraFailed(e){stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}
 async function switchCamera(){const token=++generation;resetSource();stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();else if(modelError)recoverObserver();practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
 function setPhotoMatte(){const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});try{g.drawImage(photo,0,0,12,12);const a=g.getImageData(0,0,12,12).data,tot=[0,0,0];let n=0;for(let y=0;y<12;y++)for(let x=0;x<12;x++)if(x===0||x===11||y===0||y===11){const i=(y*12+x)*4;if(a[i+3]<128)continue;for(let j=0;j<3;j++)tot[j]+=a[i+j];n++;}if(n)$('photo-matte').style.backgroundColor='rgb('+tot.map(v=>Math.round(v/n)).join(',')+')';}catch{$('photo-matte').style.backgroundColor='#222a2e';}}
@@ -905,3 +907,18 @@ show();requestAnimationFrame(loop);
 // The opt-in localhost observer still initializes its readiness indicator.
 // Production fetches COCO only after a camera / photo action.
 if(instanceObserver)setTimeout(warmModel,100);
+// Embed only in the same-origin Anatomiespiegel host. The standalone app
+// keeps its normal camera, photo, gallery and barcode controls.
+if(mirror){
+ stage.dataset.mirrorEmbedded='true';
+ const btn=document.createElement('button');btn.type='button';btn.id='mirror-return';btn.setAttribute('aria-label','Terug naar anatomie');
+ btn.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v7m-6-4 6-2 6 2m-6 4-4 6m4-6 4 6"/></svg><span>Anatomie</span>';
+ btn.onclick=()=>mirror.back();$('dock-bar').prepend(btn);
+ const back=document.createElement('button');back.type='button';back.id='mirror-return-start';back.textContent='Terug naar anatomie';back.onclick=()=>mirror.back();
+ document.querySelector('.start-controls').append(back);
+ // The parent owns the camera while this view is mounted. A photo or gallery
+ // mode would otherwise keep an unseen camera open, so use standalone for those.
+ for(const id of ['upload','sample-scan','upload-start','sample','models-start'])$(id).hidden=true;
+ $('home').querySelector('span').textContent='Stop';$('home').setAttribute('aria-label','Camera stoppen');$('home').onclick=()=>mirror.stop();
+ switchCamera();
+}
