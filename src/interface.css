@@ -126,3 +126,8 @@ header{top:max(9px,env(safe-area-inset-top));left:12px;right:12px;align-items:fl
 }
 #stage:has(#inspector:not([hidden])) .target[data-proposal=true]:not([aria-pressed=true]){display:none}
 #stage .target[data-preview=true] .target-name::after{content:''}
+
+/* Product mode in the Anatomiespiegel shares its active camera and rail. */
+#stage[data-mirror-embedded=true] #dock-bar #mirror-return span{font-size:9px}
+#stage[data-mirror-embedded=true] .start-alternatives{display:none}
+#mirror-return-start{background:#ffffff10;color:#e8f4f6;border:1px solid #d5f3fb30;border-radius:16px;min-height:44px}
