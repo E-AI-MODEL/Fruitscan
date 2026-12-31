@@ -1,0 +1,2095 @@
+{
+ "round": 3,
+ "commit": "43eb7352bd86659a70a78c0ff2765749bce5cefc",
+ "qualifiedSha256": "dba1c53ffc4b078bbb1f17c80b635e78b3bcf4712de64864ab5dc685b4c2bf6c",
+ "resultSha256": {
+  "live-final-coco.json": "a8a0bb9b6161b83137f0b366d456425e056c26c83d7fe368c5ad31b662978bd7",
+  "live-final-oi.json": "6b7be9eea948f7fd66a1fbc952854e27363b82841ddc0d1c60d048ecee3d382a",
+  "round2-final-coco.json": "c965b0efc674c3b46243fe2995d6ada23eca0017cf669c6f919d38de4ef15b89",
+  "round2-final-oi.json": "c69c484e036a476a09e426107a5c0b4da41039f16c31d71b7740f146f8d2fb82",
+  "round3-final-coco.json": "96f522d0acf8c58811ce2a511c9cbf12c8f6cac6b43822f4ab9fed8673ee06af",
+  "round3-final-oi.json": "2333e1031ec3fdfbc2197ad9a0fbd60adf285aeec7a1c6347aceb8e598836e2c"
+ },
+ "msPerPhoto": {
+  "final-oi": {
+   "live": [
+    178,
+    227
+   ],
+   "round2": [
+    605,
+    2439
+   ],
+   "round3": [
+    696,
+    3047
+   ]
+  },
+  "final-coco": {
+   "live": [
+    171,
+    262
+   ],
+   "round2": [
+    335,
+    627
+   ],
+   "round3": [
+    336,
+    627
+   ]
+  }
+ },
+ "note": "ms: median and p95, four pages at once on one desktop processor; not a phone",
+ "primary": {
+  "final-oi": {
+   "split": "final-oi",
+   "scenes": 1239,
+   "systems": {
+    "live": {
+     "counts": {
+      "scenes": 1239,
+      "targets": 1125,
+      "others": 1518,
+      "proposals": 1501,
+      "rawLocated": 306,
+      "rawLocatedOthers": 221,
+      "admitted": 816,
+      "acceptedLocated": 272,
+      "acceptedLocatedOthers": 157,
+      "correct": 265,
+      "wrongTarget": 7,
+      "wrongOther": 157,
+      "unmatched": 387,
+      "unmatchedInGroup": 175,
+      "unmatchedInOtherGroup": 117,
+      "unmatchedVerifiedAbsent": 7,
+      "unmatchedUnknown": 88,
+      "falseScenes": 177,
+      "form": {
+       "truth": {
+        "whole": 0,
+        "prepared": 0,
+        "unknown": 1125
+       },
+       "pairs": {
+        "unknown>unknown": 265
+       }
+      }
+     },
+     "rates": {
+      "rawGeometryRecall": 0.272,
+      "acceptedGeometryRecall": 0.24177777777777779,
+      "correctRecall": 0.23555555555555555,
+      "nameAccuracyGivenLocated": 0.9742647058823529,
+      "conservativePrecision": 0.3247549019607843,
+      "verifiedPrecision": 0.47920433996383366
+     },
+     "correctByClass": {
+      "apple": 71,
+      "banana": 44,
+      "orange": 119,
+      "carrot": 31
+     },
+     "interval95": {
+      "rawGeometryRecall": [
+       0.236,
+       0.309
+      ],
+      "correctRecall": [
+       0.203,
+       0.271
+      ],
+      "conservativePrecision": [
+       0.281,
+       0.369
+      ],
+      "verifiedPrecision": [
+       0.421,
+       0.54
+      ]
+     }
+    },
+    "round2": {
+     "counts": {
+      "scenes": 1239,
+      "targets": 1125,
+      "others": 1518,
+      "proposals": 39015,
+      "rawLocated": 972,
+      "rawLocatedOthers": 1120,
+      "admitted": 3020,
+      "acceptedLocated": 585,
+      "acceptedLocatedOthers": 98,
+      "correct": 584,
+      "wrongTarget": 1,
+      "wrongOther": 98,
+      "unmatched": 2337,
+      "unmatchedInGroup": 1547,
+      "unmatchedInOtherGroup": 163,
+      "unmatchedVerifiedAbsent": 25,
+      "unmatchedUnknown": 602,
+      "falseScenes": 96,
+      "form": {
+       "truth": {
+        "whole": 0,
+        "prepared": 0,
+        "unknown": 1125
+       },
+       "pairs": {
+        "unknown>unknown": 206,
+        "unknown>whole": 287,
+        "unknown>prepared": 91
+       }
+      }
+     },
+     "rates": {
+      "rawGeometryRecall": 0.864,
+      "acceptedGeometryRecall": 0.52,
+      "correctRecall": 0.5191111111111111,
+      "nameAccuracyGivenLocated": 0.9982905982905983,
+      "conservativePrecision": 0.19337748344370861,
+      "verifiedPrecision": 0.6704936854190585
+     },
+     "correctByClass": {
+      "apple": 213,
+      "banana": 82,
+      "orange": 165,
+      "carrot": 124
+     },
+     "interval95": {
+      "rawGeometryRecall": [
+       0.827,
+       0.898
+      ],
+      "correctRecall": [
+       0.473,
+       0.566
+      ],
+      "conservativePrecision": [
+       0.169,
+       0.224
+      ],
+      "verifiedPrecision": [
+       0.591,
+       0.755
+      ]
+     }
+    },
+    "round3": {
+     "counts": {
+      "scenes": 1239,
+      "targets": 1125,
+      "others": 1518,
+      "proposals": 39015,
+      "rawLocated": 972,
+      "rawLocatedOthers": 1120,
+      "admitted": 2917,
+      "acceptedLocated": 598,
+      "acceptedLocatedOthers": 98,
+      "correct": 596,
+      "wrongTarget": 2,
+      "wrongOther": 98,
+      "unmatched": 2221,
+      "unmatchedInGroup": 1527,
+      "unmatchedInOtherGroup": 124,
+      "unmatchedVerifiedAbsent": 5,
+      "unmatchedUnknown": 565,
+      "falseScenes": 62,
+      "form": {
+       "truth": {
+        "whole": 0,
+        "prepared": 0,
+        "unknown": 1125
+       },
+       "pairs": {
+        "unknown>unknown": 214,
+        "unknown>whole": 289,
+        "unknown>prepared": 93
+       }
+      }
+     },
+     "rates": {
+      "rawGeometryRecall": 0.864,
+      "acceptedGeometryRecall": 0.5315555555555556,
+      "correctRecall": 0.5297777777777778,
+      "nameAccuracyGivenLocated": 0.9966555183946488,
+      "conservativePrecision": 0.20431950634213233,
+      "verifiedPrecision": 0.7224242424242424
+     },
+     "correctByClass": {
+      "apple": 203,
+      "banana": 84,
+      "orange": 191,
+      "carrot": 118
+     },
+     "interval95": {
+      "rawGeometryRecall": [
+       0.827,
+       0.898
+      ],
+      "correctRecall": [
+       0.48,
+       0.58
+      ],
+      "conservativePrecision": [
+       0.177,
+       0.237
+      ],
+      "verifiedPrecision": [
+       0.641,
+       0.803
+      ]
+     }
+    }
+   },
+   "paired": [
+    {
+     "systems": [
+      "live",
+      "round2"
+     ],
+     "verifiedPrecisionDifference95": [
+      0.111,
+      0.273
+     ],
+     "interval95": [
+      251,
+      389
+     ],
+     "scenesBetter": 176,
+     "scenesWorse": 43
+    },
+    {
+     "systems": [
+      "round2",
+      "round3"
+     ],
+     "verifiedPrecisionDifference95": [
+      0.003,
+      0.104
+     ],
+     "interval95": [
+      -15,
+      39
+     ],
+     "scenesBetter": 36,
+     "scenesWorse": 25
+    }
+   ]
+  },
+  "final-coco": {
+   "split": "final-coco",
+   "scenes": 1276,
+   "systems": {
+    "live": {
+     "counts": {
+      "scenes": 1276,
+      "targets": 298,
+      "others": 9006,
+      "proposals": 1534,
+      "rawLocated": 40,
+      "rawLocatedOthers": 1213,
+      "admitted": 41,
+      "acceptedLocated": 35,
+      "acceptedLocatedOthers": 1,
+      "correct": 35,
+      "wrongTarget": 0,
+      "wrongOther": 1,
+      "unmatched": 5,
+      "unmatchedInGroup": 2,
+      "unmatchedInOtherGroup": 0,
+      "unmatchedVerifiedAbsent": 1,
+      "unmatchedUnknown": 2,
+      "falseScenes": 2,
+      "form": {
+       "truth": {
+        "whole": 0,
+        "prepared": 0,
+        "unknown": 298
+       },
+       "pairs": {
+        "unknown>unknown": 35
+       }
+      }
+     },
+     "rates": {
+      "rawGeometryRecall": 0.1342281879194631,
+      "acceptedGeometryRecall": 0.1174496644295302,
+      "correctRecall": 0.1174496644295302,
+      "nameAccuracyGivenLocated": 1,
+      "conservativePrecision": 0.8536585365853658,
+      "verifiedPrecision": 0.9459459459459459
+     },
+     "correctByClass": {
+      "apple": 8,
+      "banana": 16,
+      "orange": 7,
+      "carrot": 4
+     },
+     "interval95": {
+      "rawGeometryRecall": [
+       0.084,
+       0.198
+      ],
+      "correctRecall": [
+       0.075,
+       0.174
+      ],
+      "conservativePrecision": [
+       0.697,
+       0.97
+      ],
+      "verifiedPrecision": [
+       0.857,
+       1
+      ]
+     }
+    },
+    "round2": {
+     "counts": {
+      "scenes": 1276,
+      "targets": 298,
+      "others": 9006,
+      "proposals": 6073,
+      "rawLocated": 215,
+      "rawLocatedOthers": 296,
+      "admitted": 271,
+      "acceptedLocated": 90,
+      "acceptedLocatedOthers": 4,
+      "correct": 90,
+      "wrongTarget": 0,
+      "wrongOther": 4,
+      "unmatched": 177,
+      "unmatchedInGroup": 35,
+      "unmatchedInOtherGroup": 0,
+      "unmatchedVerifiedAbsent": 21,
+      "unmatchedUnknown": 121,
+      "falseScenes": 13,
+      "form": {
+       "truth": {
+        "whole": 0,
+        "prepared": 0,
+        "unknown": 298
+       },
+       "pairs": {
+        "unknown>whole": 18,
+        "unknown>unknown": 64,
+        "unknown>prepared": 8
+       }
+      }
+     },
+     "rates": {
+      "rawGeometryRecall": 0.7214765100671141,
+      "acceptedGeometryRecall": 0.30201342281879195,
+      "correctRecall": 0.30201342281879195,
+      "nameAccuracyGivenLocated": 1,
+      "conservativePrecision": 0.33210332103321033,
+      "verifiedPrecision": 0.782608695652174
+     },
+     "correctByClass": {
+      "apple": 16,
+      "banana": 22,
+      "orange": 19,
+      "carrot": 33
+     },
+     "interval95": {
+      "rawGeometryRecall": [
+       0.639,
+       0.817
+      ],
+      "correctRecall": [
+       0.22,
+       0.378
+      ],
+      "conservativePrecision": [
+       0.249,
+       0.426
+      ],
+      "verifiedPrecision": [
+       0.644,
+       0.902
+      ]
+     }
+    },
+    "round3": {
+     "counts": {
+      "scenes": 1276,
+      "targets": 298,
+      "others": 9006,
+      "proposals": 6073,
+      "rawLocated": 215,
+      "rawLocatedOthers": 296,
+      "admitted": 261,
+      "acceptedLocated": 84,
+      "acceptedLocatedOthers": 4,
+      "correct": 84,
+      "wrongTarget": 0,
+      "wrongOther": 4,
+      "unmatched": 173,
+      "unmatchedInGroup": 35,
+      "unmatchedInOtherGroup": 0,
+      "unmatchedVerifiedAbsent": 16,
+      "unmatchedUnknown": 122,
+      "falseScenes": 12,
+      "form": {
+       "truth": {
+        "whole": 0,
+        "prepared": 0,
+        "unknown": 298
+       },
+       "pairs": {
+        "unknown>whole": 15,
+        "unknown>unknown": 58,
+        "unknown>prepared": 11
+       }
+      }
+     },
+     "rates": {
+      "rawGeometryRecall": 0.7214765100671141,
+      "acceptedGeometryRecall": 0.28187919463087246,
+      "correctRecall": 0.28187919463087246,
+      "nameAccuracyGivenLocated": 1,
+      "conservativePrecision": 0.3218390804597701,
+      "verifiedPrecision": 0.8076923076923077
+     },
+     "correctByClass": {
+      "apple": 15,
+      "banana": 21,
+      "orange": 16,
+      "carrot": 32
+     },
+     "interval95": {
+      "rawGeometryRecall": [
+       0.639,
+       0.817
+      ],
+      "correctRecall": [
+       0.208,
+       0.36
+      ],
+      "conservativePrecision": [
+       0.247,
+       0.402
+      ],
+      "verifiedPrecision": [
+       0.682,
+       0.909
+      ]
+     }
+    }
+   },
+   "paired": [
+    {
+     "systems": [
+      "live",
+      "round2"
+     ],
+     "verifiedPrecisionDifference95": [
+      -0.318,
+      -0.025
+     ],
+     "interval95": [
+      27,
+      87
+     ],
+     "scenesBetter": 28,
+     "scenesWorse": 5
+    },
+    {
+     "systems": [
+      "round2",
+      "round3"
+     ],
+     "verifiedPrecisionDifference95": [
+      -0.05,
+      0.126
+     ],
+     "interval95": [
+      -17,
+      4
+     ],
+     "scenesBetter": 6,
+     "scenesWorse": 10
+    }
+   ]
+  }
+ },
+ "strata": {
+  "final-oi": {
+   "all": {
+    "photos": 1239,
+    "systems": {
+     "live": {
+      "counts": {
+       "targets": 1125,
+       "correct": 265,
+       "wrong": 288,
+       "wrongPile": 117,
+       "wrongTwice": 52,
+       "samePile": 175,
+       "unknown": 88,
+       "admitted": 816,
+       "overlay": 290,
+       "overlayCorrect": 115,
+       "overlayWrong": 105,
+       "overlayOther": 70,
+       "falseScene": 177,
+       "targets carrot": 179,
+       "wrong orange": 166,
+       "targets orange": 468,
+       "as mango>orange": 2,
+       "wrong apple": 90,
+       "wrong carrot": 10,
+       "as orange>carrot": 2,
+       "targets apple": 326,
+       "correct orange": 119,
+       "as grapefruit>orange": 49,
+       "as tomato>apple": 3,
+       "as ball>apple": 1,
+       "as lemon>orange": 27,
+       "correct apple": 71,
+       "as pumpkin>orange": 5,
+       "as pear>apple": 5,
+       "wrong banana": 22,
+       "as pear>banana": 2,
+       "as mango>apple": 3,
+       "targets banana": 152,
+       "as peach>apple": 25,
+       "correct carrot": 31,
+       "correct banana": 44,
+       "as apple>orange": 4,
+       "as zucchini>banana": 4,
+       "as cantaloupe>apple": 1,
+       "as potato>orange": 3,
+       "as squash (plant)>orange": 3,
+       "as cantaloupe>orange": 2,
+       "as common fig>orange": 1,
+       "as carrot>orange": 1,
+       "as flower>apple": 1,
+       "as pomegranate>apple": 3,
+       "as grapefruit>apple": 2,
+       "as bell pepper>carrot": 2,
+       "as pumpkin>banana": 2,
+       "as radish>carrot": 1,
+       "as pear>orange": 2,
+       "as mushroom>apple": 1,
+       "as mushroom>carrot": 1,
+       "as tomato>banana": 1,
+       "as bell pepper>apple": 1,
+       "as squash (plant)>banana": 1,
+       "as peach>orange": 1,
+       "as common fig>apple": 1,
+       "as cantaloupe>banana": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.2356,
+        "interval95": [
+         0.205,
+         0.269
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.4792,
+        "interval95": [
+         0.417,
+         0.537
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.3248,
+        "interval95": [
+         0.28,
+         0.365
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.6078,
+        "interval95": [
+         0.542,
+         0.67
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.6901,
+        "interval95": [
+         0.618,
+         0.755
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.4773,
+        "interval95": [
+         0.395,
+         0.565
+        ]
+       }
+      }
+     },
+     "round2": {
+      "counts": {
+       "targets": 1125,
+       "correct": 584,
+       "wrong": 287,
+       "wrongPile": 163,
+       "wrongTwice": 45,
+       "samePile": 1547,
+       "unknown": 602,
+       "admitted": 3020,
+       "overlay": 745,
+       "overlayCorrect": 205,
+       "overlayWrong": 114,
+       "overlayOther": 426,
+       "falseScene": 96,
+       "correct carrot": 124,
+       "targets carrot": 179,
+       "wrong orange": 170,
+       "targets orange": 468,
+       "correct orange": 165,
+       "wrong apple": 76,
+       "correct apple": 213,
+       "targets apple": 326,
+       "wrong carrot": 31,
+       "as pomegranate>apple": 4,
+       "as pumpkin>orange": 1,
+       "as lemon>orange": 17,
+       "as grapefruit>orange": 42,
+       "as potato>apple": 1,
+       "as pear>apple": 1,
+       "targets banana": 152,
+       "as peach>apple": 11,
+       "as radish>carrot": 13,
+       "correct banana": 82,
+       "as flower>orange": 1,
+       "as flower>apple": 1,
+       "wrong banana": 10,
+       "as tomato>apple": 1,
+       "as bell pepper>carrot": 2,
+       "as pumpkin>banana": 1,
+       "as mango>carrot": 1,
+       "as mushroom>carrot": 1,
+       "as orange>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.5191,
+        "interval95": [
+         0.47,
+         0.572
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.6705,
+        "interval95": [
+         0.595,
+         0.744
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.1934,
+        "interval95": [
+         0.164,
+         0.224
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8249,
+        "interval95": [
+         0.768,
+         0.873
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.8808,
+        "interval95": [
+         0.824,
+         0.927
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.3574,
+        "interval95": [
+         0.241,
+         0.471
+        ]
+       }
+      }
+     },
+     "round3-90": {
+      "counts": {
+       "targets": 1125,
+       "correct": 587,
+       "wrong": 220,
+       "wrongPile": 124,
+       "wrongTwice": 52,
+       "samePile": 1527,
+       "unknown": 559,
+       "admitted": 2893,
+       "overlay": 681,
+       "overlayCorrect": 207,
+       "overlayWrong": 89,
+       "overlayOther": 385,
+       "falseScene": 55,
+       "correct carrot": 118,
+       "targets carrot": 179,
+       "targets orange": 468,
+       "correct orange": 187,
+       "correct apple": 200,
+       "targets apple": 326,
+       "wrong orange": 184,
+       "as lemon>orange": 8,
+       "as grapefruit>orange": 65,
+       "targets banana": 152,
+       "wrong carrot": 17,
+       "as radish>carrot": 12,
+       "correct banana": 82,
+       "as apple>orange": 2,
+       "as flower>orange": 1,
+       "wrong apple": 11,
+       "as flower>apple": 1,
+       "wrong banana": 8,
+       "as pumpkin>orange": 1,
+       "as tomato>apple": 1,
+       "as pomegranate>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.5218,
+        "interval95": [
+         0.47,
+         0.574
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.7274,
+        "interval95": [
+         0.641,
+         0.807
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.2029,
+        "interval95": [
+         0.173,
+         0.234
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8594,
+        "interval95": [
+         0.808,
+         0.905
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.9303,
+        "interval95": [
+         0.889,
+         0.965
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.3007,
+        "interval95": [
+         0.183,
+         0.429
+        ]
+       }
+      }
+     },
+     "round3": {
+      "counts": {
+       "targets": 1125,
+       "correct": 596,
+       "wrong": 229,
+       "wrongPile": 124,
+       "wrongTwice": 58,
+       "samePile": 1527,
+       "unknown": 565,
+       "admitted": 2917,
+       "overlay": 690,
+       "overlayCorrect": 211,
+       "overlayWrong": 93,
+       "overlayOther": 386,
+       "falseScene": 62,
+       "correct carrot": 118,
+       "targets carrot": 179,
+       "targets orange": 468,
+       "correct orange": 191,
+       "correct apple": 203,
+       "targets apple": 326,
+       "wrong orange": 187,
+       "as lemon>orange": 10,
+       "as grapefruit>orange": 66,
+       "targets banana": 152,
+       "wrong carrot": 17,
+       "as radish>carrot": 12,
+       "correct banana": 84,
+       "wrong apple": 17,
+       "as bell pepper>apple": 1,
+       "as pear>apple": 1,
+       "as peach>apple": 3,
+       "as apple>orange": 2,
+       "as flower>orange": 1,
+       "as flower>apple": 1,
+       "wrong banana": 8,
+       "as pumpkin>orange": 1,
+       "as tomato>apple": 1,
+       "as pomegranate>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.5298,
+        "interval95": [
+         0.479,
+         0.583
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.7224,
+        "interval95": [
+         0.639,
+         0.8
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.2043,
+        "interval95": [
+         0.175,
+         0.237
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8502,
+        "interval95": [
+         0.8,
+         0.895
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.9269,
+        "interval95": [
+         0.885,
+         0.96
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.3059,
+        "interval95": [
+         0.191,
+         0.43
+        ]
+       }
+      }
+     }
+    },
+    "paired": [
+     {
+      "systems": [
+       "live",
+       "round3"
+      ],
+      "correct95": [
+       258,
+       408
+      ],
+      "wrong95": [
+       -138,
+       26
+      ],
+      "verifiedPrecision95": [
+       0.163,
+       0.332
+      ],
+      "conservativePrecision95": [
+       -0.158,
+       -0.078
+      ]
+     },
+     {
+      "systems": [
+       "round2",
+       "round3"
+      ],
+      "correct95": [
+       -16,
+       40
+      ],
+      "wrong95": [
+       -122,
+       2
+      ],
+      "verifiedPrecision95": [
+       0.002,
+       0.107
+      ],
+      "conservativePrecision95": [
+       0.002,
+       0.022
+      ]
+     },
+     {
+      "systems": [
+       "round3-90",
+       "round3"
+      ],
+      "correct95": [
+       4,
+       15
+      ],
+      "wrong95": [
+       3,
+       16
+      ],
+      "verifiedPrecision95": [
+       -0.013,
+       0.001
+      ],
+      "conservativePrecision95": [
+       0,
+       0.003
+      ]
+     }
+    ]
+   },
+   "authors of an earlier holdout": {
+    "photos": 788,
+    "systems": {
+     "live": {
+      "counts": {
+       "targets": 1125,
+       "correct": 265,
+       "wrong": 224,
+       "wrongPile": 87,
+       "wrongTwice": 50,
+       "samePile": 175,
+       "unknown": 82,
+       "admitted": 746,
+       "overlay": 274,
+       "overlayCorrect": 115,
+       "overlayWrong": 90,
+       "overlayOther": 69,
+       "falseScene": 140,
+       "targets carrot": 179,
+       "wrong orange": 135,
+       "targets orange": 468,
+       "as mango>orange": 2,
+       "wrong apple": 74,
+       "wrong carrot": 6,
+       "as orange>carrot": 2,
+       "targets apple": 326,
+       "correct orange": 119,
+       "as grapefruit>orange": 41,
+       "as tomato>apple": 3,
+       "as ball>apple": 1,
+       "as lemon>orange": 22,
+       "correct apple": 71,
+       "as pumpkin>orange": 1,
+       "as pear>apple": 5,
+       "wrong banana": 9,
+       "as pear>banana": 2,
+       "as mango>apple": 3,
+       "targets banana": 152,
+       "as peach>apple": 23,
+       "correct carrot": 31,
+       "correct banana": 44,
+       "as apple>orange": 4,
+       "as zucchini>banana": 4,
+       "as cantaloupe>apple": 1,
+       "as potato>orange": 1,
+       "as squash (plant)>orange": 3,
+       "as cantaloupe>orange": 2,
+       "as common fig>orange": 1,
+       "as carrot>orange": 1,
+       "as flower>apple": 1,
+       "as pomegranate>apple": 2,
+       "as grapefruit>apple": 2,
+       "as radish>carrot": 1,
+       "as pear>orange": 1,
+       "as mushroom>carrot": 1,
+       "as tomato>banana": 1,
+       "as bell pepper>apple": 1,
+       "as peach>orange": 1,
+       "as cantaloupe>banana": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.2356,
+        "interval95": [
+         0.206,
+         0.27
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.5419,
+        "interval95": [
+         0.478,
+         0.608
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.3552,
+        "interval95": [
+         0.313,
+         0.401
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.6592,
+        "interval95": [
+         0.592,
+         0.725
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.7528,
+        "interval95": [
+         0.681,
+         0.815
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.439,
+        "interval95": [
+         0.352,
+         0.529
+        ]
+       }
+      }
+     },
+     "round2": {
+      "counts": {
+       "targets": 1125,
+       "correct": 584,
+       "wrong": 217,
+       "wrongPile": 120,
+       "wrongTwice": 43,
+       "samePile": 1547,
+       "unknown": 559,
+       "admitted": 2907,
+       "overlay": 715,
+       "overlayCorrect": 205,
+       "overlayWrong": 87,
+       "overlayOther": 423,
+       "falseScene": 75,
+       "correct carrot": 124,
+       "targets carrot": 179,
+       "wrong orange": 147,
+       "targets orange": 468,
+       "correct orange": 165,
+       "wrong apple": 43,
+       "correct apple": 213,
+       "targets apple": 326,
+       "as pomegranate>apple": 3,
+       "as pumpkin>orange": 1,
+       "as lemon>orange": 13,
+       "as grapefruit>orange": 40,
+       "as potato>apple": 1,
+       "as pear>apple": 1,
+       "targets banana": 152,
+       "as peach>apple": 8,
+       "wrong carrot": 20,
+       "as radish>carrot": 13,
+       "correct banana": 82,
+       "as flower>orange": 1,
+       "as flower>apple": 1,
+       "wrong banana": 7,
+       "as tomato>apple": 1,
+       "as mango>carrot": 1,
+       "as mushroom>carrot": 1,
+       "as orange>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.5191,
+        "interval95": [
+         0.471,
+         0.568
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.7291,
+        "interval95": [
+         0.651,
+         0.804
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.2009,
+        "interval95": [
+         0.173,
+         0.232
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8576,
+        "interval95": [
+         0.808,
+         0.901
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.9154,
+        "interval95": [
+         0.871,
+         0.949
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.2979,
+        "interval95": [
+         0.189,
+         0.417
+        ]
+       }
+      }
+     },
+     "round3-90": {
+      "counts": {
+       "targets": 1125,
+       "correct": 587,
+       "wrong": 203,
+       "wrongPile": 111,
+       "wrongTwice": 51,
+       "samePile": 1527,
+       "unknown": 538,
+       "admitted": 2855,
+       "overlay": 674,
+       "overlayCorrect": 207,
+       "overlayWrong": 85,
+       "overlayOther": 382,
+       "falseScene": 50,
+       "correct carrot": 118,
+       "targets carrot": 179,
+       "targets orange": 468,
+       "correct orange": 187,
+       "correct apple": 200,
+       "targets apple": 326,
+       "wrong orange": 181,
+       "as lemon>orange": 8,
+       "as grapefruit>orange": 63,
+       "targets banana": 152,
+       "wrong carrot": 12,
+       "as radish>carrot": 12,
+       "correct banana": 82,
+       "as apple>orange": 2,
+       "as flower>orange": 1,
+       "wrong apple": 2,
+       "as flower>apple": 1,
+       "wrong banana": 8,
+       "as pumpkin>orange": 1,
+       "as tomato>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.5218,
+        "interval95": [
+         0.473,
+         0.572
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.743,
+        "interval95": [
+         0.656,
+         0.829
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.2056,
+        "interval95": [
+         0.176,
+         0.238
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8645,
+        "interval95": [
+         0.812,
+         0.912
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.9347,
+        "interval95": [
+         0.89,
+         0.967
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.2911,
+        "interval95": [
+         0.175,
+         0.411
+        ]
+       }
+      }
+     },
+     "round3": {
+      "counts": {
+       "targets": 1125,
+       "correct": 596,
+       "wrong": 212,
+       "wrongPile": 111,
+       "wrongTwice": 57,
+       "samePile": 1527,
+       "unknown": 543,
+       "admitted": 2878,
+       "overlay": 683,
+       "overlayCorrect": 211,
+       "overlayWrong": 89,
+       "overlayOther": 383,
+       "falseScene": 57,
+       "correct carrot": 118,
+       "targets carrot": 179,
+       "targets orange": 468,
+       "correct orange": 191,
+       "correct apple": 203,
+       "targets apple": 326,
+       "wrong orange": 184,
+       "as lemon>orange": 10,
+       "as grapefruit>orange": 64,
+       "targets banana": 152,
+       "wrong carrot": 12,
+       "as radish>carrot": 12,
+       "correct banana": 84,
+       "wrong apple": 8,
+       "as bell pepper>apple": 1,
+       "as pear>apple": 1,
+       "as peach>apple": 3,
+       "as apple>orange": 2,
+       "as flower>orange": 1,
+       "as flower>apple": 1,
+       "wrong banana": 8,
+       "as pumpkin>orange": 1,
+       "as tomato>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.5298,
+        "interval95": [
+         0.48,
+         0.582
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.7376,
+        "interval95": [
+         0.654,
+         0.821
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.2071,
+        "interval95": [
+         0.178,
+         0.239
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8551,
+        "interval95": [
+         0.804,
+         0.903
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.9313,
+        "interval95": [
+         0.887,
+         0.965
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.2967,
+        "interval95": [
+         0.183,
+         0.414
+        ]
+       }
+      }
+     }
+    },
+    "paired": [
+     {
+      "systems": [
+       "live",
+       "round3"
+      ],
+      "correct95": [
+       266,
+       398
+      ],
+      "wrong95": [
+       -88,
+       66
+      ],
+      "verifiedPrecision95": [
+       0.122,
+       0.275
+      ],
+      "conservativePrecision95": [
+       -0.187,
+       -0.112
+      ]
+     },
+     {
+      "systems": [
+       "round2",
+       "round3"
+      ],
+      "correct95": [
+       -14,
+       38
+      ],
+      "wrong95": [
+       -41,
+       37
+      ],
+      "verifiedPrecision95": [
+       -0.028,
+       0.044
+      ],
+      "conservativePrecision95": [
+       -0.002,
+       0.016
+      ]
+     },
+     {
+      "systems": [
+       "round3-90",
+       "round3"
+      ],
+      "correct95": [
+       4,
+       15
+      ],
+      "wrong95": [
+       3,
+       16
+      ],
+      "verifiedPrecision95": [
+       -0.013,
+       0.001
+      ],
+      "conservativePrecision95": [
+       0,
+       0.003
+      ]
+     }
+    ]
+   },
+   "other authors": {
+    "photos": 451,
+    "systems": {
+     "live": {
+      "counts": {
+       "targets": 0,
+       "correct": 0,
+       "wrong": 64,
+       "wrongPile": 30,
+       "wrongTwice": 2,
+       "samePile": 0,
+       "unknown": 6,
+       "admitted": 70,
+       "overlay": 16,
+       "overlayCorrect": 0,
+       "overlayWrong": 15,
+       "overlayOther": 1,
+       "falseScene": 37,
+       "wrong orange": 31,
+       "as pumpkin>orange": 4,
+       "wrong apple": 16,
+       "as lemon>orange": 5,
+       "wrong carrot": 4,
+       "as bell pepper>carrot": 2,
+       "wrong banana": 13,
+       "as pumpkin>banana": 2,
+       "as peach>apple": 2,
+       "as grapefruit>orange": 8,
+       "as mushroom>apple": 1,
+       "as potato>orange": 2,
+       "as squash (plant)>banana": 1,
+       "as pomegranate>apple": 1,
+       "as pear>orange": 1,
+       "as common fig>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": null,
+        "interval95": null
+       },
+       "verifiedPrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "falseOverlay": {
+        "value": 1,
+        "interval95": [
+         1,
+         1
+        ]
+       }
+      }
+     },
+     "round2": {
+      "counts": {
+       "targets": 0,
+       "correct": 0,
+       "wrong": 70,
+       "wrongPile": 43,
+       "wrongTwice": 2,
+       "samePile": 0,
+       "unknown": 43,
+       "admitted": 113,
+       "overlay": 30,
+       "overlayCorrect": 0,
+       "overlayWrong": 27,
+       "overlayOther": 3,
+       "falseScene": 21,
+       "wrong apple": 33,
+       "wrong carrot": 11,
+       "wrong orange": 23,
+       "as lemon>orange": 4,
+       "as bell pepper>carrot": 2,
+       "wrong banana": 3,
+       "as pumpkin>banana": 1,
+       "as peach>apple": 3,
+       "as grapefruit>orange": 2,
+       "as pomegranate>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": null,
+        "interval95": null
+       },
+       "verifiedPrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "falseOverlay": {
+        "value": 1,
+        "interval95": [
+         1,
+         1
+        ]
+       }
+      }
+     },
+     "round3-90": {
+      "counts": {
+       "targets": 0,
+       "correct": 0,
+       "wrong": 17,
+       "wrongPile": 13,
+       "wrongTwice": 1,
+       "samePile": 0,
+       "unknown": 21,
+       "admitted": 38,
+       "overlay": 7,
+       "overlayCorrect": 0,
+       "overlayWrong": 4,
+       "overlayOther": 3,
+       "falseScene": 5,
+       "wrong orange": 3,
+       "as grapefruit>orange": 2,
+       "wrong carrot": 5,
+       "wrong apple": 9,
+       "as pomegranate>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": null,
+        "interval95": null
+       },
+       "verifiedPrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "falseOverlay": {
+        "value": 1,
+        "interval95": [
+         1,
+         1
+        ]
+       }
+      }
+     },
+     "round3": {
+      "counts": {
+       "targets": 0,
+       "correct": 0,
+       "wrong": 17,
+       "wrongPile": 13,
+       "wrongTwice": 1,
+       "samePile": 0,
+       "unknown": 22,
+       "admitted": 39,
+       "overlay": 7,
+       "overlayCorrect": 0,
+       "overlayWrong": 4,
+       "overlayOther": 3,
+       "falseScene": 5,
+       "wrong orange": 3,
+       "as grapefruit>orange": 2,
+       "wrong carrot": 5,
+       "wrong apple": 9,
+       "as pomegranate>apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": null,
+        "interval95": null
+       },
+       "verifiedPrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       },
+       "falseOverlay": {
+        "value": 1,
+        "interval95": [
+         1,
+         1
+        ]
+       }
+      }
+     }
+    },
+    "paired": [
+     {
+      "systems": [
+       "live",
+       "round3"
+      ],
+      "correct95": [
+       0,
+       0
+      ],
+      "wrong95": [
+       -79,
+       -17
+      ],
+      "verifiedPrecision95": [
+       0,
+       0
+      ],
+      "conservativePrecision95": [
+       0,
+       0
+      ]
+     },
+     {
+      "systems": [
+       "round2",
+       "round3"
+      ],
+      "correct95": [
+       0,
+       0
+      ],
+      "wrong95": [
+       -105,
+       -16
+      ],
+      "verifiedPrecision95": [
+       0,
+       0
+      ],
+      "conservativePrecision95": [
+       0,
+       0
+      ]
+     },
+     {
+      "systems": [
+       "round3-90",
+       "round3"
+      ],
+      "correct95": [
+       0,
+       0
+      ],
+      "wrong95": [
+       0,
+       0
+      ],
+      "verifiedPrecision95": [
+       0,
+       0
+      ],
+      "conservativePrecision95": [
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  "final-coco": {
+   "all": {
+    "photos": 1276,
+    "systems": {
+     "live": {
+      "counts": {
+       "targets": 298,
+       "correct": 35,
+       "wrong": 2,
+       "wrongPile": 0,
+       "wrongTwice": 1,
+       "samePile": 2,
+       "unknown": 2,
+       "admitted": 41,
+       "overlay": 6,
+       "overlayCorrect": 6,
+       "overlayWrong": 0,
+       "overlayOther": 0,
+       "falseScene": 2,
+       "correct apple": 8,
+       "targets apple": 56,
+       "correct banana": 16,
+       "targets banana": 83,
+       "correct carrot": 4,
+       "targets carrot": 95,
+       "targets orange": 64,
+       "correct orange": 7,
+       "wrong carrot": 1,
+       "as dining table>carrot": 1,
+       "wrong apple": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.1174,
+        "interval95": [
+         0.072,
+         0.176
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.9459,
+        "interval95": [
+         0.854,
+         1
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.8537,
+        "interval95": [
+         0.698,
+         0.966
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.9459,
+        "interval95": [
+         0.854,
+         1
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.9722,
+        "interval95": [
+         0.906,
+         1
+        ]
+       },
+       "falseOverlay": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       }
+      }
+     },
+     "round2": {
+      "counts": {
+       "targets": 298,
+       "correct": 90,
+       "wrong": 25,
+       "wrongPile": 0,
+       "wrongTwice": 1,
+       "samePile": 35,
+       "unknown": 121,
+       "admitted": 271,
+       "overlay": 30,
+       "overlayCorrect": 14,
+       "overlayWrong": 1,
+       "overlayOther": 15,
+       "falseScene": 13,
+       "correct apple": 16,
+       "targets apple": 56,
+       "wrong carrot": 20,
+       "correct banana": 22,
+       "wrong apple": 4,
+       "targets banana": 83,
+       "correct carrot": 33,
+       "targets carrot": 95,
+       "targets orange": 64,
+       "as dining table>carrot": 1,
+       "correct orange": 19,
+       "as hot dog>carrot": 3,
+       "wrong banana": 1
+      },
+      "rates": {
+       "recall": {
+        "value": 0.302,
+        "interval95": [
+         0.227,
+         0.385
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.7826,
+        "interval95": [
+         0.649,
+         0.9
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.3321,
+        "interval95": [
+         0.255,
+         0.429
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.7826,
+        "interval95": [
+         0.649,
+         0.9
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.7895,
+        "interval95": [
+         0.656,
+         0.906
+        ]
+       },
+       "falseOverlay": {
+        "value": 0.0667,
+        "interval95": [
+         0,
+         0.25
+        ]
+       }
+      }
+     },
+     "round3-90": {
+      "counts": {
+       "targets": 298,
+       "correct": 77,
+       "wrong": 14,
+       "wrongPile": 0,
+       "wrongTwice": 1,
+       "samePile": 35,
+       "unknown": 121,
+       "admitted": 247,
+       "overlay": 25,
+       "overlayCorrect": 11,
+       "overlayWrong": 0,
+       "overlayOther": 14,
+       "falseScene": 8,
+       "correct apple": 13,
+       "targets apple": 56,
+       "wrong carrot": 11,
+       "correct banana": 21,
+       "targets banana": 83,
+       "correct carrot": 28,
+       "targets carrot": 95,
+       "targets orange": 64,
+       "as dining table>carrot": 1,
+       "wrong banana": 1,
+       "correct orange": 15,
+       "as hot dog>carrot": 2,
+       "wrong apple": 2
+      },
+      "rates": {
+       "recall": {
+        "value": 0.2584,
+        "interval95": [
+         0.187,
+         0.338
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.8462,
+        "interval95": [
+         0.723,
+         0.946
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.3117,
+        "interval95": [
+         0.243,
+         0.395
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8462,
+        "interval95": [
+         0.723,
+         0.946
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.8556,
+        "interval95": [
+         0.733,
+         0.954
+        ]
+       },
+       "falseOverlay": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       }
+      }
+     },
+     "round3": {
+      "counts": {
+       "targets": 298,
+       "correct": 84,
+       "wrong": 20,
+       "wrongPile": 0,
+       "wrongTwice": 1,
+       "samePile": 35,
+       "unknown": 122,
+       "admitted": 261,
+       "overlay": 26,
+       "overlayCorrect": 12,
+       "overlayWrong": 0,
+       "overlayOther": 14,
+       "falseScene": 12,
+       "correct apple": 15,
+       "targets apple": 56,
+       "wrong carrot": 17,
+       "correct banana": 21,
+       "targets banana": 83,
+       "correct carrot": 32,
+       "targets carrot": 95,
+       "targets orange": 64,
+       "as dining table>carrot": 1,
+       "as hot dog>carrot": 3,
+       "wrong banana": 1,
+       "correct orange": 16,
+       "wrong apple": 2
+      },
+      "rates": {
+       "recall": {
+        "value": 0.2819,
+        "interval95": [
+         0.212,
+         0.361
+        ]
+       },
+       "verifiedPrecision": {
+        "value": 0.8077,
+        "interval95": [
+         0.686,
+         0.904
+        ]
+       },
+       "conservativePrecision": {
+        "value": 0.3218,
+        "interval95": [
+         0.254,
+         0.406
+        ]
+       },
+       "verifiedWithoutPiles": {
+        "value": 0.8077,
+        "interval95": [
+         0.686,
+         0.904
+        ]
+       },
+       "verifiedWithoutPilesAndTwice": {
+        "value": 0.8155,
+        "interval95": [
+         0.694,
+         0.912
+        ]
+       },
+       "falseOverlay": {
+        "value": 0,
+        "interval95": [
+         0,
+         0
+        ]
+       }
+      }
+     }
+    },
+    "paired": [
+     {
+      "systems": [
+       "live",
+       "round3"
+      ],
+      "correct95": [
+       24,
+       81
+      ],
+      "wrong95": [
+       7,
+       31
+      ],
+      "verifiedPrecision95": [
+       -0.272,
+       -0.024
+      ],
+      "conservativePrecision95": [
+       -0.659,
+       -0.37
+      ]
+     },
+     {
+      "systems": [
+       "round2",
+       "round3"
+      ],
+      "correct95": [
+       -17,
+       4
+      ],
+      "wrong95": [
+       -21,
+       4
+      ],
+      "verifiedPrecision95": [
+       -0.048,
+       0.13
+      ],
+      "conservativePrecision95": [
+       -0.056,
+       0.031
+      ]
+     },
+     {
+      "systems": [
+       "round3-90",
+       "round3"
+      ],
+      "correct95": [
+       2,
+       13
+      ],
+      "wrong95": [
+       1,
+       12
+      ],
+      "verifiedPrecision95": [
+       -0.096,
+       0.005
+      ],
+      "conservativePrecision95": [
+       -0.007,
+       0.031
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

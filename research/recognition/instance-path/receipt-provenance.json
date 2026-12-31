@@ -1,0 +1,52 @@
+{
+ "purpose": "Where the crop network comes from. A declaration by a distributor, not a clearance of rights.",
+ "checkpoint": {
+  "file": "Ti_16-i21k-300ep-lr_0.001-aug_none-wd_0.03-do_0.0-sd_0.0.npz",
+  "sha256": "fb2d916f8ea4ada5ab098c7bcd7695dbfbde0fa8a8df0df7fe9b76e17c4d23ce"
+ },
+ "distributed": {
+  "model": "timm/vit_tiny_patch16_224.augreg_in21k",
+  "file": "model.safetensors",
+  "sha256": "4485270508895e596dbfbc00132c3fc479da57cd15822b8de0a6cba707f6345f",
+  "sha256From": "given by the reviewer; huggingface.co was not reachable here, so the file and its model card were not read",
+  "rebuiltFromCheckpoint": true,
+  "parameters": 9740115,
+  "tensors": 152,
+  "tools": {
+   "timm": "1.0.32",
+   "torch": "2.16.0",
+   "safetensors": "0.8.0"
+  }
+ },
+ "declaration": {
+  "timmCommit": "2b643e118fc2d6ff63b2cd639f86255dfcc097c7",
+  "file": "timm/models/vision_transformer.py",
+  "fileSha256": "fb675ac3166ae1cb2c36ed260c3a4bbf2bbfacadbe95d6cfb8221146636dae46",
+  "checkpointUrlLines": "2163-2166",
+  "licence": "apache-2.0",
+  "licenceLine": 2031,
+  "nature": "default value for every model in this file unless overridden; not a statement about this checkpoint",
+  "caveat": "the README of the same commit says ImageNet was released for non-commercial research and that the consequences for pretrained weights are not clear"
+ },
+ "comparison": {
+  "data": "development photos only (train and validation of round 1): all 191 photos with an item within .004 of a name or state limit, and 60 others",
+  "photos": 251,
+  "crops": 3447,
+  "runtime": "verifier.onnx in ONNX Runtime 1.29.0 on the CPU against the timm model with the distributed values in PyTorch",
+  "largestFeatureDifference": 0.00015544891,
+  "meanFeatureDifference": 6.64e-06,
+  "meanFeatureSize": 2.757,
+  "largestProbabilityDifference": 4.93e-06,
+  "named": 1617,
+  "differentNames": 0,
+  "differentStates": 0,
+  "withinHundredthOfNameLimit": 130,
+  "withinThousandthOfNameLimit": 22,
+  "smallestDistanceToNameLimit": 1.93e-05
+ },
+ "notShown": [
+  "permission from the authors of the checkpoint",
+  "the effect of the terms of the ImageNet-21k photos",
+  "equality in the browser runtime, which was compared with ONNX Runtime on the CPU elsewhere"
+ ]
+}
