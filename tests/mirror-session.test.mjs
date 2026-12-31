@@ -15,3 +15,9 @@ test('standalone and malformed bridges retain standalone behavior',()=>{
  const [w]=frame();w.location.href='https://eaimodel.nl/fruitscan/';assert.equal(mirrorSession(w),null);
  w.location.href+='?mirror=1';w.parent.eaiProductSession.version=2;assert.equal(mirrorSession(w),null);
 });
+test('concurrent bridge accepts only version 2 and forwards derived observations',()=>{
+ const [w,calls]=frame();w.location.href='https://eaimodel.nl/fruitscan/?mirror=2';
+ const b=w.parent.eaiProductSession;b.version=2;b.present=(c,items)=>calls.push(['present',c,items]);
+ const s=mirrorSession(w);assert.ok(s.concurrent);assert.equal(s.borrow(),'clone');s.present([{id:'1'}]);assert.equal(calls[1][1],w);assert.deepEqual(calls[1][2],[{id:'1'}]);
+ w.location.href='https://eaimodel.nl/fruitscan/?mirror=1';assert.equal(mirrorSession(w),null);
+});
