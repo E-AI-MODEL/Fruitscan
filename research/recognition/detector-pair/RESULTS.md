@@ -17,7 +17,8 @@ Rules in [PROTOCOL.md](PROTOCOL.md). The holdout was run once. Intervals of 95% 
 than 140. The interval spans zero; the rule does not. The extra wrong names are with other produce (82 against 72 in whole pictures). H1 stays an experiment.
 
 **H0 is the candidate:** the names of the shipped detector, by its own weights and thresholds, with the new contours and tracking.
-<!-- clips -->
+H1 was not run on the moving clips: it had already failed. H0 was, against the scanner of today: [clips](../mirror-hand/RESULTS.md).
+
 
 ## Limits
 

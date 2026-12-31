@@ -31,6 +31,9 @@ answers before anything is drawn; measurements are in [RESULTS](../research/reco
 build stops. A missing, changed, cut off, longer or unknown file is never a silent return to another engine, and `build:contour` and `build:combined` stop at any
 engine but their own.
 
+**Which one to release.** H0. The second detector finds more in full scenes but gave more wrong names than its rule allowed, and alone it loses fruit that fills
+the picture: [RESULTS](../research/recognition/detector-pair/RESULTS.md). H1 is in the code as an experiment only.
+
 Every build prints which engine it carries and writes it, with the hashes, to `product-engine.json`; H0 and H1 also get
 `product-engine-licenses.txt`. A release of H0 or H1 is made with its own command, never with `build`. The folder is ignored by Git.
 In the browser the files are checked against the same hashes before use. `python scripts/build_produce_model.py` makes the detector file from its

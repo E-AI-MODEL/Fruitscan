@@ -11,5 +11,14 @@ Rules in [PROTOCOL.md](PROTOCOL.md). 1,112 test items, run once. Intervals of 95
 **In numbers, bananas with a section on test:** good 20 to 237, grossly wrong (overlap below .5) **15 to 23** of 465. So the wrong ones increased in number, while
 their share among all sections drawn fell. No threshold was changed because of this; the test has been used and cannot choose one.
 
+**The same question through both pages.** 244 development items, the same picture, box and moment, compared before anything is drawn (`tests/contour-parity-browser.mjs`):
+
+| | sides asked | look given | surface differs | section differs | colours differ | largest anchor shift |
+|---|---|---|---|---|---|---|
+| each entrance its own way | 160 / 96 | 239 / 0 | 1 | 4 | 2 | .054 of the item |
+| one shared way | 160 / 160 | 239 / 239 | 0 | 1 | 0 | .006 |
+
+Side 96 against 160 on the same items: equal quality (good 140 and 142, wrong 6 and 6), about 15 against 18 ms in all.
+
 Of the items against a body only 16 are bananas: good outlines 0% to 31%. Half of all bananas still get no good outline; those get none or no section.
 Boxes are the published ones moved by 3.5%. Overlap is with hand-made masks, not with live video.
