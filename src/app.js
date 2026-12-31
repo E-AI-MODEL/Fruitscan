@@ -1,5 +1,4 @@
 import {mirrorSession} from './mirror-session.mjs';
-import {mirrorObservations} from './mirror-observations.mjs';
 import {liveView} from './live-view.js';
 import {reviewed,atPoint,replaceOne,fitChoice,slideValue} from './selection.mjs';
 import './style.css';
@@ -863,20 +862,8 @@ function keepPicture(next,old){
  if(a?.kind==='radial'&&b?.kind==='radial'&&old.raster&&old.sectionKey&&[a.center,...a.boundary].every((p,i)=>{const q=i?b.boundary[i-1]:b.center;return Math.hypot(p[0]-q[0],p[1]-q[1])<.015;})){next.raster=old.raster;next.sectionKey=old.sectionKey;next.visibleKey=old.visibleKey;}
 }
 const PIECE_MS=6;let geometryRest=120;const measureRest=ms=>cap(.5*geometryRest+.5*ms*4,120,600);
-let bridgeAt=-Infinity;
-function reportMirror(t){
- if(!mirror?.concurrent||mode!=='live'||t-bridgeAt<100)return;
- bridgeAt=t;
- const [w,h]=intrinsic(video);
- const items=mirrorObservations(tracks,data,w,h,t);
- // Only a located, recently read barcode is drawn. No invented location.
- if(productMode&&product&&productBox&&t-productSeen<950&&w&&h){
- const anchor=[productBox.x/w,productBox.y/h];if(anchor.every(v=>v>=0&&v<=1))items.push({id:'barcode',name:product.name,anchor,properties:(product.ingredientNames||[]).slice(0,3).map(name=>({name,detail:'Ingrediënt'})),condition:{label:'',parts:[],colours:[]}});
- }
- mirror.present(items);
-}
-let lastOverlay=0,placedFrame=-1;function loop(t){frameSize=[stage.clientWidth,stage.clientHeight];if(mode==='live'||mode==='paused'){if(mirror?.concurrent)snapshotFrame();else drawFeed();}reportMirror(t);if(follower&&mode==='live'&&!productMode&&!awaiting())return followLoop(t);
- if(t-lastOverlay>=32){if(!awaiting()){refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();}if(!mirror?.concurrent){updateQuick(t);drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();}lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>barcodeRest)discoverBarcode();if(!busy&&!modelError&&t-lastScan>(mirror?.concurrent?Math.max(scanPause,450):scanPause))detect(generation);}frameSize=null;requestAnimationFrame(loop);}
+let lastOverlay=0,placedFrame=-1;function loop(t){frameSize=[stage.clientWidth,stage.clientHeight];if(mode==='live'||mode==='paused')drawFeed();if(follower&&mode==='live'&&!productMode&&!awaiting())return followLoop(t);
+ if(t-lastOverlay>=32){if(!awaiting()){refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();}updateQuick(t);drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>barcodeRest)discoverBarcode();if(!busy&&!modelError&&t-lastScan>scanPause)detect(generation);}frameSize=null;requestAnimationFrame(loop);}
 // The research path, live. First what keeps the picture right: labels and contours on the newest frame. Then at
 // most ONE larger piece of work: reading a frame for the analysis, for contours or for a barcode. They never
 // meet in one frame, and the one that has waited longest beyond its own rest goes first, so none starves.
@@ -916,7 +903,7 @@ $('retry').onclick=retryModel;$('start').onclick=()=>{if(modelError)recoverObser
 window.addEventListener('resize',()=>{if(productMode){positionProductTag();renderProductProperties()}else renderTargets()});window.addEventListener('pagehide',()=>{++generation;adaptiveScheduler?.invalidate();roiScheduler?.invalidate();stopStream()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live')pause()});
 $('home').onclick=()=>{resetSource();automaticProduct=false;sessionProducts.clear();++generation;stopStream();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}productMode=false;stage.classList.remove('product-active');$('product-mode').setAttribute('aria-pressed','false');clear();mode='idle';photo.removeAttribute('src');realOpacity=xrayOpacity=1;$('real-opacity').value=$('xray-opacity').value='1';applyView();setMenu(false);show();setStatus('Klaar');modelStatus();};
 // Source and camera information remain available from the discreet info button.
-show();requestAnimationFrame(loop);
+show();if(!mirror?.concurrent)requestAnimationFrame(loop);
 // The opt-in localhost observer still initializes its readiness indicator.
 // Production fetches COCO only after a camera / photo action.
 if(instanceObserver)setTimeout(warmModel,100);
@@ -924,7 +911,7 @@ if(instanceObserver)setTimeout(warmModel,100);
 // keeps its normal camera, photo, gallery and barcode controls.
 if(mirror?.concurrent){
  stage.dataset.mirrorConcurrent='true';
- switchCamera();
+ import('./mirror-runtime.mjs').then(({startMirrorScanner})=>startMirrorScanner(mirror,video,data,document.baseURI)).catch(()=>mirror.present([], 'failed'));
 }else if(mirror){
  stage.dataset.mirrorEmbedded='true';
  const btn=document.createElement('button');btn.type='button';btn.id='mirror-return';btn.setAttribute('aria-label','Terug naar anatomie');
