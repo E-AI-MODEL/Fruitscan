@@ -203,3 +203,5 @@ Install Pillow for the image-based Python checks. The [GitHub validation workflo
 The EAI contribution is the browser interaction, source-linked reference mapping, coordinated layers, geometry and uncertainty logic, informed by Anatomiespiegel and the evidence/reference separation used in EAI NeSy/NGBSE. The scientific data and third-party libraries retain their own attribution and terms. The [illustration credits](docs/images/README.md) identify the sources and status of the original development examples above.
 
 The longer-term goal is reliable automatic recognition, precise continuous object alignment and a richer, sourced product reference bank. Expansion or integration into Anatomiespiegel follows demonstrated performance; it is not represented as a completed feature.
+
+The initial fruit scan shows the camera image, tracked reference labels and visible-condition indicator. Cross-section rendering is an explicit **Doorsnede** layer; returning to **Scan** removes the interior overlay without removing the tracked labels or colour meter.

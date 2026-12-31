@@ -11,3 +11,5 @@ test('structure labels derive from fruit source and distinct part colors',()=>{
 });
 test('layout keeps names within viewport without overlapping',()=>{const occupied=[];for(let i=0;i<5;i++){const p=placeLabel([195,390],390,844,occupied);assert(p);assert(p[0]>=61&&p[0]<=329);assert(p[1]>56&&p[1]<766);}for(let a=0;a<occupied.length;a++)for(let b=0;b<a;b++)assert(Math.abs(occupied[a].x-occupied[b].x)>=115||Math.abs(occupied[a].y-occupied[b].y)>=38)});
 test('negative ingredient mentions do not become molecule claims',()=>{assert.deepEqual(labelledCompounds({ingredients:'lactose-free milk, contains no caffeine',ingredientIds:[]},data.compounds),[]);assert.deepEqual(labelledCompounds({ingredientIds:['en:lactose-free','en:no-caffeine']},data.compounds),[]);assert.deepEqual(labelledCompounds({ingredientIds:['en:glycerin','en:sorbitol']},data.compounds),['glycerol','sorbitol'])});
+
+test('initial scan preserves structure labels without requiring the cross-section layer',()=>{for(const kind of Object.keys(data.fruits))assert.deepEqual(fruitLabels(data,kind,'scan'),fruitLabels(data,kind,'structure'));});
