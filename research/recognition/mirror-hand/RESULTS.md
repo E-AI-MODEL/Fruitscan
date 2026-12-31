@@ -20,7 +20,9 @@ views, 3 are right, 8 unclear and 17 wrong. Someone who takes the rule to the le
 
 **Held bananas got worse on test:** 4 of 9 against 7 of 9 for the three views. Held apples: 13 against 6. The numbers are small.
 
-## Moving clips through the real programs
+## Moving clips, first round (H0 as at ff54521)
+
+H0 was changed after this round; the figures of the present H0 are in the second round below.
 
 41 photos of held fruit and 48 without the four kinds, each moving like a hand for 6 seconds, through the built pages. Each engine was run once on them. "Now" is
 the scanner of `main`; for the page of its own it had its detector in a worker, because the software graphics card here stops the published one for seconds.
@@ -41,7 +43,7 @@ H0 minus now, mirror: names 0 [-6, 5] points, colours **+18 [8, 29]**. Own page:
 **What H0 does worse.** A wrong name also stays longer: in the 48 clips without the four kinds 2.9% to 5.7% of the time in the mirror and 2.6% to 4.2% on the page; with held
 fruit on the page 1.3% to 2.8%. On the page the first name came after 1.75 s instead of 1.36 s.
 
-**With the anatomy on.** The real mirror page with the skeleton layer, two development photos, 24 s each, software graphics card:
+**With the anatomy on: a development case, not independent evidence.** H0 as at ff54521. The real mirror page with the skeleton layer, two development photos, 24 s each, software graphics card:
 
 | | banana: now | banana: H0 | apple: now | apple: H0 |
 |---|---|---|---|---|
@@ -52,6 +54,44 @@ fruit on the page 1.3% to 2.8%. On the page the first name came after 1.75 s ins
 | numbers given to the one item | 6 | 1 | 1 | 1 |
 
 The anatomy itself sets the pace here; neither scanner slows it in a way that shows. Two photos are an indication, not a proof.
+
+## Moving clips, second round: wrong names stayed too long
+
+**Was it the tracker? On the page, mostly.** 22 development clips of other produce that the shipped detector mistakes for one of the four, wrong names in seconds in all, one or two runs:
+
+| | mirror | page |
+|---|---|---|
+| today | 98, 104 | 44, 46 |
+| H0 as at ff54521 | 118, 112 | 81, 77 |
+| a name no longer kept by a lower score (.50 to .58) | 106, 106 | 75, 64 |
+| a name held 1.25 s instead of 2.5 s through missed analyses | | 65, 62 |
+| both | | 61, 62 |
+| no lower score, and held only after two sightings in a row | | 49 |
+| the same, with the detector asked less often | | 50 |
+
+The last but one is the present H0: by the rule in the protocol the least wrong time with right names (28% against 26%) and colours (18% against 12%) at least as often as today. It gives up part of
+what H0 had gained in right names on the page (33%).
+
+**Check, once.** 21 test photos never used as a clip, and the 41 held ones for the second time; today and H0 in one round.
+
+| | mirror today | mirror H0 | page today | page H0 |
+|---|---|---|---|---|
+| wrong names on the new clips, s in all | 70.9 | 81.7 | 41.3 | 46.3 |
+| difference per clip, s | | **+.52 [.02, 1.14]** | | +.24 [-.07, .65] |
+| wrong items / longest, s | 37 / 5.9 | 33 / 5.9 | 36 / 4.8 | 29 / 4.7 |
+| held fruit: wrong names, s in all | 2.0 | 4.4 | 3.5 | 2.3 |
+| held fruit: right name | 48.0% | 46.5% | 24.2% | 25.5% |
+| held fruit: colours measured | 15.0% | **31.8%** | 8.6% | **16.0%** |
+| held bananas (9), right name | .77 | .80 | .46 | .50 |
+| held items with more than one number | 10 | 6 | 9 | 3 |
+| first right name, median / p95, s | .35 / 2.9 | .58 / 3.3 | 1.5 / 5.4 | 1.8 / 5.3 |
+| the same clip, first right name, median difference | | +26 ms | | +69 ms |
+
+**The page meets the rule. The mirror does not:** its wrong names stay longer, by an interval that just leaves out zero. Nothing was changed after this. The +.52 s per clip was afterwards accepted for this version, as an
+exception; the rule itself stands. In the mirror the
+rest of the difference has no proven cause; that it now keeps the number of an item is the main change left in its tracker.
+
+These clips were chosen because the detector is wrong on them, so the seconds say nothing about how often it is wrong in general.
 
 ## Limits
 
