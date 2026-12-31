@@ -131,3 +131,6 @@ header{top:max(9px,env(safe-area-inset-top));left:12px;right:12px;align-items:fl
 #stage[data-mirror-embedded=true] #dock-bar #mirror-return span{font-size:9px}
 #stage[data-mirror-embedded=true] .start-alternatives{display:none}
 #mirror-return-start{background:#ffffff10;color:#e8f4f6;border:1px solid #d5f3fb30;border-radius:16px;min-height:44px}
+/* Concurrent product engine has no second visible camera or second rail. */
+#stage[data-mirror-concurrent=true]{background:transparent}
+#stage[data-mirror-concurrent=true] :is(header,#rail,#welcome,#feed-canvas,#overlay,#targets,#property-labels,#reticle,#peel-spots,#quick,#inspector){visibility:hidden!important}
