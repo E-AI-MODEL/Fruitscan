@@ -365,6 +365,9 @@ Runs that met every limit; median place age (p95); median longest frame; frames 
 * **The shipped recogniser** (`c3c141a`), `detect()` in `src/app.js`, now drops an answer from before a pause, a camera switch, a new photo or
   another product, and looks again. `tests/shipped-pause-browser.mjs`, 27 cases without the flag. Names already on the screen before a
   quick pause can stay until their own limit of 1.25 s, as before.
+* **The research recogniser** follows the same rule for answers and for failures. An analysis from before a pause, another source or the
+  product scan neither shows anything nor stops what came after it: if its worker failed, the next analysis gets a new one, without old
+  evidence. A photo is then asked again once. A failure that does count shows the button to load again. `tests/instance-owner-browser.mjs`, 33 cases.
 * **What counts as a new picture** (`b013946`, `src/new-picture.mjs`): a picture whose capture time is not after the resume is refused, however
   long that takes. A clock is only disbelieved after at least 10 pictures over at least 1 s that would all be more than 5 s old; then two
   further pictures are required. Without frame callbacks the browser's count of decoded pictures decides; a frozen camera gives nothing.

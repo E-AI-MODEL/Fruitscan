@@ -149,6 +149,10 @@ test('client maps boxes to source pixels and resets once per new source',async()
  assert.deepEqual((await go(1,true)).instances[0].bbox,[20,80,60,160]);await go(1,false);await go(2,true);
  assert.deepEqual(w.sent.map(m=>[m.reset,m.budget]),[[true,4],[false,Infinity],[true,4]]);
 });
+test('after a failure and a restart the client has a new worker, which starts without evidence',async()=>{
+ const made=[],o=makeInstanceObserver('http://127.0.0.1/',{createWorker:()=>{const first=!made.length,w=new FakeWorker(()=>first?{error:'gone'}:{result:{instances:[],withheld:[],located:[],ms:1}});made.push(w);return w;}}),go=()=>o.observe({pixels:new Uint8ClampedArray(4),width:1,height:1},{sourceWidth:1,sourceHeight:1,live:true,time:1,generation:'1:2:3'});
+ await assert.rejects(go(),/gone/);await assert.rejects(go(),/unavailable/);assert.equal(made.length,1);o.restart();await go();await go();assert.equal(made.length,2);assert.deepEqual(made[1].sent.map(m=>m.reset),[true,false]);
+});
 test('worker failure and timeout are visible and last until an explicit restart',async()=>{
  const w=new FakeWorker(()=>({error:'checksum'})),call=workerCall(()=>w);await assert.rejects(call({}),/checksum/);assert(w.dead);await assert.rejects(call({}),/unavailable/);
  let n=0;const flaky=workerCall(()=>new FakeWorker(()=>n++?{result:7}:{error:'offline'}));await assert.rejects(flaky({}),/offline/);await assert.rejects(flaky({}),/unavailable/);flaky.restart();assert.equal(await flaky({}),7);
