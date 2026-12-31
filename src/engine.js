@@ -8,7 +8,7 @@ export function track(previous,predictions,time,threshold=.58){return matchFruit
 // the centre of the detection box: neighbouring fruit or background can dominate it.
 export function visibleSurface(data,w,h,kind,surface){
  if(!Number.isInteger(w)||!Number.isInteger(h)||w<12||h<12||data?.length!==w*h*4||!FRUITS.has(kind)||surface?.width!==w||surface?.height!==h||surface.mask?.length!==w*h)return{state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};
- let green=0,yellow=0,brown=0,other=0,used=0,invalid=0;
+ let green=0,yellow=0,brown=0,red=0,other=0,used=0,invalid=0;
  for(let k=0;k<surface.mask.length;k++){
   if(!surface.mask[k])continue;
   const i=k*4,r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
@@ -16,11 +16,17 @@ export function visibleSurface(data,w,h,kind,surface){
   if(a<128||m<35||m>247&&d<14||d<18){invalid++;continue;}
   const sat=d/m;let hue=d===0?0:m===r?60*((g-b)/d%6):m===g?60*((b-r)/d+2):60*((r-g)/d+4);if(hue<0)hue+=360;
   if(sat<.23){invalid++;continue;}
-  used++;if(hue>=65&&hue<=165&&m>65)green++;else if(hue>=32&&hue<65&&m>=105)yellow++;else if(hue>=12&&hue<58&&m<135)brown++;else other++;
+  used++;
+  if(kind==='banana'){
+   if(hue>=65&&hue<=165&&m>65)green++;else if(hue>=32&&hue<65&&m>=105)yellow++;else if(hue>=12&&hue<58&&m<135)brown++;else other++;
+  }else{
+   // A red apple is not a brown banana: retain red and orange as distinct visible colours.
+   if(hue>=65&&hue<=165&&m>65)green++;else if(hue>=12&&hue<65&&m>=105)yellow++;else if(hue>=12&&hue<65)brown++;else if(hue<12||hue>=340)red++;else other++;
+  }
  }
  if(used<70||used/(used+invalid)<.52)return{state:'unknown',reason:'licht of oppervlak onzeker'};
  const parts=[green,yellow,brown,other].map(n=>n/used);
- if(kind!=='banana')return{state:'observed',label:'Kleurbeeld',parts,reason:'kleur is geen rijpheidsmaat voor deze soort'};
+ if(kind!=='banana')return{state:'observed',label:'Kleurbeeld',parts:[green,yellow,red,brown,other].map(n=>n/used),reason:'Zichtbare kleurverdeling; geen meting van versheid.'};
  if(parts[3]>.35)return{state:'unknown',reason:'schilkleur niet duidelijk'};
  const largest=parts.indexOf(Math.max(...parts));return{state:'observed',label:['Overwegend groen','Overwegend geel','Overwegend bruin','Gemengd'][largest],parts,reason:'Kleuren binnen de zichtbare scanlaag'};
 }

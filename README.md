@@ -17,7 +17,7 @@ Use the rear camera, upload a photograph, or open the example. Recognised produc
 | Structure | Coloured reference structures, labels, leader lines and available internal or external models. |
 | Composition | Nutrients, ingredients and other properties from the selected source record, with source quantities and units. |
 | Molecules | Rotatable 3D atomic structures and bonds, with names and explanatory information. |
-| Freshness | Visible peel-colour distribution where a reliable surface is available. The indicator is a visual observation, not a validated freshness or shelf-life measurement. |
+| Freshness | Visible colour distribution wherever a reliable surface is available, including red apples, citrus and vegetables. Banana peel colour is shown separately. The indicator is a visual observation, not a validated freshness or shelf-life measurement. |
 
 The visualisation combines **observed image geometry**, **scientific reference material** and **published product facts**. Those three kinds of information remain distinct. A phone camera does not measure internal tissue, molecular composition or hidden spoilage.
 
@@ -203,3 +203,5 @@ Install Pillow for the image-based Python checks. The [GitHub validation workflo
 The EAI contribution is the browser interaction, source-linked reference mapping, coordinated layers, geometry and uncertainty logic, informed by Anatomiespiegel and the evidence/reference separation used in EAI NeSy/NGBSE. The scientific data and third-party libraries retain their own attribution and terms. The [illustration credits](docs/images/README.md) identify the sources and status of the original development examples above.
 
 The longer-term goal is reliable automatic recognition, precise continuous object alignment and a richer, sourced product reference bank. Expansion or integration into Anatomiespiegel follows demonstrated performance; it is not represented as a completed feature.
+
+The initial fruit scan shows the camera image, tracked reference labels and visible-condition indicator. Cross-section rendering is an explicit **Doorsnede** layer; returning to **Scan** removes the interior overlay without removing the tracked labels or colour meter.
