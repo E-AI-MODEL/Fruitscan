@@ -10,7 +10,7 @@ Explore the structure and composition of everyday products through a camera. Ali
 
 ## 1. What the application does
 
-Use the rear camera, upload a photograph, or open the example. The detector proposes a name and outlines the observed surface. Tap the name and select the right species before opening its cross-section, composition or molecules. An outline alone cannot establish identity. The built-in banana example already has a known species. Packaged products can be identified by barcode and linked to their actual product records. One compact rail brings together the source, layers, display controls and pause function. Camera and reference opacity are independently adjustable.
+Use the rear camera, upload a photograph, or open the example. The detector proposes a name and outlines the observed surface. Visible colour and reference amounts appear immediately. Tap a fruit or its marker to open a reference in one step. Use Wijzig if the proposed species needs correction. An outline alone cannot establish identity. The built-in banana example already has a known species. Packaged products can be identified by barcode and linked to their actual product records. One compact rail brings together the source, layers, display controls and pause function. Camera and reference opacity are independently adjustable.
 
 | Layer | Information |
 | --- | --- |
@@ -48,7 +48,7 @@ The adaptive and per-instance recognition paths remain local research options. N
 | Pumpkin, long pepper | Manual selection | Measured exterior meshes and composition records |
 | Packaged goods | Locally decoded EAN/UPC/GTIN | Exact source record if available; no fabricated internal model |
 
-The shipped detector accepts four produce classes in [identity-tracking.mjs](src/identity-tracking.mjs). Acceptance in code is not a class-level accuracy certification. The broader recognisers under research are not part of the production runtime. On a photo, selecting a name updates just that object. Live confirmation follows a continuous same-class track. A different species or a tap on the picture pauses the camera for correction. Resume starts a fresh scan. The separate localhost research path retains raw overlays for benchmark comparisons.
+The shipped detector accepts four produce classes in [identity-tracking.mjs](src/identity-tracking.mjs). Acceptance in code is not a class-level accuracy certification. The broader recognisers under research are not part of the production runtime. On a photo, selecting a name updates just that object. Tapping a live proposal pauses that view for inspection. Closing the sheet resumes a camera that was running. A deliberate pause is preserved. The separate localhost research path retains raw overlays for benchmark comparisons.
 
 The reference bank contains **nine produce categories, 17 molecular conformers (363 atoms, 356 bonds), ten USDA food records and 912 retained nutrient values**. It also retains the original Fruits-360 metadata subset. The banana ripe/slightly ripe and overripe USDA entries are distinct reference samples, not observations of the same fruit over time.
 
@@ -206,8 +206,11 @@ The longer-term goal is reliable automatic recognition, precise continuous objec
 
 ## Reviewing a scan
 
-- **Scan** keeps the original image visible. A question mark denotes a proposed name. Select it to choose among nine species. Tap **Wijzig** to revise an earlier choice. Manual fitting tries the existing box and progressively wider patches, checking the tap, the visible boundary and nearby centres. This is a guard against merging, not a general instance segmentation model.
-- Once reviewed, a part label opens that part in **Doorsnede**. Swipe horizontally on the apple reference or the registered apple to move through 19 photographed cuts. The slider remains available. Exterior-only references use **Buitenkant**. **Kleur** describes visible colour.
+- During a live scan, a recent detector hint and multiple separated regions of matching colour can trigger additional markers. The camera sample is at most 168 pixels on the shorter axis and 320 on the longer one. These local peaks let the user point into a tray. A bunch can have several highlights. Never use these markers to count fruit or infer ripeness. A tap opens a labelled example. A surface patch alone cannot support an anatomical overlay.
+- The live marker test in `tests/aisle-browser.mjs` uses a generated camera stream with controlled detector responses. The real model runs separately in `tests/selection-browser.mjs` and `tests/browser.mjs` on repository images.
+
+- **Scan** keeps the original image visible. The strip shows typical values for the proposed species per 100 g. Tap the values to open composition or the section icon to open the model. Tap **Wijzig** to choose among nine species. Manual fitting tries the existing box and progressively wider patches, checking the tap, the visible boundary and nearby centres. This is a guard against merging, not a general instance segmentation model.
+- A part label opens that part in **Doorsnede**. Swipe horizontally on the apple reference or the registered apple to move through 19 photographed cuts. The slider remains available. Exterior-only references use **Buitenkant**. **Kleur** describes visible colour.
 - In **Beeld**, switch between fitting the whole photo and filling the screen. The same transform drives the photo, hit testing, overlays and tags.
 - The model downloads on a scan action. Opening the gallery alone does not fetch it. A barcode automatically triggers a code-only lookup. A new picture exits automatic product mode. Demo always restores produce scanning.
 - Run `node tests/selection-browser.mjs` after building for the five individual photos and three mixed scenes. These are regressions for supported interactions, not a new benchmark for automatic classification.
