@@ -1,0 +1,30 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {mirrorRegion,sourcePrediction} from '../src/mirror-focus.mjs';
+import {MirrorTracker} from '../src/mirror-tracker.mjs';
+import {mirrorObservations} from '../src/mirror-observations.mjs';
+import fs from 'node:fs';
+const data=JSON.parse(fs.readFileSync(new URL('../data/fruit-knowledge.json',import.meta.url)));
+test('hand coordinates aim at both margins without losing whole-frame discovery',()=>{
+ let left=[.03,.22,.11,.24],right=[.84,.22,.11,.24];
+ assert.deepEqual(mirrorRegion(0,[left,right]),[0,0,1,1]);
+ let a=mirrorRegion(1,[left,right]),b=mirrorRegion(4,[left,right]);assert.equal(a[0],0);assert.ok(a[2]>=.6);assert.ok(b[0]>=.39);assert.ok(b[0]+b[2]<=1);
+ for(let t=0;t<45;t++){let r=mirrorRegion(t,[left,right]);assert.ok(r.every(v=>Number.isFinite(v)&&v>=0&&v<=1));assert.ok(r[0]+r[2]<=1.00001&&r[1]+r[3]<=1.00001);}
+ assert.notDeepEqual(mirrorRegion(1),mirrorRegion(2));
+});
+test('crop projection preserves source coordinates and does not invent edge detections',()=>{
+ let p={class:'banana',score:.8,bbox:[32,30,128,60]};let r=sourcePrediction(p,[.4,.1,.6,.7],1000,800,320,280);assert.deepEqual(r.bbox.map(Math.round),[460,140,240,120]);
+ assert.equal(sourcePrediction({...p,bbox:[0,1,100,100]},[.4,.1,.6,.7],1000,800,320,280),null);
+ assert.ok(sourcePrediction({...p,bbox:[0,1,100,100]},[0,0,.6,.7],1000,800,320,280));
+});
+const W=200,H=140;
+function picture(x,kind='apple'){const bytes=new Uint8ClampedArray(W*H*4);for(let y=0;y<H;y++)for(let a=0;a<W;a++){const u=(a-x)/20,v=(y-68)/20,d=u*u+v*v;let q=[112,118,123];if(kind&&d<1){const c=17*Math.sin(u*6)+16*Math.cos(v*9);q=kind==='apple'?[180+c,55+c,44+c]:[50+c,90+c,180+c];}bytes.set([...q,255],(y*W+a)*4)}return {width:W,height:H,data:bytes};}
+const p=(x,score=.9)=>({class:'apple',score,bbox:[x-20,48,40,40]});
+test('recognition holds through a missed detector turn only with current pixel evidence; never names a blank frame',()=>{
+ const t=new MirrorTracker();t.see(picture(60),100,[1,1]);t.pin();assert.ok(t.accept([p(60)],100,100));assert.equal(t.current(100).length,1);const id=t.current(100)[0].id;
+ for(let at=180;at<=580;at+=80)t.see(picture(60+(at-100)/40),at,[1,1]);t.pin();assert.ok(t.accept([],580,580));assert.equal(t.current(580)[0].id,id);assert.ok(t.current(580)[0].bbox[0]>44);
+ t.see(picture(90,null),660,[1,1]);assert.equal(t.current(660).length,0);assert.deepEqual(mirrorObservations(t.current(660),data,W,H,660),[]);assert.equal(t.current(1000).length,0);
+});
+test('old inference and weak detections cannot display a product',()=>{
+ const t=new MirrorTracker();t.see(picture(60),100,[1,1]);t.pin();assert.ok(!t.accept([p(60)],100,2300));assert.equal(t.current(2300).length,0);
+ t.see(picture(60),2400,[1,1]);t.pin();assert.ok(t.accept([p(60,.57)],2400,2400));assert.equal(t.current(2400).length,0);
+});
