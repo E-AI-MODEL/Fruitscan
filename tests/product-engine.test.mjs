@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {confirmKnown,makeProductObserver,ADMIT} from '../src/product-engine.mjs';
+import {confirmKnown,contourJob,contourView,contourWorker,makeProductObserver,steadyContour,ADMIT,CONTOUR_SIDE} from '../src/product-engine.mjs';
 import {outlineBox,outlineInput,outlineMask,outlineSpread,SIDE,OUTLINE} from '../src/outline.mjs';
 import {fitMask,fitRibbon} from '../src/ribbon.mjs';import {fitItem,surfaceCondition} from '../src/surface-fit.mjs';
 const S=64,mask=f=>{const m=new Uint8Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(f(x-31.5,y-31.5))m[y*S+x]=255;return {mask:m,width:S,height:S};};
@@ -35,4 +35,19 @@ test('the page gets names in the pixels of its own source, and what is not sure 
  const createWorker=()=>{const l=new Map();return {addEventListener:(k,f)=>l.set(k,f),removeEventListener(){},terminate(){},postMessage({id}){queueMicrotask(()=>l.get('message')({data:{id,result:{ms:1,backend:'wasm',predictions:[{class:'banana',score:.9,bbox:[10,10,20,20]},{class:'apple',score:.52,bbox:[40,10,20,20]}]}}}));}};};
  const r=await makeProductObserver('http://x/',{createWorker}).observe({pixels:new Uint8ClampedArray(80*60*4),width:80,height:60},{sourceWidth:160,sourceHeight:120});
  assert.deepEqual(r.instances.map(p=>[p.class,p.bbox,p.form]),[['banana',[20,20,40,40],'whole']]);assert.equal(r.withheld.length,1);assert.equal(r.located.length,2);
+});
+test('one way to ask for a contour: one side, one box rule, the look and the earlier contour go along',()=>{
+ const t={id:3,class:'apple',bbox:[100,100,50,40],seen:5,followedAt:9,signature:[1],surface:{pixels:1,mask:2,registration:{valid:true},box:[1,2,3,4],fitTime:7,origin:'outline',motionSeed:null,identityKey:'k',section:'canvas of the page'}};
+ const a=contourView(t,{width:640,height:480,pad:.13}),b=contourView({...t,bbox:t.bbox.map(v=>v*2)},{width:1280,height:960,pad:.13});assert.equal(a.side,CONTOUR_SIDE);assert.deepEqual(b.box.map(v=>v/2),a.box);assert.equal(a.key,b.key,'a followed item stays the same item where it moves');
+ assert.notEqual(contourView({...t,seen:6},{width:640,height:480}).key,a.key);assert.equal(contourView({...t,bbox:[0,0,11,40]},{width:640,height:480}),null);
+ const j=contourJob(a,t,{fitTime:8,observedFrame:8});assert.equal(j.mode,'live');assert.deepEqual(j.item.signature,[1]);assert.deepEqual(j.previous.box,[1,2,3,4]);assert.ok(!('section' in j.previous),'nothing of the page goes to the worker');
+});
+test('a contour that jumps gets no section, one that moves along keeps it',()=>{
+ const at=(x,valid=true)=>({box:[x,0,100,100],registration:{valid,anchors:{center:[.5,.5]}}});assert.equal(steadyContour(at(0),at(20),[0,0,100,100]).registration.valid,true);assert.equal(steadyContour(at(0),at(40),[0,0,100,100]).registration.reason,'identity-jump');assert.equal(steadyContour(null,at(40),[0,0,100,100]).registration.valid,true);
+});
+test('a contour worker that failed gets the time to open its model again',async()=>{
+ const waits=[],real=globalThis.setTimeout;globalThis.setTimeout=(f,ms,...a)=>{waits.push(ms);return real(f,Math.min(ms,5),...a);};
+ try{let n=0;const ask=contourWorker('http://x/',{trained:true,createWorker:()=>{const l=new Map();return {addEventListener:(k,f)=>l.set(k,f),removeEventListener(){},terminate(){},postMessage({id}){n++;if(n!==2)queueMicrotask(()=>l.get('message')({data:{id,result:{fits:[]}}}));}};}});
+  await ask({jobs:[]});await assert.rejects(ask({jobs:[]}));await ask({jobs:[]});await ask({jobs:[]});}finally{globalThis.setTimeout=real;}
+ assert.deepEqual(waits,[45000,2500,45000,2500]);
 });

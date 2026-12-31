@@ -4,10 +4,11 @@
 import {openModel} from './ort-model.mjs';
 import {produceInput,producePredictions} from './produce-detector.mjs';
 import {decodeBars} from './barcode-decode.mjs';
-let ready=null;
+// What it sees with little certainty is not a name; it can tell whether the other detector is right (detector-pair.mjs).
+const LEAST=.2;let ready=null;
 async function load(url){
  const model=await openModel(url,'produce.onnx');
- const run=async frame=>{const {data,dims}=produceInput(frame),o=await model.run({images:new model.Tensor('float32',data,dims)});return producePredictions(o.logits.data,o.boxes.data,frame.width,frame.height);};
+ const run=async frame=>{const {data,dims}=produceInput(frame),o=await model.run({images:new model.Tensor('float32',data,dims)});return producePredictions(o.logits.data,o.boxes.data,frame.width,frame.height,{least:LEAST});};
  // The first run is the slow one. It belongs to getting ready, not to the first picture.
  await run({pixels:new Uint8ClampedArray(64*48*4).fill(114),width:64,height:48});return run;
 }

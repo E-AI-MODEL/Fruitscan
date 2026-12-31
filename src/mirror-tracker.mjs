@@ -17,7 +17,7 @@ export class MirrorTracker{
   const previous=this.tracks.filter(t=>this.follower.pinnedBox(t.id)).map(t=>({...t,bbox:this.follower.pinnedBox(t.id),observedBox:this.follower.pinnedBox(t.id),velocity:null,seen:captured,observedAt:captured}));
   const fresh=track(previous,predictions,captured,.58).slice(0,12),prior=new Map(this.tracks.map(t=>[t.id,t]));
   const held=heldItems(this.tracks.filter(t=>!fresh.some(q=>q.id===t.id)),{pinned:id=>this.follower.pinnedBox(id),instances:fresh,withheld:[],now});
-  for(const t of fresh){const p=prior.get(t.id);if(p?.class===t.class&&p.surface?.box){t.surface={...p.surface,box:movedBox(p.surface.box,p.bbox,t.bbox)};t.condition=p.condition;}if(p?.class===t.class){t.measured=p.measured;t.measuredAt=p.measuredAt;t.condition??=p.condition;}}
+  for(const t of fresh){const p=prior.get(t.id);if(p?.class===t.class&&p.surface?.box){t.surface={...p.surface,box:movedBox(p.surface.box,p.bbox,t.bbox)};t.condition=p.condition;}if(p?.class===t.class)t.condition??=p.condition;}
   if(!this.follower.anchor(fresh,held))return false;
   this.tracks=[...fresh,...held].filter(t=>now-t.seen<=HELD_MS);this.place();return true;
  }

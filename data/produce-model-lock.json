@@ -1,5 +1,5 @@
 {
- "purpose": "The two models of the product engine (src/product-engine.mjs) and their runtime. A build without them in public/produce-model keeps the shipped detector and colour rule. No weights in Git.",
+ "purpose": "The models of the product engine (src/product-engine.mjs) and their runtime. contour: shipped detector with the outline model. combined: also the second detector. A build with none of them in public/produce-model keeps the shipped detector and colour rule. No weights in Git.",
  "model": {
   "name": "D-FINE-N, COCO 2017 only",
   "checkpoint": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth",
@@ -43,5 +43,20 @@
   "data": "Open Images V7 outline masks (annotations CC BY 4.0) and their photos (CC BY 2.0)",
   "code": "research/recognition/outline",
   "changed": "Own training; no other weights went in."
+ },
+ "engines": {
+  "contour": [
+   "outline.onnx",
+   "ort.wasm.min.mjs",
+   "ort-wasm-simd-threaded.wasm",
+   "ort-wasm-simd-threaded.mjs"
+  ],
+  "combined": [
+   "produce.onnx",
+   "outline.onnx",
+   "ort.wasm.min.mjs",
+   "ort-wasm-simd-threaded.wasm",
+   "ort-wasm-simd-threaded.mjs"
+  ]
  }
 }

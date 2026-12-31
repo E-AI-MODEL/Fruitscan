@@ -35,6 +35,10 @@ PR #11 has been merged into PR #10. The integration retains the current COCO-SSD
 
 The adaptive and per-instance recognition paths remain local research options. No new weights, source photos or remote inference services are included in the public build. The new recogniser requires the separate model files, a release decision and the [remaining validation](research/recognition/instance-path/RELEASE_CHECKLIST.md); it does not replace the ordinary scanner merely because its source is integrated.
 
+## Product engine
+
+One engine gives names and contours to this page and to the mirror's product view: [docs/product-engine.md](docs/product-engine.md). It names the same four kinds as before: apple, banana, orange and carrot. Other produce can still be called one of those four by mistake. Its model files are not in Git. An ordinary build without them is the shipped scanner; a build with an incomplete or altered set stops.
+
 ## 2. Current coverage
 
 | Object | Automatic identity path in main | Available reference |

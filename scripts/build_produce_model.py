@@ -5,7 +5,9 @@
   pip install torch==2.16.0 torchvision==0.29.2 numpy==2.5.3 onnx==1.24.0 onnxruntime==1.29.0   (and D-FINE's own requirements)
   python scripts/build_produce_model.py D-FINE [output directory]
 
-The output directory is ignored by Git and by the app's build. Nothing is trained: the weights are the published COCO-only ones.
+The output directory is ignored by Git and by the app's build. Nothing is trained: the detector's weights are the published COCO-only ones.
+outline.onnx is this project's own training result (research/recognition/outline) and cannot be downloaded: put the delivered file in the
+output directory first. It is checked like the others.
 One graph takes the camera lying (384x512) or standing (512x384): the anchors and position codes of both are constants in it.
 """
 import hashlib,io,json,pathlib,subprocess,sys,tarfile,urllib.request
@@ -17,6 +19,9 @@ def check(name,b):
 def fetch(url):
     with urllib.request.urlopen(url,timeout=120) as r:return r.read()
 if subprocess.check_output(['git','-C',str(code),'rev-parse','HEAD'],text=True).strip()!=M['revision'] or subprocess.check_output(['git','-C',str(code),'status','--porcelain','--untracked-files=no'],text=True).strip():raise SystemExit('D-FINE is not at the recorded revision')
+o=out/'outline.onnx'
+if not o.exists():raise SystemExit(f'Put the delivered outline.onnx in {out} first')
+check('outline.onnx',o.read_bytes())
 ck=out/'dfine_n_coco.pth'
 if not ck.exists() or sha(ck.read_bytes())!=M['sha256']:
     b=fetch(M['checkpoint'])
@@ -24,7 +29,7 @@ if not ck.exists() or sha(ck.read_bytes())!=M['sha256']:
     ck.write_bytes(b)
 with tarfile.open(fileobj=io.BytesIO(fetch(LOCK['runtime']['source']))) as t:
     for name in LOCK['files']:
-        if name!='produce.onnx':b=t.extractfile('package/dist/'+name).read();check(name,b);(out/name).write_bytes(b)
+        if name not in('produce.onnx','outline.onnx'):b=t.extractfile('package/dist/'+name).read();check(name,b);(out/name).write_bytes(b)
 
 import torch
 from torch import nn
