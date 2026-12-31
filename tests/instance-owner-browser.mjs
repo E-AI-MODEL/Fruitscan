@@ -3,7 +3,7 @@
 // picture it got (red: apple, blue: orange), and answers or fails only when the test says so. No model files.
 import {standInWorker} from './detector-stand-in.mjs';
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import {fileURLToPath} from 'node:url';
-const root=process.env.EAI_DIST?path.resolve(process.env.EAI_DIST)+path.sep:fileURLToPath(new URL('../dist/',import.meta.url)),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png'};
+const root=process.env.EAI_DIST?path.resolve(process.env.EAI_DIST)+path.sep:fileURLToPath(new URL('../dist/',import.meta.url)),types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png'};
 const server=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end();}r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r);});await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 const browser=await chromium.launch({executablePath:process.env.EAI_CHROMIUM||undefined}),names='abcdefghijklmnopqrstuvwxyz'.split('').map(n=>'m as '+n).join(',');
 const APPLE='^appel',ORANGE='^sinaasappel';
@@ -35,10 +35,11 @@ async function open(pages,flag=true){
   labelled:re=>p.waitForFunction(re=>{const l=[...document.querySelectorAll('.target')].filter(e=>!e.hidden);return l.length===1&&new RegExp(re,'i').test(l[0].textContent);},re)});
 }
 const cases={},begin=async(t,from)=>{if(from==='camera')await t.p.locator('#start').click();else await t.photo();await t.asked(1);};
+// Without a pause the page takes the camera picture that is there, so the product scan waits until the new one is.
 // What comes between, and what the next analysis must see. `quick`: over before the page has drawn anything.
 const between={
- 'camera, product scan on and off':['camera','blue',async t=>{await t.show('blue');await t.click('#product-mode','#product-mode');}],
- 'camera, product scan on and off twice':['camera','blue',async t=>{await t.show('blue');await t.click('#product-mode','#product-mode','#product-mode','#product-mode');}],
+ 'camera, product scan on and off':['camera','blue',async t=>{await t.show('blue');await t.wait(150);await t.click('#product-mode','#product-mode');}],
+ 'camera, product scan on and off twice':['camera','blue',async t=>{await t.show('blue');await t.wait(150);await t.click('#product-mode','#product-mode','#product-mode','#product-mode');}],
  'camera, paused and resumed':['camera','blue',async t=>{await t.show('blue');await t.click('#freeze','#freeze');}],
  'camera, opened again':['camera','blue',async t=>{await t.show('blue');await t.click('#rail-camera');await t.p.waitForFunction(()=>globalThis.cameras===2);}],
  'camera, start page and opened again':['camera','blue',async t=>{await t.show('blue');await t.click('#home','#start');await t.p.waitForFunction(()=>globalThis.cameras===2);}],
