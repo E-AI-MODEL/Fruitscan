@@ -1,3 +1,4 @@
+import {reviewed,atPoint,replaceOne,fitChoice,slideValue} from './selection.mjs';
 import './style.css';
 import './interface.css';
 import data from '../data/fruit-knowledge.json';
@@ -47,6 +48,21 @@ const productTag=document.createElement('button');productTag.id='product-tag';pr
 const moleculeRoles={water:'Oplosmiddel en bestanddeel van cellen.',glucose:'Monosacharide; energiebron.',fructose:'Monosacharide; geeft zoete smaak.',sucrose:'Disacharide van glucose en fructose.',malic:'Organisch zuur; draagt bij aan zure smaak.',citric:'Organisch zuur; draagt bij aan zure smaak.',ascorbic:'Vitamine C; antioxidant.',oxalic:'Organisch zuur dat mineralen kan binden.',ethylene:'Plantengas; signaalstof bij rijping.',limonene:'Vluchtige terpeen; citrusaroma.','isoamyl-acetate':'Vluchtige ester; banaanaroma.','ethyl-butanoate':'Vluchtige ester; fruitaroma.',glycerol:'Polyol; kan vocht vasthouden.',sorbitol:'Suikeralcohol; zoetstof en vochtvasthouder.',lactose:'Disacharide; melksuiker.',caffeine:'Alkaloïde; stimuleert het centrale zenuwstelsel.',vanillin:'Aromastof met vanillegeur.'};
 const anatomyText={apple:'Klokhuis · pitten',banana:'Vaatbundels · vruchtvlees',orange:'Partjes · sapblaasjes',pear:'Klokhuis · pitten',lemon:'Partjes · sapblaasjes',avocado:'Pit · vruchtvlees',carrot:'Buitenkant',pumpkin:'Buitenkant',longpepper:'Buitenkant'};
 let lastCropScan=-Infinity;
+let photoFill=false,example=false,manualId=0;
+// The separate localhost benchmark measures raw detector output.
+const canDescribe=t=>!!instanceObserver||reviewed(t,example);
+const labelFor=kind=>data.fruits[kind].label;
+const sectionName=kind=>data.fruits[kind]?.referenceKind==='exterior'?'Buitenkant':'Doorsnede';
+function resetSource(demo=false){
+ example=demo;
+ if(automaticProduct||demo){
+  automaticProduct=false;productMode=false;stage.classList.remove('product-active');
+  $('product-mode').setAttribute('aria-pressed','false');
+ }
+ photoFill=false;photo.style.objectFit='contain';
+ $('fit-photo').setAttribute('aria-pressed','false');$('fit-photo').textContent='Vul beeld';
+ $('photo-matte').style.backgroundImage='none';
+}
 let manualBox=null,manualActive=false,modelPromise=null,modelState='idle',modelProgress=0,modelError=false,waitingModel=false,stream=null,mode='idle',busy=false,generation=0,tracks=[],selected=null,layer='scan',part=-1,moleculeId=null,scanOn=true,lastScan=0,lastCondition=null,photoUrl=null,projection=null,angleX=.3,angleY=.6,drag=null,spin=true;
 const setStatus=t=>{$('status').textContent=t;stage.dataset.statusAlert=String(t==='Camera niet beschikbaar'||t==='Foto maximaal 20 MB');};
 function modelStatus(){if(!productMode&&!manualActive&&!manualBox&&(mode==='idle'||waitingModel)){if(modelState==='loading')setStatus(modelProgress===0?'Herkenning voorbereiden…':modelProgress<100?'Herkenning laden '+modelProgress+'%…':'Herkenning starten…');else if(modelState==='ready'&&mode==='idle')setStatus('Klaar');else if(modelState==='failed')setStatus('Herkenning niet beschikbaar');}$('retry').hidden=modelState!=='failed';}
@@ -70,7 +86,7 @@ let roiCursor=0;
 if(roiResearch)stage.dataset.contourResearch='enabled';if(motionResearch)stage.dataset.motionResearch='enabled';
 const getSource=()=>mode==='live'||mode==='paused'?video:mode==='photo'?photo:null;
 const intrinsic=source=>source===video?[video.videoWidth,video.videoHeight]:[photo.naturalWidth,photo.naturalHeight];
-function sourceRect(source,w,h){const [iw,ih]=intrinsic(source);if(!iw||!ih||!w||!h)return null;if(source===video)return coverRect(iw,ih,w,h);const scale=Math.min(w/iw,h/ih);return {x:(w-iw*scale)/2,y:(h-ih*scale)/2,width:iw*scale,height:ih*scale};}
+function sourceRect(source,w,h){const [iw,ih]=intrinsic(source);if(!iw||!ih||!w||!h)return null;if(source===video||photoFill)return coverRect(iw,ih,w,h);const scale=Math.min(w/iw,h/ih);return {x:(w-iw*scale)/2,y:(h-ih*scale)/2,width:iw*scale,height:ih*scale};}
 
 const cap=(x,min,max)=>Math.max(min,Math.min(max,x));
 // The stage is measured once per animation frame. Asking again after labels have moved makes the browser
@@ -78,7 +94,7 @@ const cap=(x,min,max)=>Math.max(min,Math.min(max,x));
 let frameSize=null;const stageSize=()=>frameSize??[stage.clientWidth,stage.clientHeight];
 function size(){const [w,h]=stageSize(),d=Math.min(devicePixelRatio||1,2);if(overlay.width!==Math.round(w*d)||overlay.height!==Math.round(h*d)){overlay.width=Math.round(w*d);overlay.height=Math.round(h*d);}ctx.setTransform(d,0,0,d,0,0);return {w,h};}
 function show(){
- const idle=mode==='idle';if(!idle){try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}}stage.dataset.mode=mode;$('welcome').hidden=!idle;$('rail').hidden=idle;$('reticle').hidden=idle||mode==='opening';video.hidden=!(mode==='live'||mode==='paused');$('feed-canvas').hidden=video.hidden;photo.hidden=mode!=='photo';$('photo-matte').hidden=photo.hidden;
+ const idle=mode==='idle';$('fit-photo').hidden=mode!=='photo';if(!idle){try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}}stage.dataset.mode=mode;$('welcome').hidden=!idle;$('rail').hidden=idle;$('reticle').hidden=idle||mode==='opening';video.hidden=!(mode==='live'||mode==='paused');$('feed-canvas').hidden=video.hidden;photo.hidden=mode!=='photo';$('photo-matte').hidden=photo.hidden;
  $('freeze').hidden=mode!=='live'&&mode!=='paused';$('freeze').disabled=false;$('freeze').querySelector('span').textContent=mode==='paused'?'Verder':'Pauze';$('freeze').setAttribute('aria-label',mode==='paused'?'Beeld hervatten':'Beeld pauzeren');
  $('freeze').setAttribute('aria-pressed',String(mode==='paused'));$('freeze').querySelector('path').setAttribute('d',mode==='paused'?'m8 5 12 7-12 7z':'M9 5v14M15 5v14');
 }
@@ -120,12 +136,23 @@ function openDock(name='dock-bar'){
  for(const [id,dock] of [['source-switch','source-dock'],['layer-switch','layer-dock'],['scan-layer','view-dock']])$(id).setAttribute('aria-expanded',String(name===dock&&!menuClosed));
 }
 function hideViewDock(){openDock();}
+$('fit-photo').onclick=()=>{
+ if(mode!=='photo')return;
+ photoFill=!photoFill;
+ photo.style.objectFit=photoFill?'cover':'contain';
+ $('fit-photo').setAttribute('aria-pressed',String(photoFill));
+ $('fit-photo').textContent=photoFill?'Hele foto':'Vul beeld';
+ if(productMode){positionProductTag();renderProductProperties();}else renderTargets();
+};
 $('real-opacity').oninput=e=>{realOpacity=Number(e.target.value);applyView();};$('xray-opacity').oninput=e=>{xrayOpacity=Number(e.target.value);applyView();};
 $('view-back').onclick=hideViewDock;$('source-switch').onclick=()=>openDock('source-dock');$('source-back').onclick=()=>openDock();
 function setMenu(closed){menuClosed=closed;stage.dataset.menuHidden=String(closed);$('panel-toggle').setAttribute('aria-expanded',String(!closed));$('panel-toggle').setAttribute('aria-label',closed?'Menu openen':'Menu verbergen');openDock();}
 $('panel-toggle').onclick=()=>setMenu(!menuClosed);
-function dismiss(){stage.dataset.inspectorTop='false';refViewer.hide();manualBox=null;$('manual-pane').hidden=true;selected=null;$('inspector').hidden=true;renderTargets();}
-function clear(){instanceTracker?.reset();follower?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
+function dismiss(){const resumePhoto=manualBox&&mode==='photo'&&!manualActive&&!tracks.length&&!modelError;stage.dataset.inspectorTop='false';refViewer.hide();manualBox=null;$('manual-pane').hidden=true;selected=null;$('inspector').hidden=true;renderTargets();if(resumePhoto)detect();}
+function clear(){
+ $('scan-note').hidden=$('change-kind').hidden=true;
+ stage.dataset.inspectorTop='false';
+ instanceTracker?.reset();follower?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
 function stopStream(){if(stream)for(const track of stream.getTracks())track.stop();stream=null;video.srcObject=null;}
 function model(){
  if(modelPromise)return modelPromise;
@@ -151,9 +178,17 @@ function retryModel(){recoverObserver();lastScan=0;if(manualActive||manualBox)cl
 let practised=false;function practise(){if(practised||!surfaceCall)return;practised=true;surfaceCall({rounds:6},[],20000).catch(e=>{console.warn(e);surfaceCall=null;});}
 async function openCamera(){if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
 function cameraFailed(e){stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}
-async function switchCamera(){const token=++generation;stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
+async function switchCamera(){const token=++generation;resetSource();stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();else if(modelError)recoverObserver();practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
 function setPhotoMatte(){const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});try{g.drawImage(photo,0,0,12,12);const a=g.getImageData(0,0,12,12).data,tot=[0,0,0];let n=0;for(let y=0;y<12;y++)for(let x=0;x<12;x++)if(x===0||x===11||y===0||y===11){const i=(y*12+x)*4;if(a[i+3]<128)continue;for(let j=0;j<3;j++)tot[j]+=a[i+j];n++;}if(n)$('photo-matte').style.backgroundColor='rgb('+tot.map(v=>Math.round(v/n)).join(',')+')';}catch{$('photo-matte').style.backgroundColor='#222a2e';}}
-async function usePhoto(url,objectUrl=false){const token=++generation;stopStream();clear();if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=objectUrl?url:null;mode='photo';setMenu(false);show();setStatus('Foto openen…');try{await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;photo.src=url;if(photo.complete&&photo.naturalWidth)resolve();});if(generation!==token)return;setPhotoMatte();if(productMode){openProduct();await scanBarcode();}else{await discoverBarcode();if(!productMode)await detect(token);}}catch(e){if(generation===token){setStatus('Foto of model niet beschikbaar');console.warn(e)}}}
+async function usePhoto(url,objectUrl=false){const token=++generation;resetSource(url===rel('fixtures/banana-single.jpg'));stopStream();clear();if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=objectUrl?url:null;mode='photo';setMenu(false);show();setStatus('Foto openen…');try{await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;photo.src=url;if(photo.complete&&photo.naturalWidth)resolve();});if(generation!==token)return;setPhotoMatte();
+ $('photo-matte').style.backgroundImage='url("'+photo.src+'")';
+ if(productMode){openProduct();setStatus('Zoek een barcode');await scanBarcode();}
+ else{
+  await discoverBarcode();
+  if(token!==generation||productMode||manualActive||manualBox)return;
+  if(modelError){setStatus('Tik op de foto om zelf te kiezen');return;}
+  await detect(token);
+ }}catch(e){if(generation===token){setStatus('Foto of model niet beschikbaar');console.warn(e)}}}
 // Crop from the exact immutable detector canvas that produced the observation.
 function detectionSource(source,iw,ih){return source===video&&roiFrameGeneration===generation&&roiFrame.width===iw&&roiFrame.height===ih?roiFrame:source;}
 // Research path only: every new camera frame moves the recognised items to where they are in it.
@@ -175,16 +210,22 @@ function detectedAppearance(p){
 }
 // Research path: the photo that was asked for while another analysis was still on its way.
 let photoDue=null;
-async function detect(token=generation){if(productMode){scanBarcode();return;}if(instanceObserver&&busy&&mode==='photo')photoDue=pictureOwner();if(busy||modelError||manualActive)return;if(instanceObserver)return detectInstances(token);const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH||awaiting()&&source===video)return;busy=true;let taken=null;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||productMode||awaiting()&&source===video)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;
+async function detect(token=generation){if(productMode){scanBarcode();return;}if(instanceObserver&&busy&&mode==='photo')photoDue=pictureOwner();if(busy||modelError||manualActive||mode==='photo'&&manualBox)return;if(instanceObserver)return detectInstances(token);const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH||awaiting()&&source===video)return;busy=true;let taken=null;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||mode==='photo'&&manualBox||productMode||awaiting()&&source===video)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;
  // From here on there is a picture. What it shows counts only while nothing came between: no pause, other source,
  // product scan or choice by hand, also when that is already over again.
- taken=pictureOwner();const over=()=>taken!==pictureOwner()||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));let shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,detectCanvas.width,detectCanvas.height);let observedAt=shown===roiFrame?roiFrameAt:performance.now();const predictions=await m.detect(detectCanvas,20,.50);if(over())return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
+ taken=pictureOwner();const over=()=>taken!==pictureOwner()||mode==='paused'||manualActive||mode==='photo'&&manualBox||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));let shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,detectCanvas.width,detectCanvas.height);let observedAt=shown===roiFrame?roiFrameAt:performance.now();const predictions=await m.detect(detectCanvas,20,.50);if(over())return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
  // Only when the full frame has no confident supported fruit, try a bounded
  // central crop with the same model. Keep source-pixel coordinates; a cropped
  // visual prior never creates an identity without an actual model detection.
  if(!normalized.some(p=>['apple','banana','orange','carrot'].includes(p.class)&&p.score>=.58)&&Math.max(iw,ih)>=420&&(mode!=='live'||performance.now()-lastCropScan>=1000)){lastCropScan=performance.now();const cw=iw*.68,ch=ih*.68,cx=(iw-cw)/2,cy=(ih-ch)/2,k=Math.min(1,640/Math.max(cw,ch));detectCanvas.width=Math.round(cw*k);detectCanvas.height=Math.round(ch*k);shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,cx,cy,cw,ch,0,0,detectCanvas.width,detectCanvas.height);observedAt=shown===roiFrame?roiFrameAt:performance.now();const cropped=await m.detect(detectCanvas,20,.50);if(over())return;const rx=cw/detectCanvas.width,ry=ch/detectCanvas.height;normalized=cropped.filter(p=>p.bbox[0]>2&&p.bbox[1]>2&&p.bbox[0]+p.bbox[2]<detectCanvas.width-2&&p.bbox[1]+p.bbox[3]<detectCanvas.height-2).map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:[cx+p.bbox[0]*rx,cy+p.bbox[1]*ry,p.bbox[2]*rx,p.bbox[3]*ry]}));}
- const prior=new Map(tracks.map(t=>[t.id,t.adaptiveBase||t.surface]));tracks=track(tracks,normalized,performance.now(),.58);for(const t of tracks){t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);}if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
- lastScan=performance.now();setStatus(tracks.length===1&&tracks[0].class==='banana'&&!tracks[0].surface?.registration?.valid?'Richt op één banaan':tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderTargets();
+ const prior=new Map(tracks.map(t=>[t.id,t.adaptiveBase||t.surface]));const approvals=new Set(tracks.filter(t=>t.confirmed&&t.identityLostAt!==t.seen&&!t.unseen).map(t=>t.id));
+ tracks=track(tracks,normalized,performance.now(),.58);
+ for(const t of tracks){
+  t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);
+  t.confirmed=approvals.has(t.id)&&t.identityAssociation==='continued'&&!t.geometryAmbiguous&&t.identityLostAt!==t.seen;
+ }
+ if(manualBox?.id!=null&&!tracks.some(t=>t.id===manualBox.id&&t.identityLostAt!==t.seen))dismiss();if(selected&&!tracks.some(t=>t.id===selected&&canDescribe(t)&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
+ lastScan=performance.now();setStatus(tracks.some(t=>!canDescribe(t))?'Tik op de naam':tracks.length===1&&tracks[0].class==='banana'&&!tracks[0].surface?.registration?.valid?'Richt op één banaan':tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:mode==='photo'?'Tik op een vrucht':'Zoek fruit of groente');renderTargets();
  }catch(e){if(token===generation&&(taken===null||taken===pictureOwner())){console.warn(e);if(!manualActive&&!manualBox)setStatus('Tik op een object of laad opnieuw');lastScan=performance.now()+4000;}}finally{waitingModel=false;busy=false;
  // The camera asks again by itself, a photo does not.
  if(token!==generation&&mode!=='idle'&&mode!=='paused'||mode==='photo'&&!productMode&&!manualActive&&!manualBox&&taken!==null&&taken!==pictureOwner())queueMicrotask(()=>detect(generation));}}
@@ -224,7 +265,7 @@ async function detectInstances(token){
    if(on?.box&&on.class===t.class&&t.form==='whole'&&!t.geometryAmbiguous&&!t.unseen){t.surface=old;t.condition=on.condition;old.box=movedBox(on.box,on.bbox,t.bbox);carried++;continue;}
    if(known&&surfaceCall){t.surface=null;t.condition=surfaceCondition(null);carried++;continue;}
    t.surface=extractSurface(source,t,old);t.condition=measureSurface(source,t);if(known&&old?.section&&t.surface)keepPicture(t.surface,old);}
-  if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
+  if(selected&&!tracks.some(t=>t.id===selected&&canDescribe(t)&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
   if(known)lastGeometry=carried?-Infinity:performance.now();
   // Rest in proportion to the measured load, as the Anatomiespiegel frame scheduler does.
   scanPause=waiting?0:Math.min(260,Math.max(30,r.ms*.25));stage.dataset.instanceStats=JSON.stringify({backend:r.backend,at:Math.round(known?roiFrameAt:observedAt),captured:Math.round(observedAt),ms:Math.round(r.ms),verified:r.verified,located:r.located.length,withheld:r.withheld.length,reasons:r.withheld.filter(p=>p.detectorScore>=.3).map(p=>[p.reason,+p.confidence.toFixed(2),...p.bbox.map(Math.round)]),instances:tracks.filter(t=>!t.unseen).map(t=>({id:t.id,class:t.class,form:t.form,confidence:+t.confidence.toFixed(3),bbox:t.bbox.map(Math.round),overlay:t.surface?.origin??null}))});
@@ -329,27 +370,127 @@ function refreshAdaptiveContours(){
 }
 
 function measureSurface(source,t){return surfaceCondition(t.surface||extractSurface(source,t),t.class);}
-function pick(id){if(productMode)return;const t=tracks.find(x=>x.id===id);if(!t)return;$('manual-pane').hidden=true;$('product-pane').hidden=true;$('layer-tabs').hidden=false;selected=id;part=-1;const f=data.fruits[t.class];moleculeId=f.compounds[0].compound;lastCondition=t.condition||measureSurface(getSource(),t);$('inspector').hidden=false;const rect=stage.getBoundingClientRect();const tag=t.tag;stage.dataset.inspectorTop=String(!!tag&&tag[1]>rect.height*.52&&rect.width<850);$('fruit-label').textContent=f.label;$('fruit-science').textContent=f.scientific+(t.manual?' · zelf gekozen':'');setLayer(layer);renderTargets();}
-function setLayer(name){layer=name;syncLayerRail();if(productMode){renderProductProperties();return;}if(name!=='structure')refViewer.hide();for(const btn of document.querySelectorAll('[data-layer]'))btn.setAttribute('aria-pressed',String(btn.dataset.layer===name));$('structure-pane').hidden=name!=='structure';$('molecule-pane').hidden=name!=='molecules';$('condition-pane').hidden=name!=='condition';$('nutrition-pane').hidden=name!=='nutrition'&&name!=='scan';const t=tracks.find(x=>x.id===selected);if(!t){renderTargets();return;}const f=data.fruits[t.class];if(name==='structure'){if((references[t.class]||exteriorReferences[t.class])&&($('reference-view').hidden||$('reference-view').dataset.kind!==t.class)){$('reference-view').dataset.kind=t.class;refViewer.show(t.class,data.fruits[t.class].referenceKind==='exterior'?'exterior':'interior');}const list=$('layers');list.replaceChildren();f.layers.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.type='button';b.style.setProperty('--part-colour',partColours[v]||'#e4f3f5');b.setAttribute('aria-pressed',String(part===i));b.onclick=()=>{part=i;setLayer('structure')};list.append(b)})}else if(name==='molecules'){paintMolecules(f)}else if(name==='nutrition'||name==='scan'){paintNutrition(f)}else paintCondition(t);paintSources(f);renderTargets();}
+function pick(id){
+ if(productMode)return;
+ const t=tracks.find(x=>x.id===id);
+ if(!t||t.unseen||t.identityLostAt===t.seen)return;
+ if(!canDescribe(t)){beginChoice(t);return;}
+ manualBox=null;$('change-kind').hidden=false;$('inspector').scrollTop=0;$('manual-pane').hidden=true;$('product-pane').hidden=true;$('layer-tabs').hidden=false;selected=id;part=-1;const f=data.fruits[t.class];moleculeId=f.compounds[0].compound;lastCondition=t.condition||measureSurface(getSource(),t);$('source-panel').hidden=false;$('inspector').hidden=false;const rect=stage.getBoundingClientRect();const tag=t.tag;stage.dataset.inspectorTop=String(!!tag&&tag[1]>rect.height*.52&&rect.width<850);$('fruit-label').textContent=f.label;$('fruit-science').textContent=f.scientific+(t.manual?' · zelf gekozen':'');setLayer(layer);renderTargets();}
+function setLayer(name){
+ stage.dataset.swipe=String(name==='structure');
+ layer=name;syncLayerRail();
+ if(manualBox&&!productMode){renderTargets();return;}if(productMode){renderProductProperties();return;}if(name!=='structure')refViewer.hide();for(const btn of document.querySelectorAll('[data-layer]'))btn.setAttribute('aria-pressed',String(btn.dataset.layer===name));$('structure-pane').hidden=name!=='structure';$('molecule-pane').hidden=name!=='molecules';$('condition-pane').hidden=name!=='condition';$('nutrition-pane').hidden=name!=='nutrition';
+ $('scan-note').hidden=true;const t=tracks.find(x=>x.id===selected);if(!t||!canDescribe(t)){renderTargets();return;}
+ const f=data.fruits[t.class];
+ if(name==='scan'){
+  $('scan-note').hidden=false;
+  $('scan-note').textContent=t.surface?.registration?.valid?'Tik op een onderdeel voor uitleg.':'Geen duidelijke rand. Breng één vrucht helemaal in beeld.';
+ }else if(name==='structure'){
+  $('part-note').hidden=part<0&&t.class!=='banana';
+  $('part-note').textContent=part>=0?partInfo[f.layers[part]]||f.layers[part]:t.class==='banana'?'Banaan · schematische doorsnede':'';if((references[t.class]||exteriorReferences[t.class])&&($('reference-view').hidden||$('reference-view').dataset.kind!==t.class)){$('reference-view').dataset.kind=t.class;refViewer.show(t.class,data.fruits[t.class].referenceKind==='exterior'?'exterior':'interior');}const list=$('layers');list.replaceChildren();f.layers.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.type='button';b.style.setProperty('--part-colour',partColours[v]||'#e4f3f5');b.setAttribute('aria-pressed',String(part===i));b.onclick=()=>{part=i;setLayer('structure')};list.append(b)})}else if(name==='molecules'){paintMolecules(f)}else if(name==='nutrition'){paintNutrition(f)}else paintCondition(t);paintSources(f);renderTargets();}
 function paintMolecules(f){const list=$('molecule-list');list.replaceChildren();for(const link of f.compounds){const c=data.compounds[link.compound],b=document.createElement('button');b.textContent=c.label;b.setAttribute('aria-pressed',String(moleculeId===link.compound));b.onclick=()=>{moleculeId=link.compound;angleX=.3;angleY=.6;paintMolecules(f);paintSources(f)};list.append(b)}const link=f.compounds.find(x=>x.compound===moleculeId)||f.compounds[0],c=data.compounds[link.compound];moleculeId=link.compound;$('molecule-name').textContent=`${c.label} · ${c.formula}`;$('molecule-role').textContent=moleculeRoles[moleculeId]||'';$('molecule-quantity').textContent=link.referenceAmount?`${link.referenceAmount.amount} ${link.referenceAmount.unit} / 100 g · referentie`:'Bekende stof · hoeveelheid onbekend';}
 function paintCondition(t){const c=t.condition||{state:'unknown',reason:'onvoldoende beeld'},meter=peelMeter(c,t.class);$('condition-label').textContent=meter.label;const bar=$('condition-bar');bar.replaceChildren();if(meter.observed)meter.parts.forEach((v,i)=>{const b=document.createElement('span');b.style.background=meter.colours[i];b.style.width=`${v*100}%`;b.title=meter.names[i];bar.append(b)});$('condition-caption').textContent=c.reason;const ripe=$('ripening');ripe.hidden=t.class!=='banana';if(!ripe.hidden){const a=data.nutrientRecords.banana.nutrients.find(n=>n.name==='Starch'),b=data.nutrientRecords['banana-overripe'].nutrients.find(n=>n.name==='Starch');ripe.textContent=`Referentie: zetmeel ${a.amount} → ${b.amount} g / 100 g (rijp / overrijp).`;}}
 function paintNutrition(f){const r=data.nutrientRecords[f.nutrientRecord];const labels={'Water':'Water','Energy':'Energie','Protein':'Eiwit','Total lipid (fat)':'Vet','Carbohydrate, by difference':'Koolhydraten','Fiber, total dietary':'Vezels','Vitamin C, total ascorbic acid':'Vitamine C','Sugars, total including NLEA':'Suikers'};function fill(el,rows){el.replaceChildren();const dl=document.createElement('dl');dl.className='nutrients';for(const n of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=labels[n.name]||n.name;dd.textContent=n.amount+' '+n.unit;dl.append(dt,dd)}el.append(dl)};fill($('nutrition-summary'),r.nutrients.filter(n=>labels[n.name]));fill($('nutrition-all'),r.nutrients);const box=$('nutrition-summary');const label=document.createElement('small');label.textContent=f.nutrientQualifier||'USDA · per 100 g eetbaar deel';box.prepend(label)}
 function paintSources(f){const box=$('sources');box.replaceChildren();const a=(label,url)=>{const el=document.createElement('a');el.textContent=label;el.href=url;el.target='_blank';el.rel='noopener';box.append(el)};a('USDA FoodData Central',data.nutrientRecords[f.nutrientRecord].url);if(references[Object.keys(data.fruits).find(k=>data.fruits[k]===f)]){const r=references[Object.keys(data.fruits).find(k=>data.fruits[k]===f)];a(r.attribution||'3D-model, CC BY 4.0',r.source);if(r.kind==='ct'&&r.mesh)a('Vinish 3D-referentie (CC BY 4.0)','https://vinish.dev/free-3d-models/fruits');const kind=Object.keys(data.fruits).find(k=>data.fruits[k]===f);if(exteriorReferences[kind])a('PEAR/SEED · buitenoppervlak (CC BY 4.0)',exteriorReferences[kind].source);}if(f.referenceKind==='exterior'){const kind=Object.keys(data.fruits).find(k=>data.fruits[k]===f);a('PEAR/SEED · buitenoppervlak (CC BY 4.0)',exteriorReferences[kind].source);}else a('Botanische doorsnede','https://nickrentlab.siu.edu/PlantAnatomyWeb/LecturesDLN/Lecture24_Fruits.html');a('USDA fruitchemie','https://www.ars.usda.gov/ARSUserFiles/oc/np/commercialstorage/commercialstorage.pdf#page=148');if(layer==='molecules'&&moleculeId)a('PubChem · '+data.compounds[moleculeId].label,data.compounds[moleculeId].url);if(layer==='condition'&&f.label==='Banaan')a('BananaID · rijpheidsreferenties (CC BY 4.0)','https://data.mendeley.com/datasets/h6n5srjjyw/1');a('Fruits-360 foto’s (CC BY-SA 4.0)','https://github.com/fruits-360/fruits-360-multi');}
-// The user's tap is a geometric observation, not an automated fruit label.
-function offerManual(e){if(productMode||!['live','paused','photo'].includes(mode)||e.target.closest('button,#inspector,#rail,dialog,header'))return;
- const source=getSource(),[iw,ih]=intrinsic(source),r=sourceRect(source,stage.clientWidth,stage.clientHeight);if(!r)return;
+const partInfo={
+ Schil:'De schil beschermt het vruchtvlees.',
+ Vruchtvlees:'De cellen van het vruchtvlees bevatten water en opgeloste stoffen.',
+ Klokhuis:'In het klokhuis zitten de kamers waarin de pitten groeien.',
+ Pitten:'Uit een pit kan een nieuwe plant groeien.',
+ Pit:'De grote pit van de avocado is één zaad.',
+ Vaatbundels:'Door de vaatbundels komen water en suikers bij de groeiende vrucht.',
+ 'Witte laag':'De witte, sponsachtige laag zit tussen de gekleurde schil en de partjes.',
+ Partjes:'Dunne vliesjes scheiden de partjes van elkaar.',
+ Sapblaasjes:'De kleine blaasjes in een partje bevatten het sap.',
+ Buitenkant:'Dit model toont de vorm van de buitenkant.'
+};
+function beginChoice(t,point){
+ if(productMode)return;
+ if(t&&!point){const [x,y,w,h]=t.bbox;point=[x+w/2,y+h/2];}
+ if(!point)return;
+ refViewer.hide();selected=null;part=-1;
+ manualBox={id:t?.id??null,point};
+ $('inspector').hidden=false;$('inspector').scrollTop=0;
+ stage.dataset.inspectorTop=String(!!t?.tag&&t.tag[1]>stage.clientHeight*.52&&stage.clientWidth<850);
+ $('fruit-label').textContent='Welke soort?';
+ $('fruit-science').textContent=t?'Voorstel · '+labelFor(t.class):'Zelf kiezen';
+ for(const id of ['change-kind','layer-tabs','structure-pane','molecule-pane','condition-pane','nutrition-pane','scan-note','product-pane','source-panel'])$(id).hidden=true;
+ $('manual-pane').hidden=false;
+ for(const b of $('manual-pane').querySelectorAll('[data-manual]'))b.classList.toggle('proposed',b.dataset.manual===t?.class);
+ renderTargets();
+}
+$('change-kind').onclick=()=>beginChoice(tracks.find(t=>t.id===selected));
+function offerManual(e){
+ if(productMode||!['live','paused','photo'].includes(mode)||e.target.closest('button,#inspector,#rail,dialog,header'))return;
+ const source=getSource(),[iw,ih]=intrinsic(source),r=sourceRect(source,stage.clientWidth,stage.clientHeight);
+ if(!r)return;
  const rect=stage.getBoundingClientRect(),s=r.width/iw,x=(e.clientX-rect.left-r.x)/s,y=(e.clientY-rect.top-r.y)/s;
  if(x<0||x>iw||y<0||y>ih)return;
  if(mode==='live')pause();
- const w=Math.min(iw,ih)*.53,h=w;manualBox=[cap(x-w/2,0,Math.max(0,iw-w)),cap(y-h/2,0,Math.max(0,ih-h)),w,h];
- $('inspector').hidden=false;$('fruit-label').textContent='Welk object?';$('fruit-science').textContent='Zelf kiezen';$('layer-tabs').hidden=true;for(const id of ['structure-pane','molecule-pane','condition-pane','nutrition-pane'])$(id).hidden=true;$('manual-pane').hidden=false;$('source-panel').hidden=true;
+ beginChoice(atPoint(tracks.filter(t=>!t.unseen&&t.identityLostAt!==t.seen),x,y),[x,y]);
 }
-function chooseManual(kind){if(!manualBox||!data.fruits[kind])return;resetAdaptiveContour();roiScheduler?.invalidate();manualActive=true;const t={id:-1,class:kind,bbox:manualBox,manual:true,seen:performance.now()};t.surface=extractSurface(getSource(),t);t.condition=measureSurface(getSource(),t);tracks=[t];$('source-panel').hidden=false;setStatus('Zelf gekozen');pick(t.id);}
-stage.addEventListener('click',offerManual);for(const b of document.querySelectorAll('[data-manual]'))b.onclick=()=>chooseManual(b.dataset.manual);
+function chooseManual(kind){
+ if(!manualBox||!data.fruits[kind]||productMode)return;
+ const {id,point}=manualBox,previous=tracks.find(t=>t.id===id);
+ if(id!==null&&(!previous||previous.unseen||previous.identityLostAt===previous.seen)){dismiss();return;}
+ if(mode==='live'&&previous?.class===kind&&!previous.geometryAmbiguous){
+  previous.confirmed=true;manualBox=null;$('source-panel').hidden=false;
+  pick(id);return;
+ }
+ if(mode==='live')pause();
+ resetAdaptiveContour();roiScheduler?.invalidate();
+ const source=getSource(),[width,height]=intrinsic(source);
+ const t={id:id??--manualId,class:kind,manual:true,seen:performance.now()};
+ // On a moving picture use the current box after pausing, not an old tap.
+ const box=previous?.bbox;
+ const center=box&&mode==='paused'?[box[0]+box[2]/2,box[1]+box[3]/2]:point;
+ const fit=fitChoice({width,height,point:center,previous:box,others:tracks.filter(x=>x.id!==id&&!x.unseen),
+  measure:bbox=>extractSurface(source,{...t,bbox})});
+ Object.assign(t,fit);t.condition=surfaceCondition(t.surface,kind);
+ manualActive=true;manualBox=null;
+ tracks=replaceOne(tracks,id,t);
+ $('source-panel').hidden=false;setStatus(t.surface?'Zelf gekozen':'Geen duidelijke rand');pick(t.id);
+}
+// The same slider drives the reference canvas and the registered picture.
+let swipe=null,ignoreTapUntil=0;
+function canSwipe(){
+ return layer==='structure'&&!refViewer.root.hidden&&refViewer.variant==='interior'&&
+  refViewer.canvas.dataset.mode==='slices'&&scanOn;
+}
+stage.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||!canSwipe()||e.target.closest('button,#inspector,#rail,dialog,header'))return;
+ const t=tracks.find(t=>t.id===selected),b=t?.surface?.box;
+ if(!b||!t.surface.registration?.valid||!projection)return;
+ const [x,y,w,h]=b,s=projection.scale,r=stage.getBoundingClientRect();
+ const u=e.clientX-r.left-projection.x-x*s,v=e.clientY-r.top-projection.y-y*s;
+ if(u<0||u>w*s||v<0||v>h*s)return;
+ swipe={id:e.pointerId,x:e.clientX,from:+refViewer.slider.value,width:Math.min(w*s,r.width),serial:refViewer.serial};
+ stage.setPointerCapture?.(e.pointerId);
+});
+stage.addEventListener('pointermove',e=>{
+ if(!swipe||swipe.id!==e.pointerId||swipe.serial!==refViewer.serial||!canSwipe())return;
+ const dx=e.clientX-swipe.x;
+ if(Math.abs(dx)<6&&!swipe.moved)return;
+ swipe.moved=true;
+ const bar=refViewer.slider,value=slideValue(swipe.from,dx,swipe.width,+bar.min,+bar.max);
+ if(+bar.value!==value){bar.value=String(value);refViewer.render?.();}
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(event,e=>{
+ if(swipe?.id!==e.pointerId)return;
+ if(swipe.moved)ignoreTapUntil=performance.now()+350;
+ swipe=null;
+});
+stage.addEventListener('click',e=>{if(performance.now()>=ignoreTapUntil)offerManual(e);});
+for(const b of document.querySelectorAll('[data-manual]'))b.onclick=()=>chooseManual(b.dataset.manual);
 // The compact labels live above the camera and move with each tracked crop.
 // Selection is optional; the visible-condition indication is automatic, cross-sections are opt-in.
 function hideLayerDock(){openDock();}
 function syncLayerRail(){
+ const current=tracks.find(t=>t.id===selected)??(tracks.length===1?tracks[0]:null);
+ const title=current&&canDescribe(current)?sectionName(current.class):'Doorsnede';
+ const rail=document.querySelector('[data-rail-layer=structure]');
+ rail.querySelector('span').textContent=title;rail.setAttribute('aria-label',title);rail.title=title;
+ document.querySelector('[data-layer=structure]').textContent=title;
  $('layer-switch').querySelector('span').textContent='Lagen';$('layer-switch').setAttribute('aria-label','Laag kiezen: '+layerNames[layer]);
  for(const b of document.querySelectorAll('[data-rail-layer]')){
   b.setAttribute('aria-pressed',String(b.dataset.railLayer===layer));
@@ -358,7 +499,13 @@ function syncLayerRail(){
 }
 $('layer-switch').onclick=()=>{openDock('layer-dock');syncLayerRail();};
 $('layer-back').onclick=hideLayerDock;
-for(const b of document.querySelectorAll('[data-rail-layer]'))b.onclick=()=>{part=-1;setLayer(b.dataset.railLayer);hideLayerDock();};
+for(const b of document.querySelectorAll('[data-rail-layer]'))b.onclick=()=>{
+ const next=b.dataset.railLayer;part=-1;hideLayerDock();
+ if(!productMode&&next!=='scan'&&next!=='condition'&&tracks.length===1&&!canDescribe(tracks[0])){
+  layer=next;syncLayerRail();beginChoice(tracks[0]);return;
+ }
+ setLayer(next);
+};
 function updateProperties(items){
  const old=new Map([...propertyRoot.children].map(el=>[el.dataset.key,el]));const present=new Set();
  for(const item of items){
@@ -369,10 +516,11 @@ function updateProperties(items){
  propertyRoot.hidden=!scanOn;
 }
 function renderFruitProperties(vw,vh){
- const occupied=tracks.filter(t=>t.tag).map(t=>({x:t.tag[0],y:t.tag[1],width:136,height:44})),items=[];
+ const occupied=tracks.filter(t=>t.tag).map(t=>({x:t.tag[0],y:t.tag[1],width:136,height:52})),items=[];
  for(const t of [...tracks].sort((a,b)=>a.id===selected?-1:b.id===selected?1:0)){
   t.propertyLines=[];if(!t.tag||!t.surface?.sectionShape||!projection||!t.surface.registration?.valid)continue;
   const [x,y,bw,bh]=t.surface.box,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
+  if(!canDescribe(t)&&layer!=='condition')continue;
   const labels=fruitLabels(data,t.class,layer,t.condition);const limit=tracks.length===1||selected===t.id?5:3;
   // Do not lay out labels underneath the inspector.
   const ins=$('inspector');if(!ins.hidden){const rect=stage.getBoundingClientRect(),r=ins.getBoundingClientRect();occupied.push({x:r.left-rect.left+r.width/2,y:r.top-rect.top+r.height/2,width:r.width,height:r.height})}
@@ -381,8 +529,8 @@ function renderFruitProperties(vw,vh){
    if(a[0]<5||a[0]>vw-5||a[1]<55||a[1]>vh-78)continue;
    const point=placeLabel(a,vw,vh,occupied);if(!point)continue;
    const v={...label,key:t.id+':'+label.key,track:t.id,point,anchor:a,onClick:()=>{
-    if(selected!==t.id){pick(t.id);}
-    if(layer==='structure'){part=label.part;setLayer('structure');}
+    if(selected!==t.id){pick(t.id);if(manualBox)return;}
+    if(layer==='structure'||layer==='scan'){part=label.part;setLayer('structure');}
     else if(layer==='molecules'){moleculeId=label.compound;setLayer('molecules');}
     else setLayer(layer);
    }};items.push(v);t.propertyLines.push(v);
@@ -412,14 +560,14 @@ function renderTargets(){
   t.tag=null;if(left+fw<0||left>vw||top+fh<0||top>vh)continue;
   const f=data.fruits[t.class],meter=peelMeter(t.condition,t.class);let el=old.get(t.id);
   if(!el){
-   el=document.createElement('button');el.className='target';el.dataset.id=t.id;el.innerHTML='<span class="target-name"></span><span class="target-anatomy"></span><span class="target-compound"></span><span class="target-meter-title"><span>Versheid</span><strong></strong></span><span class="target-meter"><i></i><i></i><i></i><i></i><i></i></span>';
+   el=document.createElement('button');el.className='target';el.dataset.id=t.id;el.innerHTML='<span class="target-name"></span><span class="target-anatomy"></span><span class="target-compound"></span><span class="target-meter-title"><span>Kleur</span><strong></strong></span><span class="target-meter"><i></i><i></i><i></i><i></i><i></i></span>';
    el.onclick=()=>pick(t.id);targetRoot.append(el);
   }
-  present.add(t.id);el.dataset.contourSource=t.surface?.origin||'none';el.dataset.identityAssociation=t.identityAssociation||'manual';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);say(el.querySelector('.target-name'),f.label+(t.manual?' · zelf':''));say(el.querySelector('.target-anatomy'),anatomyText[t.class]||'Structuur');say(el.querySelector('.target-compound'),(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water'));
+  present.add(t.id);el.dataset.proposal=String(!canDescribe(t));el.dataset.contourSource=t.surface?.origin||'none';el.dataset.identityAssociation=t.identityAssociation||'manual';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);say(el.querySelector('.target-name'),f.label+(t.manual?' · zelf':''));say(el.querySelector('.target-anatomy'),anatomyText[t.class]||'Structuur');say(el.querySelector('.target-compound'),(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water'));
   say(el.querySelector('.target-meter-title span'),meter.title);say(el.querySelector('.target-meter-title strong'),meter.label);el.querySelector('.target-meter').dataset.unknown=String(!meter.observed);
   [...el.querySelectorAll('.target-meter i')].forEach((b,i)=>{b.style.flexBasis=meter.observed&&i<meter.parts.length?meter.parts[i]*100+'%':'0%';b.style.background=meter.colours[i]||'transparent'});
-  el.setAttribute('aria-label',f.label+(t.manual?' zelf gekozen':'')+', '+meter.title.toLowerCase()+': '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));
-  const cw=136,ch=44,surf=t.surface;
+  el.setAttribute('aria-label',f.label+(!canDescribe(t)?' voorgesteld, kies soort':t.manual?' zelf gekozen':'')+', '+meter.title.toLowerCase()+': '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));
+  const cw=136,ch=52,surf=t.surface;
   // Local test instrumentation. Only derived coordinates, not photographs.
   if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('adaptive-metrics')==='1'){
    const f=surf?.registration,poly=f?.valid?(f.kind==='radial'?f.boundary:[...f.points.map(v=>v.left),...f.points.map(v=>v.right).reverse()]):null;
@@ -465,7 +613,14 @@ function drawOverlay(time){
   if(fw<14||fh<14||!surf?.mask||!surf.shape||!surf.registration?.valid)continue;
   // A followed contour moves every frame. Its picture is drawn once per measured contour and then
   // only placed and scaled; drawing it anew for each pixel of movement costs more than the rest.
-  if(layer==='structure'){
+  if(!canDescribe(t)){
+   // The observed outline can be shown before the species is known.
+   const fit=surf.registration;
+   const pts=fit.boundary||fit.points.map(p=>p.left).concat(fit.points.map(p=>p.right).reverse());
+   ctx.save();ctx.strokeStyle='#c2eff6dc';ctx.lineWidth=1.5;ctx.beginPath();
+   for(const [i,[u,v]] of pts.entries())i?ctx.lineTo(left+u*fw,top+v*fh):ctx.moveTo(left+u*fw,top+v*fh);
+   ctx.closePath();ctx.stroke();ctx.restore();
+  }else if(layer==='structure'){
   let raster=t.followedAt>=t.seen&&Math.abs(fw/surf.raster?.fw-1)<.1?surf.raster:null;
   if(!raster)raster=surf.raster={fw,ew:Math.round(Math.max(28,Math.min(280,fw))),eh:Math.round(Math.max(28,Math.min(280,fh))),inset:[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)]};
   const {ew,eh,inset}=raster;
@@ -492,9 +647,9 @@ function drawOverlay(time){
   if(t.tag){ctx.save();ctx.strokeStyle='#c8f4fed0';ctx.lineWidth=1.1;ctx.beginPath();const dx=t.tag[0]-px,dy=t.tag[1]-py,n=Math.hypot(dx,dy)||1,rr=Math.min(n,Math.min(fw,fh)*surf.sectionShape.peak/surf.side*.85);ctx.moveTo(px+dx/n*rr,py+dy/n*rr);ctx.lineTo(...t.tag);ctx.stroke();ctx.fillStyle='#ddfbff';ctx.beginPath();ctx.arc(px,py,2.4,0,Math.PI*2);ctx.fill();ctx.restore();}
   // Real conformer geometry, placed as a schematic magnified overlay; never
   // a claim to have measured molecules at this location.
-  if(active&&layer==='molecules'&&moleculeId){
+  if(canDescribe(t)&&active&&layer==='molecules'&&moleculeId){
    const radius=cap(Math.min(fw,fh)*.32,12,70);ctx.save();ctx.fillStyle='#082b3cbb';ctx.beginPath();ctx.arc(px,py,radius*1.27,0,Math.PI*2);ctx.fill();moleculeGlyph(ctx,data.compounds[moleculeId],px,py,radius,time);ctx.restore();
-  }else if(layer==='molecules'&&Math.min(fw,fh)>65){
+  }else if(canDescribe(t)&&layer==='molecules'&&Math.min(fw,fh)>65){
    const id=t.class==='orange'?'citric':t.class==='apple'?'malic':t.class==='banana'?'fructose':data.fruits[t.class].compounds[0].compound,radius=cap(Math.min(fw,fh)*.10,7,17),mx=px,my=py+Math.min(surf.sectionShape.peak/surf.side*fh*.18,14);
    ctx.save();ctx.globalAlpha=.95;moleculeGlyph(ctx,data.compounds[id],mx,my,radius,time);ctx.restore();
   }
@@ -515,8 +670,10 @@ async function drawApart(wanted){
   now.forEach((d,i)=>{const data=answer.drawn[i];d.surf.job={key:d.key,work:data?{data,step:()=>true}:null};if(!data)d.surf.sectionKey=d.key;});
  }catch(e){console.warn(e);surfaceCall=null;}finally{surfaceOut=false;}
 }
-function openProduct(){stage.dataset.inspectorTop='false';refViewer.hide();$('inspector').hidden=false;$('fruit-label').textContent=product?.name||'Product';$('fruit-science').textContent=product?.brand||'Barcode';$('manual-pane').hidden=true;$('layer-tabs').hidden=true;$('structure-pane').hidden=true;$('molecule-pane').hidden=true;$('condition-pane').hidden=true;$('nutrition-pane').hidden=true;$('product-pane').hidden=false;$('source-panel').hidden=true;$('product-status').textContent=product?'Bron: Open*Facts':'Richt de camera op de barcode of voer deze in.';if(!product)$('product-details').hidden=true;}
-function toggleProduct(auto=false){resetAdaptiveContour();roiScheduler?.invalidate();automaticProduct=auto===true&&!productMode;if(!automaticProduct)autoBarcodeDisabledUntil=performance.now()+2000;productMode=!productMode;productLines=[];propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';syncLayerRail();productGeneration++;productBusy=false;product=null;productCode=null;productBox=null;productTag.hidden=true;stage.classList.toggle('product-active',productMode);$('product-mode').setAttribute('aria-pressed',String(productMode));tracks=[];selected=null;targetRoot.replaceChildren();if(productMode){openProduct();setStatus('Productscan');if(!automaticProduct&&(mode==='photo'||mode==='live'))scanBarcode();}else{clear();setStatus(mode==='idle'?'Klaar':'Scannen…');if(mode==='paused')pause();if(mode==='live'||mode==='photo')detect(generation);}}
+function openProduct(){
+ $('scan-note').hidden=$('change-kind').hidden=true;
+ stage.dataset.inspectorTop='false';refViewer.hide();$('inspector').hidden=false;$('fruit-label').textContent=product?.name||'Product';$('fruit-science').textContent=product?.brand||'Barcode';$('manual-pane').hidden=true;$('layer-tabs').hidden=true;$('structure-pane').hidden=true;$('molecule-pane').hidden=true;$('condition-pane').hidden=true;$('nutrition-pane').hidden=true;$('product-pane').hidden=false;$('source-panel').hidden=true;$('product-status').textContent=product?'Bron: Open*Facts':'Richt de camera op de barcode of voer deze in.';if(!product)$('product-details').hidden=true;}
+function toggleProduct(auto=false){manualBox=null;manualActive=false;resetAdaptiveContour();roiScheduler?.invalidate();automaticProduct=auto===true&&!productMode;if(!automaticProduct)autoBarcodeDisabledUntil=performance.now()+2000;productMode=!productMode;productLines=[];propertyRoot.replaceChildren();layer=productMode?'nutrition':'scan';syncLayerRail();productGeneration++;productBusy=false;product=null;productCode=null;productBox=null;productTag.hidden=true;stage.classList.toggle('product-active',productMode);$('product-mode').setAttribute('aria-pressed',String(productMode));tracks=[];selected=null;targetRoot.replaceChildren();if(productMode){openProduct();setStatus('Productscan');if(!automaticProduct&&(mode==='photo'||mode==='live'))scanBarcode();}else{clear();setStatus(mode==='idle'?'Klaar':'Scannen…');if(mode==='paused')pause();if(mode==='live'||mode==='photo')detect(generation);}}
 async function scanBarcode(){if(!productMode||productBusy||autoBarcodeBusy===pictureOwner()||mode==='idle'||mode==='paused')return;const source=getSource();if(!source||awaiting()&&source===video)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;barcodeAt=performance.now();productBusy=cameraLookup=true;const owner=pictureOwner();try{const scale=Math.min(1,1000/Math.max(iw,ih));barcodeCanvas.width=Math.round(iw*scale);barcodeCanvas.height=Math.round(ih*scale);barcodeCtx.drawImage(source,0,0,barcodeCanvas.width,barcodeCanvas.height);barcodeReader??=new LocalBarcodeReader();const result=await barcodeReader.read(barcodeCanvas);if(owner!==pictureOwner()||!productMode||!result)return;const b=result.bbox,box=b?{x:(b.x+b.width/2)/scale,y:(b.y+b.height/2)/scale}:null;if(result.code===productCode&&product){productBox=box;productSeen=performance.now();positionProductTag();renderProductProperties();}else if(result.code!==productCode){await loadProduct(result.code,box,true);}}finally{if(owner===pictureOwner())productBusy=false;}}
 // Barcodes are read without a mode switch. A verified identity wins over a
 // generic produce detector; failed/unknown codes never invent product records.
@@ -671,12 +828,12 @@ function followLoop(t){
  jobs.sort((a,b)=>b.late-a.late);const job=jobs[0];if(job&&(frameCost<50||heavyAt!==1||job.late>=9)){job.run();heavyAt=1;}else heavyAt=0;
  frameSize=null;requestAnimationFrame(loop);
 }
-function pause(){resetAdaptiveContour();resetResearchContour();for(const t of tracks){t.lastDirectRoi=null;if(t.surface)t.surface.motionSeed=null;}if(mode==='paused'&&(manualActive||manualBox)){clear();}if(mode==='live'){mode='paused';pauses++;dropCameraLookup();video.pause();drawFeed();
+function pause(){resetAdaptiveContour();resetResearchContour();for(const t of tracks){t.lastDirectRoi=null;if(t.surface)t.surface.motionSeed=null;}if(mode==='paused'&&(manualActive||manualBox||tracks.some(t=>t.confirmed))){clear();}if(mode==='live'){mode='paused';pauses++;dropCameraLookup();video.pause();drawFeed();
  if(!productMode){for(const t of tracks){t.surface=extractSurface(video,t);t.condition=measureSurface(video,t);}if(selected&&!tracks.some(t=>t.id===selected&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}renderTargets();}
  setStatus('Gepauzeerd');}else if(mode==='paused'){if(productMode)productBox=null;productLines=[];renderProductProperties();mode='live';if(instanceObserver)follower.reset();if(instanceObserver&&!productMode){instanceTracker.reset();tracks=[];selected=null;lastCondition=null;projection=null;refViewer.hide();$('inspector').hidden=true;stage.dataset.inspectorTop='false';targetRoot.replaceChildren();propertyRoot.replaceChildren();delete stage.dataset.instanceStats;}awaitPicture();video.play().catch(()=>{});lastScan=0;setStatus('Scannen…');}show();}
 $('product-mode').onclick=()=>toggleProduct(false); $('barcode-reset').onclick=resetProduct; $('barcode-form').onsubmit=e=>{e.preventDefault();const code=validGTIN($('barcode-input').value); if(!code){$('product-status').textContent='Controleer de barcode';return;}loadProduct(code,null);};
 $('retry').onclick=retryModel;$('start').onclick=()=>{if(modelError)recoverObserver();switchCamera()};$('rail-camera').onclick=switchCamera;$('freeze').onclick=pause;$('sample').onclick=$('sample-scan').onclick=()=>usePhoto(rel('fixtures/banana-single.jpg'));$('upload').onclick=$('upload-start').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files?.[0];if(f){if(f.size>20*1024*1024){setStatus('Foto maximaal 20 MB');return;}usePhoto(URL.createObjectURL(f),true)}e.target.value=''};$('scan-layer').onclick=()=>openDock('view-dock');$('close-inspector').onclick=()=>{if(productMode){$('inspector').hidden=true;renderProductProperties();return;}dismiss()};for(const el of document.querySelectorAll('[data-layer]'))el.onclick=()=>setLayer(el.dataset.layer);$('info').onclick=$('start-info').onclick=()=>$('about').showModal();$('close-about').onclick=()=>{$('about').close();try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}};
 window.addEventListener('resize',()=>{if(productMode){positionProductTag();renderProductProperties()}else renderTargets()});window.addEventListener('pagehide',()=>{++generation;adaptiveScheduler?.invalidate();roiScheduler?.invalidate();stopStream()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live')pause()});
-$('home').onclick=()=>{automaticProduct=false;sessionProducts.clear();++generation;stopStream();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}productMode=false;stage.classList.remove('product-active');$('product-mode').setAttribute('aria-pressed','false');clear();mode='idle';photo.removeAttribute('src');realOpacity=xrayOpacity=1;$('real-opacity').value=$('xray-opacity').value='1';applyView();setMenu(false);show();setStatus('Klaar');modelStatus();};
+$('home').onclick=()=>{resetSource();automaticProduct=false;sessionProducts.clear();++generation;stopStream();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}productMode=false;stage.classList.remove('product-active');$('product-mode').setAttribute('aria-pressed','false');clear();mode='idle';photo.removeAttribute('src');realOpacity=xrayOpacity=1;$('real-opacity').value=$('xray-opacity').value='1';applyView();setMenu(false);show();setStatus('Klaar');modelStatus();};
 // Source and camera information remain available from the discreet info button.
-show();requestAnimationFrame(loop);setTimeout(warmModel,100);
+show();requestAnimationFrame(loop);

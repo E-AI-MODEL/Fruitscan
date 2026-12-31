@@ -1,7 +1,7 @@
 import {peelMeter} from './xray.js';
 // Source-bound property labels. The geometry is that of a reference drawing,
 // never a claim that the camera localized a molecule or a tissue.
-export const layerNames={scan:'Scan',structure:'Doorsnede',nutrition:'Samenstelling',molecules:'Moleculen',condition:'Versheid'};
+export const layerNames={scan:'Scan',structure:'Doorsnede',nutrition:'Samenstelling',molecules:'Moleculen',condition:'Kleur'};
 export const partColours={'Schil':'#9cea9e','Vruchtvlees':'#ffe19a','Klokhuis':'#c6adff','Pitten':'#f1a279','Pit':'#f1a279','Vaatbundels':'#80dfff','Witte laag':'#eee9d5','Partjes':'#ffd18d','Sapblaasjes':'#9ce5f5'};
 const nfmt=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:2});
 const nutrientNames={1051:'Water',1162:'Vitamine C',1079:'Vezels',1092:'Kalium',1003:'Eiwit',2000:'Suikers',1009:'Zetmeel'};
