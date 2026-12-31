@@ -55,8 +55,12 @@ let photoFill=false,example=false,manualId=0;
 // The separate localhost benchmark measures raw detector output.
 const suggested=t=>!instanceObserver&&!reviewed(t,example);
 const canDescribe=t=>!suggested(t)||!!t.preview;
+// A recognised current object can receive species-level reference information without
+// a human approval. This does not certify identity or spatial registration.
+const liveReference=t=>mode==='live'&&!t.unseen&&t.identityLostAt!==t.seen&&isCurrent(t,performance.now(),1250);
+const canVisualize=t=>canDescribe(t)||liveReference(t);
 let returnToLive=false;
-const quick=liveView({stage,summary:$('quick'),markers:$('peel-spots'),data,choose:openDetail});
+const quick=liveView({stage,summary:$('quick'),markers:$('peel-spots'),data,choose:openDetail,chooseLayer:(point,next)=>{if(mode==='live')setLayer(next);else openDetail(point,next);}});
 const labelFor=kind=>data.fruits[kind].label;
 const sectionName=kind=>data.fruits[kind]?.referenceKind==='exterior'?'Buitenkant':'Doorsnede';
 function resetSource(demo=false){
@@ -245,7 +249,7 @@ async function detect(token=generation){if(productMode){scanBarcode();return;}if
   t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);
   t.confirmed=approvals.has(t.id)&&t.identityAssociation==='continued'&&!t.geometryAmbiguous&&t.identityLostAt!==t.seen;
  }
- if(manualBox?.id!=null&&!tracks.some(t=>t.id===manualBox.id&&t.identityLostAt!==t.seen))dismiss();if(selected&&!tracks.some(t=>t.id===selected&&canDescribe(t)&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
+ if(manualBox?.id!=null&&!tracks.some(t=>t.id===manualBox.id&&t.identityLostAt!==t.seen))dismiss();if(selected&&!tracks.some(t=>t.id===selected&&canVisualize(t)&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
  lastScan=performance.now();
  setStatus(mode==='live'?'Live':tracks.length?'Herkend':'Tik op een vrucht');
  renderTargets();
@@ -288,7 +292,7 @@ async function detectInstances(token){
    if(on?.box&&on.class===t.class&&t.form==='whole'&&!t.geometryAmbiguous&&!t.unseen){t.surface=old;t.condition=on.condition;old.box=movedBox(on.box,on.bbox,t.bbox);carried++;continue;}
    if(known&&surfaceCall){t.surface=null;t.condition=surfaceCondition(null);carried++;continue;}
    t.surface=extractSurface(source,t,old);t.condition=measureSurface(source,t);if(known&&old?.section&&t.surface)keepPicture(t.surface,old);}
-  if(selected&&!tracks.some(t=>t.id===selected&&canDescribe(t)&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
+  if(selected&&!tracks.some(t=>t.id===selected&&canVisualize(t)&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
   if(known)lastGeometry=carried?-Infinity:performance.now();
   // Rest in proportion to the measured load, as the Anatomiespiegel frame scheduler does.
   scanPause=waiting?0:Math.min(260,Math.max(30,r.ms*.25));stage.dataset.instanceStats=JSON.stringify({backend:r.backend,at:Math.round(known?roiFrameAt:observedAt),captured:Math.round(observedAt),ms:Math.round(r.ms),verified:r.verified,located:r.located.length,withheld:r.withheld.length,reasons:r.withheld.filter(p=>p.detectorScore>=.3).map(p=>[p.reason,+p.confidence.toFixed(2),...p.bbox.map(Math.round)]),instances:tracks.filter(t=>!t.unseen).map(t=>({id:t.id,class:t.class,form:t.form,confidence:+t.confidence.toFixed(3),bbox:t.bbox.map(Math.round),overlay:t.surface?.origin??null}))});
@@ -556,6 +560,7 @@ $('layer-back').onclick=hideLayerDock;
 for(const b of document.querySelectorAll('[data-rail-layer]'))b.onclick=()=>{
  const next=b.dataset.railLayer;part=-1;hideLayerDock();
  if(manualBox){dismiss();}
+ if(mode==='live'&&!productMode){setLayer(next);return;}
  if(!productMode&&next!=='scan'&&$('inspector').hidden){
   if(quick.focus){openDetail(quick.focus,next);return;}
   if(tracks.length===1&&!canDescribe(tracks[0])){openDetail({track:true,id:tracks[0].id},next);return;}
@@ -572,19 +577,34 @@ function updateProperties(items){
  propertyRoot.hidden=!scanOn;
 }
 function renderFruitProperties(vw,vh){
- const occupied=tracks.filter(t=>t.tag).map(t=>({x:t.tag[0],y:t.tag[1],width:136,height:52})),items=[];
+ const occupied=tracks.filter(t=>t.tag).map(t=>({x:t.tag[0],y:t.tag[1],width:136,height:mode==='live'?66:52})),items=[];
  for(const t of [...tracks].sort((a,b)=>a.id===selected?-1:b.id===selected?1:0)){
-  t.propertyLines=[];if(!t.tag||!t.surface?.sectionShape||!projection||!t.surface.registration?.valid)continue;
-  const [x,y,bw,bh]=t.surface.box,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
-  if(!canDescribe(t)&&layer!=='condition')continue;
-  const labels=fruitLabels(data,t.class,layer,t.condition);const limit=tracks.length===1||selected===t.id?5:3;
+  t.propertyLines=[];
+  if(!t.tag||!projection||t.unseen||t.identityLostAt===t.seen)continue;
+  const registered=!!(t.surface?.sectionShape&&t.surface.registration?.valid),live=liveReference(t);
+  if(!registered&&(!live||layer==='structure'||layer==='condition'))continue;
+  if(!canDescribe(t)&&!live&&layer!=='condition')continue;
+  // Live Scan is the immediate overview: composition, not the cutaway.
+  // Species-level values can point to the whole tracked item even if its contour is uncertain.
+  if(live&&layer==='scan'&&t.place?.el.dataset.group==='true')continue;
+  const shown=live&&layer==='scan'?'nutrition':layer;
+  const labels=fruitLabels(data,t.class,shown,t.condition);
+  const limit=tracks.length===1||selected===t.id? (live&&shown==='nutrition'?3:5):2;
   // Do not lay out labels underneath the inspector.
   const ins=$('inspector');if(!ins.hidden){const rect=stage.getBoundingClientRect(),r=ins.getBoundingClientRect();occupied.push({x:r.left-rect.left+r.width/2,y:r.top-rect.top+r.height/2,width:r.width,height:r.height})}
   for(const label of labels.slice(0,limit)){
-   const a=cameraPoint(t.surface.registration.anchors[label.anchor]||t.surface.registration.anchors.center,t.surface.box,projection);
+   const a=registered?cameraPoint(t.surface.registration.anchors[label.anchor]||t.surface.registration.anchors.center,t.surface.box,projection):t.place?.anchor;
+   if(!a)continue;
    if(a[0]<5||a[0]>vw-5||a[1]<55||a[1]>vh-78)continue;
    const point=placeLabel(a,vw,vh,occupied);if(!point)continue;
    const v={...label,key:t.id+':'+label.key,track:t.id,point,anchor:a,onClick:()=>{
+    if(mode==='live'){
+     if(!liveReference(t))return;
+     if(shown==='structure'){part=label.part;selected=t.id;setLayer('structure');}
+     else if(shown==='molecules'){selected=t.id;moleculeId=label.compound;setLayer('molecules');}
+     else setLayer(shown);
+     return;
+    }
     if(selected!==t.id){pick(t.id);if(manualBox)return;}
     if(layer==='structure'||layer==='scan'){part=label.part;setLayer('structure');}
     else if(layer==='molecules'){moleculeId=label.compound;setLayer('molecules');}
@@ -623,7 +643,7 @@ function renderTargets(){
   say(el.querySelector('.target-meter-title span'),meter.title);say(el.querySelector('.target-meter-title strong'),meter.label);el.querySelector('.target-meter').dataset.unknown=String(!meter.observed);
   [...el.querySelectorAll('.target-meter i')].forEach((b,i)=>{b.style.flexBasis=meter.observed&&i<meter.parts.length?meter.parts[i]*100+'%':'0%';b.style.background=meter.colours[i]||'transparent'});
   el.setAttribute('aria-label',f.label+(suggested(t)?' voorgesteld, bekijk voorbeeld':t.manual?' zelf gekozen':'')+', '+meter.title.toLowerCase()+': '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));
-  const cw=136,ch=52,surf=t.surface;
+  const cw=136,ch=mode==='live'?66:52,surf=t.surface;
   // Local test instrumentation. Only derived coordinates, not photographs.
   if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('adaptive-metrics')==='1'){
    const f=surf?.registration,poly=f?.valid?(f.kind==='radial'?f.boundary:[...f.points.map(v=>v.left),...f.points.map(v=>v.right).reverse()]):null;
@@ -677,10 +697,15 @@ function drawOverlay(time){
   const surf=t.surface,active=t.id===selected,[x,y,bw,bh]=surf?.box||t.bbox,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
   if(left+fw<0||left>w||top+fh<0||top>h)continue;
   if(stage.hasAttribute('data-overview')&&tagElement?.dataset.group==='true')continue;
-  if(fw<14||fh<14||!surf?.mask||!surf.shape||!surf.registration?.valid)continue;
+  if(fw<14||fh<14)continue;
+  if(!surf?.mask||!surf.shape||!surf.registration?.valid){
+   // Do not invent an outline. Whole-item reference labels remain useful.
+   for(const v of t.propertyLines||[])leader(ctx,v.anchor,v.point,v.colour);
+   continue;
+  }
   // A followed contour moves every frame. Its picture is drawn once per measured contour and then
   // only placed and scaled; drawing it anew for each pixel of movement costs more than the rest.
-  if(!canDescribe(t)){
+  if(!canVisualize(t)||mode==='live'&&layer==='scan'){
    // The observed outline can be shown before the species is known.
    const fit=surf.registration;
    const pts=fit.boundary||fit.points.map(p=>p.left).concat(fit.points.map(p=>p.right).reverse());
@@ -714,9 +739,9 @@ function drawOverlay(time){
   if(t.tag){ctx.save();ctx.strokeStyle='#c8f4fed0';ctx.lineWidth=1.1;ctx.beginPath();const dx=t.tag[0]-px,dy=t.tag[1]-py,n=Math.hypot(dx,dy)||1,rr=Math.min(n,Math.min(fw,fh)*surf.sectionShape.peak/surf.side*.85);ctx.moveTo(px+dx/n*rr,py+dy/n*rr);ctx.lineTo(...t.tag);ctx.stroke();ctx.fillStyle='#ddfbff';ctx.beginPath();ctx.arc(px,py,2.4,0,Math.PI*2);ctx.fill();ctx.restore();}
   // Real conformer geometry, placed as a schematic magnified overlay; never
   // a claim to have measured molecules at this location.
-  if(canDescribe(t)&&active&&layer==='molecules'&&moleculeId){
+  if(canVisualize(t)&&active&&layer==='molecules'&&moleculeId){
    const radius=cap(Math.min(fw,fh)*.32,12,70);ctx.save();ctx.fillStyle='#082b3cbb';ctx.beginPath();ctx.arc(px,py,radius*1.27,0,Math.PI*2);ctx.fill();moleculeGlyph(ctx,data.compounds[moleculeId],px,py,radius,time);ctx.restore();
-  }else if(canDescribe(t)&&layer==='molecules'&&Math.min(fw,fh)>65){
+  }else if(canVisualize(t)&&layer==='molecules'&&Math.min(fw,fh)>65){
    const id=t.class==='orange'?'citric':t.class==='apple'?'malic':t.class==='banana'?'fructose':data.fruits[t.class].compounds[0].compound,radius=cap(Math.min(fw,fh)*.10,7,17),mx=px,my=py+Math.min(surf.sectionShape.peak/surf.side*fh*.18,14);
    ctx.save();ctx.globalAlpha=.95;moleculeGlyph(ctx,data.compounds[id],mx,my,radius,time);ctx.restore();
   }
