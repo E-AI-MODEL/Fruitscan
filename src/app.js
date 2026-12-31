@@ -142,7 +142,7 @@ function model(){
  })().catch(e=>{modelPromise=null;modelState='failed';modelError=true;modelStatus();throw e;}).finally(()=>clearTimeout(timeout));
  return modelPromise;
 }
-function warmModel(){if(instanceObserver){modelState='ready';modelStatus();return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
+function warmModel(){if(instanceObserver){if(!modelError){modelState='ready';modelStatus();}return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
 // Research path: a worker that failed stays broken until it is replaced. The button goes at once, so that a second
 // press cannot end the new worker while it is at work.
 function recoverObserver(){modelError=false;if(!instanceObserver)return;instanceObserver.restart();modelState='ready';modelStatus();}
