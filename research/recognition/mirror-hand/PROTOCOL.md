@@ -1,0 +1,23 @@
+# Fruit in the hand: what is compared, fixed before the test photos are looked at
+
+**Question.** Does another detector with clear rights name fruit held in a hand or near a face more often than the
+running one, without more wrong names?
+
+**Photos.** 1,400 Open Images photos (CC BY 2.0), chosen from published labels only: 260 with a person and at least one
+separate apple, banana, orange or carrot, 340 with a person and other produce, 800 with a hand and a face and no produce label.
+Split by photographer: 545 development, 855 test. In 78 photos the held items were marked by eye on the published
+boxes, before any model ran: 41 on development, 47 on test. `plan.py` and `mark_held.py`; set sha256
+`e7b64a8a973fe5100018155262134f2d8f56267d2837ac7c0fb6b7ff0d6a41d9`.
+
+**Not independent in one way.** Nearly all photos with fruit were also in an earlier round of this project. Neither detector
+was trained on Open Images and nothing is fitted on these photos here, but they are not new to the project.
+
+**Compared.** Shipped: COCO-SSD lite MobileNet v2 from .58, on the whole picture, and on the three views the running
+mirror takes in turn (whole, hands, or the two sides). New: `src/produce-worker.js` as built, whole picture only, from .72.
+That number was chosen on development: the lowest with no more wrong names than the shipped detector, in total and in photos without produce.
+
+**Counted.** Right: the right name at IoU .5 on a separate item. In a pile of the same product: not counted. Everything else: wrong.
+Labels are incomplete, so all wrong names of both are also judged by eye, mixed, without the system being shown.
+
+**Decides.** Held items on test, whole picture against whole picture, 95% interval over photographers. Shown if it is above zero
+and there are not more wrong names. The test photos are run once; nothing changes afterwards.
