@@ -16,3 +16,10 @@ test('visual colour measures the displayed connected surface, not adjacent fruit
  assert.equal(visibleSurface(d,n,n,'banana').state,'unknown');assert.equal(visibleSurface(d,n,n,'banana',{...surface,width:n-1}).state,'unknown');
  const sparse={width:n,height:n,mask:new Uint8Array(n*n)};sparse.mask[53+n*50]=255;assert.equal(visibleSurface(d,n,n,'banana',sparse).state,'unknown');
 });
+
+test('red and yellow apples give an observed distribution, not an unknown or freshness score',()=>{
+ const n=80,d=new Uint8ClampedArray(n*n*4),mask=new Uint8Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=y*n+x;mask[k]=x>=20&&x<60?255:0;d.set(x<20||x>=60?[0,210,0,255]:x<40?[210,38,27,255]:[235,204,50,255],k*4);}
+ const result=visibleSurface(d,n,n,'apple',{width:n,height:n,mask});assert.equal(result.state,'observed');assert.deepEqual(result.parts,[0,.5,.5,0,0]);assert.match(result.reason,/geen meting van versheid/);
+ for(const k of ['orange','pear','lemon','avocado','carrot','longpepper','pumpkin'])assert.equal(visibleSurface(d,n,n,k,{width:n,height:n,mask}).parts.length,5);
+ const dark=new Uint8ClampedArray(d.length);assert.equal(visibleSurface(dark,n,n,'apple',{width:n,height:n,mask}).state,'unknown');
+});

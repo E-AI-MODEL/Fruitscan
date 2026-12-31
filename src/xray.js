@@ -3,14 +3,17 @@ import {registerBanana} from './registration.js';
 // camera colour observation; no internal geometry or depth is inferred from it.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const peelColours=['#73d3ad','#f4d276','#ac7957','#aeb9c4'];
+const produceColours=['#73d3ad','#f4bb54','#e75f62','#ac7957','#aeb9c4'];
 export function peelMeter(condition,kind){
- if(condition?.state!=='observed'||condition.parts?.length!==4||!condition.parts.every(v=>Number.isFinite(v)&&v>=0))return {label:'Onbekend',parts:null,stage:null};
- const sum=condition.parts.reduce((a,b)=>a+b,0);if(sum<=0)return {label:'Onbekend',parts:null,stage:null};
- const parts=condition.parts.map(v=>v/sum);
- if(kind!=='banana')return {label:'Onbekend',parts,stage:null};
- // Ordered visible peel colours, not a percent freshness or safety score.
- if(parts[3]>.35)return {label:'Onbekend',parts,stage:null};
- const max=parts.indexOf(Math.max(...parts));return {label:['Groene schil','Gele schil','Bruine schil','Gemengd'][max],parts,stage:max<3?max:null};
+ const banana=kind==='banana',title=banana?'Schilkleur':'Kleurbeeld',names=banana?['Groen','Geel','Bruin','Overig']:['Groen','Geel/oranje','Rood','Bruin','Overig'],colours=banana?peelColours:produceColours;
+ const unknown={title,label:'Onbekend',parts:null,names,colours,stage:null,observed:false};
+ if(condition?.state!=='observed'||condition.parts?.length!==names.length||!condition.parts.every(v=>Number.isFinite(v)&&v>=0))return unknown;
+ const sum=condition.parts.reduce((a,b)=>a+b,0);if(sum<=0)return unknown;
+ const parts=condition.parts.map(v=>v/sum),max=parts.indexOf(Math.max(...parts));
+ // This is a colour distribution, not an estimate of remaining shelf life.
+ if(!banana)return {title,label:max===4||parts[max]<.55?'Gemengd':names[max],parts,names,colours,stage:null,observed:true};
+ if(parts[3]>.35)return unknown;
+ return {title,label:['Groene schil','Gele schil','Bruine schil','Gemengd'][max],parts,names,colours,stage:max<3?max:null,observed:true};
 }
 // Where the section is anchored: the thickest visible point, or a sufficiently thick one near the visible part's
 // center, so a large partly cropped object does not leave its cutaway offscreen. The only thing that depends on `bounds`.

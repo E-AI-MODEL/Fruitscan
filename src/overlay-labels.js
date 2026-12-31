@@ -1,3 +1,4 @@
+import {peelMeter} from './xray.js';
 // Source-bound property labels. The geometry is that of a reference drawing,
 // never a claim that the camera localized a molecule or a tissue.
 export const layerNames={structure:'Opbouw',nutrition:'Samenstelling',molecules:'Moleculen',condition:'Versheid'};
@@ -9,7 +10,7 @@ export function fruitLabels(data,kind,layer,condition){
  if(layer==='structure')return f.layers.map((name,index)=>({key:'s'+index,name,detail:'',colour:partColours[name]||'#e4f3f5',part:index,anchor:index===0?'edge':index===1?'pulp':kind==='banana'&&name==='Vaatbundels'?'vascular':'center'}));
  if(layer==='nutrition'){const ns=data.nutrientRecords[f.nutrientRecord].nutrients;return Object.keys(nutrientNames).map(Number).map(id=>ns.find(n=>n.id===id)).filter(n=>n&&Number.isFinite(n.amount)).map(n=>({key:'n'+n.id,name:nutrientNames[n.id],detail:nfmt.format(n.amount)+' '+n.unit+'/100 g · ref.',colour:'#f4d38a',anchor:'whole'}))}
  if(layer==='molecules')return f.compounds.map(x=>({key:'m'+x.compound,name:data.compounds[x.compound].label,detail:data.compounds[x.compound].formula,colour:'#b9dfff',compound:x.compound,anchor:'whole'}));
- if(layer==='condition'&&condition?.state==='observed'&&condition.parts?.length===4)return ['Groen','Geel','Bruin'].map((name,i)=>({key:'c'+i,name,detail:nfmt.format(condition.parts[i]*100)+'% zichtbare kleur',colour:['#9cea9e','#ffe19a','#d5a180'][i],anchor:'edge'}));
+ if(layer==='condition'){const meter=peelMeter(condition,kind);if(meter.observed)return meter.names.map((name,i)=>({key:'c'+i,name,detail:nfmt.format(meter.parts[i]*100)+'% zichtbare kleur',colour:meter.colours[i],anchor:'edge',share:meter.parts[i]})).filter(x=>x.share>0).sort((a,b)=>b.share-a.share);}
  return [];
 }
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));

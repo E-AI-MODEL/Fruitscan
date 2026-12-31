@@ -1,6 +1,15 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {maskGeometry,peelMeter} from '../src/xray.js';
 test('reference section anchors in observed mask and follows a nonrectangular longitudinal axis',()=>{const n=80,mask=new Uint8Array(n*n);for(let y=5;y<75;y++){const c=20+17*Math.sin(y/n*Math.PI);for(let x=0;x<n;x++)if(Math.abs(x-c)<9)mask[y*n+x]=255;}const g=maskGeometry({mask,width:n,height:n},.7);assert(g.peak>4);assert(g.axis.length>10);const x=Math.floor(g.anchor[0]*n),y=Math.floor(g.anchor[1]*n);assert.equal(mask[y*n+x],255);assert.equal(g.distance[0],0);assert.notEqual(g.axis[0][0],g.axis[8][0]);});
-test('meter does not infer a freshness number from colour; unknown is distinct from an observed peel',()=>{assert.equal(peelMeter({state:'unknown'},'banana').parts,null);assert.equal(peelMeter({state:'observed',parts:[0,1,0,0]},'banana').label,'Gele schil');assert.equal(peelMeter({state:'observed',parts:[0,1,0,0]},'apple').stage,null);assert.equal(peelMeter({state:'observed',parts:[0,1,0,0]},'orange').label,'Onbekend');assert.deepEqual(peelMeter({state:'observed',parts:[1,2,1,0]},'banana').parts,[.25,.5,.25,0]);});
+test('meter distinguishes observed colours from unknown and never invents freshness',()=>{
+ assert.equal(peelMeter({state:'unknown'},'banana').parts,null);
+ assert.equal(peelMeter({state:'observed',parts:[0,1,0,0]},'banana').label,'Gele schil');
+ const apple=peelMeter({state:'observed',parts:[0,.35,.65,0,0]},'apple');
+ assert.equal(apple.stage,null);assert.equal(apple.observed,true);assert.equal(apple.title,'Kleurbeeld');assert.equal(apple.label,'Rood');assert.equal(apple.parts[2],.65);
+ assert.equal(peelMeter({state:'observed',parts:[0,1,0,0,0]},'orange').label,'Geel/oranje');
+ assert.equal(peelMeter({state:'observed',parts:[0,0,0,0,0]},'apple').observed,false);
+ assert.equal(peelMeter({state:'observed',parts:[0,1,0,0]},'apple').observed,false);
+ assert.deepEqual(peelMeter({state:'observed',parts:[1,2,1,0]},'banana').parts,[.25,.5,.25,0]);
+});
 test('the anchor on the visible part is the one a plain search over all points finds, and a cut shape is the whole one with another anchor',async()=>{
  const {visibleShape}=await import('../src/xray.js'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let seed=5,checked=0;const rnd=()=>((seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff);
  // As it was before the search was made shorter.
