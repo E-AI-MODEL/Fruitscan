@@ -106,7 +106,7 @@ function snapshotFrame(){
  if(changed){roiFrame.width=video.videoWidth;roiFrame.height=video.videoHeight;}
  // A single native snapshot serves both the displayed frame and its measurements.
  // Reuse it for repeated RAFs within one camera frame (including a freeze).
- if(changed||roiFrameGeneration!==generation||!samePicture()){taken=presented;roiFrame.getContext('2d',PICTURE).drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();if(follower)followItems();}
+ if(!awaiting()&&(changed||roiFrameGeneration!==generation||!samePicture())){taken=presented;roiFrame.getContext('2d',PICTURE).drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();if(follower)followItems();}
 }
 let realOpacity=1,xrayOpacity=1;function applyView(){
  const active=xrayOpacity>0;overlay.style.opacity=String(xrayOpacity);$('feed-canvas').style.opacity=String(realOpacity);photo.style.opacity=String(realOpacity);$('photo-matte').style.opacity=String(realOpacity);
@@ -636,8 +636,8 @@ function keepPicture(next,old){
  if(a?.kind==='radial'&&b?.kind==='radial'&&old.raster&&old.sectionKey&&[a.center,...a.boundary].every((p,i)=>{const q=i?b.boundary[i-1]:b.center;return Math.hypot(p[0]-q[0],p[1]-q[1])<.015;})){next.raster=old.raster;next.sectionKey=old.sectionKey;next.visibleKey=old.visibleKey;}
 }
 const PIECE_MS=6;let geometryRest=120;const measureRest=ms=>cap(.5*geometryRest+.5*ms*4,120,600);
-let lastOverlay=0,placedFrame=-1;function loop(t){frameSize=[stage.clientWidth,stage.clientHeight];if(mode==='live'||mode==='paused')drawFeed();if(follower&&mode==='live'&&!productMode)return followLoop(t);
- if(t-lastOverlay>=32){refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>barcodeRest)discoverBarcode();if(!busy&&!modelError&&t-lastScan>scanPause)detect(generation);}frameSize=null;requestAnimationFrame(loop);}
+let lastOverlay=0,placedFrame=-1;function loop(t){frameSize=[stage.clientWidth,stage.clientHeight];if(mode==='live'||mode==='paused')drawFeed();if(follower&&mode==='live'&&!productMode&&!awaiting())return followLoop(t);
+ if(t-lastOverlay>=32){if(!awaiting()){refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();}drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>barcodeRest)discoverBarcode();if(!busy&&!modelError&&t-lastScan>scanPause)detect(generation);}frameSize=null;requestAnimationFrame(loop);}
 // The research path, live. First what keeps the picture right: labels and contours on the newest frame. Then at
 // most ONE larger piece of work: reading a frame for the analysis, for contours or for a barcode. They never
 // meet in one frame, and the one that has waited longest beyond its own rest goes first, so none starves.
