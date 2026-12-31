@@ -10,14 +10,14 @@ Explore the structure and composition of everyday products through a camera. Ali
 
 ## 1. What the application does
 
-Use the rear camera, upload a photograph, or open the example. Recognised produce receives an interactive, spatially aligned reference overlay. Packaged products can be identified by barcode and linked to their actual product records. One compact rail brings together the source, layers, display controls and pause function. Camera and reference opacity are independently adjustable.
+Use the rear camera, upload a photograph, or open the example. The detector proposes a name and outlines the observed surface. Tap the name and select the right species before opening its cross-section, composition or molecules. An outline alone cannot establish identity. The built-in banana example already has a known species. Packaged products can be identified by barcode and linked to their actual product records. One compact rail brings together the source, layers, display controls and pause function. Camera and reference opacity are independently adjustable.
 
 | Layer | Information |
 | --- | --- |
 | Structure | Coloured reference structures, labels, leader lines and available internal or external models. |
 | Composition | Nutrients, ingredients and other properties from the selected source record, with source quantities and units. |
 | Molecules | Rotatable 3D atomic structures and bonds, with names and explanatory information. |
-| Freshness | Visible colour distribution wherever a reliable surface is available, including red apples, citrus and vegetables. Banana peel colour is shown separately. The indicator is a visual observation, not a validated freshness or shelf-life measurement. |
+| Colour | Visible colour distribution wherever a reliable surface is available, including red apples, citrus and vegetables. Banana peel colour is shown separately. The indicator is a visual observation, not a validated freshness or shelf-life measurement. |
 
 The visualisation combines **observed image geometry**, **scientific reference material** and **published product facts**. Those three kinds of information remain distinct. A phone camera does not measure internal tissue, molecular composition or hidden spoilage.
 
@@ -48,7 +48,7 @@ The adaptive and per-instance recognition paths remain local research options. N
 | Pumpkin, long pepper | Manual selection | Measured exterior meshes and composition records |
 | Packaged goods | Locally decoded EAN/UPC/GTIN | Exact source record if available; no fabricated internal model |
 
-The shipped detector accepts four produce classes in [engine.js](src/engine.js). Acceptance in code is not a class-level accuracy certification. The broader recognisers under research are not part of the production runtime. Manual selection is a fallback, not the intended final experience.
+The shipped detector accepts four produce classes in [identity-tracking.mjs](src/identity-tracking.mjs). Acceptance in code is not a class-level accuracy certification. The broader recognisers under research are not part of the production runtime. On a photo, selecting a name updates just that object. Live confirmation follows a continuous same-class track. A different species or a tap on the picture pauses the camera for correction. Resume starts a fresh scan. The separate localhost research path retains raw overlays for benchmark comparisons.
 
 The reference bank contains **nine produce categories, 17 molecular conformers (363 atoms, 356 bonds), ten USDA food records and 912 retained nutrient values**. It also retains the original Fruits-360 metadata subset. The banana ripe/slightly ripe and overripe USDA entries are distinct reference samples, not observations of the same fruit over time.
 
@@ -196,7 +196,7 @@ python scripts/fetch_pear_benchmark.py /tmp/pear-check --specimen banana3
 PEAR_HELDOUT_DIR=/tmp/pear-check PEAR_SPECIMEN_SCENE=005 node tests/pear-heldout-browser.mjs
 ```
 
-Install Pillow for the image-based Python checks. The [GitHub validation workflow](.github/workflows/validate.yml) runs the unit/data tests, production build and four browser tests.
+Install Pillow for the image-based Python checks. The [GitHub validation workflow](.github/workflows/validate.yml) runs the unit/data tests, production build and the browser suite.
 
 ## 8. Attribution and project boundaries
 
@@ -204,4 +204,10 @@ The EAI contribution is the browser interaction, source-linked reference mapping
 
 The longer-term goal is reliable automatic recognition, precise continuous object alignment and a richer, sourced product reference bank. Expansion or integration into Anatomiespiegel follows demonstrated performance; it is not represented as a completed feature.
 
-The initial fruit scan shows the camera image, tracked reference labels and visible-condition indicator. Cross-section rendering is an explicit **Doorsnede** layer; returning to **Scan** removes the interior overlay without removing the tracked labels or colour meter.
+## Reviewing a scan
+
+- **Scan** keeps the original image visible. A question mark denotes a proposed name. Select it to choose among nine species. Tap **Wijzig** to revise an earlier choice. Manual fitting tries the existing box and progressively wider patches, checking the tap, the visible boundary and nearby centres. This is a guard against merging, not a general instance segmentation model.
+- Once reviewed, a part label opens that part in **Doorsnede**. Swipe horizontally on the apple reference or the registered apple to move through 19 photographed cuts. The slider remains available. Exterior-only references use **Buitenkant**. **Kleur** describes visible colour.
+- In **Beeld**, switch between fitting the whole photo and filling the screen. The same transform drives the photo, hit testing, overlays and tags.
+- The model downloads on a scan action. Opening the gallery alone does not fetch it. A barcode automatically triggers a code-only lookup. A new picture exits automatic product mode. Demo always restores produce scanning.
+- Run `node tests/selection-browser.mjs` after building for the five individual photos and three mixed scenes. These are regressions for supported interactions, not a new benchmark for automatic classification.
