@@ -2,7 +2,7 @@ import {findPatches,matchSpots,nearestSpot} from './aisle.mjs';
 
 // The scan has one stable information strip. Moving markers are deliberately
 // small, with larger touch areas. Only a tap opens a model or nutrition sheet.
-export function liveView({stage,summary,markers,data,choose}){
+export function liveView({stage,summary,markers,data,choose,chooseLayer=choose}){
  const sample=document.createElement('canvas'),g=sample.getContext('2d',{willReadFrequently:true});
  const number=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1});
  const facts=new Map(),buttons=new Map();
@@ -16,7 +16,7 @@ export function liveView({stage,summary,markers,data,choose}){
   facts.set(kind,Number.isFinite(kcal)&&Number.isFinite(fibre)?number.format(kcal)+' kcal · '+number.format(fibre)+' g vezels / 100 g':'Samenstelling');
  }
  summary.querySelector('.quick-info').onclick=()=>{if(focus)choose(focus,'nutrition');};
- action.onclick=()=>{if(focus)choose(focus,'structure');};
+ action.onclick=()=>{if(focus)chooseLayer(focus,'structure');};
  function hide(){
   summary.hidden=markers.hidden=true;stage.removeAttribute('data-overview');
   points=[];focus=null;
@@ -57,7 +57,14 @@ export function liveView({stage,summary,markers,data,choose}){
   if(frameId!==null)samplePicture(frame,frameId,view,w,h,now);
   const edges={top:47,bottom:h-(h<460?116:139)};
   const inside=p=>p.x>=9&&p.x<w-9&&p.y>edges.top&&p.y<edges.bottom;
-  const marks=spots.map(s=>({...s,x:s.x/scale,y:s.y/scale,r:s.r/scale})).filter(inside);
+  const allMarks=spots.map(s=>({...s,x:s.x/scale,y:s.y/scale,r:s.r/scale})).filter(inside);
+  // A single colour patch must never hide an actual individually recognised fruit.
+  // Keep the patch overview only where it adds coverage beyond individual tracks.
+  const marks=allMarks.filter(p=>{
+   const same=allMarks.filter(q=>q.kind===p.kind).length;
+   const named=targets.filter(t=>t.class===p.kind).length;
+   return !named||same>named;
+  });
   const groups=new Set(marks.map(p=>p.kind));
   points=[...marks];
   for(const t of targets){
