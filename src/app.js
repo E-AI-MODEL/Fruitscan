@@ -19,7 +19,7 @@ import {PictureClock,PICTURE_RULE} from './new-picture.mjs';
 import {fitItem,wideBox,surfaceCondition} from './surface-fit.mjs';
 import {workerCall} from './worker-rpc.mjs';
 import {rebind} from './item-identity.mjs';
-import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,lateItems,replacedItems} from './item-follow.mjs';
+import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,lateItems,replacedItems,mayHaveContour} from './item-follow.mjs';
 import {adaptiveObservedEnabled,makeAdaptiveInfer,AdaptiveObservationScheduler} from './adaptive-observation-client.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const propertyRoot=document.createElement('div');propertyRoot.id='property-labels';stage.append(propertyRoot);
@@ -239,8 +239,7 @@ async function detectInstances(token){
 }
 // What a contour is measured from: the pixels of the item in the picture on the screen.
 function surfaceView(source,t){
- if(t.neighbours&&t.form!=='whole')return null;
- if(!source||t.geometryAmbiguous||t.unseen||t.identityLostAt===t.seen)return null;
+ if(!source||!mayHaveContour(t))return null;
  const [iw,ih]=intrinsic(source);const [x,y,w,h]=t.bbox;
  // The crop is fixed in source-pixel projection until another real detection.
  // Preserve a small motion budget around banana tips and radial fruit contours.
@@ -613,8 +612,9 @@ async function measureApart(time){
   let spent=0;for(let i=0;i<asked.length;i++){let {t,prev,seen,bbox}=asked[i];
    if(i){await new Promise(requestAnimationFrame);if(token!==generation||since!==pauses||mode!=='live'||productMode)return;}
    // Overtaken by a newer analysis. If the item was in view all along and still has no contour under its number,
-   // this one goes along to where the item is now, as a contour already shown does. Otherwise it is dropped.
-   if(!tracks.includes(t)&&!prev&&!t.unseen){const next=tracks.find(k=>k.id===t.id);if(next&&!next.surface&&next.class===t.class){t=next;seen=t.seen;}}
+   // this one goes along to where the item is now, as a contour already shown does. Otherwise it is dropped, also
+   // when the newer analysis no longer calls the item whole, or cannot tell its outline from another's.
+   if(!tracks.includes(t)&&!prev&&!t.unseen){const next=tracks.find(k=>k.id===t.id);if(next&&!next.surface&&next.class===t.class&&mayHaveContour(next)&&isCurrent(next,performance.now(),1100)){t=next;seen=t.seen;}}
    if(!tracks.includes(t)||t.seen!==seen||(t.surface??null)!==(prev??null)||t.unseen){const next=tracks.find(k=>k.id===t.id);if(next&&!next.surface)next.askedAt=undefined;continue;}const start=performance.now(),{surface,condition}=fits[i];
    if(surface.lost){t.identityLostAt=t.seen;placeSurface(t,prev,null);}
    else{surface.box=movedBox(surface.box,bbox,t.bbox);placeSurface(t,prev,surface,()=>surface.registration?.valid?condition:surfaceCondition(null));}

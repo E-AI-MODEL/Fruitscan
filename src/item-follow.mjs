@@ -12,6 +12,10 @@ export const FOLLOW_RULE=Object.freeze({grid:14,keep:.76,regain:.84,colour:46,ti
 // it is then no older than that frame, only its name is. Never longer, and never when lost.
 export const HELD_MS=2500,MEASURED_MS=250;
 export function isCurrent(t,time,limit){const age=time-t.seen;return age<=limit||!t.unseen&&age<=HELD_MS&&time-(t.followedAt??-Infinity)<=MEASURED_MS;}
+// May this item have a contour at all? Asked before measuring, and again before a contour that was still on its way
+// goes to a newer analysis of the item.
+// Without `neighbours` it comes from the released recogniser, which does not judge the state.
+export const mayHaveContour=t=>!(t.neighbours&&t.form!=='whole')&&!t.geometryAmbiguous&&!t.unseen&&t.identityLostAt!==t.seen;
 // The same move and zoom that took `from` to `to`, applied to another box of that item.
 export function movedBox([x,y,w,h],from,to){const s=to[2]/from[2],t=to[3]/from[3];return [to[0]+(x-from[0])*s,to[1]+(y-from[1])*t,w*s,h*t];}
 // One analysis that overlooks an item is weak evidence that it is gone when its own patch is still

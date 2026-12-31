@@ -74,3 +74,8 @@ test('the comparison in one go gives, to the last bit, what the plain steps give
   assert.equal(likeness({data,width:W,height:H},x,y,w,h,grid,out,patch,mean),s/patch.energy/b.energy);assert.deepEqual(mean,b.mean);assert.deepEqual(out,b.v);}
  const flat={data:new Uint8ClampedArray(W*H*4).fill(90),width:W,height:H};assert.equal(likeness(flat,20,20,10,10,grid,new Float32Array(3*n),plain(30,20,20,20),[0,0,0]),0,'nothing to compare');
 });
+test('a contour is for an item that is whole, in view, told from others and not lost',async()=>{
+ const {mayHaveContour}=await import('../src/item-follow.mjs'),t={seen:5,form:'whole',neighbours:[],geometryAmbiguous:false};assert.equal(mayHaveContour(t),true);
+ for(const no of [{form:'prepared'},{form:'unknown'},{form:undefined},{geometryAmbiguous:true},{unseen:true},{identityLostAt:5}])assert.equal(mayHaveContour({...t,...no}),false,JSON.stringify(no));
+ assert.equal(mayHaveContour({...t,identityLostAt:4}),true,'lost in an earlier analysis');assert.equal(mayHaveContour({seen:5}),true,'the released recogniser gives no state');assert.equal(mayHaveContour({seen:5,geometryAmbiguous:true}),false);
+});
