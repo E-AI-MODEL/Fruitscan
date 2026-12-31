@@ -405,11 +405,12 @@ const partInfo={
  Buitenkant:'Dit model toont de vorm van de buitenkant.'
 };
 function beginChoice(t,point){
+ const tapped=!!point;
  if(productMode)return;
  if(t&&!point){const [x,y,w,h]=t.bbox;point=[x+w/2,y+h/2];}
  if(!point)return;
  refViewer.hide();selected=null;part=-1;
- manualBox={id:t?.id??null,point};
+ manualBox={id:t?.id??null,point,tapped};
  $('inspector').hidden=false;$('inspector').scrollTop=0;
  stage.dataset.inspectorTop=String(!!t?.tag&&t.tag[1]>stage.clientHeight*.52&&stage.clientWidth<850);
  $('fruit-label').textContent='Welke soort?';
@@ -431,8 +432,9 @@ function offerManual(e){
 }
 function chooseManual(kind){
  if(!manualBox||!data.fruits[kind]||productMode)return;
- const {id,point}=manualBox,previous=tracks.find(t=>t.id===id);
+ const {id,point,tapped}=manualBox,previous=tracks.find(t=>t.id===id);
  if(id!==null&&(!previous||previous.unseen||previous.identityLostAt===previous.seen)){dismiss();return;}
+ if(mode==='live'&&previous&&!isCurrent(previous,performance.now(),1100)){dismiss();return;}
  if(mode==='live'&&previous?.class===kind&&!previous.geometryAmbiguous){
   previous.confirmed=true;manualBox=null;$('source-panel').hidden=false;
   pick(id);return;
@@ -443,7 +445,7 @@ function chooseManual(kind){
  const t={id:id??--manualId,class:kind,manual:true,seen:performance.now()};
  // On a moving picture use the current box after pausing, not an old tap.
  const box=previous?.bbox;
- const center=box&&mode==='paused'?[box[0]+box[2]/2,box[1]+box[3]/2]:point;
+ const center=!tapped&&box&&mode==='paused'?[box[0]+box[2]/2,box[1]+box[3]/2]:point;
  const fit=fitChoice({width,height,point:center,previous:box,others:tracks.filter(x=>x.id!==id&&!x.unseen),
   measure:bbox=>extractSurface(source,{...t,bbox})});
  Object.assign(t,fit);t.condition=surfaceCondition(t.surface,kind);
@@ -458,7 +460,7 @@ function canSwipe(){
   refViewer.canvas.dataset.mode==='slices'&&scanOn;
 }
 stage.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||!canSwipe()||e.target.closest('button,#inspector,#rail,dialog,header'))return;
+ if(e.button!==0||!e.isPrimary||!canSwipe()||e.target.closest('button,#inspector,#rail,dialog,header'))return;
  const t=tracks.find(t=>t.id===selected),b=t?.surface?.box;
  if(!b||!t.surface.registration?.valid||!projection)return;
  const [x,y,w,h]=b,s=projection.scale,r=stage.getBoundingClientRect();
@@ -501,6 +503,7 @@ $('layer-switch').onclick=()=>{openDock('layer-dock');syncLayerRail();};
 $('layer-back').onclick=hideLayerDock;
 for(const b of document.querySelectorAll('[data-rail-layer]'))b.onclick=()=>{
  const next=b.dataset.railLayer;part=-1;hideLayerDock();
+ if(manualBox){dismiss();}
  if(!productMode&&next!=='scan'&&next!=='condition'&&tracks.length===1&&!canDescribe(tracks[0])){
   layer=next;syncLayerRail();beginChoice(tracks[0]);return;
  }
@@ -617,7 +620,7 @@ function drawOverlay(time){
    // The observed outline can be shown before the species is known.
    const fit=surf.registration;
    const pts=fit.boundary||fit.points.map(p=>p.left).concat(fit.points.map(p=>p.right).reverse());
-   ctx.save();ctx.strokeStyle='#c2eff6dc';ctx.lineWidth=1.5;ctx.beginPath();
+   ctx.save();ctx.strokeStyle='#c2eff6ed';ctx.lineWidth=2.6;ctx.beginPath();
    for(const [i,[u,v]] of pts.entries())i?ctx.lineTo(left+u*fw,top+v*fh):ctx.moveTo(left+u*fw,top+v*fh);
    ctx.closePath();ctx.stroke();ctx.restore();
   }else if(layer==='structure'){
@@ -740,7 +743,7 @@ function refreshGeometry(time){
  if(touched)renderTargets();
 }
 function placeSurface(t,prev,newSurf,condition){
- if(!newSurf){t.surface=null;t.condition={state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};if(t.identityLostAt===t.seen&&selected===t.id){selected=null;refViewer.hide();$('inspector').hidden=true;}return;}
+ if(!newSurf){if(t.identityLostAt===t.seen)t.confirmed=false;t.surface=null;t.condition={state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};if(t.identityLostAt===t.seen&&selected===t.id){selected=null;refViewer.hide();$('inspector').hidden=true;}return;}
  if(prev?.registration?.valid&&newSurf.registration?.valid){
   const image=(s,p)=>[s.box[0]+p[0]*s.box[2],s.box[1]+p[1]*s.box[3]];
   const a=image(prev,prev.registration.anchors.center),b=image(newSurf,newSurf.registration.anchors.center);
@@ -837,3 +840,6 @@ window.addEventListener('resize',()=>{if(productMode){positionProductTag();rende
 $('home').onclick=()=>{resetSource();automaticProduct=false;sessionProducts.clear();++generation;stopStream();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}productMode=false;stage.classList.remove('product-active');$('product-mode').setAttribute('aria-pressed','false');clear();mode='idle';photo.removeAttribute('src');realOpacity=xrayOpacity=1;$('real-opacity').value=$('xray-opacity').value='1';applyView();setMenu(false);show();setStatus('Klaar');modelStatus();};
 // Source and camera information remain available from the discreet info button.
 show();requestAnimationFrame(loop);
+// The opt-in localhost observer still initializes its readiness indicator.
+// Production fetches COCO only after a camera / photo action.
+if(instanceObserver)setTimeout(warmModel,100);
