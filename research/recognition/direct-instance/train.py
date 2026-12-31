@@ -5,7 +5,7 @@ import pathlib,sys,json,collections,time,hashlib,random,subprocess
 import numpy as np
 import torch
 from torch.utils.data import DataLoader,Dataset,WeightedRandomSampler
-from scipy.optimize import linear_sum_assignment
+from scoring import score_instances
 from net import Direct,loss,G,CL
 from data import build,targets,ROOT as DATA_ROOT
 CODE=pathlib.Path(__file__).parent;R=pathlib.Path(os.environ['EAI_DIRECT_OUTPUT_ROOT']);R.mkdir(parents=True,exist_ok=True);SEED=20261230;EPOCHS=12;BATCH=12
@@ -18,26 +18,9 @@ class Train(Dataset):
   x=im.astype(np.float32)/255
   if random.random()<.8:x=np.clip((x-.5)*random.uniform(.75,1.25)+.5+np.random.uniform(-.06,.06,(1,1,3)),0,1)
   t=targets(e,flip);return torch.from_numpy(x.transpose(2,0,1).astype(np.float32)),{k:torch.from_numpy(v) for k,v in t.items()}
-def bbox_iou(a,b):
- v=max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
- return v/max(1e-8,(a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-v)
+# Bind the scorer to the same grid and classes as the network; phase2 imports this wrapper.
 def score(ps,e,cut,whole):
- gt=e['gt'];r=collections.Counter();r['targets']=sum(g['kind'] in CL for g in gt);r['others']=sum(g['kind'] not in CL for g in gt);r['proposals']=len(ps)
- A=np.array([[bbox_iou(g['bbox'],p['bbox']) for p in ps] for g in gt]).reshape(len(gt),len(ps))
- rr,cc=linear_sum_assignment(-(A>=.5).astype(float)-A*.001) if A.size else ([],[]);match={int(j):int(i) for i,j in zip(rr,cc) if A[i,j]>=.5}
- r['located']=sum(gt[i]['kind'] in CL for i in match.values())
- for j,p in enumerate(ps):
-  accept=p['score']>=cut and p['whole']>=whole;name=p['kind'] if accept else None
-  if accept:r['admitted']+=1
-  if j not in match:
-   if accept:r['unknown_admitted']+=1
-   continue
-  g=gt[match[j]];k=g['kind'];px=np.zeros(G*G,bool);px[np.asarray(p['pixels'],dtype=int)]=True;px=px.reshape(G,G);mask=g['mask'];mi=float((px&mask).sum()/max(1,(px|mask).sum()))
-  if k in CL and p['kind']==k:r['raw_correct']+=1;r['raw_mask_iou_sum']+=mi;r['raw_mask_fit_05']+=int(mi>=.5)
-  if name is None:r['abstained']+=1
-  elif name==k:r['correct']+=1;r['mask_iou_sum']+=mi;r['mask_fit_05']+=int(mi>=.5)
-  else:r['wrong']+=1
- return dict(r)
+ return score_instances(ps,e,cut,whole,classes=CL,grid=G)
 def aggregate(ps,entries,cut,whole):
  out=collections.Counter()
  for p,e in zip(ps,entries):out.update(score(p,e,cut,whole))
@@ -65,7 +48,7 @@ def main():
  allrows=build();train=[e for e in allrows if e['partition']=='train'];dev=[e for e in allrows if e['partition']=='development'];assert len(train)>=150 and len(dev)>=12
  model=Direct();opt=torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.0002);sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=EPOCHS,eta_min=.0002)
  counts=collections.Counter(e['complete'] for e in train);w=[.50/counts[e['complete']] for e in train];sampler=WeightedRandomSampler(w,len(train),replacement=True,generator=torch.Generator().manual_seed(SEED));loader=DataLoader(Train(train),batch_size=BATCH,sampler=sampler,num_workers=0)
- contract={'seed':SEED,'epochs':EPOCHS,'batch':BATCH,'parameters':sum(p.numel() for p in model.parameters()),'architecture':'random-start own multiscale depthwise encoder+FPN, class-specific heatmap direct centre, explicit centre box, whole-context, semantic and instance offset losses; no pretrained weights or previous weak decoder','input':'192 square letterbox, 48x48 output, exact map back to source','fit':len(train),'development':len(dev),'source_contract_sha':sha(DATA_ROOT/'source-contract.json'),'selection':'development raw matched correct, then raw mask fit>=.5, then fewer admitted unmatched at fixed diagnostic threshold; eligibility precision >= .80 on >=8 admissions, frozen fallback .35/.55 only diagnostic. No prior or fresh test selection.','fresh_partition_frozen':True,'cap':8,'geometry_cut':.10,'confidence_grid':[.15,.25,.35,.45,.55,.65,.75],'whole_grid':[.45,.55,.65]}
+ contract={'seed':SEED,'epochs':EPOCHS,'batch':BATCH,'parameters':sum(p.numel() for p in model.parameters()),'architecture':'random-start own multiscale depthwise encoder+FPN, class-specific heatmap direct centre, explicit centre box, whole-context, semantic and instance offset losses; no pretrained weights or previous weak decoder','input':'192 square letterbox, 48x48 output, exact map back to source','fit':len(train),'development':len(dev),'source_contract_sha':sha(DATA_ROOT/'source-contract.json'),'selection':'development raw matched correct, then raw mask fit>=.5, then fewer admitted unmatched at fixed diagnostic threshold (separate admitted-only assignment); eligibility precision >= .80 on >=8 admissions, frozen fallback .35/.55 only diagnostic. No prior or fresh test selection.','fresh_partition_frozen':True,'cap':8,'geometry_cut':.10,'confidence_grid':[.15,.25,.35,.45,.55,.65,.75],'whole_grid':[.45,.55,.65]}
  (R/'train-contract.json').write_text(json.dumps(contract,indent=2));print(contract,flush=True)
  hist=[];best=(-1,-1,-1);t=time.time()
  for epoch in range(EPOCHS):

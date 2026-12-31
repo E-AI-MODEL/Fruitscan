@@ -1,0 +1,116 @@
+{
+  "first": {
+    "result_sha256": "449b9e4d12eb89c7f8001dd78c61e3d6d127e102cb963d2f568c83f9d006f73a",
+    "threshold": {
+      "score": 0.35,
+      "whole": 0.55
+    },
+    "cohorts": {
+      "fresh": {
+        "scenes": 52,
+        "admitted": 0,
+        "pair_changed_scenes": 0,
+        "old_correct": 0,
+        "old_wrong": 0,
+        "old_unknown": 0,
+        "new_correct": 0,
+        "new_wrong": 0,
+        "new_unknown": 0,
+        "correct_pair_changed_scenes": 0
+      },
+      "regression19": {
+        "scenes": 19,
+        "admitted": 0,
+        "pair_changed_scenes": 0,
+        "old_correct": 0,
+        "old_wrong": 0,
+        "old_unknown": 0,
+        "new_correct": 0,
+        "new_wrong": 0,
+        "new_unknown": 0,
+        "correct_pair_changed_scenes": 0
+      },
+      "regression56": {
+        "scenes": 56,
+        "admitted": 0,
+        "pair_changed_scenes": 0,
+        "old_correct": 0,
+        "old_wrong": 0,
+        "old_unknown": 0,
+        "new_correct": 0,
+        "new_wrong": 0,
+        "new_unknown": 0,
+        "correct_pair_changed_scenes": 0
+      },
+      "regression69": {
+        "scenes": 20,
+        "admitted": 0,
+        "pair_changed_scenes": 0,
+        "old_correct": 0,
+        "old_wrong": 0,
+        "old_unknown": 0,
+        "new_correct": 0,
+        "new_wrong": 0,
+        "new_unknown": 0,
+        "correct_pair_changed_scenes": 0
+      }
+    }
+  },
+  "continued": {
+    "result_sha256": "570ae2255f9bfe6de8a08fbcc610c19bc4941d21b2ac56ccede00bbfa4b4908e",
+    "threshold": {
+      "score": 0.35,
+      "whole": 0.55
+    },
+    "cohorts": {
+      "fresh": {
+        "scenes": 52,
+        "admitted": 41,
+        "pair_changed_scenes": 1,
+        "old_correct": 4,
+        "old_wrong": 5,
+        "old_unknown": 32,
+        "new_correct": 4,
+        "new_wrong": 6,
+        "new_unknown": 31,
+        "correct_pair_changed_scenes": 0
+      },
+      "regression19": {
+        "scenes": 19,
+        "admitted": 11,
+        "pair_changed_scenes": 0,
+        "old_correct": 1,
+        "old_wrong": 1,
+        "old_unknown": 9,
+        "new_correct": 1,
+        "new_wrong": 1,
+        "new_unknown": 9,
+        "correct_pair_changed_scenes": 0
+      },
+      "regression56": {
+        "scenes": 56,
+        "admitted": 44,
+        "pair_changed_scenes": 1,
+        "old_correct": 7,
+        "old_wrong": 8,
+        "old_unknown": 29,
+        "new_correct": 8,
+        "new_wrong": 8,
+        "new_unknown": 28,
+        "correct_pair_changed_scenes": 1
+      },
+      "regression69": {
+        "scenes": 20,
+        "admitted": 18,
+        "pair_changed_scenes": 0,
+        "old_correct": 5,
+        "old_wrong": 4,
+        "old_unknown": 9,
+        "new_correct": 5,
+        "new_wrong": 4,
+        "new_unknown": 9,
+        "correct_pair_changed_scenes": 0
+      }
+    }
+  }
+}
