@@ -38,7 +38,9 @@ export function fitRibbon(mask,aspect,rule=RIBBON){
  if(middle.at(-1)>median*rule.maxWidth)return fail('width-inconsistent-with-single-fruit');
  const explained=ribbonScore(points,mask);if(explained<rule.explains)return fail('not-one-ribbon');
  const mid=points[n>>1],pulp=points[Math.floor(n*.35)],skin=points[Math.floor(n*.68)];
- return {valid:true,points,length,aspect,explained,anchors:{center:mid.center,whole:mid.center,edge:skin.left,pulp:lerp(pulp.center,pulp.right,.32),vascular:points[Math.floor(n*.48)].center},endpoints:[points[0].center,points.at(-1).center]};
+ // Decided on 20 points; drawn, and moved between two measurements, with the straight pieces between them cut in two.
+ const fine=points.flatMap((p,i)=>i?[Object.fromEntries(['center','left','right'].map(k=>[k,lerp(points[i-1][k],p[k],.5)]).concat([['width',(points[i-1].width+p.width)/2]])),p]:[p]);
+ return {valid:true,points:fine,length,aspect,explained,anchors:{center:mid.center,whole:mid.center,edge:skin.left,pulp:lerp(pulp.center,pulp.right,.32),vascular:points[Math.floor(n*.48)].center},endpoints:[points[0].center,points.at(-1).center]};
 }
 // Overlap of the drawn ribbon and the observed mask.
 export function ribbonScore(points,{width:w,height:h,mask}){

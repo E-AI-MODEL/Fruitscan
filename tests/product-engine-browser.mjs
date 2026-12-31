@@ -1,8 +1,8 @@
 // The product engine as built, in both entrances, with real workers and models: public photos, a simulated camera, synthetic motion.
-// Which engine is in dist is read from dist/product-engine.json. PRODUCT_ENGINE=required refuses the shipped one.
+// Which engine is in dist is read from dist/product-engine.json. PRODUCT_ENGINE=contour or combined refuses any other.
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';import http from 'node:http';import path from 'node:path';
-const built=JSON.parse(fs.readFileSync('dist/product-engine.json')),trained=built.engine==='trained',types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.jpg':'image/jpeg','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
-assert.ok(trained||process.env.PRODUCT_ENGINE!=='required','this build has the shipped detector');console.log('Engine in dist:',built.engine);
+const built=JSON.parse(fs.readFileSync('dist/product-engine.json')),trained=built.engine!=='shipped',pair=built.engine==='combined',types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.jpg':'image/jpeg','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
+if(process.env.PRODUCT_ENGINE)assert.equal(built.engine,process.env.PRODUCT_ENGINE);console.log('Engine in dist:',built.engine);
 // Holds back the model files as long as `hold` says, to stop a scan while it is still loading.
 let hold=Promise.resolve(),asked=[];
 const host=`<!doctype html><video id="anatomy" muted autoplay playsinline></video><script>
@@ -17,7 +17,7 @@ const host=`<!doctype html><video id="anatomy" muted autoplay playsinline></vide
 const server=http.createServer(async(q,r)=>{const u=new URL(q.url,'http://x').pathname;if(u==='/tools/anatomie/labs/anatomiespiegel/'){r.setHeader('content-type','text/html');return r.end(host);}
  let f=path.join('dist',u.replace(/^\/fruitscan/,''));if(f.endsWith('/'))f+='index.html';if(f==='dist')f='dist/index.html';if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end();}if(/produce-model|\/model\//.test(u)){asked.push(u);await hold;}r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r);});
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const base='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch({executablePath:process.env.FRUITSCAN_CHROMIUM_BIN||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const browser=await chromium.launch({executablePath:process.env.EAI_CHROMIUM||process.env.FRUITSCAN_CHROMIUM_BIN||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const watch=(p,seen)=>{p.on('worker',w=>seen.workers.push(w.url()));p.on('pageerror',e=>seen.errors.push(e.message));p.on('request',q=>{if(/^http/.test(q.url())&&!q.url().startsWith(base))seen.outside.push(q.url());});p.setDefaultTimeout(60000);};
 const count=(seen,name)=>seen.workers.filter(w=>w.includes(name)).length;
 try{
@@ -30,8 +30,9 @@ try{
   if(trained){
    await p.waitForFunction(()=>{const n=[...document.querySelectorAll('.target')].filter(e=>!e.hidden).map(e=>e.textContent);return n.some(t=>t.includes('Banaan'))&&n.some(t=>t.includes('Sinaasappel'));});
    await p.waitForFunction(()=>[...document.querySelectorAll('.target')].some(e=>!e.hidden&&e.dataset.contourSource==='outline'&&e.querySelector('.target-meter').dataset.unknown==='false'));
-   assert.ok(await p.evaluate(()=>!document.querySelector('#camera').paused&&[...document.querySelectorAll('.target')].every(e=>e.dataset.proposal!=='true')),'no confirmation asked');
-   assert.equal(count(seen,'produce-worker'),1);assert.equal(count(seen,'surface-worker'),1);assert.equal(count(seen,'mirror-detector-worker'),0);assert.ok(!asked.some(u=>u.includes('/model/')),'one detector in use');
+   // Name and reference value are there without a tap: no choice is asked and the camera goes on.
+   await p.waitForFunction(()=>/kcal.*100 g/.test(document.querySelector('.quick-fact').innerText));assert.ok(await p.evaluate(()=>!document.querySelector('#camera').paused&&document.querySelector('#manual-pane').hidden),'no confirmation asked');
+   assert.equal(count(seen,'produce-worker'),pair?1:0);assert.equal(count(seen,'surface-worker'),1);assert.equal(count(seen,'mirror-detector-worker'),1);assert.equal(asked.some(u=>u.includes('produce.onnx')),pair,'a second detector is only fetched where it is used');
    await p.evaluate(()=>scene='none');await p.waitForFunction(()=>![...document.querySelectorAll('.target')].some(e=>!e.hidden),null,{timeout:4000});await p.waitForTimeout(1500);assert.deepEqual(await names(),[]);
    // Away while an analysis is on its way: its answer shows nothing on the start page, and the camera is off.
    await p.evaluate(()=>scene='one');await p.waitForFunction(()=>[...document.querySelectorAll('.target')].some(e=>!e.hidden));const track=await p.evaluateHandle(()=>document.querySelector('#camera').srcObject.getTracks()[0]);await p.evaluate(()=>document.querySelector('#home').click());await p.waitForTimeout(1200);
@@ -51,7 +52,7 @@ try{
   let go;asked=[];hold=new Promise(r=>go=r);await p.evaluate(()=>openScan());for(let i=0;i<200&&!asked.length;i++)await p.waitForTimeout(50);assert.ok(asked.length,'the model was asked for');await p.waitForFunction(()=>states.includes('loading'));await p.evaluate(()=>closeScan());go();await off('stopped while loading');
   // Stopped with a request on its way; started again.
   await p.evaluate(()=>{longest=0;openScan();});await p.waitForFunction(()=>latest.some(o=>o.name==='Banaan'&&o.condition?.parts?.length));assert.ok(await p.evaluate(()=>cameraCalls===0&&!states.includes('failed')));
-  if(trained){assert.ok(count(seen,'produce-worker')>=1);assert.equal(count(seen,'mirror-detector-worker'),0);}
+  assert.equal(count(seen,'produce-worker')>0,pair);assert.ok(count(seen,'mirror-detector-worker')>0);
   const longest=await p.evaluate(()=>longest);await p.evaluate(()=>closeScan());await off('stopped while scanning');
   await p.evaluate(()=>openScan());await p.waitForFunction(()=>latest.some(o=>o.name==='Banaan'));await p.evaluate(()=>scene='none');await p.waitForFunction(()=>!latest.length,null,{timeout:4000});await p.waitForTimeout(1500);assert.equal(await p.evaluate(()=>latest.length),0);
   // The contour worker gone: names stay.

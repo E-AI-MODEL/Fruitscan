@@ -198,10 +198,16 @@ function model(){
  })().catch(e=>{modelPromise=null;modelState='failed';modelError=true;modelStatus();throw e;}).finally(()=>clearTimeout(timeout));
  return modelPromise;
 }
-function warmModel(){if(engine){if(modelState==='idle'||!modelState){modelState='loading';modelStatus();instanceObserver.ready().then(()=>{modelState='ready';modelStatus();},e=>{console.warn('Herkenning:',String(e));modelError=true;modelState='failed';modelStatus();});}return;}if(instanceObserver){if(!modelError){modelState='ready';modelStatus();}return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
+// The engine is opened when it is first needed, as the shipped detector is, not when somebody opens the page.
+async function openEngine(){
+ busy=waitingModel=true;modelError=false;modelState='loading';modelStatus();
+ try{await instanceObserver.ready();modelState='ready';}catch(e){console.warn('Herkenning:',String(e));modelError=true;modelState='failed';}
+ modelStatus();busy=waitingModel=false;if(!modelError&&!['idle','paused'].includes(mode))detect(generation);
+}
+function warmModel(){if(engine){if(modelState!=='ready'&&!waitingModel)openEngine();return;}if(instanceObserver){if(!modelError){modelState='ready';modelStatus();}return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
 // Research path: a worker that failed stays broken until it is replaced. The button goes at once, so that a second
 // press cannot end the new worker while it is at work.
-function recoverObserver(){modelError=false;if(!instanceObserver)return;instanceObserver.restart();modelState='ready';modelStatus();}
+function recoverObserver(){modelError=false;if(!instanceObserver)return;instanceObserver.restart();modelState=engine?'idle':'ready';modelStatus();}
 function retryModel(){recoverObserver();lastScan=0;if(manualActive||manualBox)clear();if(mode==='paused')pause();if(mode==='idle')warmModel();else detect(generation);}
 // While the first analysis is still on its way the surface worker gets its code ready.
 let practised=false;function practise(){if(practised||!surfaceCall)return;practised=true;surfaceCall({rounds:6},[],20000).catch(e=>{contourFailed(e);});}
@@ -266,6 +272,7 @@ function middleOf(shown,iw,ih){
  g.drawImage(shown,...box,0,0,width,height);return {pixels:g.getImageData(0,0,width,height).data,width,height,box};
 }
 async function detectInstances(token){
+ if(engine&&modelState!=='ready')return openEngine();
  const source=getSource(),owner=pictureOwner();if(!source||token!==generation||awaiting()&&source===video)return;
  // Until a new photo has loaded, the element still holds the one before it; usePhoto asks again when it is there.
  if(source===photo&&!photo.complete)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;busy=true;
@@ -306,7 +313,7 @@ async function detectInstances(token){
   if(known)lastGeometry=carried?-Infinity:performance.now();
   // Rest in proportion to the measured load, as the Anatomiespiegel frame scheduler does.
   scanPause=waiting?0:Math.min(260,Math.max(30,r.ms*.25));stage.dataset.instanceStats=JSON.stringify({backend:r.backend,at:Math.round(known?roiFrameAt:observedAt),captured:Math.round(observedAt),ms:Math.round(r.ms),verified:r.verified,located:r.located.length,withheld:r.withheld.length,reasons:r.withheld.filter(p=>p.detectorScore>=.3).map(p=>[p.reason,+p.confidence.toFixed(2),...p.bbox.map(Math.round)]),instances:tracks.filter(t=>!t.unseen).map(t=>({id:t.id,class:t.class,form:t.form,confidence:+t.confidence.toFixed(3),bbox:t.bbox.map(Math.round),overlay:t.surface?.origin??null}))});
-  lastScan=performance.now();setStatus(tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderSoon();
+  lastScan=performance.now();setStatus(engine?mode==='live'?'Live':tracks.length?'Herkend':'Tik op een vrucht':tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderSoon();
  }catch(e){console.warn(e);
   // The failure of an analysis that no longer counts is not one of what is on the screen now: that gets a new worker.
   if(owner!==pictureOwner())instanceObserver.restart();else{modelError=true;modelState='failed';modelStatus();setStatus('Herkenning niet beschikbaar');}
@@ -925,7 +932,8 @@ function followLoop(t){
  // A contour moves with its item, so measuring it again can wait; where the item is cannot. When frames take
  // longer than a camera picture lasts, the rest between two measurements grows with them, up to 1.2 s.
  const first=unmeasured(),rest=Math.min(1200,geometryRest*Math.max(1,(frameCost/40)**2));
- if(!surfaceOut&&(first||t-lastGeometry>=rest))jobs.push({late:first?1.5:(t-lastGeometry-rest)/Math.max(120,rest),run(){const before=lastGeometry;if(first)lastGeometry=-Infinity;refreshGeometry(t);if(!surfaceCall&&lastGeometry!==before)geometryRest=measureRest(performance.now()-begun);}});
+ // Without an item there is nothing to measure, and nothing that may hold up the search for a barcode.
+ if(!surfaceOut&&tracks.length&&(first||t-lastGeometry>=rest))jobs.push({late:first?1.5:(t-lastGeometry-rest)/Math.max(120,rest),run(){const before=lastGeometry;if(first)lastGeometry=-Infinity;refreshGeometry(t);if(!surfaceCall&&lastGeometry!==before)geometryRest=measureRest(performance.now()-begun);}});
  if(t-autoBarcodeAt>barcodeRest)jobs.push({late:(t-autoBarcodeAt-barcodeRest)/barcodeRest,run(){const start=performance.now();discoverBarcode();barcodeRest=cap(Math.max((performance.now()-start)*15,(barcodeReader?.workMs??0)*5),650,4000);}});
  jobs.sort((a,b)=>b.late-a.late);const job=jobs[0];if(job&&(frameCost<50||heavyAt!==1||job.late>=9)){job.run();heavyAt=1;}else heavyAt=0;
  frameSize=null;requestAnimationFrame(loop);
@@ -942,7 +950,7 @@ $('home').onclick=()=>{resetSource();automaticProduct=false;sessionProducts.clea
 show();if(!mirror?.concurrent)requestAnimationFrame(loop);
 // The opt-in localhost observer still initializes its readiness indicator.
 // Production fetches COCO only after a camera / photo action.
-if(instanceObserver)setTimeout(warmModel,100);
+if(instanceObserver&&!engine)setTimeout(warmModel,100);
 // Embed only in the same-origin Anatomiespiegel host. The standalone app
 // keeps its normal camera, photo, gallery and barcode controls.
 if(mirror?.concurrent){

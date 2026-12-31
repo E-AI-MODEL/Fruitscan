@@ -1,6 +1,7 @@
 // Research path on the built page: whose answer, or whose failure, is it? node tests/instance-owner-browser.mjs
 // (npm run build first). The camera and the recogniser's worker are stand-ins. The worker says what is really in the
 // picture it got (red: apple, blue: orange), and answers or fails only when the test says so. No model files.
+import {standInWorker} from './detector-stand-in.mjs';
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import {fileURLToPath} from 'node:url';
 const root=process.env.EAI_DIST?path.resolve(process.env.EAI_DIST)+path.sep:fileURLToPath(new URL('../dist/',import.meta.url)),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png'};
 const server=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end();}r.setHeader('content-type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r);});await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
@@ -9,6 +10,7 @@ const APPLE='^appel',ORANGE='^sinaasappel';
 async function open(pages,flag=true){
  const p=await browser.newPage({viewport:{width:390,height:844}}),t={p,errors:[],weights:0,hold:null};p.setDefaultTimeout(9000);pages.push(p);p.on('pageerror',e=>t.errors.push(e.message));p.on('request',r=>{if(/research-weights/.test(r.url()))t.weights++;});
  // The shipped model, for the control without the flag only.
+ await standInWorker(p,`async()=>({detect:async()=>{globalThis.shipped=(globalThis.shipped??0)+1;return [{class:'apple',score:.9,bbox:[230,150,180,180]}];}})`);
  await p.route(/\/assets\/dist-[^/]*\.js$/,r=>r.fulfill({contentType:'text/javascript',body:'export const ready=async()=>{},io={browserHTTPRequest:()=>({})};'}));
  await p.route(/\/assets\/coco-ssd[^/]*\.js$/,r=>r.fulfill({contentType:'text/javascript',body:`const m={load:async()=>({detect:async()=>{globalThis.shipped=(globalThis.shipped??0)+1;return [{class:'apple',score:.9,bbox:[230,150,180,180]}];}})};export {${names}};`}));
  await p.addInitScript(()=>{const w=globalThis;w.asked=[];w.made=0;w.most=0;w.cameras=0;w.shown=['red','red','red'];

@@ -1,11 +1,11 @@
 # Product engine: one contract for /fruitscan and the mirror
 
 `src/product-engine.mjs` is the only way either entrance gets names, barcodes and contours. The page keeps the camera, the
-follower and the screen; the engine keeps the models, in two workers of one CPU thread each.
+follower and the screen; the engine keeps the models, in workers of one CPU thread each.
 
 | Question | Answered by | Shared file |
 |---|---|---|
-| What is it? | detector, whole picture | `produce-worker.js`, `produce-detector.mjs` |
+| What is it? | shipped detector; in H1 joined with a second one | `mirror-detector-worker.js`, `produce-worker.js`, `detector-pair.mjs` |
 | Where is it now? | pixel follower in the page, every new picture | `item-follow.mjs` |
 | Which pixels are its surface? | outline model on the current picture | `surface-worker.js`, `outline.mjs` |
 | Which colours are visible? | those pixels, only when the outline is sure | `engine.js` `visibleSurface` |
@@ -19,25 +19,29 @@ whose shape does not fit gives colours and no overlay. A lower score can confirm
 is one number, `CONTOUR_SIDE`. `tests/contour-parity-browser.mjs` gives both pages the same picture and box and compares what the worker
 answers before anything is drawn; measurements are in [RESULTS](../research/recognition/outline/RESULTS.md).
 
-**Builds.** `data/produce-model-lock.json` holds size, SHA-256 and origin of five files. `scripts/product-model.mjs` decides on bytes:
+**Three engines.**
 
-| `public/produce-model/` holds | `npm run build` | `npm run build:candidate` |
-|---|---|---|
-| nothing | shipped detector and colour rule | stops |
-| all five, exact | product engine | product engine |
-| some, or one changed, cut off or unknown file | stops | stops |
+| Engine | Names | Contours | Files in `public/produce-model/` | Made with |
+|---|---|---|---|---|
+| `shipped` | shipped detector | colour rule | none | `npm run build` |
+| `contour` (H0) | shipped detector, its weights and thresholds, on a processor thread | outline model | outline.onnx and three of the runtime | `npm run build:contour` |
+| `combined` (H1) | shipped detector and a second one, joined | outline model | those and produce.onnx | `npm run build:combined` |
 
-Every build prints which engine it carries and writes it, with the hashes, to `product-engine.json`; the product engine also gets
-`product-engine-licenses.txt`. A release of the improved engine is made with `build:candidate`, never with `build`. The folder is ignored by Git.
+`data/produce-model-lock.json` holds size, SHA-256 and origin of each file. `scripts/product-model.mjs` decides on bytes: exactly the files of one engine, or the
+build stops. A missing, changed, cut off, longer or unknown file is never a silent return to another engine, and `build:contour` and `build:combined` stop at any
+engine but their own.
+
+Every build prints which engine it carries and writes it, with the hashes, to `product-engine.json`; H0 and H1 also get
+`product-engine-licenses.txt`. A release of H0 or H1 is made with its own command, never with `build`. The folder is ignored by Git.
 In the browser the files are checked against the same hashes before use. `python scripts/build_produce_model.py` makes the detector file from its
 official source byte for byte; `outline.onnx` is this project's own training result and is delivered apart.
 
-**Rights.** Detector: D-FINE-N, checkpoint trained on COCO 2017 only, code and weights published under Apache-2.0; the checkpoints that saw
+**Rights.** Shipped detector: unchanged, as in the published scanner. Second detector (H1 only): D-FINE-N, checkpoint trained on COCO 2017 only, code and weights published under Apache-2.0; the checkpoints that saw
 Objects365 are not used, as their own README warns against assuming commercial use. Its backbone started from the publisher's own
 classification weights, about which the repository says nothing separately. Outline model: trained here from nothing on Open Images V7
 masks (CC BY 4.0) and photos (CC BY 2.0). Runtime: onnxruntime-web, MIT. Apache-2.0 and MIT ask that their notices go along with the files.
 
-**What it can name: four kinds.** Apple, banana, orange, carrot. That is the whole automatic scope, of this detector and of the shipped one.
+**What it can name: four kinds.** Apple, banana, orange, carrot. That is the whole automatic scope, of every engine here.
 Everything else in the product (pear, pumpkin, tomato, lemon and so on) is chosen by hand or read from a barcode.
 
 What is not one of the four should get no name, but often does: a lemon, tomato, plum, pumpkin or grapefruit can be called orange or apple with

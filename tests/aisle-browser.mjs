@@ -1,6 +1,7 @@
 // Exercise a pan from a crate to a bunch, without putting anyone's camera
 // recording into the repository. The browser supplies a synthetic feed and
 // detector boxes, including weak frames. The colour and touch code is real.
+import {standInWorker} from './detector-stand-in.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -14,6 +15,7 @@ try{
  const p=await browser.newPage({viewport:{width:390,height:664},deviceScaleFactor:1,hasTouch:true,isMobile:true});
  const errors=[];p.setDefaultTimeout(16000);p.on('pageerror',e=>errors.push(e.message));
  const shot=async n=>{if(shots){fs.mkdirSync(shots,{recursive:true});await p.screenshot({path:shots+'/'+n+'.png'});}};
+ await standInWorker(p,`async()=>({detect:async c=>window.frameKind==='blank'?[]:[{class:window.frameKind,score:window.frameKind==='banana'?.53:.82,bbox:[0,0,c.width,c.height]}]})`);
  await p.route(/\/assets\/dist-[^/]*\.js$/,r=>r.fulfill({contentType:'text/javascript',body:'export const ready=async()=>{},io={browserHTTPRequest:()=>({})};'}));
  const names='abcdefghijklmnopqrstuvwxyz'.split('').map(n=>'m as '+n).join(',');
  await p.route(/\/assets\/coco-ssd[^/]*\.js$/,r=>r.fulfill({contentType:'text/javascript',body:`const m={load:async()=>({detect:async c=>window.frameKind==='blank'?[]:[{class:window.frameKind,score:window.frameKind==='banana'?.53:.82,bbox:[0,0,c.width,c.height]}]})};export {${names}};`}));

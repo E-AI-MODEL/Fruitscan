@@ -1,4 +1,4 @@
-// The product engine: one contract for the page of its own (/fruitscan) and for the mirror. Two workers, each one CPU
+// The product engine: one contract for the page of its own (/fruitscan) and for the mirror. Workers, each one CPU
 // thread, so a name that is on its way never holds up a contour, and neither holds up the page.
 //   names(frame)      which of the four kinds are where         {predictions:[{class,score,bbox}],ms,backend}
 //   barcode(frame)    in the first worker, in turn with names    {barcode,ms}
@@ -53,11 +53,13 @@ export function nameWorker(base,{engine=ENGINE,createWorker=null}={}){
  const shipped=open('shipped','model/model.json',()=>new Worker(new URL('./mirror-detector-worker.js',import.meta.url),{type:'module'})),other=engine==='combined'?open('other','produce-model/',()=>new Worker(new URL('./produce-worker.js',import.meta.url),{type:'module'})):null,all=[shipped,...other?[other]:[]];
  const ask=({call,url},{data,pixels=data,width,height},barcode)=>call({url,frame:{pixels,width,height},barcode},[pixels.buffer]);
  // Both at the same time, on the same picture; the answer is as late as the slower one.
+ // A worker that is new, also after restart(), gets the time to open its model before it is asked anything.
+ let opened=null;const ready=()=>opened??=Promise.all(all.map(w=>w.ready())).then(r=>r[0],e=>{opened=null;throw e;});
  async function names(f){
-  if(!other)return ask(shipped,f,false);const {width,height}=f,copy=(f.data??f.pixels).slice(),[a,b]=await Promise.all([ask(shipped,f,false),ask(other,{pixels:copy,width,height},false)]);
+  await ready();  if(!other)return ask(shipped,f,false);const {width,height}=f,copy=(f.data??f.pixels).slice(),[a,b]=await Promise.all([ask(shipped,f,false),ask(other,{pixels:copy,width,height},false)]);
   return {...a,ms:Math.max(a.ms,b.ms),each:[a.ms,b.ms],predictions:pairNames(a.predictions,b.predictions,width,height)};
  }
- return {ready:async()=>(await Promise.all(all.map(w=>w.ready())))[0],names,barcode:f=>ask(shipped,f,true),restart(){for(const w of all)w.call.restart();},dispose(){for(const w of all)w.call.dispose();}};
+ return {ready,names,barcode:f=>ask(shipped,f,true),restart(){opened=null;for(const w of all)w.call.restart();},dispose(){for(const w of all)w.call.dispose();}};
 }
 export function contourWorker(base,options={}){
  const trained=options.trained??TRAINED,outline=trained?new URL('produce-model/',base).href:undefined,call=workerCall(options.createWorker??(()=>new Worker(new URL('./surface-worker.js',import.meta.url),{type:'module'})),{timeout:options.timeout??2500});
