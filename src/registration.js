@@ -87,7 +87,9 @@ export function registerSurface(mask,shape,aspect,kind='fruit'){
 // Map reference alpha contour to the registered visible contour. This is a
 // display deformation of a known model, not recovered tissue.
 const textureCache=new WeakMap();
-function texture(img){
+// The page makes it; a worker is given the finished one, so that both draw from the same pixels.
+export function texture(img){
+ if(img.raw)return img;
  const cache=textureCache.get(img);if(cache&&img.tagName!=='CANVAS')return cache;
  const c=document.createElement('canvas'),sw=Math.min(280,img.width),sh=Math.min(280,img.height);c.width=sw;c.height=sh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,sw,sh);
  const raw=x.getImageData(0,0,sw,sh).data;let minX=sw,minY=sh,maxX=0,maxY=0,count=0;
@@ -102,40 +104,39 @@ function texture(img){
 }
 // X-ray display palette for optical references; contrast and normalized rim
 // are visual encodings, not measured CT density or labelled tissue masks.
-export function referencePalette(r,g,b,rho,part=-1,kind='apple'){
- const l=clamp((.2126*r+.7152*g+.0722*b)/255,0,1),rim=clamp((rho-.88)/.10,0,1),center=clamp((.66-rho)/.42,0,1),detail=clamp((.58-l)/.34,0,1)*center;
- const base=[19+94*l,68+156*l,103+148*l];let c=lerp(base,[156,234,222],rim*.70);
+export function referencePalette(r,g,b,rho,part=-1,kind='apple'){const c=[r,g,b];tint(c,0,rho,part,kind);return c;}
+const RIM=[156,234,222],WARM=[213,177,255],PARTS={0:[156,234,158],1:[255,225,154],2:[198,173,255],3:[241,162,121]},LEMON={2:[255,209,141],3:[156,229,245]};
+// In place at data[at..at+2]: this runs for every pixel, so it makes no arrays.
+function tint(data,at,rho,part,kind){
+ const l=clamp((.2126*data[at]+.7152*data[at+1]+.0722*data[at+2])/255,0,1),rim=clamp((rho-.88)/.10,0,1),center=clamp((.66-rho)/.42,0,1),detail=clamp((.58-l)/.34,0,1)*center;
  // The dark contrast visible in the reference image is preserved as a warm
  // detail, rather than replaced by invented seed geometry.
- c=lerp(c,[213,177,255],detail*.88);
- if(part===0)c=lerp(c,[156,234,158],rim*.92);
- else if(part===1)c=lerp(c,[255,225,154],(1-rim)*(1-detail)*.66);
- else if(part===2)c=lerp(c,kind==='lemon'?[255,209,141]:[198,173,255],center*(.2+.65*detail));
- else if(part===3)c=lerp(c,kind==='lemon'?[156,229,245]:[241,162,121],detail*.90);
- return c.map(v=>Math.round(clamp(v,0,255)));
+ const to=part>=0&&part<=3?kind==='lemon'&&LEMON[part]||PARTS[part]:null,by=part===0?rim*.92:part===1?(1-rim)*(1-detail)*.66:part===2?center*(.2+.65*detail):detail*.90;
+ for(let k=0;k<3;k++){let c=k===0?19+94*l:k===1?68+156*l:103+148*l;c=c+(RIM[k]-c)*(rim*.70);c=c+(WARM[k]-c)*(detail*.88);if(to)c=c+(to[k]-c)*by;data[at+k]=Math.round(clamp(c,0,255));}
 }
-export function warpReference(g,img,fit,w,h,{palette=false,part=-1,kind='apple'}={}){
- if(!fit?.valid||fit.kind!=='radial'||!img?.width||!img?.height)return false;
- const src=texture(img);if(!src)return false;
- const {raw,sw,sh,center,radii}=src,n=fit.boundary.length,dc=[fit.center[0]*w,fit.center[1]*h];
- const output=g.createImageData(w,h),data=output.data;
+export function warpReference(g,img,fit,w,h,options){const job=warpReferenceJob(img,fit,w,h,options);if(!job)return false;job.step(Infinity);g.putImageData(new ImageData(job.data,w,h),0,0);return true;}
+// The same picture in pieces: step(ms) works for about that long and tells whether it is finished.
+export function warpReferenceJob(img,fit,w,h,{palette=false,part=-1,kind='apple'}={}){
+ if(!fit?.valid||fit.kind!=='radial'||!img?.raw&&(!img?.width||!img?.height))return null;
+ const src=texture(img);if(!src)return null;
+ const {raw,sw,sh,center,radii}=src,n=fit.boundary.length,data=new Uint8ClampedArray(w*h*4),bx=Float64Array.from(fit.boundary,p=>p[0]),by=Float64Array.from(fit.boundary,p=>p[1]),[fx,fy]=fit.center;
  // The fit angles were estimated in source-pixel aspect; compensate for any
  // bounded drawing-canvas aspect change before sampling neighbouring rays.
- const aspect=fit.aspect||w/h;
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-  const nx=(x+.5)/w-fit.center[0],ny=(y+.5)/h-fit.center[1];
+ const aspect=fit.aspect||w/h;let row=0;
+ const line=y=>{for(let x=0;x<w;x++){
+  const nx=(x+.5)/w-fx,ny=(y+.5)/h-fy;
   let a=Math.atan2(ny,nx*aspect);if(a<0)a+=Math.PI*2;
-  const u=a*n/(2*Math.PI),i=Math.floor(u)%n,j=(i+1)%n,f=u-Math.floor(u);
-  const boundary=lerp(fit.boundary[i],fit.boundary[j],f),den=Math.hypot((boundary[0]-fit.center[0])*aspect,boundary[1]-fit.center[1]);
+  const u=a*n/(2*Math.PI),whole=Math.floor(u),i=whole%n,j=(i+1)%n,f=u-whole;
+  const den=Math.hypot((bx[i]+(bx[j]-bx[i])*f-fx)*aspect,by[i]+(by[j]-by[i])*f-fy);
   if(den<.002)continue;const rho=Math.hypot(nx*aspect,ny)/den;if(rho>1)continue;
   const r=(radii[i]*(1-f)+radii[j]*f)*rho;
   const sx=clamp(center[0]+Math.cos(a)*r,0,sw-1),sy=clamp(center[1]+Math.sin(a)*r,0,sh-1);
-  const ix=Math.floor(sx),iy=Math.floor(sy),jx=Math.min(sw-1,ix+1),jy=Math.min(sh-1,iy+1),u1=sx-ix,v1=sy-iy,di=(y*w+x)*4;
-  for(let k=0;k<4;k++){const a0=raw[(iy*sw+ix)*4+k],b0=raw[(iy*sw+jx)*4+k],a1=raw[(jy*sw+ix)*4+k],b1=raw[(jy*sw+jx)*4+k];data[di+k]=(a0*(1-u1)+b0*u1)*(1-v1)+(a1*(1-u1)+b1*u1)*v1;}
-  if(palette&&data[di+3]){const c=referencePalette(data[di],data[di+1],data[di+2],rho,part,kind);data[di]=c[0];data[di+1]=c[1];data[di+2]=c[2];}
+  const ix=Math.floor(sx),iy=Math.floor(sy),jx=Math.min(sw-1,ix+1),jy=Math.min(sh-1,iy+1),u1=sx-ix,v1=sy-iy,di=(y*w+x)*4,p=(iy*sw+ix)*4,q=(iy*sw+jx)*4,s=(jy*sw+ix)*4,t=(jy*sw+jx)*4;
+  for(let k=0;k<4;k++)data[di+k]=(raw[p+k]*(1-u1)+raw[q+k]*u1)*(1-v1)+(raw[s+k]*(1-u1)+raw[t+k]*u1)*v1;
+  if(palette&&data[di+3])tint(data,di,rho,part,kind);
   data[di+3]*=.88;
- }
- g.putImageData(output,0,0);return true;
+ }};
+ return {data,w,h,step(ms){const end=performance.now()+ms;while(row<h){line(row++);if(performance.now()>=end)break;}return row>=h;}};
 }
 export function filterSurfaceFrame(current,previous,mask,time,box,previousTime,previousBox){
  if(!current?.valid||!previous?.valid||current.kind!=='radial'||previous.kind!=='radial'||time<=previousTime||time-previousTime>250||!previousBox)return current;

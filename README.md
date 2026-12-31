@@ -29,6 +29,12 @@ The visualisation combines **observed image geometry**, **scientific reference m
 
 *Original development illustrations shared during the project, shown here as interim examples rather than current-device certification. The Dutch interface labels are preserved.*
 
+## Integration of the recognition research
+
+PR #11 has been merged into PR #10. The integration retains the current COCO-SSD detector and its camera, photo and product scan ownership checks. Shared improvements include decoding barcodes in a worker (with native and local fallback), computing the visible cross-section anchor without redoing the complete distance map, and rendering reference colours with fewer allocations.
+
+The adaptive and per-instance recognition paths remain local research options. No new weights, source photos or remote inference services are included in the public build. The new recogniser requires the separate model files, a release decision and the [remaining validation](research/recognition/instance-path/RELEASE_CHECKLIST.md); it does not replace the ordinary scanner merely because its source is integrated.
+
 ## 2. Current coverage
 
 | Object | Automatic identity path in main | Available reference |

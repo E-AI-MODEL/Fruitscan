@@ -1,0 +1,922 @@
+{
+  "scope": "Static proposal geometry; no named or registered overlay, real-phone tracking or produce-condition claims. Development-val same COCO source; new OI source groups distinct from recorded prior OI authors; no COCO author independence claim. No source test used for fitting.",
+  "sources": {
+    "coco2017_development": {
+      "mirror": "https://huggingface.co/datasets/merve/coco/tree/9e50abcdc1361852f34841af4939cbcd2d37c92f",
+      "original_terms": "https://cocodataset.org/dataset/termsofuse.htm",
+      "annotation_source_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+      "individual_licenses": [
+        "CC BY",
+        "CC BY-SA"
+      ],
+      "planned": 64,
+      "acquired": 64,
+      "qualified": 58,
+      "train": 41,
+      "development_val": 17,
+      "near_prior_excluded": 1,
+      "other_excluded": 5,
+      "prior_hash_checks": 378
+    },
+    "fresh_openimages_test": {
+      "official_metadata_urls": [
+        "https://storage.googleapis.com/openimages/v5/test-annotations-object-segmentation.csv",
+        "https://storage.googleapis.com/openimages/2018_04/test/test-images-with-rotation.csv"
+      ],
+      "metadata_hashes": [
+        "32d85cd4d566bb60cc3d427e26d6c9f9670c46acddac6ced70dacbf2e603e3b1",
+        "de55c6b8cbda32a79f4a20f28572d54e9c49d527a4006725675764074a51a36d"
+      ],
+      "planned": 26,
+      "qualified": 20,
+      "target_masks": 69,
+      "other_masks": 19,
+      "prior_available_hashes": 610,
+      "distinct_prior_oi_author_groups_excluded": 232,
+      "whole_or_tree_or_packed_scenes": 12,
+      "prepared_or_mixed_scenes": 8
+    }
+  },
+  "ranked_proposals": {
+    "scope": "Static proposal geometry only, IoU against actual rasterized COCO masks enclosing boxes, not polygon overlap or name/overlay success. No independent author or specimen groups. Development-validation split not used to fit or choose ranker. Unknown is not negative.",
+    "qualified_images": 58,
+    "train_images": 41,
+    "development_val_images": 17,
+    "training_labels": {
+      "0": 67,
+      "1": 44
+    },
+    "training_label_reasons": {
+      "unknown-or-ambiguous": 747,
+      "annotated-fragment": 33,
+      "matched-target": 44,
+      "explicit-other": 34
+    },
+    "average_model_ms": 8.467461999316583,
+    "candidate_pool_decode_ms": 74.482008,
+    "scores": {
+      "train": {
+        "baseline": {
+          "targets": 117,
+          "localized": 22,
+          "outputs": 285,
+          "known_other": 21,
+          "fragment": 10,
+          "duplicate": 4,
+          "unknown": 228,
+          "classes": {
+            "apple": {
+              "targets": 20,
+              "localized": 4
+            },
+            "banana": {
+              "targets": 27,
+              "localized": 8
+            },
+            "orange": {
+              "targets": 25,
+              "localized": 7
+            },
+            "carrot": {
+              "targets": 45,
+              "localized": 3
+            }
+          }
+        },
+        "pool": {
+          "targets": 117,
+          "localized": 35,
+          "outputs": 858,
+          "known_other": 34,
+          "fragment": 33,
+          "duplicate": 9,
+          "unknown": 747,
+          "classes": {
+            "apple": {
+              "targets": 20,
+              "localized": 7
+            },
+            "banana": {
+              "targets": 27,
+              "localized": 10
+            },
+            "orange": {
+              "targets": 25,
+              "localized": 8
+            },
+            "carrot": {
+              "targets": 45,
+              "localized": 10
+            }
+          }
+        },
+        "equal": {
+          "targets": 117,
+          "localized": 28,
+          "outputs": 307,
+          "known_other": 17,
+          "fragment": 4,
+          "duplicate": 5,
+          "unknown": 253,
+          "classes": {
+            "apple": {
+              "targets": 20,
+              "localized": 5
+            },
+            "banana": {
+              "targets": 27,
+              "localized": 7
+            },
+            "orange": {
+              "targets": 25,
+              "localized": 7
+            },
+            "carrot": {
+              "targets": 45,
+              "localized": 9
+            }
+          }
+        },
+        "supplement": {
+          "targets": 117,
+          "localized": 25,
+          "outputs": 321,
+          "known_other": 21,
+          "fragment": 10,
+          "duplicate": 4,
+          "unknown": 261,
+          "classes": {
+            "apple": {
+              "targets": 20,
+              "localized": 4
+            },
+            "banana": {
+              "targets": 27,
+              "localized": 8
+            },
+            "orange": {
+              "targets": 25,
+              "localized": 7
+            },
+            "carrot": {
+              "targets": 45,
+              "localized": 6
+            }
+          }
+        }
+      },
+      "development-val": {
+        "baseline": {
+          "targets": 46,
+          "localized": 10,
+          "outputs": 127,
+          "known_other": 5,
+          "fragment": 20,
+          "duplicate": 4,
+          "unknown": 88,
+          "classes": {
+            "apple": {
+              "targets": 3,
+              "localized": 2
+            },
+            "banana": {
+              "targets": 19,
+              "localized": 2
+            },
+            "orange": {
+              "targets": 9,
+              "localized": 2
+            },
+            "carrot": {
+              "targets": 15,
+              "localized": 4
+            }
+          }
+        },
+        "pool": {
+          "targets": 46,
+          "localized": 13,
+          "outputs": 391,
+          "known_other": 11,
+          "fragment": 78,
+          "duplicate": 8,
+          "unknown": 281,
+          "classes": {
+            "apple": {
+              "targets": 3,
+              "localized": 2
+            },
+            "banana": {
+              "targets": 19,
+              "localized": 3
+            },
+            "orange": {
+              "targets": 9,
+              "localized": 2
+            },
+            "carrot": {
+              "targets": 15,
+              "localized": 6
+            }
+          }
+        },
+        "equal": {
+          "targets": 46,
+          "localized": 9,
+          "outputs": 134,
+          "known_other": 7,
+          "fragment": 17,
+          "duplicate": 4,
+          "unknown": 97,
+          "classes": {
+            "apple": {
+              "targets": 3,
+              "localized": 2
+            },
+            "banana": {
+              "targets": 19,
+              "localized": 2
+            },
+            "orange": {
+              "targets": 9,
+              "localized": 2
+            },
+            "carrot": {
+              "targets": 15,
+              "localized": 3
+            }
+          }
+        },
+        "supplement": {
+          "targets": 46,
+          "localized": 10,
+          "outputs": 154,
+          "known_other": 6,
+          "fragment": 24,
+          "duplicate": 5,
+          "unknown": 109,
+          "classes": {
+            "apple": {
+              "targets": 3,
+              "localized": 2
+            },
+            "banana": {
+              "targets": 19,
+              "localized": 2
+            },
+            "orange": {
+              "targets": 9,
+              "localized": 2
+            },
+            "carrot": {
+              "targets": 15,
+              "localized": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  "dense_development": {
+    "scope": "Static dense geometry proposals only, 64x64 real mask enclosing box IoU >=.5; earlier raw candidate ranker used full-res bbox; compare within this table only. Training includes 41 new and 45 archived train-only scenes. Development validation distinct images, same source group, not independent specimens.",
+    "train_scenes": 86,
+    "new_train_scenes": 41,
+    "replay_train_scenes": 45,
+    "development_val_scenes": 17,
+    "dense_geometry_pixels": 47702,
+    "objectness_pixels": 80899,
+    "objectness_pos": 47702,
+    "objectness_neg": 33197,
+    "optimizer_converged": true,
+    "scores": {
+      "train": {
+        "baseline": {
+          "targets": 117,
+          "localized": 23,
+          "outputs": 285,
+          "known_other": 21,
+          "duplicate": 4,
+          "unknown": 237,
+          "classes": {
+            "apple": {
+              "targets": 20,
+              "localized": 4
+            },
+            "banana": {
+              "targets": 27,
+              "localized": 8
+            },
+            "orange": {
+              "targets": 25,
+              "localized": 7
+            },
+            "carrot": {
+              "targets": 45,
+              "localized": 4
+            }
+          }
+        },
+        "geometry": {
+          "targets": 117,
+          "localized": 23,
+          "outputs": 282,
+          "known_other": 22,
+          "duplicate": 2,
+          "unknown": 235,
+          "classes": {
+            "apple": {
+              "targets": 20,
+              "localized": 4
+            },
+            "banana": {
+              "targets": 27,
+              "localized": 8
+            },
+            "orange": {
+              "targets": 25,
+              "localized": 6
+            },
+            "carrot": {
+              "targets": 45,
+              "localized": 5
+            }
+          }
+        },
+        "geometry_objectness": {
+          "targets": 117,
+          "localized": 25,
+          "outputs": 284,
+          "known_other": 12,
+          "duplicate": 4,
+          "unknown": 243,
+          "classes": {
+            "apple": {
+              "targets": 20,
+              "localized": 4
+            },
+            "banana": {
+              "targets": 27,
+              "localized": 8
+            },
+            "orange": {
+              "targets": 25,
+              "localized": 9
+            },
+            "carrot": {
+              "targets": 45,
+              "localized": 4
+            }
+          }
+        }
+      },
+      "development-val": {
+        "baseline": {
+          "targets": 46,
+          "localized": 10,
+          "outputs": 127,
+          "known_other": 6,
+          "duplicate": 5,
+          "unknown": 106,
+          "classes": {
+            "apple": {
+              "targets": 3,
+              "localized": 2
+            },
+            "banana": {
+              "targets": 19,
+              "localized": 2
+            },
+            "orange": {
+              "targets": 9,
+              "localized": 2
+            },
+            "carrot": {
+              "targets": 15,
+              "localized": 4
+            }
+          }
+        },
+        "geometry": {
+          "targets": 46,
+          "localized": 13,
+          "outputs": 128,
+          "known_other": 7,
+          "duplicate": 2,
+          "unknown": 106,
+          "classes": {
+            "apple": {
+              "targets": 3,
+              "localized": 2
+            },
+            "banana": {
+              "targets": 19,
+              "localized": 3
+            },
+            "orange": {
+              "targets": 9,
+              "localized": 2
+            },
+            "carrot": {
+              "targets": 15,
+              "localized": 6
+            }
+          }
+        },
+        "geometry_objectness": {
+          "targets": 46,
+          "localized": 12,
+          "outputs": 127,
+          "known_other": 4,
+          "duplicate": 3,
+          "unknown": 108,
+          "classes": {
+            "apple": {
+              "targets": 3,
+              "localized": 2
+            },
+            "banana": {
+              "targets": 19,
+              "localized": 3
+            },
+            "orange": {
+              "targets": 9,
+              "localized": 2
+            },
+            "carrot": {
+              "targets": 15,
+              "localized": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  "frozen_prior_regressions": {
+    "scope": "Static proposal geometry only, frozen past test photos previously inspected, regression not new independent validation; Kitchen COCO boxes vs OI official mask enclosing box. Matching all source boxes including known other classes, then count target matches. Unknown is not false-positive evidence.",
+    "cohorts": {
+      "Kitchen": {
+        "photos": 27,
+        "candidate_model_median_ms": 8.591559999331366,
+        "scores": {
+          "baseline": {
+            "targets": 68,
+            "localized": 44,
+            "all_reference_boxes": 163,
+            "all_matches": 100,
+            "matched_other": 56,
+            "outputs": 209,
+            "duplicates": 1,
+            "unknown": 108,
+            "classes": {
+              "apple": {
+                "targets": 19,
+                "localized": 15
+              },
+              "banana": {
+                "targets": 11,
+                "localized": 3
+              },
+              "carrot": {
+                "targets": 14,
+                "localized": 2
+              },
+              "orange": {
+                "targets": 24,
+                "localized": 24
+              }
+            }
+          },
+          "rank_equal": {
+            "targets": 68,
+            "localized": 34,
+            "all_reference_boxes": 163,
+            "all_matches": 76,
+            "matched_other": 42,
+            "outputs": 215,
+            "duplicates": 0,
+            "unknown": 139,
+            "classes": {
+              "apple": {
+                "targets": 19,
+                "localized": 12
+              },
+              "banana": {
+                "targets": 11,
+                "localized": 0
+              },
+              "carrot": {
+                "targets": 14,
+                "localized": 2
+              },
+              "orange": {
+                "targets": 24,
+                "localized": 20
+              }
+            }
+          },
+          "rank_supplement": {
+            "targets": 68,
+            "localized": 44,
+            "all_reference_boxes": 163,
+            "all_matches": 101,
+            "matched_other": 57,
+            "outputs": 267,
+            "duplicates": 1,
+            "unknown": 165,
+            "classes": {
+              "apple": {
+                "targets": 19,
+                "localized": 15
+              },
+              "banana": {
+                "targets": 11,
+                "localized": 3
+              },
+              "carrot": {
+                "targets": 14,
+                "localized": 2
+              },
+              "orange": {
+                "targets": 24,
+                "localized": 24
+              }
+            }
+          },
+          "dense_geometry": {
+            "targets": 68,
+            "localized": 44,
+            "all_reference_boxes": 163,
+            "all_matches": 98,
+            "matched_other": 54,
+            "outputs": 209,
+            "duplicates": 6,
+            "unknown": 105,
+            "classes": {
+              "apple": {
+                "targets": 19,
+                "localized": 13
+              },
+              "banana": {
+                "targets": 11,
+                "localized": 4
+              },
+              "carrot": {
+                "targets": 14,
+                "localized": 3
+              },
+              "orange": {
+                "targets": 24,
+                "localized": 24
+              }
+            }
+          },
+          "dense_geometry_objectness": {
+            "targets": 68,
+            "localized": 42,
+            "all_reference_boxes": 163,
+            "all_matches": 98,
+            "matched_other": 56,
+            "outputs": 207,
+            "duplicates": 4,
+            "unknown": 105,
+            "classes": {
+              "apple": {
+                "targets": 19,
+                "localized": 13
+              },
+              "banana": {
+                "targets": 11,
+                "localized": 3
+              },
+              "carrot": {
+                "targets": 14,
+                "localized": 2
+              },
+              "orange": {
+                "targets": 24,
+                "localized": 24
+              }
+            }
+          }
+        }
+      },
+      "OI": {
+        "photos": 34,
+        "candidate_model_median_ms": 9.396549999109993,
+        "scores": {
+          "baseline": {
+            "targets": 72,
+            "localized": 39,
+            "all_reference_boxes": 100,
+            "all_matches": 49,
+            "matched_other": 10,
+            "outputs": 233,
+            "duplicates": 22,
+            "unknown": 162,
+            "classes": {
+              "apple": {
+                "targets": 21,
+                "localized": 14
+              },
+              "banana": {
+                "targets": 15,
+                "localized": 7
+              },
+              "carrot": {
+                "targets": 16,
+                "localized": 1
+              },
+              "orange": {
+                "targets": 20,
+                "localized": 17
+              }
+            }
+          },
+          "rank_equal": {
+            "targets": 72,
+            "localized": 34,
+            "all_reference_boxes": 100,
+            "all_matches": 43,
+            "matched_other": 9,
+            "outputs": 256,
+            "duplicates": 26,
+            "unknown": 187,
+            "classes": {
+              "apple": {
+                "targets": 21,
+                "localized": 13
+              },
+              "banana": {
+                "targets": 15,
+                "localized": 6
+              },
+              "carrot": {
+                "targets": 16,
+                "localized": 1
+              },
+              "orange": {
+                "targets": 20,
+                "localized": 14
+              }
+            }
+          },
+          "rank_supplement": {
+            "targets": 72,
+            "localized": 39,
+            "all_reference_boxes": 100,
+            "all_matches": 50,
+            "matched_other": 11,
+            "outputs": 273,
+            "duplicates": 28,
+            "unknown": 195,
+            "classes": {
+              "apple": {
+                "targets": 21,
+                "localized": 14
+              },
+              "banana": {
+                "targets": 15,
+                "localized": 7
+              },
+              "carrot": {
+                "targets": 16,
+                "localized": 1
+              },
+              "orange": {
+                "targets": 20,
+                "localized": 17
+              }
+            }
+          },
+          "dense_geometry": {
+            "targets": 72,
+            "localized": 37,
+            "all_reference_boxes": 100,
+            "all_matches": 46,
+            "matched_other": 9,
+            "outputs": 238,
+            "duplicates": 19,
+            "unknown": 173,
+            "classes": {
+              "apple": {
+                "targets": 21,
+                "localized": 14
+              },
+              "banana": {
+                "targets": 15,
+                "localized": 6
+              },
+              "carrot": {
+                "targets": 16,
+                "localized": 1
+              },
+              "orange": {
+                "targets": 20,
+                "localized": 16
+              }
+            }
+          },
+          "dense_geometry_objectness": {
+            "targets": 72,
+            "localized": 34,
+            "all_reference_boxes": 100,
+            "all_matches": 42,
+            "matched_other": 8,
+            "outputs": 223,
+            "duplicates": 15,
+            "unknown": 166,
+            "classes": {
+              "apple": {
+                "targets": 21,
+                "localized": 15
+              },
+              "banana": {
+                "targets": 15,
+                "localized": 4
+              },
+              "carrot": {
+                "targets": 16,
+                "localized": 1
+              },
+              "orange": {
+                "targets": 20,
+                "localized": 14
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "fresh_prospective": {
+    "scope": "Fresh source-only selected OI TEST photos and exact mask enclosing boxes; no ground truth enters inference; one-to-one all mask boxes then target matches. Author groups disjoint from recorded prior OI groups, within-source and cross-source near-image audit. Not physical-camera or registration success; unknown is not false failure.",
+    "cohorts": {
+      "prospective-OI": {
+        "photos": 20,
+        "candidate_model_median_ms": 12.050749500303937,
+        "scores": {
+          "baseline": {
+            "targets": 69,
+            "localized": 28,
+            "all_reference_boxes": 88,
+            "all_matches": 39,
+            "matched_other": 11,
+            "outputs": 131,
+            "duplicates": 10,
+            "unknown": 82,
+            "classes": {
+              "apple": {
+                "targets": 13,
+                "localized": 13
+              },
+              "banana": {
+                "targets": 12,
+                "localized": 6
+              },
+              "carrot": {
+                "targets": 29,
+                "localized": 4
+              },
+              "orange": {
+                "targets": 15,
+                "localized": 5
+              }
+            }
+          },
+          "rank_equal": {
+            "targets": 69,
+            "localized": 23,
+            "all_reference_boxes": 88,
+            "all_matches": 34,
+            "matched_other": 11,
+            "outputs": 142,
+            "duplicates": 17,
+            "unknown": 91,
+            "classes": {
+              "apple": {
+                "targets": 13,
+                "localized": 9
+              },
+              "banana": {
+                "targets": 12,
+                "localized": 5
+              },
+              "carrot": {
+                "targets": 29,
+                "localized": 4
+              },
+              "orange": {
+                "targets": 15,
+                "localized": 5
+              }
+            }
+          },
+          "rank_supplement": {
+            "targets": 69,
+            "localized": 28,
+            "all_reference_boxes": 88,
+            "all_matches": 39,
+            "matched_other": 11,
+            "outputs": 156,
+            "duplicates": 14,
+            "unknown": 103,
+            "classes": {
+              "apple": {
+                "targets": 13,
+                "localized": 13
+              },
+              "banana": {
+                "targets": 12,
+                "localized": 6
+              },
+              "carrot": {
+                "targets": 29,
+                "localized": 4
+              },
+              "orange": {
+                "targets": 15,
+                "localized": 5
+              }
+            }
+          },
+          "dense_geometry": {
+            "targets": 69,
+            "localized": 30,
+            "all_reference_boxes": 88,
+            "all_matches": 44,
+            "matched_other": 14,
+            "outputs": 134,
+            "duplicates": 9,
+            "unknown": 81,
+            "classes": {
+              "apple": {
+                "targets": 13,
+                "localized": 13
+              },
+              "banana": {
+                "targets": 12,
+                "localized": 7
+              },
+              "carrot": {
+                "targets": 29,
+                "localized": 5
+              },
+              "orange": {
+                "targets": 15,
+                "localized": 5
+              }
+            }
+          },
+          "dense_geometry_objectness": {
+            "targets": 69,
+            "localized": 30,
+            "all_reference_boxes": 88,
+            "all_matches": 43,
+            "matched_other": 13,
+            "outputs": 136,
+            "duplicates": 7,
+            "unknown": 86,
+            "classes": {
+              "apple": {
+                "targets": 13,
+                "localized": 13
+              },
+              "banana": {
+                "targets": 12,
+                "localized": 7
+              },
+              "carrot": {
+                "targets": 29,
+                "localized": 5
+              },
+              "orange": {
+                "targets": 15,
+                "localized": 5
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "browser_parity": {
+    "cases": 3,
+    "max_tensor_abs_error": 1.430511474609375e-05,
+    "max_geometry_box_error_grid": 2.559285731251748e-05,
+    "old_semantic_channels_exact": true,
+    "decoded_box_count_equal": true,
+    "candidate_model_ms_range": [
+      27.09999999962747,
+      31.90000000037253
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "external_calls": 0,
+    "page_errors": 0,
+    "software_renderer": true
+  },
+  "unit_controls_passed": 5,
+  "production_decision": "do not promote; proposal geometry improves by 2 on fresh source, prior regression remains, unmatched/other overlaps, identity and live overlay not validated."
+}

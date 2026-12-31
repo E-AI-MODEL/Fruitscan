@@ -1,6 +1,6 @@
 // A pause between a barcode picture and its answer, or between the answer and the product: nothing from before the
 // pause may start a lookup, switch to the product scan or appear. node tests/barcode-pause-browser.mjs
-// The camera, the native barcode decoder's answer and the product source are stand-ins that wait for the test. A picture
+// The camera, the barcode worker's answer and the product source are stand-ins that wait for the test. A picture
 // shows its own barcode as a coloured field, so the stand-in answers what was really in the picture it got.
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import {fileURLToPath} from 'node:url';
 const root=process.env.EAI_DIST?path.resolve(process.env.EAI_DIST)+path.sep:fileURLToPath(new URL('../dist/',import.meta.url)),types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml'};
@@ -12,9 +12,10 @@ async function open({explicit,research,pages,first=A,camera,blind}){
  // The fruit model never arrives: compiling it would only take time from what is tested here.
  await p.route('**/model/**',()=>{});
  await p.addInitScript(({A,B,first})=>{const w=globalThis;w.shown=first;w.reads=[];w.holdReads=true;delete w.BarcodeDetector;const c=document.createElement('canvas');c.width=640;c.height=480;const g=c.getContext('2d');setInterval(()=>{g.fillStyle=w.shown===A?'#e01010':w.shown===B?'#1010e0':'#777';g.fillRect(0,0,640,480);},33);navigator.mediaDevices.getUserMedia=async()=>c.captureStream(30);
-  // The shipped decoder uses BarcodeDetector when available. Model identical
-  // delayed detections here without requiring the experimental worker.
-  w.BarcodeDetector=class {detect(canvas){const d=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data,i=4*(Math.floor(canvas.height/2)*canvas.width+Math.floor(canvas.width/2)),text=d[i]>150&&d[i+2]<90?A:d[i+2]>150&&d[i]<90?B:null;return new Promise(resolve=>{const read={text,answer(){resolve(text?[{rawValue:text,boundingBox:{x:200,y:180,width:200,height:90}}]:[]);}};if(w.holdReads)w.reads.push(read);else setTimeout(read.answer,5);});}};
+  const Real=Worker;w.Worker=function(u,o){const t=new EventTarget();t.terminate=()=>{};
+   if(/instance-worker/.test(String(u))){t.postMessage=m=>setTimeout(()=>t.dispatchEvent(new MessageEvent('message',{data:{id:m.id,result:{instances:[],withheld:[],located:[],verified:0,ms:50}}})),50);return t;}
+   if(!/barcode-worker/.test(String(u)))return new Real(u,o);
+   t.postMessage=m=>{const d=new Uint8ClampedArray(m.data),i=4*(Math.floor(m.height/2)*m.width+Math.floor(m.width/2)),text=d[i]>150&&d[i+2]<90?A:d[i+2]>150&&d[i]<90?B:null,read={text,answer(){t.dispatchEvent(new MessageEvent('message',{data:{id:m.id,result:text&&{text,bbox:{x:200,y:180,width:200,height:90}},ms:1}}));}};if(w.holdReads)w.reads.push(read);else setTimeout(read.answer,5);};return t;};
  },{A,B,first});
  // A camera that says when it took each picture, and after a resume first shows some that it took before.
  if(camera)await p.addInitScript(()=>{const V=HTMLVideoElement.prototype,real=V.requestVideoFrameCallback,play=V.play;let resumed=Infinity;V.play=function(){resumed=performance.now();return play.call(this);};globalThis.late=1500;V.requestVideoFrameCallback=function(f){return real.call(this,(now,m)=>f(now,{...m,captureTime:performance.now()-resumed<globalThis.late?resumed-20:performance.now()-10}));};});
@@ -31,7 +32,7 @@ async function open({explicit,research,pages,first=A,camera,blind}){
 }
 const until=async f=>{for(let i=0;i<180&&!f();i++)await new Promise(ok=>setTimeout(ok,50));assert.ok(f(),'it did not happen');};
 const clean=(s,explicit,when)=>{assert.equal(s.product,explicit,`${when}: product scan switched`);assert.ok(!s.name.includes(A),`${when}: ${s.name}`);assert.ok(!s.tag,`${when}: label ${s.tagText}`);assert.notEqual(s.input,A,`${when}: code filled in`);},cases={};
-for(const research of [false])for(const explicit of [true,false]){const kind=(explicit?'explicit':'automatic')+(research?', research path':'');
+for(const research of [false,true])for(const explicit of [true,false]){const kind=(explicit?'explicit':'automatic')+(research?', research path':'');
  cases[`${kind}: read before the pause, answered while frozen`]=async pages=>{const t=await open({explicit,research,pages});await t.freeze();await t.answer();await t.p.waitForTimeout(300);clean(await t.look(),explicit,'frozen');assert.deepEqual(t.asked,[]);
   await t.p.evaluate(B=>{globalThis.shown=B;},B);await t.p.waitForTimeout(120);await t.freeze();await t.flow();await t.named(B);assert.deepEqual(t.asked,[B]);return t;};
  cases[`${kind}: read before the pause, answered after a quick resume`]=async pages=>{const t=await open({explicit,research,pages});await t.p.evaluate(B=>{const f=document.querySelector('#freeze');f.click();globalThis.shown=B;f.click();},B);await t.answer();await t.p.waitForTimeout(150);clean(await t.look(),explicit,'resumed');assert.deepEqual(t.asked,[]);
@@ -42,12 +43,12 @@ for(const research of [false])for(const explicit of [true,false]){const kind=(ex
   t.p.hold=false;await t.flow();await t.named(B);assert.deepEqual(t.asked,[A,B]);return t;};
 }
 // After the resume the camera still shows A, taken before it, for 1.3 seconds.
-for(const research of [false])for(const explicit of [true,false])cases[`${explicit?'explicit':'automatic'}${research?', research path':''}: pictures from before the pause are shown after a quick resume`]=async pages=>{const t=await open({explicit,research,pages,camera:true});t.p.hold=true;await t.answer();await until(()=>t.waiting.length);
+for(const research of [false,true])for(const explicit of [true,false])cases[`${explicit?'explicit':'automatic'}${research?', research path':''}: pictures from before the pause are shown after a quick resume`]=async pages=>{const t=await open({explicit,research,pages,camera:true});t.p.hold=true;await t.answer();await until(()=>t.waiting.length);
  await t.p.evaluate(B=>{const f=document.querySelector('#freeze');f.click();f.click();setTimeout(()=>{globalThis.shown=B;},1300);},B);t.release();t.p.hold=false;await t.flow();await t.named(B);assert.deepEqual(t.asked,[A,B]);return t;};
 const type=async(t,code)=>{await t.p.locator('#barcode-input').fill(code);await t.p.locator('#barcode-form').evaluate(f=>f.requestSubmit());};
 cases['typed in while frozen: looked up and shown']=async pages=>{const t=await open({explicit:true,pages});await t.freeze();await type(t,C);await t.named(C);await t.answer();await t.p.waitForTimeout(200);assert.equal((await t.look()).name,'Product '+C);assert.deepEqual(t.asked,[C]);return t;};
 cases['typed in, then paused and resumed: the answer still counts']=async pages=>{const t=await open({explicit:true,pages});t.p.hold=true;await type(t,C);await until(()=>t.waiting.length);await t.freeze();await t.freeze();await t.p.waitForTimeout(150);t.release();await t.named(C);assert.deepEqual(t.asked,[C]);return t;};
-for(const research of [false])cases[`no signal for pictures${research?', research path':''}: the camera opens again, a typed product stays, the next code is read`]=async pages=>{const t=await open({explicit:true,research,pages,blind:true});await type(t,C);await t.named(C);await t.p.evaluate(()=>{const f=document.querySelector('#freeze');f.click();globalThis.shown='';f.click();});await t.answer();await t.p.waitForTimeout(900);
+for(const research of [false,true])cases[`no signal for pictures${research?', research path':''}: the camera opens again, a typed product stays, the next code is read`]=async pages=>{const t=await open({explicit:true,research,pages,blind:true});await type(t,C);await t.named(C);await t.p.evaluate(()=>{const f=document.querySelector('#freeze');f.click();globalThis.shown='';f.click();});await t.answer();await t.p.waitForTimeout(900);
  assert.equal((await t.look()).name,'Product '+C);assert.deepEqual(t.asked,[C]);await t.p.evaluate(B=>{globalThis.shown=B;},B);await t.flow();await t.named(B);assert.deepEqual(t.asked,[C,B]);return t;};
 for(const explicit of [true,false])cases[`photo with a barcode, ${explicit?'explicit':'automatic'}: looked up as before`]=async pages=>{const t=await open({explicit,pages,first:''});const png=await t.p.evaluate(()=>{const c=Object.assign(document.createElement('canvas'),{width:640,height:480}),g=c.getContext('2d');g.fillStyle='#1010e0';g.fillRect(0,0,640,480);return c.toDataURL('image/png').split(',')[1];});
  await t.flow();await t.p.locator('#file').setInputFiles({name:'b.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});await t.named(B);assert.deepEqual(t.asked,[B]);assert.equal((await t.look()).product,true);return t;};

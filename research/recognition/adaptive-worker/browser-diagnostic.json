@@ -1,0 +1,1483 @@
+{
+  "method": "Real photograph through actual shipped detector and simulated browser camera. Sample anchor-colour overlap diagnostic; not measured ground truth or physical phone latency.",
+  "modes": {
+    "baseline": {
+      "summary": {
+        "sampleCount": 52,
+        "registered": 34,
+        "onColour": 34,
+        "adaptiveVisible": 0,
+        "adaptiveOnColour": 0,
+        "adaptiveStats": null,
+        "photo": {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": null,
+          "stats": null,
+          "mode": "photo",
+          "videoTime": 0
+        },
+        "paused": {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "paused",
+          "videoTime": 25.25021
+        },
+        "resumed": {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 26.584268
+        },
+        "workerRequests": 0,
+        "homeCleared": true
+      },
+      "samples": [
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 0.916994
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 1.500982
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 1.667119
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 2.250561
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 2.416965
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 3.583642
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 3.666997
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 4.669935
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 4.833684
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 5.416956
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 5.583668
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 6.084056
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 6.250388
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 7.333667
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 7.500394
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 8.583662
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 8.667169
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 9.500247
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 9.750713
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 10.417283
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 10.667239
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 11.250484
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 11.500968
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 12.583659
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 12.75026
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 13.333839
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 13.50026
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 14.083632
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 14.337781
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 14.833651
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 15.000269
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 16.000453
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 16.166908
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 16.833665
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 17.083825
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 17.834137
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 18.000301
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 18.585168
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 18.750564
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 19.333576
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 19.583613
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 20.586906
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 20.750555
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 21.333762
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 21.500393
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 22.000248
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 22.166959
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 23.16965
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 23.333635
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 24.333779
+        },
+        {
+          "registered": false,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 24.4169
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": null,
+          "mode": "live",
+          "videoTime": 25.083552
+        }
+      ],
+      "errors": [],
+      "outside": [],
+      "weights": []
+    },
+    "adaptive": {
+      "summary": {
+        "sampleCount": 52,
+        "registered": 30,
+        "onColour": 30,
+        "adaptiveVisible": 0,
+        "adaptiveOnColour": 0,
+        "adaptiveStats": {
+          "started": 36,
+          "accepted": 7,
+          "withheld": 0,
+          "discarded": 29,
+          "errors": 0,
+          "invalidated": 2,
+          "expired": 0,
+          "workerMs": 323.6000000089407
+        },
+        "photo": {
+          "registered": true,
+          "source": "adaptive-observed",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": null,
+          "stats": {
+            "started": 1,
+            "accepted": 1,
+            "withheld": 0,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 1,
+            "expired": 0,
+            "workerMs": 95.5
+          },
+          "mode": "photo",
+          "videoTime": 0
+        },
+        "paused": {
+          "registered": true,
+          "source": "adaptive-observed",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 39,
+            "accepted": 9,
+            "withheld": 0,
+            "discarded": 30,
+            "errors": 0,
+            "invalidated": 3,
+            "expired": 0,
+            "workerMs": 402.70000000298023
+          },
+          "mode": "paused",
+          "videoTime": 25.083514
+        },
+        "resumed": {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 40,
+            "accepted": 9,
+            "withheld": 0,
+            "discarded": 30,
+            "errors": 0,
+            "invalidated": 4,
+            "expired": 0,
+            "workerMs": 402.70000000298023
+          },
+          "mode": "live",
+          "videoTime": 26.166913
+        },
+        "workerRequests": 1,
+        "homeCleared": true
+      },
+      "samples": [
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 2,
+            "accepted": 1,
+            "withheld": 0,
+            "discarded": 0,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 95.5
+          },
+          "mode": "live",
+          "videoTime": 0.667022
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 3,
+            "accepted": 1,
+            "withheld": 0,
+            "discarded": 1,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 95.5
+          },
+          "mode": "live",
+          "videoTime": 1.416961
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 5,
+            "accepted": 1,
+            "withheld": 0,
+            "discarded": 3,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 95.5
+          },
+          "mode": "live",
+          "videoTime": 1.583648
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 5,
+            "accepted": 1,
+            "withheld": 0,
+            "discarded": 4,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 95.5
+          },
+          "mode": "live",
+          "videoTime": 2.166987
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 7,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 4,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 2.333652
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 7,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 5,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 3.333774
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 7,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 5,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 3.416982
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 7,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 5,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 4.583679
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 7,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 5,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 4.750304
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 7,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 5,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 5.333669
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 9,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 6,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 5.500289
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 10,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 7,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 6.1671
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 12,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 9,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 6.333774
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 12,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 10,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 7.333612
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 12,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 10,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 7.500273
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 12,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 10,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 8.416946
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 12,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 10,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 8.583736
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 12,
+            "accepted": 2,
+            "withheld": 0,
+            "discarded": 10,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 141
+          },
+          "mode": "live",
+          "videoTime": 9.083833
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 14,
+            "accepted": 3,
+            "withheld": 0,
+            "discarded": 10,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 175.70000000298023
+          },
+          "mode": "live",
+          "videoTime": 9.333667
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 14,
+            "accepted": 3,
+            "withheld": 0,
+            "discarded": 11,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 175.70000000298023
+          },
+          "mode": "live",
+          "videoTime": 9.917074
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 16,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 11,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 10.083749
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 16,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 12,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 10.667075
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 18,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 13,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 10.837235
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 18,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 14,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 11.417367
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 20,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 15,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 11.583934
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 21,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 16,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 12.670866
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 21,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 17,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 12.834855
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 21,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 17,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 13.583747
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 22,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 18,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 13.750412
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 23,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 18,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 14.333627
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 24,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 19,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 14.583592
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 25,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 20,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 15.583969
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 25,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 21,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 15.751554
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 25,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 21,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 16.835021
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 25,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 21,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 17.00021
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 25,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 21,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 17.500254
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 27,
+            "accepted": 4,
+            "withheld": 0,
+            "discarded": 22,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 216
+          },
+          "mode": "live",
+          "videoTime": 17.667001
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 28,
+            "accepted": 5,
+            "withheld": 0,
+            "discarded": 22,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 258.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 18.250267
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 30,
+            "accepted": 6,
+            "withheld": 0,
+            "discarded": 23,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 285.1000000089407
+          },
+          "mode": "live",
+          "videoTime": 18.416897
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 31,
+            "accepted": 6,
+            "withheld": 0,
+            "discarded": 24,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 285.1000000089407
+          },
+          "mode": "live",
+          "videoTime": 19.333547
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 31,
+            "accepted": 6,
+            "withheld": 0,
+            "discarded": 25,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 285.1000000089407
+          },
+          "mode": "live",
+          "videoTime": 19.50022
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 31,
+            "accepted": 6,
+            "withheld": 0,
+            "discarded": 25,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 285.1000000089407
+          },
+          "mode": "live",
+          "videoTime": 20.502962
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 31,
+            "accepted": 6,
+            "withheld": 0,
+            "discarded": 25,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 285.1000000089407
+          },
+          "mode": "live",
+          "videoTime": 20.6669
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 31,
+            "accepted": 6,
+            "withheld": 0,
+            "discarded": 25,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 285.1000000089407
+          },
+          "mode": "live",
+          "videoTime": 21.250375
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 33,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 25,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 21.417955
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 34,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 26,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 21.917035
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 36,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 28,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 22.167052
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 36,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 29,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 23.166888
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 36,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 29,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 23.250197
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 36,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 29,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 24.250174
+        },
+        {
+          "registered": false,
+          "stats": {
+            "started": 36,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 29,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 24.333705
+        },
+        {
+          "registered": true,
+          "source": "colour",
+          "name": "Banaan",
+          "landmarks": 120,
+          "onColour": true,
+          "stats": {
+            "started": 36,
+            "accepted": 7,
+            "withheld": 0,
+            "discarded": 29,
+            "errors": 0,
+            "invalidated": 2,
+            "expired": 0,
+            "workerMs": 323.6000000089407
+          },
+          "mode": "live",
+          "videoTime": 24.916967
+        }
+      ],
+      "errors": [],
+      "outside": [],
+      "weights": []
+    }
+  }
+}

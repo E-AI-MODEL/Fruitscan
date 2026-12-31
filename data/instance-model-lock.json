@@ -1,0 +1,10 @@
+{
+  "purpose": "Local research only (?instance-recognition=1 on loopback). Weights are not in Git and not in any release.",
+  "sources": {
+    "detector": {"model": "D-FINE-N, COCO 2017", "url": "https://github.com/Peterande/storage/releases/download/dfinev1.0/dfine_n_coco.pth", "sha256": "41973938d2784d38a9836990d805b8392855ebf611aba55f0f7add90e110744c", "code": "https://github.com/Peterande/D-FINE", "revision": "c09540b2475cc6eff45b1e1322bbb28eea19bb26", "license": "Apache-2.0"},
+    "verifier": {"model": "ViT-Ti/16 AugReg, ImageNet-21k", "url": "https://storage.googleapis.com/vit_models/augreg/Ti_16-i21k-300ep-lr_0.001-aug_none-wd_0.03-do_0.0-sd_0.0.npz", "sha256": "fb2d916f8ea4ada5ab098c7bcd7695dbfbde0fa8a8df0df7fe9b76e17c4d23ce", "code": "https://github.com/google-research/vision_transformer", "license": "Apache-2.0"},
+    "heads": {"model": "Two linear heads fitted here", "code": "research/recognition/instance-path/fit_heads.py", "data": "Open Images V4/V5 train boxes (annotations CC BY 4.0, photos CC BY 2.0)"}
+  },
+  "runtime": {"onnxruntime-web": "1.22.0"},
+  "files": {"detector.onnx": {"sha256": "573aa26939db4e93cffc8232cccff29a927d85f8d19b3c2c14107c21f59409ec"}, "verifier.onnx": {"sha256": "781c1ea06ce2d1d541ed8973b0e412b7c39b7648f992fa3bdd25b1f52e03547b"}, "heads.json": {"sha256": "9060323f6c9979b5466f9e5728f9892cf47f922cafafcf9f9f111297e8030540"}}
+}

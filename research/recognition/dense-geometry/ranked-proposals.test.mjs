@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {candidatePool,applyRank,featureNames} from './ranked-proposals.mjs';const N=64*64;
+function fixture(){const z=new Float32Array(17*N);z.fill(-9,0,N);for(let y=10;y<15;y++)for(let x=10;x<40;x++){let i=y*64+x;z[i]=6;z[N+i]=(25-x-.5)/64;z[2*N+i]=(12.5-y-.5)/64;z[3*N+i]=Math.log(30/64);z[4*N+i]=Math.log(5/64);z[(5+7)*N+i]=5;}return z;}
+let model={weights:Array(featureNames.length).fill(0),mean:Array(featureNames.length).fill(0),scale:Array(featureNames.length).fill(1),intercept:5};
+test('uniform tensor does not manufacture proposals',()=>assert.equal(candidatePool(new Float32Array(17*N)).pool.length,0));
+test('invalid shape/nonfinite tensor fails closed',()=>{assert.throws(()=>candidatePool(new Float32Array(1)));let z=fixture();z[2]=NaN;assert.throws(()=>candidatePool(z));});
+test('frozen elongated support produces bounded finite candidate features',()=>{let p=candidatePool(fixture());assert.ok(p.pool.length);assert.ok(p.pool.length<=64);assert.ok(p.pool.some(v=>v.bbox[2]-v.bbox[0]>3*(v.bbox[3]-v.bbox[1])));assert.ok(p.pool.every(v=>v.features.length===featureNames.length&&v.features.every(Number.isFinite)&&v.bbox.every(x=>x>=0&&x<=64)));});
+test('equal-budget ranking and bounded supplement preserve original proposal set',()=>{let p=candidatePool(fixture()),r=applyRank(p,model);assert.ok(r.equal.length<=8);assert.ok(r.supplement.length<=p.baseline.length+4);assert.deepEqual(r.supplement.slice(0,p.baseline.length),p.baseline);});
+test('no supplement below strict configured rank threshold',()=>{let p=candidatePool(fixture()),r=applyRank(p,{...model,intercept:-5});assert.deepEqual(r.supplement,p.baseline);});

@@ -10,3 +10,4 @@ public/model/
 research-local-dist/
 research-local-assets/
 public/research-weights/
+tests/.measure-*

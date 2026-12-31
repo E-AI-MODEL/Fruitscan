@@ -1,0 +1,2586 @@
+{
+ "what": "simulated camera, stand-in recogniser of 550 ms on the page thread; one desktop processor, no GPU, not a phone",
+ "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "cores": 4,
+ "slowdown": "page thread only, workers unaffected",
+ "cpuBudget": "cgroup quota in cores for the whole browser, workers included, 10 ms period",
+ "protocol": "RUNTIME-PROTOCOL-3.md",
+ "code": {
+  "measured": "11d7c18",
+  "before": "b013946",
+  "srcTree": "e2b5ecc43a3c6b1b5d01f34cee6ab9be8dd03c1b",
+  "files": {
+   "src/app.js": "0bbf6ef59f7d1b06fad1ebad73eab5677c469c1a1be504016cd22896e1e731ff",
+   "src/item-follow.mjs": "80bf967f427a4765a4175a28224ed7c25ae1e2c3cc01a667117626f53390bc05",
+   "src/new-picture.mjs": "87c9f86b7ff32b0b8fa92658a39426eb0d72a69d0340b576dc358e15acd59009",
+   "src/instance-tracks.mjs": "8aaed1e01cbfaefb1558e53913156c1f6f72dd52f00152d32ec0368a3b911028",
+   "src/surface-worker.js": "306dccc65b8310e6b14ea7aeed709a3e79976a1b83bce93952dab859e4649323"
+  },
+  "followTest": "1ed256af5b03930737b9e4673219504e57d23cd0275263613b1e433ba2df49a2"
+ },
+ "browser": "Chrome for Testing 159.0.8154.112",
+ "deviations": [
+  "During about the first five runs a file name search over the disk, a few text searches and three small web requests ran next to the series; near the end one status request."
+ ],
+ "summary": {
+  "5 items, 4x, 0.7 core": {
+   "b013946": {
+    "met": 1,
+    "runs": 5,
+    "placeAgeP95Ms": 263,
+    "longestFrameMs": 180,
+    "framesPerSecond": 13.8,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 1842,
+    "pageBusy": 0.86
+   },
+   "11d7c18": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 217,
+    "longestFrameMs": 190,
+    "framesPerSecond": 16.8,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 1525,
+    "pageBusy": 0.85
+   }
+  },
+  "7 items, 4x, 0.7 core": {
+   "b013946": {
+    "met": 3,
+    "runs": 5,
+    "placeAgeP95Ms": 259,
+    "longestFrameMs": 200,
+    "framesPerSecond": 13.2,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 2470,
+    "pageBusy": 0.89
+   },
+   "11d7c18": {
+    "met": 3,
+    "runs": 5,
+    "placeAgeP95Ms": 215,
+    "longestFrameMs": 159,
+    "framesPerSecond": 15.8,
+    "shownTime": 1,
+    "lowestShownTime": 0.985,
+    "allContoursMs": 1841,
+    "pageBusy": 0.85
+   }
+  },
+  "1 items, 1x, all core": {
+   "b013946": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 33,
+    "longestFrameMs": 34,
+    "framesPerSecond": 60.2,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 71,
+    "pageBusy": 0.28
+   },
+   "11d7c18": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 33,
+    "longestFrameMs": 26,
+    "framesPerSecond": 60.4,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 81,
+    "pageBusy": 0.26
+   }
+  },
+  "1 items, 4x, all core": {
+   "b013946": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 91,
+    "longestFrameMs": 61,
+    "framesPerSecond": 45.4,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 238,
+    "pageBusy": 0.84
+   },
+   "11d7c18": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 76,
+    "longestFrameMs": 53,
+    "framesPerSecond": 48.6,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 213,
+    "pageBusy": 0.81
+   }
+  },
+  "7 items, 4x, all core": {
+   "b013946": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 124,
+    "longestFrameMs": 87,
+    "framesPerSecond": 32.6,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 817,
+    "pageBusy": 0.89
+   },
+   "11d7c18": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 110,
+    "longestFrameMs": 87,
+    "framesPerSecond": 36.4,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 629,
+    "pageBusy": 0.87
+   }
+  },
+  "7 items, 6x, all core": {
+   "b013946": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 202,
+    "longestFrameMs": 160,
+    "framesPerSecond": 19.4,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 1340,
+    "pageBusy": 0.9
+   },
+   "11d7c18": {
+    "met": 5,
+    "runs": 5,
+    "placeAgeP95Ms": 176,
+    "longestFrameMs": 114,
+    "framesPerSecond": 22,
+    "shownTime": 1,
+    "lowestShownTime": 1,
+    "allContoursMs": 1090,
+    "pageBusy": 0.87
+   }
+  }
+ },
+ "series": {
+  "full-7": [
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.01,
+    "p95PlaceNow": 0.156,
+    "p95AgeMs": 141,
+    "pictureOnScreen": {
+     "p95AgeMs": 140,
+     "medianAgeMs": 73,
+     "p95LabelOff": 0.01
+    },
+    "framesPerSecond": 29.8,
+    "newPlacesPerSecond": 12.6,
+    "longestFrameMs": 83,
+    "pageThread": {
+     "busy": 0.89,
+     "longTasks": 12,
+     "longestMs": 73
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.3,
+     "labelAfterMs": 262,
+     "allAfterMs": 739
+    },
+    "analysis": {
+     "captureToWorkerMs": 40,
+     "standInScanMs": 3,
+     "timerLateMs": 33,
+     "ageAtAnswerMs": 657,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.141,
+    "p95AgeMs": 110,
+    "pictureOnScreen": {
+     "p95AgeMs": 90,
+     "medianAgeMs": 56,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 34.8,
+    "newPlacesPerSecond": 14,
+    "longestFrameMs": 84,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 12,
+     "longestMs": 87
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.44,
+     "labelAfterMs": 313,
+     "allAfterMs": 879
+    },
+    "analysis": {
+     "captureToWorkerMs": 28,
+     "standInScanMs": 3,
+     "timerLateMs": 34,
+     "ageAtAnswerMs": 621,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.007,
+    "p95PlaceNow": 0.272,
+    "p95AgeMs": 202,
+    "pictureOnScreen": {
+     "p95AgeMs": 185,
+     "medianAgeMs": 110,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 20,
+    "newPlacesPerSecond": 8.4,
+    "longestFrameMs": 165,
+    "pageThread": {
+     "busy": 0.9,
+     "longTasks": 38,
+     "longestMs": 107
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.88,
+     "labelAfterMs": 373,
+     "allAfterMs": 1340
+    },
+    "analysis": {
+     "captureToWorkerMs": 48,
+     "standInScanMs": 4,
+     "timerLateMs": 75,
+     "ageAtAnswerMs": 674,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.211,
+    "p95AgeMs": 176,
+    "pictureOnScreen": {
+     "p95AgeMs": 160,
+     "medianAgeMs": 102,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 21.6,
+    "newPlacesPerSecond": 9.6,
+    "longestFrameMs": 105,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 42,
+     "longestMs": 103
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.09,
+     "labelAfterMs": 300,
+     "allAfterMs": 1090
+    },
+    "analysis": {
+     "captureToWorkerMs": 105,
+     "standInScanMs": 4,
+     "timerLateMs": 61,
+     "ageAtAnswerMs": 736,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.007,
+    "p95PlaceNow": 0.178,
+    "p95AgeMs": 144,
+    "pictureOnScreen": {
+     "p95AgeMs": 150,
+     "medianAgeMs": 71,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 29,
+    "newPlacesPerSecond": 12.8,
+    "longestFrameMs": 93,
+    "pageThread": {
+     "busy": 0.89,
+     "longTasks": 19,
+     "longestMs": 84
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.28,
+     "labelAfterMs": 220,
+     "allAfterMs": 885
+    },
+    "analysis": {
+     "captureToWorkerMs": 90,
+     "standInScanMs": 3,
+     "timerLateMs": 47,
+     "ageAtAnswerMs": 674,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.139,
+    "p95AgeMs": 110,
+    "pictureOnScreen": {
+     "p95AgeMs": 99,
+     "medianAgeMs": 64,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 36.4,
+    "newPlacesPerSecond": 14,
+    "longestFrameMs": 87,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 11,
+     "longestMs": 66
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.54,
+     "labelAfterMs": 255,
+     "allAfterMs": 696
+    },
+    "analysis": {
+     "captureToWorkerMs": 38,
+     "standInScanMs": 3,
+     "timerLateMs": 31,
+     "ageAtAnswerMs": 649,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.011,
+    "p95PlaceNow": 0.244,
+    "p95AgeMs": 195,
+    "pictureOnScreen": {
+     "p95AgeMs": 191,
+     "medianAgeMs": 122,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 19.4,
+    "newPlacesPerSecond": 8.2,
+    "longestFrameMs": 172,
+    "pageThread": {
+     "busy": 0.9,
+     "longTasks": 41,
+     "longestMs": 143
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.13,
+     "labelAfterMs": 336,
+     "allAfterMs": 1376
+    },
+    "analysis": {
+     "captureToWorkerMs": 53,
+     "standInScanMs": 4,
+     "timerLateMs": 64,
+     "ageAtAnswerMs": 696,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.206,
+    "p95AgeMs": 176,
+    "pictureOnScreen": {
+     "p95AgeMs": 191,
+     "medianAgeMs": 97,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 22,
+    "newPlacesPerSecond": 9.4,
+    "longestFrameMs": 112,
+    "pageThread": {
+     "busy": 0.88,
+     "longTasks": 40,
+     "longestMs": 95
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.24,
+     "labelAfterMs": 286,
+     "allAfterMs": 995
+    },
+    "analysis": {
+     "captureToWorkerMs": 39,
+     "standInScanMs": 4,
+     "timerLateMs": 60,
+     "ageAtAnswerMs": 675,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.134,
+    "p95AgeMs": 114,
+    "pictureOnScreen": {
+     "p95AgeMs": 134,
+     "medianAgeMs": 62,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 33.8,
+    "newPlacesPerSecond": 13.8,
+    "longestFrameMs": 100,
+    "pageThread": {
+     "busy": 0.89,
+     "longTasks": 11,
+     "longestMs": 81
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.46,
+     "labelAfterMs": 230,
+     "allAfterMs": 817
+    },
+    "analysis": {
+     "captureToWorkerMs": 35,
+     "standInScanMs": 3,
+     "timerLateMs": 28,
+     "ageAtAnswerMs": 625,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.124,
+    "p95AgeMs": 104,
+    "pictureOnScreen": {
+     "p95AgeMs": 113,
+     "medianAgeMs": 62,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 37.4,
+    "newPlacesPerSecond": 14.6,
+    "longestFrameMs": 96,
+    "pageThread": {
+     "busy": 0.88,
+     "longTasks": 6,
+     "longestMs": 92
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.55,
+     "labelAfterMs": 263,
+     "allAfterMs": 629
+    },
+    "analysis": {
+     "captureToWorkerMs": 49,
+     "standInScanMs": 3,
+     "timerLateMs": 18,
+     "ageAtAnswerMs": 630,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.219,
+    "p95AgeMs": 202,
+    "pictureOnScreen": {
+     "p95AgeMs": 224,
+     "medianAgeMs": 119,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 20.4,
+    "newPlacesPerSecond": 8.6,
+    "longestFrameMs": 157,
+    "pageThread": {
+     "busy": 0.89,
+     "longTasks": 43,
+     "longestMs": 121
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.11,
+     "labelAfterMs": 267,
+     "allAfterMs": 1135
+    },
+    "analysis": {
+     "captureToWorkerMs": 49,
+     "standInScanMs": 5,
+     "timerLateMs": 83,
+     "ageAtAnswerMs": 723,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.229,
+    "p95AgeMs": 176,
+    "pictureOnScreen": {
+     "p95AgeMs": 154,
+     "medianAgeMs": 97,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 22.4,
+    "newPlacesPerSecond": 9.2,
+    "longestFrameMs": 149,
+    "pageThread": {
+     "busy": 0.87,
+     "longTasks": 42,
+     "longestMs": 96
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.13,
+     "labelAfterMs": 327,
+     "allAfterMs": 1142
+    },
+    "analysis": {
+     "captureToWorkerMs": 93,
+     "standInScanMs": 5,
+     "timerLateMs": 93,
+     "ageAtAnswerMs": 710,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.135,
+    "p95AgeMs": 117,
+    "pictureOnScreen": {
+     "p95AgeMs": 135,
+     "medianAgeMs": 58,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 34.8,
+    "newPlacesPerSecond": 13.8,
+    "longestFrameMs": 80,
+    "pageThread": {
+     "busy": 0.89,
+     "longTasks": 13,
+     "longestMs": 70
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.56,
+     "labelAfterMs": 217,
+     "allAfterMs": 711
+    },
+    "analysis": {
+     "captureToWorkerMs": 28,
+     "standInScanMs": 3,
+     "timerLateMs": 27,
+     "ageAtAnswerMs": 611,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.146,
+    "p95AgeMs": 148,
+    "pictureOnScreen": {
+     "p95AgeMs": 156,
+     "medianAgeMs": 73,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 32.2,
+    "newPlacesPerSecond": 14.4,
+    "longestFrameMs": 93,
+    "pageThread": {
+     "busy": 0.87,
+     "longTasks": 20,
+     "longestMs": 95
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.48,
+     "labelAfterMs": 207,
+     "allAfterMs": 621
+    },
+    "analysis": {
+     "captureToWorkerMs": 70,
+     "standInScanMs": 3,
+     "timerLateMs": 50,
+     "ageAtAnswerMs": 659,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.271,
+    "p95AgeMs": 231,
+    "pictureOnScreen": {
+     "p95AgeMs": 221,
+     "medianAgeMs": 107,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 17.8,
+    "newPlacesPerSecond": 8.2,
+    "longestFrameMs": 160,
+    "pageThread": {
+     "busy": 0.91,
+     "longTasks": 40,
+     "longestMs": 138
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.98,
+     "labelAfterMs": 511,
+     "allAfterMs": 1441
+    },
+    "analysis": {
+     "captureToWorkerMs": 124,
+     "standInScanMs": 5,
+     "timerLateMs": 91,
+     "ageAtAnswerMs": 800,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.256,
+    "p95AgeMs": 192,
+    "pictureOnScreen": {
+     "p95AgeMs": 204,
+     "medianAgeMs": 128,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 19.2,
+    "newPlacesPerSecond": 8.6,
+    "longestFrameMs": 144,
+    "pageThread": {
+     "busy": 0.89,
+     "longTasks": 42,
+     "longestMs": 114
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.69,
+     "labelAfterMs": 389,
+     "allAfterMs": 1382
+    },
+    "analysis": {
+     "captureToWorkerMs": 99,
+     "standInScanMs": 6,
+     "timerLateMs": 62,
+     "ageAtAnswerMs": 753,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.151,
+    "p95AgeMs": 124,
+    "pictureOnScreen": {
+     "p95AgeMs": 172,
+     "medianAgeMs": 68,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 32.6,
+    "newPlacesPerSecond": 13.4,
+    "longestFrameMs": 87,
+    "pageThread": {
+     "busy": 0.9,
+     "longTasks": 14,
+     "longestMs": 91
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.36,
+     "labelAfterMs": 226,
+     "allAfterMs": 864
+    },
+    "analysis": {
+     "captureToWorkerMs": 68,
+     "standInScanMs": 3,
+     "timerLateMs": 41,
+     "ageAtAnswerMs": 648,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.007,
+    "p95PlaceNow": 0.129,
+    "p95AgeMs": 108,
+    "pictureOnScreen": {
+     "p95AgeMs": 113,
+     "medianAgeMs": 67,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 38.4,
+    "newPlacesPerSecond": 15.4,
+    "longestFrameMs": 82,
+    "pageThread": {
+     "busy": 0.87,
+     "longTasks": 5,
+     "longestMs": 63
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.49,
+     "labelAfterMs": 206,
+     "allAfterMs": 585
+    },
+    "analysis": {
+     "captureToWorkerMs": 66,
+     "standInScanMs": 2,
+     "timerLateMs": 42,
+     "ageAtAnswerMs": 624,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.262,
+    "p95AgeMs": 205,
+    "pictureOnScreen": {
+     "p95AgeMs": 205,
+     "medianAgeMs": 104,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 19,
+    "newPlacesPerSecond": 8.4,
+    "longestFrameMs": 154,
+    "pageThread": {
+     "busy": 0.9,
+     "longTasks": 41,
+     "longestMs": 113
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.12,
+     "labelAfterMs": 324,
+     "allAfterMs": 1288
+    },
+    "analysis": {
+     "captureToWorkerMs": 122,
+     "standInScanMs": 5,
+     "timerLateMs": 61,
+     "ageAtAnswerMs": 724,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "all",
+    "slow": 6,
+    "met": true,
+    "why": null,
+    "processor": "1/6",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.222,
+    "p95AgeMs": 177,
+    "pictureOnScreen": {
+     "p95AgeMs": 177,
+     "medianAgeMs": 94,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 22.2,
+    "newPlacesPerSecond": 9.2,
+    "longestFrameMs": 114,
+    "pageThread": {
+     "busy": 0.87,
+     "longTasks": 43,
+     "longestMs": 98
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.31,
+     "labelAfterMs": 308,
+     "allAfterMs": 944
+    },
+    "analysis": {
+     "captureToWorkerMs": 99,
+     "standInScanMs": 5,
+     "timerLateMs": 47,
+     "ageAtAnswerMs": 686,
+     "over1100": "0/8"
+    }
+   }
+  ],
+  "limited-7": [
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.01,
+    "p95PlaceNow": 0.314,
+    "p95AgeMs": 259,
+    "pictureOnScreen": {
+     "p95AgeMs": 282,
+     "medianAgeMs": 164,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 13.4,
+    "newPlacesPerSecond": 7,
+    "longestFrameMs": 200,
+    "pageThread": {
+     "busy": 0.88,
+     "longTasks": 42,
+     "longestMs": 169
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.45,
+     "labelAfterMs": 924,
+     "allAfterMs": 2863
+    },
+    "analysis": {
+     "captureToWorkerMs": 60,
+     "standInScanMs": 5,
+     "timerLateMs": 119,
+     "ageAtAnswerMs": 758,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.01,
+    "p95PlaceNow": 0.278,
+    "p95AgeMs": 209,
+    "pictureOnScreen": {
+     "p95AgeMs": 240,
+     "medianAgeMs": 136,
+     "p95LabelOff": 0.01
+    },
+    "framesPerSecond": 15.8,
+    "newPlacesPerSecond": 8.2,
+    "longestFrameMs": 196,
+    "pageThread": {
+     "busy": 0.85,
+     "longTasks": 39,
+     "longestMs": 175
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.67,
+     "labelAfterMs": 704,
+     "allAfterMs": 2035
+    },
+    "analysis": {
+     "captureToWorkerMs": 88,
+     "standInScanMs": 4,
+     "timerLateMs": 66,
+     "ageAtAnswerMs": 792,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 place error 0.33 of its size",
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.331,
+    "p95PlaceNow": 0.344,
+    "p95AgeMs": 288,
+    "pictureOnScreen": {
+     "p95AgeMs": 275,
+     "medianAgeMs": 159,
+     "p95LabelOff": 0.006
+    },
+    "framesPerSecond": 10.8,
+    "newPlacesPerSecond": 6,
+    "longestFrameMs": 376,
+    "pageThread": {
+     "busy": 0.91,
+     "longTasks": 38,
+     "longestMs": 210
+    },
+    "contours": {
+     "items": 7,
+     "mean": 4.8,
+     "labelAfterMs": 474,
+     "allAfterMs": 2470
+    },
+    "analysis": {
+     "captureToWorkerMs": 79,
+     "standInScanMs": 4,
+     "timerLateMs": 63,
+     "ageAtAnswerMs": 705,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 age of the shown place 273 ms",
+    "processor": "1/4",
+    "shownSamples": 0.989,
+    "shownTime": 0.985,
+    "p95Place": 0.076,
+    "p95PlaceNow": 0.275,
+    "p95AgeMs": 273,
+    "pictureOnScreen": {
+     "p95AgeMs": 303,
+     "medianAgeMs": 128,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 18.4,
+    "newPlacesPerSecond": 8.4,
+    "longestFrameMs": 138,
+    "pageThread": {
+     "busy": 0.88,
+     "longTasks": 41,
+     "longestMs": 183
+    },
+    "contours": {
+     "items": 7,
+     "mean": 6.16,
+     "labelAfterMs": 664,
+     "allAfterMs": 1636
+    },
+    "analysis": {
+     "captureToWorkerMs": 49,
+     "standInScanMs": 8,
+     "timerLateMs": 67,
+     "ageAtAnswerMs": 711,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.288,
+    "p95AgeMs": 255,
+    "pictureOnScreen": {
+     "p95AgeMs": 250,
+     "medianAgeMs": 140,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 13.2,
+    "newPlacesPerSecond": 7.8,
+    "longestFrameMs": 183,
+    "pageThread": {
+     "busy": 0.91,
+     "longTasks": 42,
+     "longestMs": 193
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.73,
+     "labelAfterMs": 703,
+     "allAfterMs": 2283
+    },
+    "analysis": {
+     "captureToWorkerMs": 84,
+     "standInScanMs": 6,
+     "timerLateMs": 125,
+     "ageAtAnswerMs": 739,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.292,
+    "p95AgeMs": 207,
+    "pictureOnScreen": {
+     "p95AgeMs": 230,
+     "medianAgeMs": 93,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 18.2,
+    "newPlacesPerSecond": 8.8,
+    "longestFrameMs": 149,
+    "pageThread": {
+     "busy": 0.81,
+     "longTasks": 35,
+     "longestMs": 119
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.85,
+     "labelAfterMs": 616,
+     "allAfterMs": 1831
+    },
+    "analysis": {
+     "captureToWorkerMs": 40,
+     "standInScanMs": 2,
+     "timerLateMs": 82,
+     "ageAtAnswerMs": 665,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.329,
+    "p95AgeMs": 256,
+    "pictureOnScreen": {
+     "p95AgeMs": 247,
+     "medianAgeMs": 158,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 13.6,
+    "newPlacesPerSecond": 7.4,
+    "longestFrameMs": 197,
+    "pageThread": {
+     "busy": 0.89,
+     "longTasks": 39,
+     "longestMs": 156
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.35,
+     "labelAfterMs": 545,
+     "allAfterMs": 2188
+    },
+    "analysis": {
+     "captureToWorkerMs": 53,
+     "standInScanMs": 1,
+     "timerLateMs": 70,
+     "ageAtAnswerMs": 733,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 age of the shown place 260 ms",
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.075,
+    "p95PlaceNow": 0.28,
+    "p95AgeMs": 260,
+    "pictureOnScreen": {
+     "p95AgeMs": 282,
+     "medianAgeMs": 159,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 15,
+    "newPlacesPerSecond": 7.8,
+    "longestFrameMs": 175,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 38,
+     "longestMs": 164
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.69,
+     "labelAfterMs": 764,
+     "allAfterMs": 2129
+    },
+    "analysis": {
+     "captureToWorkerMs": 68,
+     "standInScanMs": 4,
+     "timerLateMs": 90,
+     "ageAtAnswerMs": 760,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 place error 0.28 of its size",
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.281,
+    "p95PlaceNow": 0.402,
+    "p95AgeMs": 352,
+    "pictureOnScreen": {
+     "p95AgeMs": 331,
+     "medianAgeMs": 150,
+     "p95LabelOff": 0.006
+    },
+    "framesPerSecond": 13.2,
+    "newPlacesPerSecond": 8.4,
+    "longestFrameMs": 226,
+    "pageThread": {
+     "busy": 0.88,
+     "longTasks": 43,
+     "longestMs": 169
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.3,
+     "labelAfterMs": 856,
+     "allAfterMs": 2517
+    },
+    "analysis": {
+     "captureToWorkerMs": 70,
+     "standInScanMs": 7,
+     "timerLateMs": 79,
+     "ageAtAnswerMs": 748,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 7,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.285,
+    "p95AgeMs": 215,
+    "pictureOnScreen": {
+     "p95AgeMs": 263,
+     "medianAgeMs": 118,
+     "p95LabelOff": 0.006
+    },
+    "framesPerSecond": 15.2,
+    "newPlacesPerSecond": 8.2,
+    "longestFrameMs": 159,
+    "pageThread": {
+     "busy": 0.83,
+     "longTasks": 37,
+     "longestMs": 150
+    },
+    "contours": {
+     "items": 7,
+     "mean": 5.8,
+     "labelAfterMs": 653,
+     "allAfterMs": 1841
+    },
+    "analysis": {
+     "captureToWorkerMs": 46,
+     "standInScanMs": 1,
+     "timerLateMs": 68,
+     "ageAtAnswerMs": 703,
+     "over1100": "0/9"
+    }
+   }
+  ],
+  "limited-5": [
+   {
+    "build": "b013946",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 age of the shown place 263 ms",
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.077,
+    "p95PlaceNow": 0.27,
+    "p95AgeMs": 263,
+    "pictureOnScreen": {
+     "p95AgeMs": 229,
+     "medianAgeMs": 132,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 14.6,
+    "newPlacesPerSecond": 6.6,
+    "longestFrameMs": 209,
+    "pageThread": {
+     "busy": 0.84,
+     "longTasks": 37,
+     "longestMs": 190
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.25,
+     "labelAfterMs": 481,
+     "allAfterMs": 1842
+    },
+    "analysis": {
+     "captureToWorkerMs": 66,
+     "standInScanMs": 1,
+     "timerLateMs": 77,
+     "ageAtAnswerMs": 701,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.288,
+    "p95AgeMs": 217,
+    "pictureOnScreen": {
+     "p95AgeMs": 212,
+     "medianAgeMs": 129,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 15.6,
+    "newPlacesPerSecond": 8.2,
+    "longestFrameMs": 195,
+    "pageThread": {
+     "busy": 0.85,
+     "longTasks": 39,
+     "longestMs": 150
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.23,
+     "labelAfterMs": 556,
+     "allAfterMs": 1566
+    },
+    "analysis": {
+     "captureToWorkerMs": 82,
+     "standInScanMs": 5,
+     "timerLateMs": 86,
+     "ageAtAnswerMs": 717,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 age of the shown place 261 ms",
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.1,
+    "p95PlaceNow": 0.271,
+    "p95AgeMs": 261,
+    "pictureOnScreen": {
+     "p95AgeMs": 251,
+     "medianAgeMs": 130,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 13.8,
+    "newPlacesPerSecond": 7.6,
+    "longestFrameMs": 173,
+    "pageThread": {
+     "busy": 0.88,
+     "longTasks": 43,
+     "longestMs": 161
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.28,
+     "labelAfterMs": 449,
+     "allAfterMs": 1651
+    },
+    "analysis": {
+     "captureToWorkerMs": 48,
+     "standInScanMs": 2,
+     "timerLateMs": 123,
+     "ageAtAnswerMs": 714,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.269,
+    "p95AgeMs": 223,
+    "pictureOnScreen": {
+     "p95AgeMs": 241,
+     "medianAgeMs": 126,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 16.8,
+    "newPlacesPerSecond": 9.4,
+    "longestFrameMs": 213,
+    "pageThread": {
+     "busy": 0.82,
+     "longTasks": 39,
+     "longestMs": 131
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.4,
+     "labelAfterMs": 628,
+     "allAfterMs": 1487
+    },
+    "analysis": {
+     "captureToWorkerMs": 40,
+     "standInScanMs": 8,
+     "timerLateMs": 58,
+     "ageAtAnswerMs": 666,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 age of the shown place 322 ms",
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.11,
+    "p95PlaceNow": 0.295,
+    "p95AgeMs": 322,
+    "pictureOnScreen": {
+     "p95AgeMs": 395,
+     "medianAgeMs": 157,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 12.8,
+    "newPlacesPerSecond": 7.2,
+    "longestFrameMs": 271,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 36,
+     "longestMs": 211
+    },
+    "contours": {
+     "items": 5,
+     "mean": 3.91,
+     "labelAfterMs": 368,
+     "allAfterMs": 2175
+    },
+    "analysis": {
+     "captureToWorkerMs": 63,
+     "standInScanMs": 1,
+     "timerLateMs": 67,
+     "ageAtAnswerMs": 712,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.255,
+    "p95AgeMs": 207,
+    "pictureOnScreen": {
+     "p95AgeMs": 207,
+     "medianAgeMs": 112,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 17.2,
+    "newPlacesPerSecond": 8.6,
+    "longestFrameMs": 190,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 41,
+     "longestMs": 152
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.59,
+     "labelAfterMs": 751,
+     "allAfterMs": 1525
+    },
+    "analysis": {
+     "captureToWorkerMs": 62,
+     "standInScanMs": 6,
+     "timerLateMs": 60,
+     "ageAtAnswerMs": 704,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": false,
+    "why": "p95 age of the shown place 267 ms",
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.147,
+    "p95PlaceNow": 0.271,
+    "p95AgeMs": 267,
+    "pictureOnScreen": {
+     "p95AgeMs": 267,
+     "medianAgeMs": 150,
+     "p95LabelOff": 0.011
+    },
+    "framesPerSecond": 13.2,
+    "newPlacesPerSecond": 7.2,
+    "longestFrameMs": 180,
+    "pageThread": {
+     "busy": 0.92,
+     "longTasks": 44,
+     "longestMs": 213
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.24,
+     "labelAfterMs": 445,
+     "allAfterMs": 1890
+    },
+    "analysis": {
+     "captureToWorkerMs": 41,
+     "standInScanMs": 3,
+     "timerLateMs": 76,
+     "ageAtAnswerMs": 720,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.007,
+    "p95PlaceNow": 0.184,
+    "p95AgeMs": 186,
+    "pictureOnScreen": {
+     "p95AgeMs": 205,
+     "medianAgeMs": 116,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 16.8,
+    "newPlacesPerSecond": 7.4,
+    "longestFrameMs": 169,
+    "pageThread": {
+     "busy": 0.83,
+     "longTasks": 36,
+     "longestMs": 136
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.23,
+     "labelAfterMs": 507,
+     "allAfterMs": 1395
+    },
+    "analysis": {
+     "captureToWorkerMs": 43,
+     "standInScanMs": 8,
+     "timerLateMs": 51,
+     "ageAtAnswerMs": 659,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.237,
+    "p95AgeMs": 228,
+    "pictureOnScreen": {
+     "p95AgeMs": 272,
+     "medianAgeMs": 138,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 14.4,
+    "newPlacesPerSecond": 8.2,
+    "longestFrameMs": 162,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 37,
+     "longestMs": 135
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.03,
+     "labelAfterMs": 499,
+     "allAfterMs": 1741
+    },
+    "analysis": {
+     "captureToWorkerMs": 41,
+     "standInScanMs": 6,
+     "timerLateMs": 35,
+     "ageAtAnswerMs": 654,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 5,
+    "cpu": "0.7",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.011,
+    "p95PlaceNow": 0.3,
+    "p95AgeMs": 226,
+    "pictureOnScreen": {
+     "p95AgeMs": 199,
+     "medianAgeMs": 132,
+     "p95LabelOff": 0.01
+    },
+    "framesPerSecond": 17.8,
+    "newPlacesPerSecond": 8.8,
+    "longestFrameMs": 171,
+    "pageThread": {
+     "busy": 0.86,
+     "longTasks": 39,
+     "longestMs": 150
+    },
+    "contours": {
+     "items": 5,
+     "mean": 4.55,
+     "labelAfterMs": 948,
+     "allAfterMs": 1568
+    },
+    "analysis": {
+     "captureToWorkerMs": 44,
+     "standInScanMs": 3,
+     "timerLateMs": 70,
+     "ageAtAnswerMs": 687,
+     "over1100": "0/9"
+    }
+   }
+  ],
+  "full-1": [
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.039,
+    "p95AgeMs": 32,
+    "pictureOnScreen": {
+     "p95AgeMs": 35,
+     "medianAgeMs": 21,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 60.2,
+    "newPlacesPerSecond": 31,
+    "longestFrameMs": 36,
+    "pageThread": {
+     "busy": 0.28,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 26,
+     "allAfterMs": 74
+    },
+    "analysis": {
+     "captureToWorkerMs": 5,
+     "standInScanMs": 1,
+     "timerLateMs": 3,
+     "ageAtAnswerMs": 560,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.042,
+    "p95AgeMs": 32,
+    "pictureOnScreen": {
+     "p95AgeMs": 40,
+     "medianAgeMs": 21,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 60.4,
+    "newPlacesPerSecond": 30.8,
+    "longestFrameMs": 27,
+    "pageThread": {
+     "busy": 0.26,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 26,
+     "allAfterMs": 82
+    },
+    "analysis": {
+     "captureToWorkerMs": 5,
+     "standInScanMs": 1,
+     "timerLateMs": 1,
+     "ageAtAnswerMs": 559,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.11,
+    "p95AgeMs": 91,
+    "pictureOnScreen": {
+     "p95AgeMs": 71,
+     "medianAgeMs": 46,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 45.6,
+    "newPlacesPerSecond": 17.8,
+    "longestFrameMs": 63,
+    "pageThread": {
+     "busy": 0.84,
+     "longTasks": 5,
+     "longestMs": 82
+    },
+    "contours": {
+     "items": 1,
+     "mean": 1,
+     "labelAfterMs": 177,
+     "allAfterMs": 212
+    },
+    "analysis": {
+     "captureToWorkerMs": 21,
+     "standInScanMs": 4,
+     "timerLateMs": 20,
+     "ageAtAnswerMs": 596,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.088,
+    "p95AgeMs": 76,
+    "pictureOnScreen": {
+     "p95AgeMs": 85,
+     "medianAgeMs": 45,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 49.6,
+    "newPlacesPerSecond": 19.4,
+    "longestFrameMs": 50,
+    "pageThread": {
+     "busy": 0.79,
+     "longTasks": 5,
+     "longestMs": 76
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 147,
+     "allAfterMs": 171
+    },
+    "analysis": {
+     "captureToWorkerMs": 24,
+     "standInScanMs": 3,
+     "timerLateMs": 8,
+     "ageAtAnswerMs": 603,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.04,
+    "p95AgeMs": 32,
+    "pictureOnScreen": {
+     "p95AgeMs": 35,
+     "medianAgeMs": 24,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 60.2,
+    "newPlacesPerSecond": 30.4,
+    "longestFrameMs": 38,
+    "pageThread": {
+     "busy": 0.28,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 22,
+     "allAfterMs": 71
+    },
+    "analysis": {
+     "captureToWorkerMs": 5,
+     "standInScanMs": 1,
+     "timerLateMs": 0,
+     "ageAtAnswerMs": 568,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.042,
+    "p95AgeMs": 33,
+    "pictureOnScreen": {
+     "p95AgeMs": 34,
+     "medianAgeMs": 22,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 60.4,
+    "newPlacesPerSecond": 31.4,
+    "longestFrameMs": 28,
+    "pageThread": {
+     "busy": 0.26,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 39,
+     "allAfterMs": 87
+    },
+    "analysis": {
+     "captureToWorkerMs": 5,
+     "standInScanMs": 1,
+     "timerLateMs": 1,
+     "ageAtAnswerMs": 558,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.101,
+    "p95AgeMs": 86,
+    "pictureOnScreen": {
+     "p95AgeMs": 87,
+     "medianAgeMs": 48,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 45.4,
+    "newPlacesPerSecond": 19,
+    "longestFrameMs": 60,
+    "pageThread": {
+     "busy": 0.85,
+     "longTasks": 5,
+     "longestMs": 58
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 175,
+     "allAfterMs": 238
+    },
+    "analysis": {
+     "captureToWorkerMs": 40,
+     "standInScanMs": 3,
+     "timerLateMs": 16,
+     "ageAtAnswerMs": 619,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.088,
+    "p95AgeMs": 76,
+    "pictureOnScreen": {
+     "p95AgeMs": 81,
+     "medianAgeMs": 46,
+     "p95LabelOff": 0.008
+    },
+    "framesPerSecond": 48.8,
+    "newPlacesPerSecond": 20,
+    "longestFrameMs": 53,
+    "pageThread": {
+     "busy": 0.82,
+     "longTasks": 3,
+     "longestMs": 56
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 156,
+     "allAfterMs": 219
+    },
+    "analysis": {
+     "captureToWorkerMs": 21,
+     "standInScanMs": 3,
+     "timerLateMs": 12,
+     "ageAtAnswerMs": 591,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.043,
+    "p95AgeMs": 34,
+    "pictureOnScreen": {
+     "p95AgeMs": 35,
+     "medianAgeMs": 23,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 60.4,
+    "newPlacesPerSecond": 30.2,
+    "longestFrameMs": 29,
+    "pageThread": {
+     "busy": 0.28,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 1,
+     "labelAfterMs": 51,
+     "allAfterMs": 58
+    },
+    "analysis": {
+     "captureToWorkerMs": 15,
+     "standInScanMs": 1,
+     "timerLateMs": 0,
+     "ageAtAnswerMs": 566,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.01,
+    "p95PlaceNow": 0.042,
+    "p95AgeMs": 34,
+    "pictureOnScreen": {
+     "p95AgeMs": 34,
+     "medianAgeMs": 19,
+     "p95LabelOff": 0.01
+    },
+    "framesPerSecond": 60.4,
+    "newPlacesPerSecond": 31,
+    "longestFrameMs": 24,
+    "pageThread": {
+     "busy": 0.25,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 28,
+     "allAfterMs": 66
+    },
+    "analysis": {
+     "captureToWorkerMs": 5,
+     "standInScanMs": 1,
+     "timerLateMs": 1,
+     "ageAtAnswerMs": 557,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.115,
+    "p95AgeMs": 98,
+    "pictureOnScreen": {
+     "p95AgeMs": 100,
+     "medianAgeMs": 51,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 45.4,
+    "newPlacesPerSecond": 18,
+    "longestFrameMs": 62,
+    "pageThread": {
+     "busy": 0.83,
+     "longTasks": 3,
+     "longestMs": 61
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 190,
+     "allAfterMs": 283
+    },
+    "analysis": {
+     "captureToWorkerMs": 29,
+     "standInScanMs": 3,
+     "timerLateMs": 21,
+     "ageAtAnswerMs": 607,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.011,
+    "p95PlaceNow": 0.1,
+    "p95AgeMs": 86,
+    "pictureOnScreen": {
+     "p95AgeMs": 78,
+     "medianAgeMs": 42,
+     "p95LabelOff": 0.011
+    },
+    "framesPerSecond": 43.2,
+    "newPlacesPerSecond": 17.6,
+    "longestFrameMs": 61,
+    "pageThread": {
+     "busy": 0.81,
+     "longTasks": 9,
+     "longestMs": 60
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 175,
+     "allAfterMs": 248
+    },
+    "analysis": {
+     "captureToWorkerMs": 39,
+     "standInScanMs": 4,
+     "timerLateMs": 21,
+     "ageAtAnswerMs": 607,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.01,
+    "p95PlaceNow": 0.041,
+    "p95AgeMs": 33,
+    "pictureOnScreen": {
+     "p95AgeMs": 39,
+     "medianAgeMs": 24,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 60.2,
+    "newPlacesPerSecond": 31,
+    "longestFrameMs": 34,
+    "pageThread": {
+     "busy": 0.3,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 37,
+     "allAfterMs": 112
+    },
+    "analysis": {
+     "captureToWorkerMs": 16,
+     "standInScanMs": 1,
+     "timerLateMs": 0,
+     "ageAtAnswerMs": 568,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.009,
+    "p95PlaceNow": 0.041,
+    "p95AgeMs": 33,
+    "pictureOnScreen": {
+     "p95AgeMs": 33,
+     "medianAgeMs": 22,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 60.4,
+    "newPlacesPerSecond": 30.6,
+    "longestFrameMs": 25,
+    "pageThread": {
+     "busy": 0.27,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 59,
+     "allAfterMs": 81
+    },
+    "analysis": {
+     "captureToWorkerMs": 6,
+     "standInScanMs": 1,
+     "timerLateMs": 0,
+     "ageAtAnswerMs": 558,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.011,
+    "p95PlaceNow": 0.093,
+    "p95AgeMs": 76,
+    "pictureOnScreen": {
+     "p95AgeMs": 74,
+     "medianAgeMs": 39,
+     "p95LabelOff": 0.01
+    },
+    "framesPerSecond": 50,
+    "newPlacesPerSecond": 19.8,
+    "longestFrameMs": 52,
+    "pageThread": {
+     "busy": 0.83,
+     "longTasks": 3,
+     "longestMs": 71
+    },
+    "contours": {
+     "items": 1,
+     "mean": 1,
+     "labelAfterMs": 193,
+     "allAfterMs": 230
+    },
+    "analysis": {
+     "captureToWorkerMs": 24,
+     "standInScanMs": 3,
+     "timerLateMs": 15,
+     "ageAtAnswerMs": 585,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.01,
+    "p95PlaceNow": 0.091,
+    "p95AgeMs": 74,
+    "pictureOnScreen": {
+     "p95AgeMs": 91,
+     "medianAgeMs": 38,
+     "p95LabelOff": 0.011
+    },
+    "framesPerSecond": 48.6,
+    "newPlacesPerSecond": 20.2,
+    "longestFrameMs": 50,
+    "pageThread": {
+     "busy": 0.82,
+     "longTasks": 2,
+     "longestMs": 53
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 165,
+     "allAfterMs": 213
+    },
+    "analysis": {
+     "captureToWorkerMs": 45,
+     "standInScanMs": 3,
+     "timerLateMs": 12,
+     "ageAtAnswerMs": 613,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.01,
+    "p95PlaceNow": 0.043,
+    "p95AgeMs": 33,
+    "pictureOnScreen": {
+     "p95AgeMs": 35,
+     "medianAgeMs": 22,
+     "p95LabelOff": 0.01
+    },
+    "framesPerSecond": 60.2,
+    "newPlacesPerSecond": 30.6,
+    "longestFrameMs": 33,
+    "pageThread": {
+     "busy": 0.27,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 29,
+     "allAfterMs": 63
+    },
+    "analysis": {
+     "captureToWorkerMs": 15,
+     "standInScanMs": 1,
+     "timerLateMs": 0,
+     "ageAtAnswerMs": 570,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 1,
+    "met": true,
+    "why": null,
+    "processor": "1/1",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.044,
+    "p95AgeMs": 33,
+    "pictureOnScreen": {
+     "p95AgeMs": 39,
+     "medianAgeMs": 21,
+     "p95LabelOff": 0.009
+    },
+    "framesPerSecond": 60.4,
+    "newPlacesPerSecond": 31,
+    "longestFrameMs": 26,
+    "pageThread": {
+     "busy": 0.26,
+     "longTasks": 0,
+     "longestMs": 0
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 52,
+     "allAfterMs": 78
+    },
+    "analysis": {
+     "captureToWorkerMs": 5,
+     "standInScanMs": 1,
+     "timerLateMs": 0,
+     "ageAtAnswerMs": 558,
+     "over1100": "0/8"
+    }
+   },
+   {
+    "build": "b013946",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.011,
+    "p95PlaceNow": 0.105,
+    "p95AgeMs": 93,
+    "pictureOnScreen": {
+     "p95AgeMs": 124,
+     "medianAgeMs": 47,
+     "p95LabelOff": 0.011
+    },
+    "framesPerSecond": 45.2,
+    "newPlacesPerSecond": 18.6,
+    "longestFrameMs": 61,
+    "pageThread": {
+     "busy": 0.84,
+     "longTasks": 4,
+     "longestMs": 60
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.98,
+     "labelAfterMs": 187,
+     "allAfterMs": 291
+    },
+    "analysis": {
+     "captureToWorkerMs": 26,
+     "standInScanMs": 3,
+     "timerLateMs": 21,
+     "ageAtAnswerMs": 600,
+     "over1100": "0/9"
+    }
+   },
+   {
+    "build": "11d7c18",
+    "items": 1,
+    "cpu": "all",
+    "slow": 4,
+    "met": true,
+    "why": null,
+    "processor": "1/4",
+    "shownSamples": 1,
+    "shownTime": 1,
+    "p95Place": 0.008,
+    "p95PlaceNow": 0.089,
+    "p95AgeMs": 73,
+    "pictureOnScreen": {
+     "p95AgeMs": 73,
+     "medianAgeMs": 48,
+     "p95LabelOff": 0.007
+    },
+    "framesPerSecond": 48.2,
+    "newPlacesPerSecond": 20.4,
+    "longestFrameMs": 53,
+    "pageThread": {
+     "busy": 0.8,
+     "longTasks": 2,
+     "longestMs": 80
+    },
+    "contours": {
+     "items": 1,
+     "mean": 0.99,
+     "labelAfterMs": 146,
+     "allAfterMs": 212
+    },
+    "analysis": {
+     "captureToWorkerMs": 27,
+     "standInScanMs": 4,
+     "timerLateMs": 21,
+     "ageAtAnswerMs": 603,
+     "over1100": "0/9"
+    }
+   }
+  ]
+ },
+ "criteria": {
+  "1 all met with all cores at 1x and 4x": true,
+  "2 lower median place age and longest frame with 0.7 core and at 6x": "not in full: with five items and 0.7 core the longest frame went from 180 to 190 ms",
+  "3 limits with 0.7 core": "seven items 3 of 5 (before 3 of 5), five items 5 of 5 (before 1 of 5)"
+ }
+}

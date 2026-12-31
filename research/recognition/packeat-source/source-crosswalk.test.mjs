@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {linkSourceRecord} from './source-crosswalk.mjs';
+const a='a'.repeat(64),b='b'.repeat(64),s={path:'segmentation_test/7478.jpg',sha256:a},r={path:'train/pepper/007478.jpg',sha256:b,species:'pepper',captureGroup:'layout-1',captureGroupVerified:true};
+test('same numeric name without exact source link does not join',()=>assert.equal(linkSourceRecord(s,[r]).verified,false));
+test('exact image can join only verified capture group',()=>{assert.equal(linkSourceRecord(s,[{...r,sha256:a}]).verified,true);assert.equal(linkSourceRecord(s,[{...r,sha256:a,captureGroupVerified:false}]).verified,false)});
+test('duplicate exact image with conflicting labels fails closed',()=>assert.equal(linkSourceRecord(s,[{...r,sha256:a},{...r,sha256:a,species:'kiwi'}]).verified,false));
+test('explicit publisher mapping needs exact hashes and source version',()=>{const m={origin:'publisher',sourceSha256:a,version:'v6',entries:[{segmentationPath:s.path,segmentationSha256:a,classificationPath:r.path,classificationSha256:b}]};assert.equal(linkSourceRecord(s,[r],m).verified,true);assert.equal(linkSourceRecord(s,[{...r,sha256:a}],{...m,version:''}).verified,true);assert.throws(()=>linkSourceRecord(s,[r],{...m,version:''}))});

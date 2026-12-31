@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {decode,letterbox,normalizedBox,iou} from './decoder.mjs';
+test('letterbox preserves aspect and map',()=>assert.deepEqual(normalizedBox([0,12,48,36],letterbox(640,320)),[0,0,64,64]));
+test('background abstains',()=>assert.deepEqual(decode(new Float32Array(16*48*48).fill(-10),letterbox(640,640)),[]));
+test('separate same-class centres survive without reused detections',()=>{let N=48*48,z=new Float32Array(16*N).fill(-10);for(let i of [12*48+12,12*48+34]){z[i]=5;z[4*N+i]=0;z[5*N+i]=0;z[6*N+i]=Math.log(8/48);z[7*N+i]=Math.log(8/48);z[8*N+i]=3;}let p=decode(z,letterbox(192,192));assert.equal(p.length,2);assert.ok(p.every(x=>x.name==='apple'));assert.equal(iou(p[0].bbox,p[1].bbox),0)});
+test('whole score gates identity without erasing measured geometry',()=>{let N=48*48,z=new Float32Array(16*N).fill(-10),i=12*48+12;z[N+i]=5;z[4*N+i]=0;z[5*N+i]=0;z[6*N+i]=Math.log(8/48);z[7*N+i]=Math.log(8/48);let p=decode(z,letterbox(192,192));assert.equal(p.length,1);assert.equal(p[0].name,null);assert.equal(p[0].kind,'banana')});

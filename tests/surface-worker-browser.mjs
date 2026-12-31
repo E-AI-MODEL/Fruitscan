@@ -1,0 +1,27 @@
+// Contours and sections in the real worker, in a real browser, against what the page makes itself from the
+// same picture: node tests/surface-worker-browser.mjs. Every value and every pixel has to be the same.
+import {chromium} from 'playwright';import {build} from 'esbuild';import assert from 'node:assert/strict';import http from 'node:http';import {fileURLToPath} from 'node:url';
+const at=p=>fileURLToPath(new URL(p,import.meta.url)),bundle=async o=>(await build({bundle:true,write:false,format:'esm',...o})).outputFiles[0].text;
+const page=await bundle({stdin:{resolveDir:at('..'),contents:"export {fitItem,surfaceCondition,wideBox} from './src/surface-fit.mjs';export {warpReferenceJob,texture} from './src/registration.js';"}}),worker=await bundle({entryPoints:[at('../src/surface-worker.js')]}),blind="delete globalThis.OffscreenCanvas;\n"+worker;
+const server=http.createServer((q,r)=>{const n=q.url.slice(1),js={'page.js':page,'worker.js':worker,'blind.js':blind}[n];r.setHeader('content-type',js?'text/javascript':'text/html');r.end(js??'<!doctype html>');});await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
+const browser=await chromium.launch({executablePath:process.env.EAI_CHROMIUM||undefined}),p=await browser.newPage();await p.goto(`http://127.0.0.1:${server.address().port}/`);
+try{const out=await p.evaluate(async()=>{
+ const {fitItem,surfaceCondition,wideBox,warpReferenceJob,texture}=await import('/page.js'),same=(a,b)=>JSON.stringify(a,(k,v)=>ArrayBuffer.isView(v)?[...v]:v)===JSON.stringify(b,(k,v)=>ArrayBuffer.isView(v)?[...v]:v);
+ const ask=(w,m,move)=>new Promise((ok,no)=>{w.onmessage=e=>e.data.error?no(Error(e.data.error)):ok(e.data.result);w.onerror=e=>no(Error(e.message));w.postMessage({id:1,...m},move);});
+ const feed=Object.assign(document.createElement('canvas'),{width:960,height:720}),g=feed.getContext('2d',{willReadFrequently:true});g.fillStyle='#889';g.fillRect(0,0,960,720);
+ const items=[['apple','#a22c22',250,330,110,100],['orange','#e08a20',560,300,95,95],['apple','#4b6a2c',760,520,90,96]];for(const [,c,x,y,a,b] of items){g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,.1,0,7);g.fill();g.fillStyle='#ffffff30';for(let k=0;k<9;k++){g.beginPath();g.arc(x+a*.6*Math.cos(k*2.4),y+b*.6*Math.sin(k*1.7),5+k,0,7);g.fill();}}
+ // A stand-in section: rings and seeds in colour, larger than the size it is reduced to.
+ const picture=async kind=>{const c=Object.assign(document.createElement('canvas'),{width:700,height:660}),q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,700,660);for(let k=9;k;k--){q.fillStyle=`hsl(${kind==='apple'?20+k*9:30+k*4} 70% ${30+k*6}%)`;q.beginPath();q.ellipse(350,330,k*36,k*33,0,0,7);q.fill();}const i=new Image();i.src=c.toDataURL();await i.decode();return i;};
+ const side=112,cut=Object.assign(document.createElement('canvas'),{width:side,height:side}).getContext('2d',{willReadFrequently:true}),pixels=b=>{cut.drawImage(feed,...b,0,0,side,side);return cut.getImageData(0,0,side,side).data;};
+ const jobs=items.map(([cls,,x,y,a,b],i)=>{const bbox=[x-a-3,y-b-3,2*a+6,2*b+6],near=items.filter((_,j)=>j!==i).map(([,,x,y,a,b])=>[x-a,y-b,2*a,2*b]);return {side,box:bbox,key:'k'+i,mode:'live',width:960,height:720,observedFrame:1,fitTime:100,previous:null,item:{class:cls,bbox,manual:false,neighbours:near},crops:[{box:bbox},{box:wideBox(bbox,960,720)}]};});
+ const here=jobs.map(({crops,...j})=>fitItem({...j,pixels:pixels(j.box),crop:pixels})),w=new Worker('/worker.js',{type:'module'}),snapshot=createImageBitmap(feed);
+ // Whatever happens to the canvas after the question has no influence.
+ g.fillStyle='#000';g.fillRect(0,0,960,720);const image=await snapshot,there=await ask(w,{jobs,picture:image},[image]),result={fits:there.fits.length,contours:0,sections:0,painted:[]};
+ for(const [i,f] of there.fits.entries()){if(!same(f.surface,here[i]))return {wrong:'contour '+i};if(!same(f.condition,here[i].lost?null:surfaceCondition(here[i],jobs[i].item.class)))return {wrong:'condition '+i};if(here[i].registration?.valid)result.contours++;}
+ for(const kind of ['apple','orange']){const img=await picture(kind),fit=here[kind==='apple'?0:1].registration;let first=true;
+  for(const options of [{palette:false,part:-1,kind},{palette:true,part:-1,kind},{palette:true,part:1,kind}])for(const [width,height] of [[180,170],[97,120]]){const job=warpReferenceJob(img,fit,width,height,options);job?.step(Infinity);const a=await ask(w,{draws:[{kind,fit,width,height,options}],...(first?{reference:{kind,picture:texture(img)}}:{})});first=false;
+   if(!!job!==!!a.drawn[0])return {wrong:`section of ${kind}: only one of the two`};if(!job)continue;let off=0,on=0;for(let k=0;k<job.data.length;k++){off=Math.max(off,Math.abs(job.data[k]-a.drawn[0][k]));if(k%4===3&&job.data[k])on++;}if(off)return {wrong:`section of ${kind} differs by ${off}`};result.sections++;result.painted.push(on);}}
+ result.unknown=(await ask(w,{draws:[{kind:'pear',fit:here[0].registration,width:50,height:50,options:{}}]})).drawn[0];
+ result.blind=await ask(new Worker('/blind.js',{type:'module'}),{jobs,picture:await createImageBitmap(feed)});return result;});
+ console.log(JSON.stringify(out));assert.ok(!out.wrong,out.wrong);assert.equal(out.fits,3);assert.ok(out.contours>=2,'contours were found');assert.equal(out.sections,12);assert.ok(out.painted.every(n=>n>3000),'something was drawn');assert.equal(out.unknown,null);assert.deepEqual(out.blind,{unsupported:true});console.log('worker contours and sections are the same as on the page');
+}finally{await browser.close();server.close();}

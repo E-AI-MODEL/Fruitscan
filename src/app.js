@@ -1,19 +1,26 @@
-import {PictureClock,PICTURE_RULE} from './new-picture.mjs';
 import './style.css';
 import './interface.css';
 import data from '../data/fruit-knowledge.json';
-import {registerBanana,cameraPoint,registerSurface,warpReference,stabilizeObservedFit} from './registration.js';
+import {texture,registerBanana,cameraPoint,registerSurface,warpReference,warpReferenceJob,stabilizeObservedFit} from './registration.js';
 import {coverRect,track,visibleSurface,surfaceMask} from './engine.js';
 import {appearanceSignature,appearanceDistance} from './identity-tracking.mjs';
 import {checkSurfaceContinuity,hasObservableContrast} from './surface-continuity.mjs';
 import {seedMotion,transportMotion} from './motion-registration.mjs';
-import {maskGeometry,renderSection,moleculeGlyph,peelMeter,peelColours} from './xray.js';
+import {maskGeometry,visibleShape,renderSection,moleculeGlyph,peelMeter,peelColours} from './xray.js';
 import {references,exteriorReferences,referenceImage,referenceName,ReferenceViewer} from './references.js';
 import {layerNames,partColours,fruitLabels,anchorPoint,placeLabel} from './overlay-labels.js';
 import {validGTIN,lookupProduct,labelledCompounds,LocalBarcodeReader} from './products.js';
 import {RoiScheduler,ROI_SIDE} from './roi-scheduler.mjs';
 import {MotionRoiScheduler} from './motion-scheduler.mjs';
 import {researchRoiEnabled,makeRoiInfer} from './roi-client.js';
+import {instanceRecognitionEnabled,makeInstanceObserver,FRAME_SIDE} from './instance-client.mjs';
+import {InstanceTracker} from './instance-tracks.mjs';
+import {PictureClock,PICTURE_RULE} from './new-picture.mjs';
+import {fitItem,wideBox,surfaceCondition} from './surface-fit.mjs';
+import {workerCall} from './worker-rpc.mjs';
+import {rebind} from './item-identity.mjs';
+import {ItemFollower,FOLLOW_SIDE,movedBox,isCurrent,heldItems,lateItems,replacedItems,mayHaveContour} from './item-follow.mjs';
+import {adaptiveObservedEnabled,makeAdaptiveInfer,AdaptiveObservationScheduler} from './adaptive-observation-client.mjs';
 const $=id=>document.getElementById(id),stage=$('stage'),video=$('camera'),photo=$('photo'),overlay=$('overlay'),ctx=overlay.getContext('2d'),targetRoot=$('targets'),moleculeCanvas=$('molecule-canvas');
 const propertyRoot=document.createElement('div');propertyRoot.id='property-labels';stage.append(propertyRoot);
 const detectCanvas=document.createElement('canvas'),detectCtx=detectCanvas.getContext('2d',{willReadFrequently:true});
@@ -27,9 +34,12 @@ function selectGallery(kind){$('gallery-name').textContent=galleryNames[kind];fo
 for(const kind of Object.keys(exteriorReferences)){const b=document.createElement('button');b.type='button';b.dataset.kind=kind;b.textContent=galleryNames[kind];b.onclick=()=>selectGallery(kind);$('gallery-choices').append(b);}
 $('models-start').onclick=()=>selectGallery('carrot');$('models-back').onclick=()=>galleryViewer.hide();
 let automaticProduct=false,autoBarcodeBusy=null,autoBarcodeAt=0,autoBarcodeDisabledUntil=0;
-let pauses=0,cameraLookup=false,awaitingPicture=null;
+// A read belongs to the camera or photo, and the mode, it was started in; another one need not wait for it.
+// What a barcode picture belongs to: this source, this product scan and this stretch between two pauses. Both
+// the reading and the lookup that follows from it count only while that is still the same.
 const pictureOwner=()=>generation+':'+productGeneration+':'+pauses;
 const stretch=()=>generation+':'+pauses,pictureClock=new PictureClock(),awaiting=()=>awaitingPicture!==null&&awaitingPicture===stretch();
+let cameraLookup=false,awaitingPicture=null;
 const sessionProducts=new Map();
 let productMode=false,product=null,productGeneration=0,productBusy=false,barcodeReader=null,barcodeAt=0,productBox=null,productCode=null,productSeen=0;
 const barcodeCanvas=document.createElement('canvas'),barcodeCtx=barcodeCanvas.getContext('2d',{willReadFrequently:true});
@@ -41,7 +51,14 @@ let manualBox=null,manualActive=false,modelPromise=null,modelState='idle',modelP
 const setStatus=t=>{$('status').textContent=t;stage.dataset.statusAlert=String(t==='Camera niet beschikbaar'||t==='Foto maximaal 20 MB');};
 function modelStatus(){if(!productMode&&!manualActive&&!manualBox&&(mode==='idle'||waitingModel)){if(modelState==='loading')setStatus(modelProgress===0?'Herkenning voorbereiden…':modelProgress<100?'Herkenning laden '+modelProgress+'%…':'Herkenning starten…');else if(modelState==='ready'&&mode==='idle')setStatus('Klaar');else if(modelState==='failed')setStatus('Herkenning niet beschikbaar');}$('retry').hidden=modelState!=='failed';}
 const rel=p=>new URL(p,document.baseURI).href;
-const roiResearch=researchRoiEnabled();
+// Research alternative for the detector call below; null in every ordinary session.
+const instanceObserver=instanceRecognitionEnabled()?makeInstanceObserver(rel('research-weights/')):null,instanceTracker=instanceObserver?new InstanceTracker():null,follower=instanceObserver?new ItemFollower():null,followCanvas=follower?document.createElement('canvas'):null;let scanPause=260,pauses=0;
+if(instanceObserver)stage.dataset.instanceRecognition='enabled';
+const adaptiveObserved=!instanceObserver&&adaptiveObservedEnabled();
+const adaptiveScheduler=adaptiveObserved?new AdaptiveObservationScheduler({infer:makeAdaptiveInfer(),cadenceMs:120,maxAgeMs:120}):null;
+if(adaptiveObserved)stage.dataset.adaptiveObserved='enabled';
+let adaptiveCursor=0;
+const roiResearch=!instanceObserver&&!adaptiveObserved&&researchRoiEnabled();
 const motionResearch=roiResearch&&new URLSearchParams(location.search).get('research-motion')!=='0';
 const RoiClass=motionResearch?MotionRoiScheduler:RoiScheduler;
 const roiScheduler=roiResearch?new RoiClass({infer:makeRoiInfer(rel('research-weights/')),cadenceMs:100,maxAgeMs:200}):null;
@@ -56,18 +73,41 @@ const intrinsic=source=>source===video?[video.videoWidth,video.videoHeight]:[pho
 function sourceRect(source,w,h){const [iw,ih]=intrinsic(source);if(!iw||!ih||!w||!h)return null;if(source===video)return coverRect(iw,ih,w,h);const scale=Math.min(w/iw,h/ih);return {x:(w-iw*scale)/2,y:(h-ih*scale)/2,width:iw*scale,height:ih*scale};}
 
 const cap=(x,min,max)=>Math.max(min,Math.min(max,x));
-function size(){const w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio||1,2);if(overlay.width!==Math.round(w*d)||overlay.height!==Math.round(h*d)){overlay.width=Math.round(w*d);overlay.height=Math.round(h*d);}ctx.setTransform(d,0,0,d,0,0);return {w,h};}
+// The stage is measured once per animation frame. Asking again after labels have moved makes the browser
+// lay the page out again, for the same answer.
+let frameSize=null;const stageSize=()=>frameSize??[stage.clientWidth,stage.clientHeight];
+function size(){const [w,h]=stageSize(),d=Math.min(devicePixelRatio||1,2);if(overlay.width!==Math.round(w*d)||overlay.height!==Math.round(h*d)){overlay.width=Math.round(w*d);overlay.height=Math.round(h*d);}ctx.setTransform(d,0,0,d,0,0);return {w,h};}
 function show(){
  const idle=mode==='idle';if(!idle){try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}}stage.dataset.mode=mode;$('welcome').hidden=!idle;$('rail').hidden=idle;$('reticle').hidden=idle||mode==='opening';video.hidden=!(mode==='live'||mode==='paused');$('feed-canvas').hidden=video.hidden;photo.hidden=mode!=='photo';$('photo-matte').hidden=photo.hidden;
  $('freeze').hidden=mode!=='live'&&mode!=='paused';$('freeze').disabled=false;$('freeze').querySelector('span').textContent=mode==='paused'?'Verder':'Pauze';$('freeze').setAttribute('aria-label',mode==='paused'?'Beeld hervatten':'Beeld pauzeren');
  $('freeze').setAttribute('aria-pressed',String(mode==='paused'));$('freeze').querySelector('path').setAttribute('d',mode==='paused'?'m8 5 12 7-12 7z':'M9 5v14M15 5v14');
 }
-function drawFeed(){if(video.hidden||video.readyState<2)return;const c=$('feed-canvas'),w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio||1,2),cw=Math.round(w*d),ch=Math.round(h*d);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}const r=coverRect(video.videoWidth,video.videoHeight,cw,ch);if(r){const changed=roiFrame.width!==video.videoWidth||roiFrame.height!==video.videoHeight;
+// Following itself stays in the page. In a worker it was measured to cost freshness: the work takes about
+// a millisecond, but its answer waits for the busy page, so every picture was shown a frame later.
+// Contours and barcodes, whose answer may come a little later, are worked out in workers where possible.
+let surfaceCall=follower&&typeof Worker==='function'?workerCall(()=>new Worker(new URL('./surface-worker.js',import.meta.url),{type:'module'}),{timeout:2500}):null;
+let feedKey=null;
+// A camera picture covers its canvas and has nothing behind it; an opaque canvas need not be blended.
+const PICTURE=follower?{alpha:false}:undefined;
+function drawFeed(){if(video.hidden||video.readyState<2)return;const c=$('feed-canvas'),[w,h]=stageSize(),d=Math.min(devicePixelRatio||1,2),cw=Math.round(w*d),ch=Math.round(h*d);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}const r=coverRect(video.videoWidth,video.videoHeight,cw,ch);if(!r)return;
+ snapshotFrame();
+ // Between two camera pictures the one on the screen is still right.
+ if(follower){const key=[roiFrameAt,cw,ch].join();if(key===feedKey)return;feedKey=key;}
+ c.getContext('2d',PICTURE).drawImage(roiFrame,r.x,r.y,r.width,r.height);
+}
+// The clock of a live camera runs on between two pictures, so at 60 refreshes a second currentTime makes every
+// picture of a 30-a-second camera look new twice. The research path counts the pictures really presented. Without
+// that signal, or when it stays away for 200 ms while the clock runs, the clock decides as before.
+let presented=0,presentedAt=-Infinity,taken=-1;
+if(follower&&video.requestVideoFrameCallback){const count=()=>{presented++;presentedAt=performance.now();video.requestVideoFrameCallback(count);};video.requestVideoFrameCallback(count);}
+const samePicture=()=>roiFrameTimestamp===video.currentTime||taken===presented&&performance.now()-presentedAt<200;
+function snapshotFrame(){
+ const changed=roiFrame.width!==video.videoWidth||roiFrame.height!==video.videoHeight;
  if(changed){roiFrame.width=video.videoWidth;roiFrame.height=video.videoHeight;}
  // A single native snapshot serves both the displayed frame and its measurements.
  // Reuse it for repeated RAFs within one camera frame (including a freeze).
- if(!awaiting()&&(changed||roiFrameGeneration!==generation||roiFrameTimestamp!==video.currentTime)){roiFrame.getContext('2d').drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();}
- c.getContext('2d').drawImage(roiFrame,r.x,r.y,r.width,r.height);}}
+ if(!awaiting()&&(changed||roiFrameGeneration!==generation||!samePicture())){taken=presented;roiFrame.getContext('2d',PICTURE).drawImage(video,0,0);roiFrameGeneration=generation;roiFrameTimestamp=video.currentTime;roiFrameAt=performance.now();if(follower)followItems();}
+}
 let realOpacity=1,xrayOpacity=1;function applyView(){
  const active=xrayOpacity>0;overlay.style.opacity=String(xrayOpacity);$('feed-canvas').style.opacity=String(realOpacity);photo.style.opacity=String(realOpacity);$('photo-matte').style.opacity=String(realOpacity);
  targetRoot.style.opacity=String(xrayOpacity);propertyRoot.style.opacity=String(xrayOpacity);productTag.style.opacity=String(xrayOpacity);
@@ -85,7 +125,7 @@ $('view-back').onclick=hideViewDock;$('source-switch').onclick=()=>openDock('sou
 function setMenu(closed){menuClosed=closed;stage.dataset.menuHidden=String(closed);$('panel-toggle').setAttribute('aria-expanded',String(!closed));$('panel-toggle').setAttribute('aria-label',closed?'Menu openen':'Menu verbergen');openDock();}
 $('panel-toggle').onclick=()=>setMenu(!menuClosed);
 function dismiss(){stage.dataset.inspectorTop='false';refViewer.hide();manualBox=null;$('manual-pane').hidden=true;selected=null;$('inspector').hidden=true;renderTargets();}
-function clear(){roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
+function clear(){instanceTracker?.reset();follower?.reset();adaptiveScheduler?.invalidate();roiScheduler?.invalidate();lastCropScan=-Infinity;propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';productLines=[];syncLayerRail();refViewer.hide();productGeneration++;productBusy=false;product=null;productBox=null;productCode=null;productTag.hidden=true;$('product-pane').hidden=true;$('source-panel').hidden=false;$('layer-tabs').hidden=false;manualBox=null;manualActive=false;$('manual-pane').hidden=true;tracks=[];selected=null;projection=null;lastCondition=null;targetRoot.replaceChildren();$('inspector').hidden=true;}
 function stopStream(){if(stream)for(const track of stream.getTracks())track.stop();stream=null;video.srcObject=null;}
 function model(){
  if(modelPromise)return modelPromise;
@@ -102,15 +142,30 @@ function model(){
  })().catch(e=>{modelPromise=null;modelState='failed';modelError=true;modelStatus();throw e;}).finally(()=>clearTimeout(timeout));
  return modelPromise;
 }
-function warmModel(){if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
-function retryModel(){modelError=false;lastScan=0;if(manualActive||manualBox)clear();if(mode==='paused')pause();if(mode==='idle')warmModel();else detect(generation);}
+function warmModel(){if(instanceObserver){if(!modelError){modelState='ready';modelStatus();}return;}if(!modelPromise&&!modelError)model().catch(e=>console.warn('Herkenning:',String(e)));}
+// Research path: a worker that failed stays broken until it is replaced. The button goes at once, so that a second
+// press cannot end the new worker while it is at work.
+function recoverObserver(){modelError=false;if(!instanceObserver)return;instanceObserver.restart();modelState='ready';modelStatus();}
+function retryModel(){recoverObserver();lastScan=0;if(manualActive||manualBox)clear();if(mode==='paused')pause();if(mode==='idle')warmModel();else detect(generation);}
+// While the first analysis is still on its way the surface worker gets its code ready.
+let practised=false;function practise(){if(practised||!surfaceCall)return;practised=true;surfaceCall({rounds:6},[],20000).catch(e=>{console.warn(e);surfaceCall=null;});}
 async function openCamera(){if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}
 function cameraFailed(e){stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}
-async function switchCamera(){const token=++generation;stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera heeft HTTPS en toestemming nodig');const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();await detect(token);}catch(e){if(token!==generation)return;stopStream();mode='idle';show();setStatus('Camera niet beschikbaar');if(productMode)openProduct();console.warn(e);}}
+async function switchCamera(){const token=++generation;stopStream();clear();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null}mode='opening';setMenu(false);show();setStatus('Camera openen…');try{const s=await openCamera();if(token!==generation){s.getTracks().forEach(t=>t.stop());return;}stream=s;video.srcObject=s;await video.play();if(token!==generation)return;mode='live';show();setStatus('Camera actief');if(productMode)openProduct();practise();await detect(token);}catch(e){if(token!==generation)return;cameraFailed(e);}}
 function setPhotoMatte(){const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});try{g.drawImage(photo,0,0,12,12);const a=g.getImageData(0,0,12,12).data,tot=[0,0,0];let n=0;for(let y=0;y<12;y++)for(let x=0;x<12;x++)if(x===0||x===11||y===0||y===11){const i=(y*12+x)*4;if(a[i+3]<128)continue;for(let j=0;j<3;j++)tot[j]+=a[i+j];n++;}if(n)$('photo-matte').style.backgroundColor='rgb('+tot.map(v=>Math.round(v/n)).join(',')+')';}catch{$('photo-matte').style.backgroundColor='#222a2e';}}
 async function usePhoto(url,objectUrl=false){const token=++generation;stopStream();clear();if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=objectUrl?url:null;mode='photo';setMenu(false);show();setStatus('Foto openen…');try{await new Promise((resolve,reject)=>{photo.onload=resolve;photo.onerror=reject;photo.src=url;if(photo.complete&&photo.naturalWidth)resolve();});if(generation!==token)return;setPhotoMatte();if(productMode){openProduct();await scanBarcode();}else{await discoverBarcode();if(!productMode)await detect(token);}}catch(e){if(generation===token){setStatus('Foto of model niet beschikbaar');console.warn(e)}}}
 // Crop from the exact immutable detector canvas that produced the observation.
 function detectionSource(source,iw,ih){return source===video&&roiFrameGeneration===generation&&roiFrame.width===iw&&roiFrame.height===ih?roiFrame:source;}
+// Research path only: every new camera frame moves the recognised items to where they are in it.
+function followItems(){
+ if(productMode||awaiting()||!['live','paused'].includes(mode))return;const iw=roiFrame.width,ih=roiFrame.height,k=Math.min(1,FOLLOW_SIDE/Math.max(iw,ih)),w=Math.max(1,Math.round(iw*k)),h=Math.max(1,Math.round(ih*k));if(!iw||!ih)return;
+ if(followCanvas.width!==w||followCanvas.height!==h){followCanvas.width=w;followCanvas.height=h;}
+ const g=followCanvas.getContext('2d',{willReadFrequently:true});g.drawImage(roiFrame,0,0,w,h);follower.see(g.getImageData(0,0,w,h),roiFrameAt,[iw/w,ih/h]);for(const t of tracks)placeFollowed(t);
+}
+function placeFollowed(t){
+ const f=t.manual?null:follower.now(t.id);if(!f)return;t.unseen=f.lost;if(f.lost)return;t.followedAt=roiFrameAt;const from=t.bbox,to=f.bbox;
+ if(t.surface?.box)t.surface.box=movedBox(t.surface.box,from,to);if(t.neighbours)t.neighbours=t.neighbours.map(b=>movedBox(b,from,to));t.bbox=to;
+}
 function detectedAppearance(p){
  if(!['apple','banana','orange','carrot'].includes(p.class)||!p.bbox?.every(Number.isFinite))return null;
  const [x,y,w,h]=p.bbox;if(w<10||h<10)return null;
@@ -118,16 +173,73 @@ function detectedAppearance(p){
  const pixels=appearanceCtx.getImageData(0,0,32,32).data,mask=surfaceMask(pixels,32,32,p.class);return appearanceSignature(pixels,32,32,mask);
  }catch{return null;}
 }
-async function detect(token=generation){if(productMode){scanBarcode();return;}if(busy||modelError||manualActive)return;const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH||awaiting()&&source===video)return;busy=true;let taken=null;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||productMode||awaiting()&&source===video)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;taken=pictureOwner();const over=()=>taken!==pictureOwner()||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));let shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,detectCanvas.width,detectCanvas.height);let observedAt=shown===roiFrame?roiFrameAt:performance.now();const predictions=await m.detect(detectCanvas,20,.50);if(over())return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
+// Research path: the photo that was asked for while another analysis was still on its way.
+let photoDue=null;
+async function detect(token=generation){if(productMode){scanBarcode();return;}if(instanceObserver&&busy&&mode==='photo')photoDue=pictureOwner();if(busy||modelError||manualActive)return;if(instanceObserver)return detectInstances(token);const source=getSource();if(!source||token!==generation)return;const [startW,startH]=intrinsic(source);if(!startW||!startH||awaiting()&&source===video)return;busy=true;let taken=null;try{waitingModel=true;modelStatus();const m=await model();waitingModel=false;if(token!==generation||mode==='paused'||manualActive||productMode||awaiting()&&source===video)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;
+ // From here on there is a picture. What it shows counts only while nothing came between: no pause, other source,
+ // product scan or choice by hand, also when that is already over again.
+ taken=pictureOwner();const over=()=>taken!==pictureOwner()||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih;setStatus('Scannen…');const scale=Math.min(1,640/Math.max(iw,ih));detectCanvas.width=Math.max(1,Math.round(iw*scale));detectCanvas.height=Math.max(1,Math.round(ih*scale));let shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,detectCanvas.width,detectCanvas.height);let observedAt=shown===roiFrame?roiFrameAt:performance.now();const predictions=await m.detect(detectCanvas,20,.50);if(over())return;const sx=iw/detectCanvas.width,sy=ih/detectCanvas.height;let normalized=predictions.map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:p.bbox.map((n,i)=>n*(i%2===0?sx:sy))}));
  // Only when the full frame has no confident supported fruit, try a bounded
  // central crop with the same model. Keep source-pixel coordinates; a cropped
  // visual prior never creates an identity without an actual model detection.
  if(!normalized.some(p=>['apple','banana','orange','carrot'].includes(p.class)&&p.score>=.58)&&Math.max(iw,ih)>=420&&(mode!=='live'||performance.now()-lastCropScan>=1000)){lastCropScan=performance.now();const cw=iw*.68,ch=ih*.68,cx=(iw-cw)/2,cy=(ih-ch)/2,k=Math.min(1,640/Math.max(cw,ch));detectCanvas.width=Math.round(cw*k);detectCanvas.height=Math.round(ch*k);shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,cx,cy,cw,ch,0,0,detectCanvas.width,detectCanvas.height);observedAt=shown===roiFrame?roiFrameAt:performance.now();const cropped=await m.detect(detectCanvas,20,.50);if(over())return;const rx=cw/detectCanvas.width,ry=ch/detectCanvas.height;normalized=cropped.filter(p=>p.bbox[0]>2&&p.bbox[1]>2&&p.bbox[0]+p.bbox[2]<detectCanvas.width-2&&p.bbox[1]+p.bbox[3]<detectCanvas.height-2).map(p=>({...p,observedAt,signature:detectedAppearance(p),bbox:[cx+p.bbox[0]*rx,cy+p.bbox[1]*ry,p.bbox[2]*rx,p.bbox[3]*ry]}));}
- const prior=new Map(tracks.map(t=>[t.id,t.surface]));tracks=track(tracks,normalized,performance.now(),.58);for(const t of tracks){t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);}if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
+ const prior=new Map(tracks.map(t=>[t.id,t.adaptiveBase||t.surface]));tracks=track(tracks,normalized,performance.now(),.58);for(const t of tracks){t.surface=extractSurface(source,t,prior.get(t.id));t.condition=measureSurface(source,t);}if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
  lastScan=performance.now();setStatus(tracks.length===1&&tracks[0].class==='banana'&&!tracks[0].surface?.registration?.valid?'Richt op één banaan':tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderTargets();
- }catch(e){if(token===generation&&(taken===null||taken===pictureOwner())){console.warn(e);if(!manualActive&&!manualBox)setStatus('Tik op een object of laad opnieuw');lastScan=performance.now()+4000;}}finally{waitingModel=false;busy=false;if(token!==generation&&mode!=='idle'&&mode!=='paused'||mode==='photo'&&!productMode&&!manualActive&&!manualBox&&taken!==null&&taken!==pictureOwner())queueMicrotask(()=>detect(generation));}}
-function extractSurface(source,t,previous=null){
- if(!source||t.geometryAmbiguous||t.identityLostAt===t.seen)return null;
+ }catch(e){if(token===generation&&(taken===null||taken===pictureOwner())){console.warn(e);if(!manualActive&&!manualBox)setStatus('Tik op een object of laad opnieuw');lastScan=performance.now()+4000;}}finally{waitingModel=false;busy=false;
+ // The camera asks again by itself, a photo does not.
+ if(token!==generation&&mode!=='idle'&&mode!=='paused'||mode==='photo'&&!productMode&&!manualActive&&!manualBox&&taken!==null&&taken!==pictureOwner())queueMicrotask(()=>detect(generation));}}
+// Same frame snapshot, guards and track contract as detect(); only the recogniser and
+// the identity memory differ. Items that are not whole keep their name without a fit.
+async function detectInstances(token){
+ const source=getSource(),owner=pictureOwner();if(!source||token!==generation||awaiting()&&source===video)return;
+ // Until a new photo has loaded, the element still holds the one before it; usePhoto asks again when it is there.
+ if(source===photo&&!photo.complete)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;busy=true;
+ try{setStatus('Scannen…');const scale=Math.min(1,FRAME_SIDE/Math.max(iw,ih)),width=Math.max(1,Math.round(iw*scale)),height=Math.max(1,Math.round(ih*scale));detectCanvas.width=width;detectCanvas.height=height;
+  // The very first analysis needs a frame of its own too, or its items cannot be followed.
+  if(source===video&&detectionSource(source,iw,ih)!==roiFrame)drawFeed();
+  const shown=detectionSource(source,iw,ih);detectCtx.drawImage(shown,0,0,width,height);const observedAt=shown===roiFrame?roiFrameAt:performance.now(),pixels=detectCtx.getImageData(0,0,width,height).data;if(shown===roiFrame)follower.pin();
+  const r=await instanceObserver.observe({pixels,width,height},{sourceWidth:iw,sourceHeight:ih,live:mode==='live',time:observedAt,generation:owner});
+  // A picture from before a pause, another source or the product scan says nothing about what is there after it.
+  if(owner!==pictureOwner()||mode==='paused'||manualActive||productMode||intrinsic(source)[0]!==iw||intrinsic(source)[1]!==ih)return;
+  const named=r.instances.map(p=>({...p,observedAt,signature:detectedAppearance({class:p.class,bbox:p.bbox.map((v,i)=>v*(i%2?height/ih:width/iw))})})),prior=new Map(tracks.map(t=>[t.id,t.surface])),others=[...named,...r.withheld.filter(p=>p.detectorScore>=.3)].map(p=>p.bbox);
+  // A photo does not age; a camera frame counts from its capture, not from the end of the analysis.
+  const done=performance.now(),known=source===video&&follower.pinnedAt===observedAt;
+  const placed=new Map(tracks.map(t=>[t.id,{class:t.class,bbox:t.bbox,askedAt:t.askedAt,box:t.surface?.registration?.valid&&!t.unseen&&t.identityLostAt!==t.seen?t.surface.box:null,condition:t.condition}]));
+  // Match place with place at the same moment: where was each known item in the analysed frame?
+  if(known)for(const t of tracks){const b=follower.pinnedBox(t.id);if(b){t.bbox=t.observedBox=b;t.velocity=[0,0];}}
+  // Who is who, on what the analysed picture itself shows; only items that were never seen free of others,
+  // and so have no look to compare, are left to the older rule.
+  const links=known?rebind({known:[...tracks,...instanceTracker.hidden],instances:named,follower,time:observedAt}):null;
+  if(known)for(const id of replacedItems([...tracks,...instanceTracker.hidden].filter(t=>!follower.known(t.id)),follower,named))instanceTracker.forget(id);
+  tracks=instanceTracker.update(named,done,source===video?observedAt:done,links);for(const t of tracks)t.neighbours=others.filter(b=>b.some((v,i)=>v!==t.bbox[i]));
+  // The picture has moved on since the analysed frame: go to where each item is now.
+  if(known){const held=heldItems(instanceTracker.hidden,{pinned:id=>follower.pinnedBox(id),instances:named,withheld:r.withheld,now:done}).concat(lateItems(instanceTracker.active,tracks,{pinned:id=>follower.pinnedBox(id),now:done}));follower.anchor(tracks,held,instanceTracker.hidden);tracks=[...tracks,...held];for(const t of tracks)placeFollowed(t);}
+  if(source===video)answerAge=done-observedAt;
+  // While names are only held, the next analysis is what they wait for.
+  const waiting=known&&(tracks.some(t=>t.seen<observedAt)||!!links.wait.size);
+  // With a worker the page measures no contour itself: seven new items at once would stop the picture for a
+  // second on a slow phone. A name is there at once, its contour as soon as it has been measured.
+  let carried=0;for(const t of tracks){const old=prior.get(t.id),on=known&&surfaceCall?placed.get(t.id):null;
+   if(on?.class===t.class)t.askedAt=on.askedAt;
+   if(on?.box&&on.class===t.class&&t.form==='whole'&&!t.geometryAmbiguous&&!t.unseen){t.surface=old;t.condition=on.condition;old.box=movedBox(on.box,on.bbox,t.bbox);carried++;continue;}
+   if(known&&surfaceCall){t.surface=null;t.condition=surfaceCondition(null);carried++;continue;}
+   t.surface=extractSurface(source,t,old);t.condition=measureSurface(source,t);if(known&&old?.section&&t.surface)keepPicture(t.surface,old);}
+  if(selected&&!tracks.some(t=>t.id===selected)){selected=null;$('inspector').hidden=true;}const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}
+  if(known)lastGeometry=carried?-Infinity:performance.now();
+  // Rest in proportion to the measured load, as the Anatomiespiegel frame scheduler does.
+  scanPause=waiting?0:Math.min(260,Math.max(30,r.ms*.25));stage.dataset.instanceStats=JSON.stringify({backend:r.backend,at:Math.round(known?roiFrameAt:observedAt),captured:Math.round(observedAt),ms:Math.round(r.ms),verified:r.verified,located:r.located.length,withheld:r.withheld.length,reasons:r.withheld.filter(p=>p.detectorScore>=.3).map(p=>[p.reason,+p.confidence.toFixed(2),...p.bbox.map(Math.round)]),instances:tracks.filter(t=>!t.unseen).map(t=>({id:t.id,class:t.class,form:t.form,confidence:+t.confidence.toFixed(3),bbox:t.bbox.map(Math.round),overlay:t.surface?.origin??null}))});
+  lastScan=performance.now();setStatus(tracks.length?`${tracks.length} ${tracks.length===1?'object':'objecten'}`:'Zoek fruit of groente');renderSoon();
+ }catch(e){console.warn(e);
+  // The failure of an analysis that no longer counts is not one of what is on the screen now: that gets a new worker.
+  if(owner!==pictureOwner())instanceObserver.restart();else{modelError=true;modelState='failed';modelStatus();setStatus('Herkenning niet beschikbaar');}
+ }finally{busy=false;
+  // The camera asks again by itself. A photo does not: the same one once more, or the next one if it had to wait.
+  const again=mode==='photo'?!productMode&&!manualActive&&!manualBox&&owner!==pictureOwner()&&(token===generation||photoDue===pictureOwner()):token!==generation&&mode!=='idle'&&mode!=='paused';
+  photoDue=null;if(again)queueMicrotask(()=>detect(generation));}
+}
+// What a contour is measured from: the pixels of the item in the picture on the screen.
+function surfaceView(source,t){
+ if(!source||!mayHaveContour(t))return null;
  const [iw,ih]=intrinsic(source);const [x,y,w,h]=t.bbox;
  // The crop is fixed in source-pixel projection until another real detection.
  // Preserve a small motion budget around banana tips and radial fruit contours.
@@ -136,29 +248,14 @@ function extractSurface(source,t,previous=null){
  if(x1-x0<12||y1-y0<12||w<12||h<12)return null;const side=ROI_SIDE;
  const shown=source===video?roiFrameGeneration===generation&&roiFrame.width===iw&&roiFrame.height===ih?roiFrame:null:source;
  if(!shown)return null;
- crop.width=side;crop.height=side;cropCtx.drawImage(shown,x0,y0,x1-x0,y1-y0,0,0,side,side);
- const pixels=cropCtx.getImageData(0,0,side,side).data,box=[x0,y0,x1-x0,y1-y0],fitTime=performance.now();
- const makeFit=mask=>{const shape=maskGeometry(mask,box[2]/box[3],[0,0,1,1],t.class==='banana'?42:18),registration=t.class==='banana'?registerBanana(mask,shape,box[2]/box[3]):registerSurface(mask,shape,box[2]/box[3],t.class);return {shape,registration};};
- let mask=surfaceMask(pixels,side,side,t.class),{shape,registration}=makeFit(mask),origin='colour',seed=null;
- // Between detections: prefer the actual current fit; only recover a missing fit
- // from a recent direct mask with observed, distributed pixel correspondences.
- // Do not seed from a transported result or a differently observed detector box.
- const key=JSON.stringify([generation,productGeneration,mode,t.id,t.class,t.seen,...box]),oldSeed=previous?.motionSeed;
- // An observed replacement or gross visibility loss invalidates the current
- // detector observation until a fresh recognition can assign a new track.
- const signature=mask&&appearanceSignature(pixels,side,side,mask),appearance=appearanceDistance(t.signature,signature);
- const continuity=previous?.identityKey===key&&fitTime-previous.fitTime<=200&&previous.origin==='colour'&&previous.mask&&mask?checkSurfaceContinuity(previous.pixels,previous.mask,pixels,mask):null;
- if((mode==='live'||mode==='paused')&&!t.manual&&registration?.valid&&(continuity?.lost||appearance!==null&&appearance>.65)){
-  t.identityLostAt=t.seen;return null;
- }
- if(registration?.valid){
-  if(previous?.registration?.valid&&previous.origin==='colour')registration=stabilizeObservedFit(registration,previous.registration,mask,fitTime,box,previous.fitTime,previous.box);
-  if(mode==='live'&&!t.manual){const direct=seedMotion(pixels,mask);if(direct)seed={key,at:fitTime,direct};}
- }else if(mode==='live'&&!t.manual&&oldSeed?.key===key&&fitTime-oldSeed.at<=200){
-  const moved=transportMotion(oldSeed.direct,pixels);
-  if(moved.valid){const fit=makeFit(moved.mask);if(fit.registration?.valid){mask=moved.mask;shape=fit.shape;registration=fit.registration;origin='colour-motion';seed=oldSeed;}}
- }
- return {pixels,mask,side,box,shape,registration,fitTime,origin,motionSeed:seed,identityKey:key};
+ // A followed crop moves with the item, so two of them compare like with like.
+ const box=[x0,y0,x1-x0,y1-y0],key=JSON.stringify([generation,productGeneration,mode,t.id,t.class,t.seen,...(t.followedAt>=t.seen?['followed']:box)]);
+ const pixels=b=>{crop.width=side;crop.height=side;cropCtx.drawImage(shown,...b,0,0,side,side);return cropCtx.getImageData(0,0,side,side).data;};
+ return {side,box,key,width:iw,height:ih,crop:pixels,mode,observedFrame:source===video?roiFrameTimestamp:generation};
+}
+function extractSurface(source,t,previous=null){
+ const view=surfaceView(source,t);if(!view)return null;const pixels=view.crop(view.box),fit=fitItem({...view,pixels,item:t,previous,fitTime:performance.now()});
+ if(fit.lost){t.identityLostAt=t.seen;return null;}return fit;
 }
 // The optional learned contour is conditioned on an existing detector track only.
 // Pixel snapshots are recaptured before admission and before each overlay draw.
@@ -193,7 +290,45 @@ function refreshResearchContours(time){
  if(changed){const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}if(tracks.length===1&&['roi','motion'].includes(tracks[0].surface?.origin)&&$('status').textContent==='Richt op één banaan')setStatus('1 object');renderTargets();}
  stage.dataset.roiStats=JSON.stringify(roiScheduler.stats);
 }
-function measureSurface(source,t){const surf=t.surface||extractSurface(source,t);if(!surf||!surf.mask||!surf.registration?.valid)return{state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};return visibleSurface(surf.pixels,surf.side,surf.side,t.class,surf.mask);}
+
+// A current-frame refinement may temporarily replace only the displayed surface.
+// The original colour surface always remains the baseline used for identity and
+// motion. A changed frame, detector observation or source restores that baseline.
+function restoreAdaptiveDisplay(t){
+ if(!t.adaptiveBase)return false;
+ t.surface=t.adaptiveBase;t.condition=t.adaptiveBaseCondition;t.adaptiveBase=null;t.adaptiveBaseCondition=null;t.adaptiveEntry=null;return true;
+}
+function resetAdaptiveContour(){
+ if(!adaptiveScheduler)return;
+ adaptiveScheduler.invalidate();let changed=false;for(const t of tracks)if(restoreAdaptiveDisplay(t))changed=true;
+ if(changed)renderTargets();
+}
+function adaptiveSnapshot(t){
+ if(!adaptiveScheduler||!t||productMode||manualActive||t.manual||t.geometryAmbiguous||t.identityLostAt===t.seen||!['photo','paused','live'].includes(mode)||mode==='live'&&performance.now()-t.seen>1100)return null;
+ const source=getSource(),base=t.adaptiveBase||t.surface,frame=source===video?roiFrameTimestamp:generation;
+ if(!source||base?.origin!=='colour'||!base.registration?.valid||!base.mask||!base.pixels||base.observedFrame!==frame||source===video&&roiFrameGeneration!==generation)return null;
+ return {id:t.id,key:JSON.stringify([generation,productGeneration,mode,t.id,t.class,t.seen,base.identityKey]),frame,mode,kind:t.class,signature:t.signature,base};
+}
+function refreshAdaptiveContours(){
+ if(!adaptiveScheduler)return;
+ let changed=false;const requests=[],eligible=tracks.slice(0,3).map(t=>[t,adaptiveSnapshot(t)]).filter(x=>x[1]);
+ adaptiveScheduler.prune(eligible.map(x=>x[0].id));
+ for(const t of tracks){
+  const pair=eligible.find(x=>x[0]===t),s=pair?.[1],c=s?adaptiveScheduler.observe(s):null;
+  if(t.adaptiveBase&&(!c||t.adaptiveEntry!==c)){if(restoreAdaptiveDisplay(t))changed=true;}
+  if(c?.result?.mask&&c.result.registration?.valid&&t.adaptiveEntry!==c){
+   t.adaptiveBase=s.base;t.adaptiveBaseCondition=t.condition;t.adaptiveEntry=c;
+   t.surface={...s.base,mask:c.result.mask,shape:c.result.shape,registration:c.result.registration,origin:'adaptive-observed',motionSeed:null};
+   t.condition=measureSurface(getSource(),t);changed=true;
+  }
+  if(s&&!c)requests.push(s);
+ }
+ if(requests.length){const s=requests[adaptiveCursor%requests.length];if(adaptiveScheduler.request(s,()=>adaptiveSnapshot(tracks.find(t=>t.id===s.id))))adaptiveCursor++;}
+ if(changed){const t=tracks.find(t=>t.id===selected);if(t){lastCondition=t.condition;if(layer==='condition')paintCondition(t);}renderTargets();}
+ stage.dataset.adaptiveStats=JSON.stringify(adaptiveScheduler.stats);
+}
+
+function measureSurface(source,t){return surfaceCondition(t.surface||extractSurface(source,t),t.class);}
 function pick(id){if(productMode)return;const t=tracks.find(x=>x.id===id);if(!t)return;$('manual-pane').hidden=true;$('product-pane').hidden=true;$('layer-tabs').hidden=false;selected=id;part=-1;const f=data.fruits[t.class];moleculeId=f.compounds[0].compound;lastCondition=t.condition||measureSurface(getSource(),t);$('inspector').hidden=false;const rect=stage.getBoundingClientRect();const tag=t.tag;stage.dataset.inspectorTop=String(!!tag&&tag[1]>rect.height*.52&&rect.width<850);$('fruit-label').textContent=f.label;$('fruit-science').textContent=f.scientific+(t.manual?' · zelf gekozen':'');setLayer(layer);renderTargets();}
 function setLayer(name){layer=name;syncLayerRail();if(productMode){renderProductProperties();return;}if(name!=='structure')refViewer.hide();for(const btn of document.querySelectorAll('[data-layer]'))btn.setAttribute('aria-pressed',String(btn.dataset.layer===name));$('structure-pane').hidden=name!=='structure';$('molecule-pane').hidden=name!=='molecules';$('condition-pane').hidden=name!=='condition';$('nutrition-pane').hidden=name!=='nutrition';const t=tracks.find(x=>x.id===selected);if(!t){renderTargets();return;}const f=data.fruits[t.class];if(name==='structure'){if((references[t.class]||exteriorReferences[t.class])&&($('reference-view').hidden||$('reference-view').dataset.kind!==t.class)){$('reference-view').dataset.kind=t.class;refViewer.show(t.class,data.fruits[t.class].referenceKind==='exterior'?'exterior':'interior');}const list=$('layers');list.replaceChildren();f.layers.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.type='button';b.style.setProperty('--part-colour',partColours[v]||'#e4f3f5');b.setAttribute('aria-pressed',String(part===i));b.onclick=()=>{part=i;setLayer('structure')};list.append(b)})}else if(name==='molecules'){paintMolecules(f)}else if(name==='nutrition'){paintNutrition(f)}else paintCondition(t);paintSources(f);renderTargets();}
 function paintMolecules(f){const list=$('molecule-list');list.replaceChildren();for(const link of f.compounds){const c=data.compounds[link.compound],b=document.createElement('button');b.textContent=c.label;b.setAttribute('aria-pressed',String(moleculeId===link.compound));b.onclick=()=>{moleculeId=link.compound;angleX=.3;angleY=.6;paintMolecules(f);paintSources(f)};list.append(b)}const link=f.compounds.find(x=>x.compound===moleculeId)||f.compounds[0],c=data.compounds[link.compound];moleculeId=link.compound;$('molecule-name').textContent=`${c.label} · ${c.formula}`;$('molecule-role').textContent=moleculeRoles[moleculeId]||'';$('molecule-quantity').textContent=link.referenceAmount?`${link.referenceAmount.amount} ${link.referenceAmount.unit} / 100 g · referentie`:'Bekende stof · hoeveelheid onbekend';}
@@ -209,7 +344,7 @@ function offerManual(e){if(productMode||!['live','paused','photo'].includes(mode
  const w=Math.min(iw,ih)*.53,h=w;manualBox=[cap(x-w/2,0,Math.max(0,iw-w)),cap(y-h/2,0,Math.max(0,ih-h)),w,h];
  $('inspector').hidden=false;$('fruit-label').textContent='Welk object?';$('fruit-science').textContent='Zelf kiezen';$('layer-tabs').hidden=true;for(const id of ['structure-pane','molecule-pane','condition-pane','nutrition-pane'])$(id).hidden=true;$('manual-pane').hidden=false;$('source-panel').hidden=true;
 }
-function chooseManual(kind){if(!manualBox||!data.fruits[kind])return;roiScheduler?.invalidate();manualActive=true;const t={id:-1,class:kind,bbox:manualBox,manual:true,seen:performance.now()};t.surface=extractSurface(getSource(),t);t.condition=measureSurface(getSource(),t);tracks=[t];$('source-panel').hidden=false;setStatus('Zelf gekozen');pick(t.id);}
+function chooseManual(kind){if(!manualBox||!data.fruits[kind])return;resetAdaptiveContour();roiScheduler?.invalidate();manualActive=true;const t={id:-1,class:kind,bbox:manualBox,manual:true,seen:performance.now()};t.surface=extractSurface(getSource(),t);t.condition=measureSurface(getSource(),t);tracks=[t];$('source-panel').hidden=false;setStatus('Zelf gekozen');pick(t.id);}
 stage.addEventListener('click',offerManual);for(const b of document.querySelectorAll('[data-manual]'))b.onclick=()=>chooseManual(b.dataset.manual);
 // The compact labels live above the camera and move with each tracked crop.
 // Selection is optional; the section and visible-condition indication are automatic.
@@ -228,7 +363,7 @@ function updateProperties(items){
  const old=new Map([...propertyRoot.children].map(el=>[el.dataset.key,el]));const present=new Set();
  for(const item of items){
   let b=old.get(item.key);if(!b){b=document.createElement('button');b.type='button';b.className='property-label';b.dataset.key=item.key;b.append(document.createElement('span'),document.createElement('small'));propertyRoot.append(b);}
-  present.add(item.key);b.dataset.track=String(item.track??'product');b.style.setProperty('--property',item.colour);b.style.left=item.point[0]+'px';b.style.top=item.point[1]+'px';b.firstChild.textContent=item.name;b.lastChild.textContent=item.detail;b.lastChild.hidden=!item.detail;b.onclick=item.onClick;b.setAttribute('aria-label',item.name+(item.detail?', '+item.detail:''));
+  present.add(item.key);b.dataset.track=String(item.track??'product');b.style.setProperty('--property',item.colour);b.style.translate='';b.style.left=item.point[0]+'px';b.style.top=item.point[1]+'px';say(b.firstChild,item.name);say(b.lastChild,item.detail??'');b.lastChild.hidden=!item.detail;b.onclick=item.onClick;b.setAttribute('aria-label',item.name+(item.detail?', '+item.detail:''));
  }
  for(const [key,b] of old)if(!present.has(key))b.remove();
  propertyRoot.hidden=!scanOn;
@@ -240,7 +375,7 @@ function renderFruitProperties(vw,vh){
   const [x,y,bw,bh]=t.surface.box,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
   const labels=fruitLabels(data,t.class,layer,t.condition);const limit=tracks.length===1||selected===t.id?5:3;
   // Do not lay out labels underneath the inspector.
-  const rect=stage.getBoundingClientRect(),ins=$('inspector');if(!ins.hidden){const r=ins.getBoundingClientRect();occupied.push({x:r.left-rect.left+r.width/2,y:r.top-rect.top+r.height/2,width:r.width,height:r.height})}
+  const ins=$('inspector');if(!ins.hidden){const rect=stage.getBoundingClientRect(),r=ins.getBoundingClientRect();occupied.push({x:r.left-rect.left+r.width/2,y:r.top-rect.top+r.height/2,width:r.width,height:r.height})}
   for(const label of labels.slice(0,limit)){
    const a=cameraPoint(t.surface.registration.anchors[label.anchor]||t.surface.registration.anchors.center,t.surface.box,projection);
    if(a[0]<5||a[0]>vw-5||a[1]<55||a[1]>vh-78)continue;
@@ -258,9 +393,16 @@ function renderFruitProperties(vw,vh){
 function leader(g,a,p,colour){
  const edge=[p[0]+(a[0]<p[0]?-56:56),p[1]];g.save();g.strokeStyle=colour;g.fillStyle=colour;g.lineWidth=1.2;g.beginPath();g.moveTo(...a);g.lineTo(...edge);g.stroke();g.beginPath();g.arc(...a,2.4,0,Math.PI*2);g.fill();g.restore();
 }
+// The research path lays labels out at most once per frame, however many answers came in.
+let layoutDue=false;
+function renderSoon(){if(follower&&mode==='live')layoutDue=true;else renderTargets();}
+// The research path has the measured shape already and only looks for the best point that is on the screen.
+function cutShape(t,surf,aspect,inset,key){return follower&&t.class!=='banana'&&surf.shape?key==='0.00:0.00:1.00:1.00'?surf.shape:visibleShape(surf.mask,surf.shape,inset):maskGeometry(surf.mask,aspect,inset);}
+// Writing the same words again would still make the browser lay out the page again.
+const say=(el,text)=>{if(el.textContent!==text)el.textContent=text;};
 function renderTargets(){
- const source=getSource();if(!source)return;
- const [iw,ih]=intrinsic(source),vw=stage.clientWidth,vh=stage.clientHeight,r=sourceRect(source,vw,vh);if(!r)return;
+ layoutDue=false;overlayOpen=true;const source=getSource();if(!source)return;
+ const [iw,ih]=intrinsic(source),[vw,vh]=stageSize(),r=sourceRect(source,vw,vh);if(!r)return;
  projection={...r,scale:r.width/iw};targetRoot.hidden=!scanOn;
  const old=new Map([...targetRoot.children].map(b=>[Number(b.dataset.id),b])),present=new Set(),occupied=[];
  const sorted=[...tracks].sort((a,b)=>a.id===selected?-1:b.id===selected?1:b.bbox[2]*b.bbox[3]-a.bbox[2]*a.bbox[3]);
@@ -273,41 +415,75 @@ function renderTargets(){
    el=document.createElement('button');el.className='target';el.dataset.id=t.id;el.innerHTML='<span class="target-name"></span><span class="target-anatomy"></span><span class="target-compound"></span><span class="target-meter-title"><span>Versheid</span><strong></strong></span><span class="target-meter"><i></i><i></i><i></i><i></i></span>';
    el.onclick=()=>pick(t.id);targetRoot.append(el);
   }
-  present.add(t.id);el.dataset.contourSource=t.surface?.origin||'none';el.dataset.identityAssociation=t.identityAssociation||'manual';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);el.querySelector('.target-name').textContent=f.label+(t.manual?' · zelf':'');el.querySelector('.target-anatomy').textContent=anatomyText[t.class]||'Structuur';el.querySelector('.target-compound').textContent=(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water');
-  el.querySelector('.target-meter-title strong').textContent=meter.stage===null?'Onbekend':meter.label;el.querySelector('.target-meter').dataset.unknown=String(meter.stage===null);
+  present.add(t.id);el.dataset.contourSource=t.surface?.origin||'none';el.dataset.identityAssociation=t.identityAssociation||'manual';el.dataset.registration=t.surface?.registration?.valid?'registered':'uncertain';el.dataset.registrationReason=t.surface?.registration?.reason||'';el.dataset.landmarks=String(t.surface?.registration?.valid?t.surface.registration.points.length*3:0);say(el.querySelector('.target-name'),f.label+(t.manual?' · zelf':''));say(el.querySelector('.target-anatomy'),anatomyText[t.class]||'Structuur');say(el.querySelector('.target-compound'),(f.referenceKind==='exterior'?'3D-buitenkant':referenceName(t.class))+' · '+(t.class==='orange'?'Citroenzuur':t.class==='apple'?'Appelzuur':'Water'));
+  say(el.querySelector('.target-meter-title strong'),meter.stage===null?'Onbekend':meter.label);el.querySelector('.target-meter').dataset.unknown=String(meter.stage===null);
   [...el.querySelectorAll('.target-meter i')].forEach((b,i)=>{b.style.flexBasis=meter.parts&&meter.stage!==null?meter.parts[i]*100+'%':'0%';b.style.background=peelColours[i]});
   el.setAttribute('aria-label',f.label+(t.manual?' zelf gekozen':'')+', versheidsindicatie: '+meter.label);el.setAttribute('aria-pressed',String(selected===t.id));
   const cw=136,ch=44,surf=t.surface;
+  // Local test instrumentation. Only derived coordinates, not photographs.
+  if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('adaptive-metrics')==='1'){
+   const f=surf?.registration,poly=f?.valid?(f.kind==='radial'?f.boundary:[...f.points.map(v=>v.left),...f.points.map(v=>v.right).reverse()]):null;
+   el.dataset.metricPolygon=JSON.stringify(poly?.map(([u,v])=>[(surf.box[0]+u*surf.box[2])/iw,(surf.box[1]+v*surf.box[3])/ih])||[]);
+   el.dataset.metricBox=JSON.stringify(t.bbox.map((v,i)=>v/(i%2===0?iw:ih)));
+   el.dataset.metricClass=t.class;
+  }
   const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((vw-18-left)/fw,0,1),cap((vh-90-top)/fh,0,1)];
-  if(surf?.mask){surf.sectionShape=maskGeometry(surf.mask,fw/fh,inset);surf.visibleKey=inset.map(v=>v.toFixed(2)).join(':');}
+  // The same contour in the same view has the same shape; only a new one or another cut-off is worked out.
+  if(surf?.mask){const key=inset.map(v=>v.toFixed(2)).join(':');if(!follower||!surf.sectionShape||surf.visibleKey!==key)surf.sectionShape=cutShape(t,surf,fw/fh,inset,key);surf.visibleKey=key;}
   const a=surf?.registration?.valid?surf.registration.anchors.center:surf?.sectionShape?.anchor||[.5,.55],anchor=[left+a[0]*fw,top+a[1]*fh];
   const radius=surf?.sectionShape?cap(Math.min(fw,fh)*surf.sectionShape.peak/surf.side,12,110):18;
   const options=[[anchor[0]+radius+cw/2+8,anchor[1]],[anchor[0]-radius-cw/2-8,anchor[1]],[anchor[0],anchor[1]+radius+ch/2+8],[anchor[0],anchor[1]-radius-ch/2-8]];
   const candidates=options.map(([a,b])=>[cap(a,cw/2+6,vw-cw/2-6),cap(b,63+ch/2,vh-82-ch/2)]);
   const cost=([a,b])=>{const dx=Math.max(0,Math.abs(a-anchor[0])-cw/2),dy=Math.max(0,Math.abs(b-anchor[1])-ch/2);return occupied.reduce((v,o)=>v+Math.max(0,cw-Math.abs(a-o[0]))*Math.max(0,ch-Math.abs(b-o[1]))*10,0)+Math.max(0,radius-Math.hypot(dx,dy))*55+Math.hypot(a-anchor[0],b-anchor[1])};
-  candidates.sort((a,b)=>cost(a)-cost(b));const point=candidates[0];occupied.push(point);t.tag=point;
-  el.style.left=point[0]+'px';el.style.top=point[1]+'px';if(surf?.registration?.valid){el.dataset.anchor=JSON.stringify(cameraPoint(surf.registration.anchors.center,surf.box,projection));el.dataset.endpoints=JSON.stringify(surf.registration.endpoints.map(p=>cameraPoint(p,surf.box,projection)));}else{delete el.dataset.anchor;delete el.dataset.endpoints;}
+  // A followed label keeps its side of the item unless another one is clearly better.
+  const usual=follower&&t.side!==undefined?candidates[t.side]:null,ranked=[...candidates].sort((a,b)=>cost(a)-(a===usual?30:0)-cost(b)+(b===usual?30:0)),point=ranked[0];if(follower)t.side=candidates.indexOf(point);occupied.push(point);t.tag=point;
+  t.place={anchor,a,point,el,lines:null};el.style.translate='';el.style.left=point[0]+'px';el.style.top=point[1]+'px';if(surf?.registration?.valid){el.dataset.anchor=JSON.stringify(cameraPoint(surf.registration.anchors.center,surf.box,projection));el.dataset.endpoints=JSON.stringify(surf.registration.endpoints.map(p=>cameraPoint(p,surf.box,projection)));}else{delete el.dataset.anchor;delete el.dataset.endpoints;}
  }
  for(const [id,el] of old)if(!present.has(id))el.remove();
  renderFruitProperties(vw,vh);
 }
+// Between two layouts: labels, lines and contour go with the item in every new camera frame, so
+// nothing on the screen is older than the picture under it. No new layout, no new decision.
+function moveLabels(){
+ if(!projection||productMode)return;const source=getSource(),[iw,ih]=intrinsic(source),[vw,vh]=stageSize();
+ for(const t of tracks){const p=t.place;if(!p||!t.tag||t.unseen||!(t.followedAt>=t.seen))continue;
+  const [x,y,w,h]=t.surface?.box||t.bbox,s=projection.scale,dx=projection.x+(x+p.a[0]*w)*s-p.anchor[0],dy=projection.y+(y+p.a[1]*h)*s-p.anchor[1];
+  t.tag=[cap(p.point[0]+dx,74,vw-74),cap(p.point[1]+dy,85,vh-104)];p.el.style.translate=`${(t.tag[0]-p.point[0]).toFixed(1)}px ${(t.tag[1]-p.point[1]).toFixed(1)}px`;
+  if(p.el.dataset.metricBox)p.el.dataset.metricBox=JSON.stringify(t.bbox.map((v,i)=>v/(i%2===0?iw:ih)));
+  p.lines??=(t.propertyLines||[]).map(v=>({v,point:v.point,anchor:v.anchor,el:[...propertyRoot.children].find(b=>b.dataset.key===v.key)}));
+  for(const l of p.lines){l.v.point=[l.point[0]+dx,l.point[1]+dy];l.v.anchor=[l.anchor[0]+dx,l.anchor[1]+dy];if(l.el)l.el.style.translate=`${dx.toFixed(1)}px ${dy.toFixed(1)}px`;}
+ }
+}
 function drawOverlay(time){
  const {w,h}=size();ctx.clearRect(0,0,w,h);if(!scanOn)return;if(productMode){if(productBox)for(const v of productLines)leader(ctx,v.anchor,v.point,v.colour);return;}if(!projection)return;
+ // On a slow device a frame begins long before it is drawn: the age of a name counts by the clock.
+ const now=follower?Math.max(time,performance.now()):time,drawUntil=performance.now()+PIECE_MS,wanted=[];let finished=0;
  for(const t of tracks){
-  const tagElement=targetRoot.querySelector('[data-id="'+t.id+'"]');const stale=t.identityLostAt===t.seen||mode==='live'&&time-t.seen>1250;for(const b of propertyRoot.querySelectorAll('[data-track="'+t.id+'"]'))b.hidden=stale;if(stale){if(tagElement)tagElement.hidden=true;continue;}if(tagElement)tagElement.hidden=false;
+  const tagElement=targetRoot.querySelector('[data-id="'+t.id+'"]');const stale=t.identityLostAt===t.seen||t.unseen||mode==='live'&&!isCurrent(t,now,1250);for(const b of propertyRoot.querySelectorAll('[data-track="'+t.id+'"]'))b.hidden=stale;if(stale){if(tagElement)tagElement.hidden=true;continue;}if(tagElement)tagElement.hidden=false;
   const surf=t.surface,active=t.id===selected,[x,y,bw,bh]=surf?.box||t.bbox,s=projection.scale,left=projection.x+x*s,top=projection.y+y*s,fw=bw*s,fh=bh*s;
+  if(left+fw<0||left>w||top+fh<0||top>h)continue;
   if(fw<14||fh<14||!surf?.mask||!surf.shape||!surf.registration?.valid)continue;
-  const ew=Math.round(Math.max(28,Math.min(280,fw))),eh=Math.round(Math.max(28,Math.min(280,fh)));
-  const inset=[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)];
+  // A followed contour moves every frame. Its picture is drawn once per measured contour and then
+  // only placed and scaled; drawing it anew for each pixel of movement costs more than the rest.
+  let raster=t.followedAt>=t.seen&&Math.abs(fw/surf.raster?.fw-1)<.1?surf.raster:null;
+  if(!raster)raster=surf.raster={fw,ew:Math.round(Math.max(28,Math.min(280,fw))),eh:Math.round(Math.max(28,Math.min(280,fh))),inset:[cap((18-left)/fw,0,1),cap((65-top)/fh,0,1),cap((w-18-left)/fw,0,1),cap((h-90-top)/fh,0,1)]};
+  const {ew,eh,inset}=raster;
   const interactive=t.class!=='banana'&&active&&layer==='structure'&&!refViewer.root.hidden&&['ct','slices','mesh'].includes(refViewer.canvas.dataset.mode)&&refViewer.render&&refViewer.root.dataset.kind===t.class;const img=interactive?refViewer.canvas:referenceImage(t.class,()=>{for(const t1 of tracks)if(t1.surface)t1.surface.sectionKey=null;});const tinted=['apple','pear','lemon'].includes(t.class);const sectionKey=[ew,eh,active,part,!!img,interactive?refViewer.version:0,...inset.map(v=>v.toFixed(2))].join(':');
-  if(surf.sectionKey!==sectionKey){
-   const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:maskGeometry(surf.mask,fw/fh,inset);if(!shape)continue;
+  // Followed items: a new picture takes several frames in small pieces, meanwhile the one from the
+  // previous measurement stays on the item. Following never waits for drawing.
+  const sliced=follower&&t.followedAt>=t.seen&&(surf.section||surfaceCall)&&surf.sectionShape&&!interactive&&img&&t.class!=='banana'&&!(!tinted&&active&&layer==='structure'&&part>=0)&&data.fruits[t.class].referenceKind!=='exterior';let ready=true;
+  if(sliced&&surf.sectionKey!==sectionKey&&surfaceCall&&!(surf.job?.key===sectionKey&&surf.job.work)){ready=false;wanted.push({surf,key:sectionKey,image:img,kind:t.class,fit:surf.registration,width:ew,height:eh,options:{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class}});}
+  else if(sliced&&surf.sectionKey!==sectionKey&&(finished||drawUntil<=performance.now()))ready=false;else if(sliced&&surf.sectionKey!==sectionKey){if(surf.job?.key!==sectionKey)surf.job={key:sectionKey,work:warpReferenceJob(img,surf.registration,ew,eh,{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class})};ready=!surf.job.work||surf.job.work.step(Math.max(1,drawUntil-performance.now()));}
+  if(!ready)overlayOpen=true;
+  if(surf.sectionKey!==sectionKey&&ready){finished++;
+   const shape=surf.visibleKey===inset.map(v=>v.toFixed(2)).join(':')?surf.sectionShape:cutShape(t,surf,fw/fh,inset);if(!shape)continue;
    surf.sectionShape=shape;surf.section=document.createElement('canvas');surf.section.width=ew;surf.section.height=eh;
    const g=surf.section.getContext('2d');if(data.fruits[t.class].referenceKind==='exterior'){g.clearRect(0,0,ew,eh);g.strokeStyle='#c2eff6dc';g.lineWidth=1.5;const pts=surf.registration.boundary||surf.registration.points.map(p=>p.left).concat([...surf.registration.points].reverse().map(p=>p.right));if(pts.length){g.beginPath();for(let i=0;i<pts.length;i++){const [x,y]=pts[i];if(i===0)g.moveTo(x*ew,y*eh);else g.lineTo(x*ew,y*eh);}g.closePath();g.stroke();}}else if((t.class==='banana'||!img||(!tinted&&active&&layer==='structure'&&part>=0))&&data.fruits[t.class])renderSection(g,maskCanvas,surf.mask,shape,t.class,ew,eh,active,part,surf.registration);else if(img){
-    g.globalAlpha=.88;warpReference(g,img,surf.registration,ew,eh,{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class});g.globalAlpha=1;
+    g.globalAlpha=.88;if(sliced&&surf.job?.work)g.putImageData(new ImageData(surf.job.work.data,ew,eh),0,0);else warpReference(g,img,surf.registration,ew,eh,{palette:tinted,part:active&&layer==='structure'?part:-1,kind:t.class});g.globalAlpha=1;
     maskCanvas.width=surf.side;maskCanvas.height=surf.side;const alpha=new Uint8ClampedArray(surf.side*surf.side*4);for(let i=0;i<surf.mask.mask.length;i++)alpha[i*4+3]=surf.mask.mask[i];maskCanvas.getContext('2d').putImageData(new ImageData(alpha,surf.side,surf.side),0,0);g.globalCompositeOperation='destination-in';g.drawImage(maskCanvas,0,0,ew,eh);g.globalCompositeOperation='source-over';
-   }surf.sectionKey=sectionKey;
+   }surf.sectionKey=sectionKey;surf.job=null;surf.drawn=surf.registration;
   }
+  if(!surf.section||!surf.sectionShape)continue;
   ctx.drawImage(surf.section,left,top,fw,fh);
   const [ax,ay]=surf.registration?.valid?surf.registration.anchors.center:surf.sectionShape.anchor,px=left+ax*fw,py=top+ay*fh;
   for(const v of t.propertyLines||[])leader(ctx,v.anchor,v.point,v.colour);
@@ -321,9 +497,24 @@ function drawOverlay(time){
    ctx.save();ctx.globalAlpha=.95;moleculeGlyph(ctx,data.compounds[id],mx,my,radius,time);ctx.restore();
   }
  }
+ if(wanted.length&&!unmeasured())drawApart(wanted);
+}
+// Sections are drawn by the same worker as the contours, with one request out for both together.
+// `workerDraws`: the worker can cut the items out of one copy of the picture.
+let workerDraws=typeof createImageBitmap==='function'&&typeof OffscreenCanvas==='function';const sentReferences=new Set();
+// An item on the screen without any contour yet goes before the drawing of others.
+const unmeasured=()=>!!surfaceCall&&tracks.some(k=>k.askedAt===undefined&&!k.surface&&!k.unseen&&isCurrent(k,performance.now(),1100)&&inSight(k,getSource()));
+async function drawApart(wanted){
+ if(surfaceOut||!surfaceCall)return;const token=generation,since=pauses,draws=wanted.slice(0,3),kind=draws[0].kind,first=!sentReferences.has(kind);surfaceOut=true;
+ // A reference picture is sent once; what needs another one waits for the next request.
+ const now=draws.filter(d=>d.kind===kind||sentReferences.has(d.kind));
+ try{const picture=first?texture(now[0].image):null,answer=await surfaceCall({draws:now.map(({fit,width,height,options,kind})=>({fit,width,height,options,kind})),...(picture?{reference:{kind,picture}}:{})});
+  sentReferences.add(kind);if(token!==generation||since!==pauses)return;
+  now.forEach((d,i)=>{const data=answer.drawn[i];d.surf.job={key:d.key,work:data?{data,step:()=>true}:null};if(!data)d.surf.sectionKey=d.key;});
+ }catch(e){console.warn(e);surfaceCall=null;}finally{surfaceOut=false;}
 }
 function openProduct(){stage.dataset.inspectorTop='false';refViewer.hide();$('inspector').hidden=false;$('fruit-label').textContent=product?.name||'Product';$('fruit-science').textContent=product?.brand||'Barcode';$('manual-pane').hidden=true;$('layer-tabs').hidden=true;$('structure-pane').hidden=true;$('molecule-pane').hidden=true;$('condition-pane').hidden=true;$('nutrition-pane').hidden=true;$('product-pane').hidden=false;$('source-panel').hidden=true;$('product-status').textContent=product?'Bron: Open*Facts':'Richt de camera op de barcode of voer deze in.';if(!product)$('product-details').hidden=true;}
-function toggleProduct(auto=false){roiScheduler?.invalidate();automaticProduct=auto===true&&!productMode;if(!automaticProduct)autoBarcodeDisabledUntil=performance.now()+2000;productMode=!productMode;productLines=[];propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';syncLayerRail();productGeneration++;productBusy=false;product=null;productCode=null;productBox=null;productTag.hidden=true;stage.classList.toggle('product-active',productMode);$('product-mode').setAttribute('aria-pressed',String(productMode));tracks=[];selected=null;targetRoot.replaceChildren();if(productMode){openProduct();setStatus('Productscan');if(!automaticProduct&&(mode==='photo'||mode==='live'))scanBarcode();}else{clear();setStatus(mode==='idle'?'Klaar':'Scannen…');if(mode==='paused')pause();if(mode==='live'||mode==='photo')detect(generation);}}
+function toggleProduct(auto=false){resetAdaptiveContour();roiScheduler?.invalidate();automaticProduct=auto===true&&!productMode;if(!automaticProduct)autoBarcodeDisabledUntil=performance.now()+2000;productMode=!productMode;productLines=[];propertyRoot.replaceChildren();layer=productMode?'nutrition':'structure';syncLayerRail();productGeneration++;productBusy=false;product=null;productCode=null;productBox=null;productTag.hidden=true;stage.classList.toggle('product-active',productMode);$('product-mode').setAttribute('aria-pressed',String(productMode));tracks=[];selected=null;targetRoot.replaceChildren();if(productMode){openProduct();setStatus('Productscan');if(!automaticProduct&&(mode==='photo'||mode==='live'))scanBarcode();}else{clear();setStatus(mode==='idle'?'Klaar':'Scannen…');if(mode==='paused')pause();if(mode==='live'||mode==='photo')detect(generation);}}
 async function scanBarcode(){if(!productMode||productBusy||autoBarcodeBusy===pictureOwner()||mode==='idle'||mode==='paused')return;const source=getSource();if(!source||awaiting()&&source===video)return;const [iw,ih]=intrinsic(source);if(!iw||!ih)return;barcodeAt=performance.now();productBusy=cameraLookup=true;const owner=pictureOwner();try{const scale=Math.min(1,1000/Math.max(iw,ih));barcodeCanvas.width=Math.round(iw*scale);barcodeCanvas.height=Math.round(ih*scale);barcodeCtx.drawImage(source,0,0,barcodeCanvas.width,barcodeCanvas.height);barcodeReader??=new LocalBarcodeReader();const result=await barcodeReader.read(barcodeCanvas);if(owner!==pictureOwner()||!productMode||!result)return;const b=result.bbox,box=b?{x:(b.x+b.width/2)/scale,y:(b.y+b.height/2)/scale}:null;if(result.code===productCode&&product){productBox=box;productSeen=performance.now();positionProductTag();renderProductProperties();}else if(result.code!==productCode){await loadProduct(result.code,box,true);}}finally{if(owner===pictureOwner())productBusy=false;}}
 // Barcodes are read without a mode switch. A verified identity wins over a
 // generic produce detector; failed/unknown codes never invent product records.
@@ -343,7 +534,7 @@ const pictureCount=()=>{const n=video.getVideoPlaybackQuality?.()?.totalVideoFra
 function awaitPicture(){
  const from=performance.now(),mine=awaitingPicture=stretch(),judge=pictureClock.resumed(from,video.srcObject);
  let heard=video.requestVideoFrameCallback?from:-Infinity,counted=pictureCount()??0;
- const waits=()=>awaitingPicture===mine&&mine===stretch(),done=()=>{awaitingPicture=null;roiFrameGeneration=-1;};
+ const waits=()=>awaitingPicture===mine&&mine===stretch(),done=()=>{awaitingPicture=null;roiFrameGeneration=-1;follower?.reset();};
  const see=(_,meta)=>{if(!waits())return;heard=performance.now();counted=pictureCount()??0;if(judge.see(heard,meta?.captureTime))done();else video.requestVideoFrameCallback(see);};
  // Without that signal, or when it stays away for a second, the pictures the browser counts are what there is.
  // Without a count too, nothing on this camera can show that a picture is new: it is opened again, once.
@@ -380,28 +571,110 @@ function drawMolecule(time){if($('molecule-pane').hidden||$('inspector').hidden|
 moleculeCanvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];spin=false;moleculeCanvas.setPointerCapture?.(e.pointerId)});moleculeCanvas.addEventListener('pointermove',e=>{if(!drag)return;angleY+=(e.clientX-drag[0])*.012;angleX+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY]});for(const evt of ['pointerup','pointercancel','lostpointercapture'])moleculeCanvas.addEventListener(evt,()=>{drag=null});
 let lastGeometry=0;
 function refreshGeometry(time){
- if(mode!=='live'||productMode||time-lastGeometry<120)return;
+ if(mode!=='live'||productMode||time-lastGeometry<geometryRest)return;
+ if(surfaceCall)return measureApart(time);
  lastGeometry=time;const source=getSource();if(!source||busy&&tracks.length===0)return;
  let touched=false;for(const t of tracks.slice(0,3)){
-  if(time-t.seen>1100)continue;
-  const prev=t.surface,newSurf=extractSurface(source,t,prev);
-  if(!newSurf){t.surface=null;t.condition={state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};if(t.identityLostAt===t.seen&&selected===t.id){selected=null;refViewer.hide();$('inspector').hidden=true;}touched=true;continue;}
-  if(prev?.registration?.valid&&newSurf.registration?.valid){
-   const image=(s,p)=>[s.box[0]+p[0]*s.box[2],s.box[1]+p[1]*s.box[3]];
-   const a=image(prev,prev.registration.anchors.center),b=image(newSurf,newSurf.registration.anchors.center);
-   if(Math.hypot(a[0]-b[0],a[1]-b[1])>Math.max(t.bbox[2],t.bbox[3])*.32)newSurf.registration={valid:false,reason:'identity-jump',points:[],anchors:{}};
-  }
-  t.surface=newSurf;t.condition=measureSurface(source,t);touched=true;
+  if(!isCurrent(t,time,1100))continue;
+  restoreAdaptiveDisplay(t);const prev=t.surface,newSurf=extractSurface(source,t,prev);placeSurface(t,prev,newSurf,newSurf&&(()=>measureSurface(source,t)));touched=true;
  }
  if(touched)renderTargets();
 }
-let lastOverlay=0;function loop(t){if(mode==='live'||mode==='paused')drawFeed();if(t-lastOverlay>=32){if(!awaiting()){refreshGeometry(t);refreshResearchContours(t);}drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>650)discoverBarcode();if(!busy&&!modelError&&t-lastScan>260)detect(generation);}requestAnimationFrame(loop);}
-function pause(){resetResearchContour();for(const t of tracks){t.lastDirectRoi=null;if(t.surface)t.surface.motionSeed=null;}if(mode==='paused'&&(manualActive||manualBox)){clear();}if(mode==='live'){mode='paused';pauses++;dropCameraLookup();video.pause();drawFeed();
+function placeSurface(t,prev,newSurf,condition){
+ if(!newSurf){t.surface=null;t.condition={state:'unknown',reason:'oppervlak niet betrouwbaar herkenbaar'};if(t.identityLostAt===t.seen&&selected===t.id){selected=null;refViewer.hide();$('inspector').hidden=true;}return;}
+ if(prev?.registration?.valid&&newSurf.registration?.valid){
+  const image=(s,p)=>[s.box[0]+p[0]*s.box[2],s.box[1]+p[1]*s.box[3]];
+  const a=image(prev,prev.registration.anchors.center),b=image(newSurf,newSurf.registration.anchors.center);
+  if(Math.hypot(a[0]-b[0],a[1]-b[1])>Math.max(t.bbox[2],t.bbox[3])*.32)newSurf.registration={valid:false,reason:'identity-jump',points:[],anchors:{}};
+ }
+ if(follower&&prev?.section&&t.followedAt>=t.seen)keepPicture(newSurf,prev);
+ t.surface=newSurf;t.condition=condition();
+}
+function inSight(t,source){const [w,h]=stageSize(),r=sourceRect(source,w,h),[iw]=intrinsic(source),[x,y,bw,bh]=t.bbox,s=r?.width/iw;return !r||r.x+(x+bw)*s>=0&&r.x+x*s<=w&&r.y+(y+bh)*s>=0&&r.y+y*s<=h;}
+// The same measurement in a worker, one at a time. Its answer belongs to the picture it was taken from:
+// the contour moves with the item to where that is by now. It is dropped when the item has been analysed
+// anew, lost or measured otherwise in the meantime, or after a pause or another source.
+let surfaceOut=false;
+async function measureApart(time){
+ if(surfaceOut)return;const source=getSource(),token=generation,since=pauses,jobs=[];if(source!==video||busy&&!tracks.length)return;const began=performance.now();lastGeometry=time;
+ // In turns, the longest ago first. What lies outside the visible part of the picture can wait.
+ const due=tracks.filter(t=>isCurrent(t,time,1100)&&!t.unseen&&inSight(t,source)).sort((a,b)=>(a.askedAt??-1)-(b.askedAt??-1)),most=workerDraws?Math.max(3,due.filter(t=>t.askedAt===undefined).length):3;due.length=Math.min(due.length,most);
+ for(const t of due){t.askedAt=time;const prev=t.surface,view=surfaceView(source,t);if(!view){placeSurface(t,prev,null);jobs.push({t,gone:true});continue;}
+  const {crop,...rest}=view,wide=t.neighbours&&wideBox(t.bbox,view.width,view.height),crops=[view.box,...wide?[wide]:[]].map(box=>workerDraws?{box}:{box,pixels:crop(box)});
+  const old=prev&&{pixels:prev.pixels,mask:prev.mask,registration:prev.registration,box:prev.box,fitTime:prev.fitTime,origin:prev.origin,motionSeed:prev.motionSeed,identityKey:prev.identityKey};
+  jobs.push({t,prev,seen:t.seen,bbox:t.bbox,job:{...rest,crops,fitTime:performance.now(),previous:old,item:{class:t.class,bbox:t.bbox,signature:t.signature,manual:t.manual,neighbours:t.neighbours}}});
+ }
+ if(jobs.some(j=>j.gone))renderSoon();const asked=jobs.filter(j=>j.job);if(!asked.length)return;surfaceOut=true;
+ // One copy of the picture as it is now, taken before anything can change it; the worker cuts the items out.
+ try{const picture=workerDraws?createImageBitmap(roiFrame):null,sent=performance.now()-began,image=await picture,answer=await surfaceCall({jobs:asked.map(j=>j.job),...(image?{picture:image}:{})},image?[image]:asked.flatMap(j=>j.job.crops.map(c=>c.pixels.buffer)));
+  if(answer.unsupported){workerDraws=false;lastGeometry=-Infinity;return;}const {fits,ms}=answer;if(token!==generation||since!==pauses||mode!=='live'||productMode)return;
+  // One new contour per frame: each brings a layout and a first drawing. What changed meanwhile is asked again.
+  let spent=0;for(let i=0;i<asked.length;i++){let {t,prev,seen,bbox}=asked[i];
+   if(i){await new Promise(requestAnimationFrame);if(token!==generation||since!==pauses||mode!=='live'||productMode)return;}
+   // Overtaken by a newer analysis. If the item was in view all along and still has no contour under its number,
+   // this one goes along to where the item is now, as a contour already shown does. Otherwise it is dropped, also
+   // when the newer analysis no longer calls the item whole, or cannot tell its outline from another's.
+   if(!tracks.includes(t)&&!prev&&!t.unseen){const next=tracks.find(k=>k.id===t.id);if(next&&!next.surface&&next.class===t.class&&mayHaveContour(next)&&isCurrent(next,performance.now(),1100)){t=next;seen=t.seen;}}
+   if(!tracks.includes(t)||t.seen!==seen||(t.surface??null)!==(prev??null)||t.unseen){const next=tracks.find(k=>k.id===t.id);if(next&&!next.surface)next.askedAt=undefined;continue;}const start=performance.now(),{surface,condition}=fits[i];
+   if(surface.lost){t.identityLostAt=t.seen;placeSurface(t,prev,null);}
+   else{surface.box=movedBox(surface.box,bbox,t.bbox);placeSurface(t,prev,surface,()=>surface.registration?.valid?condition:surfaceCondition(null));}
+   renderSoon();spent+=performance.now()-start;
+  }
+  geometryRest=measureRest(Math.max(sent+spent,ms/2));
+ }catch(e){console.warn(e);surfaceCall=null;}finally{surfaceOut=false;}
+}
+// Followed contours stay in place without being measured anew, so on a slow phone measuring takes at
+// most about a quarter of the time and leaves the rest to following. Other paths keep 120 ms.
+// Looking for a barcode is a block of work while a fruit is followed. It keeps its 650 ms where that is
+// quick, and otherwise rests fifteen times what it cost the page or five times what it cost a worker,
+// which shares the processor with everything else. At most 4 s.
+let barcodeRest=650;
+// A new measurement of a followed item starts with the picture it had. Where the contour is the same
+// to within 1.5% of the item, that picture also remains: drawing it again would show nothing new.
+function keepPicture(next,old){
+ next.section=old.section;next.sectionShape??=old.sectionShape;const a=next.registration,b=old.drawn;next.drawn=b;
+ if(a?.kind==='radial'&&b?.kind==='radial'&&old.raster&&old.sectionKey&&[a.center,...a.boundary].every((p,i)=>{const q=i?b.boundary[i-1]:b.center;return Math.hypot(p[0]-q[0],p[1]-q[1])<.015;})){next.raster=old.raster;next.sectionKey=old.sectionKey;next.visibleKey=old.visibleKey;}
+}
+const PIECE_MS=6;let geometryRest=120;const measureRest=ms=>cap(.5*geometryRest+.5*ms*4,120,600);
+let lastOverlay=0,placedFrame=-1;function loop(t){frameSize=[stage.clientWidth,stage.clientHeight];if(mode==='live'||mode==='paused')drawFeed();if(follower&&mode==='live'&&!productMode&&!awaiting())return followLoop(t);
+ if(t-lastOverlay>=32){if(!awaiting()){refreshGeometry(t);refreshResearchContours(t);refreshAdaptiveContours();}drawOverlay(t);drawMolecule(t);if(productMode)positionProductTag();lastOverlay=t;}if(productMode&&mode==='live'){if(automaticProduct&&!productBusy&&productSeen&&t-productSeen>2500){toggleProduct(false);autoBarcodeDisabledUntil=t+400;}else if(t-barcodeAt>450)scanBarcode();}else if(!productMode&&mode==='live'){if(t-autoBarcodeAt>barcodeRest)discoverBarcode();if(!busy&&!modelError&&t-lastScan>scanPause)detect(generation);}frameSize=null;requestAnimationFrame(loop);}
+// The research path, live. First what keeps the picture right: labels and contours on the newest frame. Then at
+// most ONE larger piece of work: reading a frame for the analysis, for contours or for a barcode. They never
+// meet in one frame, and the one that has waited longest beyond its own rest goes first, so none starves.
+// On a slow device a frame without any larger work follows each one with, except for an analysis that names
+// on the screen are waiting for.
+let heavyAt=0,frameCost=0,previousFrame=0,answerAge=0;
+// overlayOpen: a section still has to be drawn, or the labels were placed anew.
+let overlayOpen=true,overlayDrawn='',lastMolecule=0;
+function overlayState(){const now=performance.now();let s=scanOn+'|'+layer+'|'+part+'|'+selected+'|'+stageSize().join('x');for(const t of tracks)s+='|'+t.id+(t.identityLostAt===t.seen||t.unseen||!isCurrent(t,now,1250)?'-':'+')+(t.surface?.section?t.surface.sectionKey:'')+(t.surface?.registration?.valid?'r':'');return s;}
+const toRead=['apple','orange','carrot'].filter(k=>references[k]?.fallback);
+function followLoop(t){
+ const begun=performance.now(),fresh=roiFrameAt!==placedFrame;frameCost+=(Math.min(400,t-previousFrame)-frameCost)*.2;previousFrame=t;
+ if(layoutDue){renderTargets();placedFrame=roiFrameAt;}else if(fresh){placedFrame=roiFrameAt;moveLabels();}
+ // Between two camera pictures the drawing on the screen is still right, unless something else in it changed. Whether
+ // a name is still recent enough is looked at in every frame.
+ if(fresh||t-lastOverlay>=32&&(overlayOpen||layer==='molecules'||!refViewer.root.hidden||overlayState()!==overlayDrawn)){overlayOpen=false;drawOverlay(t);overlayDrawn=overlayState();lastOverlay=t;}
+ if(t-lastMolecule>=32){drawMolecule(t);lastMolecule=t;}
+ const jobs=[];
+ // The reference pictures are read once. Before the first name there is time for it; afterwards it holds up a frame.
+ if(toRead.length&&surfaceCall&&!tracks.length){const img=referenceImage(toRead[0]);if(img){toRead.shift();texture(img);}}
+ // An answer describes a picture that is `answerAge` old by then. On a slow device the next analysis therefore
+ // starts at once: a name must be confirmed well before it is too old to be shown.
+ const oldest=Math.max(0,...tracks.map(k=>t-k.seen)),urgent=!scanPause||oldest>=900||!!tracks.length&&oldest+answerAge>1200;if(!busy&&!modelError&&(urgent||t-lastScan>scanPause))jobs.push({late:urgent?9.5:.5+(t-lastScan-scanPause)/300,run:()=>{detect(generation);}});
+ // A contour moves with its item, so measuring it again can wait; where the item is cannot. When frames take
+ // longer than a camera picture lasts, the rest between two measurements grows with them, up to 1.2 s.
+ const first=unmeasured(),rest=Math.min(1200,geometryRest*Math.max(1,(frameCost/40)**2));
+ if(!surfaceOut&&(first||t-lastGeometry>=rest))jobs.push({late:first?1.5:(t-lastGeometry-rest)/Math.max(120,rest),run(){const before=lastGeometry;if(first)lastGeometry=-Infinity;refreshGeometry(t);if(!surfaceCall&&lastGeometry!==before)geometryRest=measureRest(performance.now()-begun);}});
+ if(t-autoBarcodeAt>barcodeRest)jobs.push({late:(t-autoBarcodeAt-barcodeRest)/barcodeRest,run(){const start=performance.now();discoverBarcode();barcodeRest=cap(Math.max((performance.now()-start)*15,(barcodeReader?.workMs??0)*5),650,4000);}});
+ jobs.sort((a,b)=>b.late-a.late);const job=jobs[0];if(job&&(frameCost<50||heavyAt!==1||job.late>=9)){job.run();heavyAt=1;}else heavyAt=0;
+ frameSize=null;requestAnimationFrame(loop);
+}
+function pause(){resetAdaptiveContour();resetResearchContour();for(const t of tracks){t.lastDirectRoi=null;if(t.surface)t.surface.motionSeed=null;}if(mode==='paused'&&(manualActive||manualBox)){clear();}if(mode==='live'){mode='paused';pauses++;dropCameraLookup();video.pause();drawFeed();
  if(!productMode){for(const t of tracks){t.surface=extractSurface(video,t);t.condition=measureSurface(video,t);}if(selected&&!tracks.some(t=>t.id===selected&&t.identityLostAt!==t.seen)){selected=null;refViewer.hide();$('inspector').hidden=true;}renderTargets();}
- setStatus('Gepauzeerd');}else if(mode==='paused'){if(productMode)productBox=null;productLines=[];renderProductProperties();mode='live';awaitPicture();video.play().catch(()=>{});lastScan=0;setStatus('Scannen…');}show();}
+ setStatus('Gepauzeerd');}else if(mode==='paused'){if(productMode)productBox=null;productLines=[];renderProductProperties();mode='live';if(instanceObserver)follower.reset();if(instanceObserver&&!productMode){instanceTracker.reset();tracks=[];selected=null;lastCondition=null;projection=null;refViewer.hide();$('inspector').hidden=true;stage.dataset.inspectorTop='false';targetRoot.replaceChildren();propertyRoot.replaceChildren();delete stage.dataset.instanceStats;}awaitPicture();video.play().catch(()=>{});lastScan=0;setStatus('Scannen…');}show();}
 $('product-mode').onclick=()=>toggleProduct(false); $('barcode-reset').onclick=resetProduct; $('barcode-form').onsubmit=e=>{e.preventDefault();const code=validGTIN($('barcode-input').value); if(!code){$('product-status').textContent='Controleer de barcode';return;}loadProduct(code,null);};
-$('retry').onclick=retryModel;$('start').onclick=()=>{if(modelError)modelError=false;switchCamera()};$('rail-camera').onclick=switchCamera;$('freeze').onclick=pause;$('sample').onclick=$('sample-scan').onclick=()=>usePhoto(rel('fixtures/banana-single.jpg'));$('upload').onclick=$('upload-start').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files?.[0];if(f){if(f.size>20*1024*1024){setStatus('Foto maximaal 20 MB');return;}usePhoto(URL.createObjectURL(f),true)}e.target.value=''};$('scan-layer').onclick=()=>openDock('view-dock');$('close-inspector').onclick=()=>{if(productMode){$('inspector').hidden=true;renderProductProperties();return;}dismiss()};for(const el of document.querySelectorAll('[data-layer]'))el.onclick=()=>setLayer(el.dataset.layer);$('info').onclick=$('start-info').onclick=()=>$('about').showModal();$('close-about').onclick=()=>{$('about').close();try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}};
-window.addEventListener('resize',()=>{if(productMode){positionProductTag();renderProductProperties()}else renderTargets()});window.addEventListener('pagehide',()=>{++generation;roiScheduler?.invalidate();stopStream()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live')pause()});
+$('retry').onclick=retryModel;$('start').onclick=()=>{if(modelError)recoverObserver();switchCamera()};$('rail-camera').onclick=switchCamera;$('freeze').onclick=pause;$('sample').onclick=$('sample-scan').onclick=()=>usePhoto(rel('fixtures/banana-single.jpg'));$('upload').onclick=$('upload-start').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files?.[0];if(f){if(f.size>20*1024*1024){setStatus('Foto maximaal 20 MB');return;}usePhoto(URL.createObjectURL(f),true)}e.target.value=''};$('scan-layer').onclick=()=>openDock('view-dock');$('close-inspector').onclick=()=>{if(productMode){$('inspector').hidden=true;renderProductProperties();return;}dismiss()};for(const el of document.querySelectorAll('[data-layer]'))el.onclick=()=>setLayer(el.dataset.layer);$('info').onclick=$('start-info').onclick=()=>$('about').showModal();$('close-about').onclick=()=>{$('about').close();try{localStorage.setItem('eai-fruitscan-intro','1')}catch{}};
+window.addEventListener('resize',()=>{if(productMode){positionProductTag();renderProductProperties()}else renderTargets()});window.addEventListener('pagehide',()=>{++generation;adaptiveScheduler?.invalidate();roiScheduler?.invalidate();stopStream()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='live')pause()});
 $('home').onclick=()=>{automaticProduct=false;sessionProducts.clear();++generation;stopStream();if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;}productMode=false;stage.classList.remove('product-active');$('product-mode').setAttribute('aria-pressed','false');clear();mode='idle';photo.removeAttribute('src');realOpacity=xrayOpacity=1;$('real-opacity').value=$('xray-opacity').value='1';applyView();setMenu(false);show();setStatus('Klaar');modelStatus();};
 // Source and camera information remain available from the discreet info button.
 show();requestAnimationFrame(loop);setTimeout(warmModel,100);

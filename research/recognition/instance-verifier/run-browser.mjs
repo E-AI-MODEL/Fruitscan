@@ -1,0 +1,6 @@
+import {spawn} from 'node:child_process';import fs from 'node:fs';import {chromium} from 'playwright';
+const port=8922,url='http://127.0.0.1:'+port+'/',server=spawn('python',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',process.cwd()],{stdio:'ignore'});let browser;
+try{for(let i=0;i<30;i++){try{if((await fetch(url)).ok)break}catch{}await new Promise(r=>setTimeout(r,150))}browser=await chromium.launch({headless:true,executablePath:'/tmp/chromium',args:['--no-sandbox']});
+const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true}),outside=[],errors=[];p.on('request',req=>{if(!req.url().startsWith(url)&&!req.url().startsWith('blob:'))outside.push(req.url())});p.on('pageerror',e=>errors.push(String(e)));
+await p.goto(url+'browser.html');await p.waitForFunction(()=>window.result,{}, {timeout:90000});const r=await p.evaluate(()=>window.result);if(!r.ok||outside.length||errors.length||r.results.some(x=>x.maxDifference>1e-5))throw Error(JSON.stringify({r,outside,errors}));fs.writeFileSync('browser-report.json',JSON.stringify({...r,outside,errors},null,2));console.log(r);
+}finally{await browser?.close();server.kill()}

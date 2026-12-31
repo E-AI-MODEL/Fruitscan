@@ -12,6 +12,21 @@ export function peelMeter(condition,kind){
  if(parts[3]>.35)return {label:'Onbekend',parts,stage:null};
  const max=parts.indexOf(Math.max(...parts));return {label:['Groene schil','Gele schil','Bruine schil','Gemengd'][max],parts,stage:max<3?max:null};
 }
+// Where the section is anchored: the thickest visible point, or a sufficiently thick one near the visible part's
+// center, so a large partly cropped object does not leave its cutaway offscreen. The only thing that depends on `bounds`.
+function bestPoint({width:w,height:h,mask},d,[cx,cy],bounds){
+ let x0=0,x1=w-1,y0=0,y1=h-1;while(x0<w&&!((x0+.5)/w>=bounds[0]))x0++;while(x1>=0&&!((x1+.5)/w<=bounds[2]))x1--;while(y0<h&&!((y0+.5)/h>=bounds[1]))y0++;while(y1>=0&&!((y1+.5)/h<=bounds[3]))y1--;
+ let most=0;for(let y=y0;y<=y1;y++)for(let i=y*w+x0,end=y*w+x1;i<=end;i++)if(d[i]>most&&mask[i])most=d[i];
+ if(!most)return null;
+ const vx=clamp(cx,bounds[0]+(bounds[2]-bounds[0])*.25,bounds[2]-(bounds[2]-bounds[0])*.25),vy=clamp(cy,bounds[1]+(bounds[3]-bounds[1])*.25,bounds[3]-(bounds[3]-bounds[1])*.25),sx=Math.max(.05,bounds[2]-bounds[0]),sy=Math.max(.05,bounds[3]-bounds[1]),enough=most*.53;
+ let best=-Infinity,peak=most,at=[0,0];
+ for(let y=y0;y<=y1;y++){const dy=((y+.5)/h-vy)/sy;for(let x=x0;x<=x1;x++){const v=d[y*w+x];
+  // Distance only lowers the score: most points are decided without it.
+  if(!(v>=enough)||v/most<=best)continue;const score=v/most-1.6*Math.hypot(((x+.5)/w-vx)/sx,dy);if(score>best){best=score;at=[x,y];peak=v;}}}
+ return {peak,anchor:[(at[0]+.5)/w,(at[1]+.5)/h]};
+}
+// The same measured shape, cut off by the edge of the screen: only its anchor and thickness there change.
+export function visibleShape(surface,shape,bounds){const best=bestPoint(surface,shape.distance,shape.center,bounds);return best&&{...shape,...best};}
 // Build a distance-to-edge map on the *same* connected mask. The strongest
 // interior point anchors the reference section (not the detection rectangle).
 export function maskGeometry(surface,aspect=1,bounds=[0,0,1,1],binCount=18){
@@ -21,19 +36,13 @@ export function maskGeometry(surface,aspect=1,bounds=[0,0,1,1],binCount=18){
  if(count<12)return null;
  for(let y=1;y<h;y++)for(let x=1;x<w;x++){let k=y*w+x;if(d[k])d[k]=Math.min(d[k],d[k-1]+1,d[k-w]+1,d[k-w-1]+1.414,x<w-1?d[k-w+1]+1.414:limit);}
  for(let y=h-2;y>=0;y--)for(let x=w-2;x>=0;x--){let k=y*w+x;if(d[k])d[k]=Math.min(d[k],d[k+1]+1,d[k+w]+1,d[k+w+1]+1.414,x?d[k+w-1]+1.414:limit);}
- const cx=xsum/count,cy=ysum/count;let xx=0,yy=0,xy=0,peak=0,anchor=0;const eligible=i=>(i%w+.5)/w>=bounds[0]&&(i%w+.5)/w<=bounds[2]&&(Math.floor(i/w)+.5)/h>=bounds[1]&&(Math.floor(i/w)+.5)/h<=bounds[3];
- for(let i=0;i<d.length;i++){if(!mask[i])continue;let x=(i%w-cx)*aspect,y=Math.floor(i/w)-cy;xx+=x*x;yy+=y*y;xy+=x*y;if(d[i]>peak&&eligible(i)){peak=d[i];anchor=i}}
- if(!peak)return null;
- // Prefer a sufficiently thick point near the visible part's center, so
- // a large partly cropped object does not leave its cutaway offscreen.
- const maxPeak=peak,vx=clamp(cx/w,bounds[0]+(bounds[2]-bounds[0])*.25,bounds[2]-(bounds[2]-bounds[0])*.25),vy=clamp(cy/h,bounds[1]+(bounds[3]-bounds[1])*.25,bounds[3]-(bounds[3]-bounds[1])*.25);
- let best=-Infinity;
- for(let i=0;i<d.length;i++)if(d[i]>=maxPeak*.53&&eligible(i)){const x=(i%w+.5)/w,y=(Math.floor(i/w)+.5)/h,dx=(x-vx)/Math.max(.05,bounds[2]-bounds[0]),dy=(y-vy)/Math.max(.05,bounds[3]-bounds[1]),score=d[i]/maxPeak-1.6*Math.hypot(dx,dy);if(score>best){best=score;anchor=i;peak=d[i]}}
+ const cx=xsum/count,cy=ysum/count,best=bestPoint(surface,d,[cx/w,cy/h],bounds);let xx=0,yy=0,xy=0;if(!best)return null;
+ for(let i=0;i<d.length;i++){if(!mask[i])continue;let x=(i%w-cx)*aspect,y=Math.floor(i/w)-cy;xx+=x*x;yy+=y*y;xy+=x*y;}
  const angle=.5*Math.atan2(2*xy,xx-yy),ax=Math.cos(angle),ay=Math.sin(angle);const tr=xx+yy,delta=Math.hypot(xx-yy,2*xy),elongation=Math.sqrt((tr+delta)/Math.max(1,tr-delta));let lo=Infinity,hi=-Infinity;
  for(let i=0;i<mask.length;i++)if(mask[i]){let u=(i%w-cx)*aspect*ax+(Math.floor(i/w)-cy)*ay;lo=Math.min(lo,u);hi=Math.max(hi,u)}
  const bins=Array.from({length:Math.max(12,Math.min(48,Math.round(binCount)))},()=>[0,0,0]);
  for(let i=0;i<mask.length;i++)if(mask[i]){const x=i%w,y=Math.floor(i/w),u=(x-cx)*aspect*ax+(y-cy)*ay,j=clamp(Math.floor((u-lo)/Math.max(1,hi-lo)*bins.length),0,bins.length-1);bins[j][0]+=x;bins[j][1]+=y;bins[j][2]++}
- return {distance:d,peak,center:[cx/w,cy/h],anchor:[(anchor%w+.5)/w,(Math.floor(anchor/w)+.5)/h],axis:bins.filter(b=>b[2]).map(b=>[b[0]/b[2]/w,b[1]/b[2]/h]),elongation,count};
+ return {distance:d,peak:best.peak,center:[cx/w,cy/h],anchor:best.anchor,axis:bins.filter(b=>b[2]).map(b=>[b[0]/b[2]/w,b[1]/b[2]/h]),elongation,count};
 }
 function line(g,points){if(points.length<2)return;g.beginPath();g.moveTo(...points[0]);for(let i=1;i<points.length-1;i++){const a=points[i],b=points[i+1];g.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2)}g.lineTo(...points.at(-1));g.stroke();}
 const colours={1:'#e7f2ff',6:'#77c8a9',8:'#ff8e83',7:'#73adff',15:'#ecc56f',16:'#f2df69'};

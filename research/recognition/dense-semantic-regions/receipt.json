@@ -1,0 +1,354 @@
+{
+  "release": "rejected",
+  "production_changed": false,
+  "source": "Open Images V5 annotated TRAIN archives; CC BY 2.0 metadata; deterministic source-author cohort, not random",
+  "dense": {
+    "source_preselected": 114,
+    "qualified": 73,
+    "new_training": 54,
+    "new_heldout": 19,
+    "historical_dhashes": 828,
+    "summary": {
+      "train_scenes": 143,
+      "heldout_scenes": 19,
+      "regression_scenes": 18,
+      "training": {
+        "pixel": {
+          "n": 27681,
+          "counts": {
+            "banana": 3679,
+            "apple": 3576,
+            "orange": 5654,
+            "carrot": 1201,
+            "pear": 700,
+            "peach": 329,
+            "lemon": 3187,
+            "cucumber": 1646,
+            "tomato": 4695,
+            "pumpkin": 2410,
+            "potato": 604
+          }
+        },
+        "object": {
+          "n": 524,
+          "counts": {
+            "banana": 52,
+            "apple": 75,
+            "orange": 107,
+            "carrot": 30,
+            "pear": 19,
+            "peach": 10,
+            "lemon": 59,
+            "cucumber": 22,
+            "tomato": 89,
+            "pumpkin": 46,
+            "potato": 15
+          }
+        },
+        "whole": {
+          "n": 111,
+          "counts": {
+            "whole": 68,
+            "partial": 43
+          }
+        }
+      },
+      "heldout": {
+        "targets": 25,
+        "annotated_others": 24,
+        "proposals": 125,
+        "localized": 12,
+        "baseline": {
+          "correct": 3,
+          "wrong": 2,
+          "abstained": 15,
+          "unknown_admitted": 16
+        },
+        "candidate": {
+          "correct": 2,
+          "wrong": 1,
+          "abstained": 17,
+          "unknown_admitted": 10
+        },
+        "reference_mask_diagnostic": {
+          "apple": {
+            "n": 11,
+            "correct_top": 6
+          },
+          "banana": {
+            "n": 2,
+            "correct_top": 2
+          },
+          "orange": {
+            "n": 5,
+            "correct_top": 4
+          },
+          "carrot": {
+            "n": 7,
+            "correct_top": 5
+          },
+          "peach": {
+            "n": 1,
+            "correct_top": 0
+          },
+          "potato": {
+            "n": 0,
+            "correct_top": 0
+          },
+          "tomato": {
+            "n": 14,
+            "correct_top": 7
+          },
+          "lemon": {
+            "n": 3,
+            "correct_top": 2
+          },
+          "cucumber": {
+            "n": 4,
+            "correct_top": 1
+          },
+          "pear": {
+            "n": 1,
+            "correct_top": 0
+          },
+          "pumpkin": {
+            "n": 1,
+            "correct_top": 1
+          }
+        }
+      },
+      "regression": {
+        "targets": 13,
+        "annotated_others": 26,
+        "proposals": 123,
+        "localized": 7,
+        "baseline": {
+          "correct": 0,
+          "wrong": 0,
+          "abstained": 12,
+          "unknown_admitted": 16
+        },
+        "candidate": {
+          "correct": 0,
+          "wrong": 2,
+          "abstained": 10,
+          "unknown_admitted": 10
+        },
+        "reference_mask_diagnostic": {
+          "apple": {
+            "n": 3,
+            "correct_top": 3
+          },
+          "banana": {
+            "n": 0,
+            "correct_top": 0
+          },
+          "orange": {
+            "n": 6,
+            "correct_top": 2
+          },
+          "carrot": {
+            "n": 4,
+            "correct_top": 2
+          },
+          "peach": {
+            "n": 4,
+            "correct_top": 1
+          },
+          "potato": {
+            "n": 4,
+            "correct_top": 0
+          },
+          "tomato": {
+            "n": 14,
+            "correct_top": 5
+          },
+          "lemon": {
+            "n": 1,
+            "correct_top": 0
+          },
+          "cucumber": {
+            "n": 3,
+            "correct_top": 2
+          },
+          "pear": {
+            "n": 0,
+            "correct_top": 0
+          },
+          "pumpkin": {
+            "n": 0,
+            "correct_top": 0
+          }
+        }
+      },
+      "elapsed": 33.81672120094299
+    },
+    "old_oi_regression": {
+      "scenes": 20,
+      "score": {
+        "targets": 69,
+        "annotated_others": 19,
+        "proposals": 131,
+        "localized": 28,
+        "baseline": {
+          "correct": 0,
+          "wrong": 2,
+          "abstained": 37,
+          "unknown_admitted": 8
+        },
+        "candidate": {
+          "correct": 3,
+          "wrong": 2,
+          "abstained": 34,
+          "unknown_admitted": 3
+        }
+      }
+    },
+    "browser": {
+      "ok": true,
+      "results": [
+        {
+          "ms": 77.09999999962747,
+          "decodeMs": 66.90000000037253,
+          "scoreMaxAbs": 7.99674596985156e-07,
+          "wholeAbs": 3.578604426679455e-07,
+          "errors": [],
+          "cases": 8
+        },
+        {
+          "ms": 32.30000000074506,
+          "decodeMs": 27.40000000037253,
+          "scoreMaxAbs": 8.348280309544709e-07,
+          "wholeAbs": 4.3253084303085387e-07,
+          "errors": [],
+          "cases": 8
+        },
+        {
+          "ms": 25.5,
+          "decodeMs": 41.80000000074506,
+          "scoreMaxAbs": 9.089886577884343e-07,
+          "wholeAbs": 3.5919887919622084e-07,
+          "errors": [],
+          "cases": 8
+        }
+      ],
+      "outside": [],
+      "errors": [],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "contract_sha256": "ba82669b53a1971da1e1d2cbdd20f130c2279798c00fc61387caca19d853b1e2",
+    "source_plan_sha256": "dce040cfc840ba4aedb793a0b7ab1fecbed41dc68ae4a752e379b51c73225ffc",
+    "qualification_sha256": "785463c6f40b14295038c9b20c9f1c1ecc20ed89764f0fc8a0ac7ffe64e8b1b4",
+    "private_parameters_sha256": "636c8487573c5161defc6ef694c268a6759631d294b5ff32551bff8e2b9faa0c"
+  },
+  "region": {
+    "source_preselected": 75,
+    "qualified": 56,
+    "historical_dhashes": 1056,
+    "summary": {
+      "fresh_scenes": 56,
+      "fresh": {
+        "base": {
+          "targets": 99,
+          "annotated_others": 49,
+          "proposals": 371,
+          "localized": 47,
+          "correct": 3,
+          "wrong": 2,
+          "abstained": 58,
+          "unknown_admitted": 22
+        },
+        "hybrid": {
+          "targets": 99,
+          "annotated_others": 49,
+          "proposals": 417,
+          "localized": 45,
+          "correct": 3,
+          "wrong": 3,
+          "abstained": 56,
+          "unknown_admitted": 39
+        }
+      },
+      "regression": {
+        "base": {
+          "targets": 25,
+          "annotated_others": 24,
+          "proposals": 125,
+          "localized": 12,
+          "correct": 2,
+          "wrong": 1,
+          "abstained": 17,
+          "unknown_admitted": 10
+        },
+        "hybrid": {
+          "targets": 25,
+          "annotated_others": 24,
+          "proposals": 141,
+          "localized": 12,
+          "correct": 2,
+          "wrong": 1,
+          "abstained": 19,
+          "unknown_admitted": 11
+        }
+      },
+      "elapsed": 16.97151780128479
+    },
+    "browser": {
+      "ok": true,
+      "results": [
+        {
+          "ms": 93.10000000149012,
+          "decodeMs": 173.7999999988824,
+          "scoreMaxAbs": 5.845917192548455e-07,
+          "wholeAbs": 1.344062709962568e-06,
+          "boxAbs": 1.1941790482694614e-05,
+          "errors": [],
+          "base": 8,
+          "hybrid": 8,
+          "regions": 33
+        },
+        {
+          "ms": 31.09999999962747,
+          "decodeMs": 71,
+          "scoreMaxAbs": 2.212447095750747e-06,
+          "wholeAbs": 7.35837340004597e-07,
+          "boxAbs": 1.022126780014787e-05,
+          "errors": [],
+          "base": 8,
+          "hybrid": 8,
+          "regions": 22
+        },
+        {
+          "ms": 28.800000000745058,
+          "decodeMs": 104.29999999888241,
+          "scoreMaxAbs": 9.507409132192279e-07,
+          "wholeAbs": 3.477938010920667e-07,
+          "boxAbs": 1.4328600155266713e-05,
+          "errors": [],
+          "base": 8,
+          "hybrid": 8,
+          "regions": 25
+        }
+      ],
+      "outside": [],
+      "errors": [],
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "contract_sha256": "88386bff9ce2c137db7e288b4fea80e933e6eb1c8d6eec4e4873c8a2960db10d",
+    "source_plan_sha256": "4c667df894d252e7a605cf045de046a3be8f584cafb80a96311ef548c25d8b86",
+    "qualification_sha256": "6c9ab24c8f4e6d5422b2fbaf04c61621efd8c2dcc31a5fc8005a02fac24d168c",
+    "code_sha256_original": "415845e3e1e30da7657df1d4a2484dd450808e2bd8149bb4893d521a41669acd"
+  },
+  "tests": {
+    "dense": 6,
+    "region": 4,
+    "failed": 0
+  },
+  "note": "Unmatched admission not a confirmed false positive. No production comparator, registered overlay, physical phone test; no public weights or source image bytes."
+}

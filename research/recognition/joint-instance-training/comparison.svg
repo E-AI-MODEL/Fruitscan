@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="t d">
+<title id="t">Joint EAI instance evaluation</title><desc id="d">Independent cohort of 49 annotated target masks, 26 photographs. More correctly located boxes, but false named overlays remain.</desc>
+<rect width="1000" height="360" rx="18" fill="#141e28"/>
+<g font-family="system-ui,sans-serif" fill="#f3f5f7"><text x="34" y="46" font-weight="650" font-size="24">More objects located. Identity still needs work.</text><text x="34" y="74" fill="#aebfcd" font-size="14">26 separate-source photos • 49 target masks • no release</text>
+<text x="34" y="116" font-size="17">Correct instance boxes (class-independent)</text>
+<text x="34" y="151" font-size="15">Previous EAI vote</text>
+<rect x="290" y="135" width="490" height="22" rx="5" fill="#2f414e"/>
+<rect x="290" y="135" width="220" height="22" rx="5" fill="#90a8bf"/>
+<text x="523" y="151" font-size="15">22/49</text>
+<text x="34" y="191" font-size="15">New joint vote</text>
+<rect x="290" y="175" width="490" height="22" rx="5" fill="#2f414e"/>
+<rect x="290" y="175" width="270" height="22" rx="5" fill="#83d8c5"/>
+<text x="573" y="191" font-size="15">27/49</text>
+<line x1="34" x2="966" y1="221" y2="221" stroke="#4b5c69"/>
+<text x="34" y="251" font-size="16">Correct named registered overlays</text>
+<text x="34" y="286" font-size="15">Released baseline: 8 correct, 3 conflicting</text>
+<text x="34" y="314" font-size="15">New candidate: 13 correct, 4 conflicting</text>
+<text x="650" y="290" font-size="14" fill="#efb87a">One added class contradiction</text>
+<text x="650" y="316" font-size="14" fill="#b9c9d5">Production remains unchanged</text></g></svg>

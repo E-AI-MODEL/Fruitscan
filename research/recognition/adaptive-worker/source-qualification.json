@@ -1,0 +1,92 @@
+{
+  "source": "https://github.com/fruits-360/fruits-360-multi/tree/0e643ac3c54da713c2bce0307d6e725f35e821e2",
+  "attribution": "Mihai Oltean, Fruits-360 dataset, 2017\u2013; CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "readme_sha256": "bafa685ea8d40750e75f969772a858650dd2d81c357522d96ce59c843ebd3d32",
+  "license_sha256": "4365d53bc0c029ce517f7b299b87fdb6271e1eec1fb8407ab539a1a8ccbd12c6",
+  "notes": "Pinned original images verified by exact Git blob SHA-1 and byte length. EXIF orientation/resize/JPEG re-encode for test; manual selected points on 320px previews, before detector outputs. Six acquired, four visually distinct scenes scored; no full annotation or session metadata, no proof all prior derived/training content excluded. Prior fixture manifest exact source blob comparison plus dHash vs four existing photo fixtures. Two files excluded prior to inference due same physical produce and uncertain partly hidden object. Rights-qualified bounded diagnostic only. No raw photos in GitHub or new public model weights. CORRECTION: an expanded 29 December comparison with the previous phone receipt found two exact SHA-256 matches. One was scored and one excluded. The initial prior-fixture field covers only four original fixture files; this is reused diagnostic evidence, not an independent holdout.",
+  "images": [
+    {
+      "path": "apple_banana_lemon_1.jpg",
+      "sha256": "504baa04364f33607bbf5c979938f935beb769fe8326c99ea5da6f7a8aa7ea8e",
+      "blob": "f3d3f73d274689624d1d3a5ec18d96c0b4457784",
+      "bytes": 3278734,
+      "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_banana_lemon_1.jpg",
+      "not_exact_prior_fixture_blob": true,
+      "minimum_dhash_distance_prior_fixture": 28,
+      "normalized_input_sha256": "a9036ae8a4252edcb257e73d0e5d98bcc182ecce4b4f1be9a3ada6fd525fdaac",
+      "status": "selected-group-diagnostic",
+      "dhash64": "0c0f332c39db492d"
+    },
+    {
+      "path": "apple_carrot_lemon_watermelon_1.jpg",
+      "sha256": "c05644fdaf348c3c49d220fa3049d34f665dc514b86d0ade1d0eb8481e9c4b37",
+      "blob": "d1a1a410f5a2bbc94d38e4c97e3c627d5d632afc",
+      "bytes": 3405578,
+      "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_carrot_lemon_watermelon_1.jpg",
+      "not_exact_prior_fixture_blob": true,
+      "minimum_dhash_distance_prior_fixture": 30,
+      "normalized_input_sha256": "94f3f10e6136e47a7dc634dbc3a1a4db3ca9685fc4147bdb8594d0b2241ad2c3",
+      "status": "selected-group-diagnostic",
+      "dhash64": "ad9ed84c5622a646"
+    },
+    {
+      "path": "apple_pear_pumpkin.jpg",
+      "sha256": "ebdff34b6e492832f84b2bbf5fd86c9617da8305735900107b1732b5d2dd8c96",
+      "blob": "089257c06867718be0b8865d558acfdad685529c",
+      "bytes": 2382661,
+      "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_pear_pumpkin.jpg",
+      "not_exact_prior_fixture_blob": true,
+      "minimum_dhash_distance_prior_fixture": 28,
+      "normalized_input_sha256": "ecad6a5ef7407e727684a92cc21bf968c19947a0193a14091a60d1871ac89a55",
+      "status": "selected-group-diagnostic",
+      "dhash64": "58392abaf2acb991"
+    },
+    {
+      "path": "apple_pear_zucchini_1.jpg",
+      "sha256": "bf0d3f41c599ddc6e1a943a464ba401e194330ccef5148251f035eeb98830e3d",
+      "blob": "e7e0e3486dbf45a9aeebecdfbc0c739b43f69c07",
+      "bytes": 2255132,
+      "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/apple_pear_zucchini_1.jpg",
+      "not_exact_prior_fixture_blob": true,
+      "minimum_dhash_distance_prior_fixture": 29,
+      "status": "excluded-same-physical-crate",
+      "dhash64": "cc4c39adda5a5858"
+    },
+    {
+      "path": "banana_tomato.jpg",
+      "sha256": "237ee78a5a18cf9ceb2087c724325d1a5995eb33fd885bf15050007df8edbcef",
+      "blob": "0248aef8516b4964cb98d48d728f42c1fe696f59",
+      "bytes": 2653025,
+      "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/banana_tomato.jpg",
+      "not_exact_prior_fixture_blob": true,
+      "minimum_dhash_distance_prior_fixture": 33,
+      "normalized_input_sha256": "ce7d3603a74392754cbf7aa3370c619629df90e2ee659ce28093f65484b32969",
+      "status": "selected-group-diagnostic",
+      "dhash64": "f16ddaa2ed112a78"
+    },
+    {
+      "path": "carrot_potato.jpg",
+      "sha256": "7b95afe1b8af0a4dda6173fb659b72c865a1e6f8c3984483800ddee438e64959",
+      "blob": "b68dc412248a3f2358fa48900c0001783e6b227a",
+      "bytes": 2309080,
+      "source": "https://raw.githubusercontent.com/fruits-360/fruits-360-multi/0e643ac3c54da713c2bce0307d6e725f35e821e2/test-multiple_fruits/carrot_potato.jpg",
+      "not_exact_prior_fixture_blob": true,
+      "minimum_dhash_distance_prior_fixture": 30,
+      "status": "excluded-uncertain-partly-hidden-object",
+      "dhash64": "39393939796d6321"
+    }
+  ],
+  "expanded_prior_receipt_exact_matches": [
+    {
+      "path": "apple_carrot_lemon_watermelon_1.jpg",
+      "sha256": "c05644fdaf348c3c49d220fa3049d34f665dc514b86d0ade1d0eb8481e9c4b37",
+      "scored": true
+    },
+    {
+      "path": "apple_pear_zucchini_1.jpg",
+      "sha256": "bf0d3f41c599ddc6e1a943a464ba401e194330ccef5148251f035eeb98830e3d",
+      "scored": false
+    }
+  ]
+}

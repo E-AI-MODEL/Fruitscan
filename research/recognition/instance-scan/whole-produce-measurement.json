@@ -1,0 +1,3355 @@
+{
+  "source": "https://huggingface.co/datasets/johnatanvq/fruits-dataset/tree/7d00aa4b6417858053e53d95f5685cc414c2b9ba",
+  "attribution": "Johnatan Valencia (johnatanvq), Fruits (Apples, Carrots, Oranges) \u2013 YOLO Annotations, CC BY 4.0",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source_readme_sha256": "e9c59ff4047ada60a9f423960d1c8f1aa5645d9beae719c2b90630fc714d0a3e",
+  "plan": {
+    "sha": "7d00aa4b6417858053e53d95f5685cc414c2b9ba",
+    "selected": [
+      "fruitsData/images/1e7d063b-fruit_1.jpg",
+      "fruitsData/images/986ffb6e-fruit_8.jpg",
+      "fruitsData/images/2fe9eceb-fruit_15.jpg",
+      "fruitsData/images/dec53465-fruit_22.jpg",
+      "fruitsData/images/2a9510e7-fruit_29.jpg",
+      "fruitsData/images/fb175553-fruit_36.jpg",
+      "fruitsData/images/1dd87274-fruit_42.jpg",
+      "fruitsData/images/b241d611-fruit_49.jpg",
+      "fruitsData/images/e67be32b-fruit_56.jpg",
+      "fruitsData/images/546c4636-fruit_63.jpg",
+      "fruitsData/images/60e119c8-fruit_70.jpg",
+      "fruitsData/images/5a659c4f-fruit_77.jpg",
+      "fruitsData/images/7b15102d-fruit_84.jpg",
+      "fruitsData/images/e21cd51b-fruit_91.jpg",
+      "fruitsData/images/f7a474fb-fruit_98.jpg",
+      "fruitsData/images/db0161b3-fruit_105.jpg",
+      "fruitsData/images/7350f2cb-fruit_112.jpg",
+      "fruitsData/images/6d58e019-fruit_119.jpg",
+      "fruitsData/images/ebbfd2a7-fruit_125.jpg",
+      "fruitsData/images/ddaae8d3-fruit_132.jpg",
+      "fruitsData/images/dedf36e5-fruit_139.jpg",
+      "fruitsData/images/ee7da3d3-fruit_146.jpg",
+      "fruitsData/images/4e696902-fruit_153.jpg",
+      "fruitsData/images/c74a5fd2-fruit_160.jpg"
+    ],
+    "method": "24 evenly spaced original camera sequence filenames across 160 images, source qualification only"
+  },
+  "receipts": [
+    {
+      "path": "fruitsData/images/1e7d063b-fruit_1.jpg",
+      "label": "fruitsData/labels/1e7d063b-fruit_1.txt",
+      "sha256": "71b0fcbed5d24b34caf92010a9c0a26d1b5d8b8751bc21d4cb0a5a8f7bdad626",
+      "label_sha256": "2fc3b5c9fd17d12966a72ed7873dd49bf78b59231cec6e8dfd3aa9d782a2ea22",
+      "size": 4617312,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 3
+    },
+    {
+      "path": "fruitsData/images/986ffb6e-fruit_8.jpg",
+      "label": "fruitsData/labels/986ffb6e-fruit_8.txt",
+      "sha256": "d42ec54b8b0c0fd10dbfafe059eac49932959bf6536f5c952c79f62aaec3cb40",
+      "label_sha256": "45543e3c5681efb0ff2253eeabaa0eec4bbb2c3299f9c355bffeec2528c3534b",
+      "size": 4332272,
+      "image_size": [
+        4096,
+        3072
+      ],
+      "status": "ok",
+      "boxes": 3
+    },
+    {
+      "path": "fruitsData/images/2fe9eceb-fruit_15.jpg",
+      "label": "fruitsData/labels/2fe9eceb-fruit_15.txt",
+      "sha256": "792aa114dd1a468fd583941058ae1acb17cbe12ac45ee22f5df84842ceb14983",
+      "label_sha256": "ed2ab56c0a3d4bed9e77040be11e157d829c144ff6a4c575c85ecd47ea776f3b",
+      "size": 4632120,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 1
+    },
+    {
+      "path": "fruitsData/images/dec53465-fruit_22.jpg",
+      "label": "fruitsData/labels/dec53465-fruit_22.txt",
+      "sha256": "6d5bcd23da2ae83f42a14ec6337cc104d27b083fb57c06b7544a72273f124485",
+      "label_sha256": "4d81ce9ada9a93786b4a9a2d3a128501f014e524d7314a4febd55be4ddf48c76",
+      "size": 3177585,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 3
+    },
+    {
+      "path": "fruitsData/images/2a9510e7-fruit_29.jpg",
+      "label": "fruitsData/labels/2a9510e7-fruit_29.txt",
+      "sha256": "b6985b15a685c278a76b3dc674408b31d1ebb9e05883e27e11b567cc46d8ca84",
+      "label_sha256": "260cf9d8e500d12440915211d351b8b55fa80879b08ba33029832d9277a891e3",
+      "size": 2908732,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 1
+    },
+    {
+      "path": "fruitsData/images/fb175553-fruit_36.jpg",
+      "label": "fruitsData/labels/fb175553-fruit_36.txt",
+      "sha256": "61d15fe0d3cc2238c812244d3a2106eed41edc375b3b236cb97c357594a7745c",
+      "label_sha256": "46240504bcedc310709214c02ffb979de86768306784184bd3d82ca78e0d5adf",
+      "size": 3612006,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 3
+    },
+    {
+      "path": "fruitsData/images/1dd87274-fruit_42.jpg",
+      "label": "fruitsData/labels/1dd87274-fruit_42.txt",
+      "sha256": "84e05b973b4852054f41e595420c9d18e56703d3260b8c0d5e7941de11338cc7",
+      "label_sha256": "5571f9f8d8719f566bf8a59f1c49069a2abc0537530159b8e6fa7edb43afc7f7",
+      "size": 4597450,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 5
+    },
+    {
+      "path": "fruitsData/images/b241d611-fruit_49.jpg",
+      "label": "fruitsData/labels/b241d611-fruit_49.txt",
+      "sha256": "678131238bcaa097866c39b6288ade546d2da39bc25b4e7689dcd8924175e04f",
+      "label_sha256": "dc4ae6e4a3516eebafefdf4da3b7845f0f282b777c79201898933ef966c29666",
+      "size": 4942177,
+      "image_size": [
+        4096,
+        3072
+      ],
+      "status": "ok",
+      "boxes": 2
+    },
+    {
+      "path": "fruitsData/images/e67be32b-fruit_56.jpg",
+      "label": "fruitsData/labels/e67be32b-fruit_56.txt",
+      "sha256": "0c406ef53111cbe3a9b9207dfb923b7518e62f7ad0060732a94c7d6ed7f796bc",
+      "label_sha256": "7ecfb6a89978eb595e1cf7a39cf60a08e481d20d1a2370bc8bd537c0d084a718",
+      "size": 3070440,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 2
+    },
+    {
+      "path": "fruitsData/images/546c4636-fruit_63.jpg",
+      "label": "fruitsData/labels/546c4636-fruit_63.txt",
+      "sha256": "151663801248daec315dee3ea68fdcc31cad2513b27074b52820a7d0ce165a7f",
+      "label_sha256": "75dbe8866b29221ce60a9e16e513e9a87a715ea237cc8f19f6134cbc818487cd",
+      "size": 4286925,
+      "image_size": [
+        4096,
+        3072
+      ],
+      "status": "ok",
+      "boxes": 3
+    },
+    {
+      "path": "fruitsData/images/60e119c8-fruit_70.jpg",
+      "label": "fruitsData/labels/60e119c8-fruit_70.txt",
+      "sha256": "4fd7af0b9438149557d2852721ed3224b1c31cfeffa252cd5beea0a5c850740f",
+      "label_sha256": "dc9dd586eaaea0490d8c2f5f83eb43f0f21690fb628a9a384e9210ee34bdec78",
+      "size": 6643935,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 2
+    },
+    {
+      "path": "fruitsData/images/5a659c4f-fruit_77.jpg",
+      "label": "fruitsData/labels/5a659c4f-fruit_77.txt",
+      "sha256": "ea434b23639eb20dd6d2dd4677a361c051cccfc34d7a88da49f687297ea66149",
+      "label_sha256": "2eb55146afda1baced45c757b4c4ec71ef752f3c21933e7e0bc0ef8afc5ebc79",
+      "size": 3079374,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 6
+    },
+    {
+      "path": "fruitsData/images/7b15102d-fruit_84.jpg",
+      "label": "fruitsData/labels/7b15102d-fruit_84.txt",
+      "sha256": "301a04a3808d37c56320fe3d3409bbf2e9cd09251a2fa66bd696c1f2c2d64feb",
+      "label_sha256": "b86498a668259c0038b6c1e0eb29dc0801b4a17f4a3e6a61786e0f21153d9645",
+      "size": 3976770,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 2
+    },
+    {
+      "path": "fruitsData/images/e21cd51b-fruit_91.jpg",
+      "label": "fruitsData/labels/e21cd51b-fruit_91.txt",
+      "sha256": "02ba816aff04f9cecfc82d67eb494a45ed2e3e549db1d431f3109937f9a1f533",
+      "label_sha256": "a43722848d8ee0012522160368e62c6c0d6dfa20f0377f559b4bd56752039548",
+      "size": 3672048,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 2
+    },
+    {
+      "path": "fruitsData/images/f7a474fb-fruit_98.jpg",
+      "label": "fruitsData/labels/f7a474fb-fruit_98.txt",
+      "sha256": "c4e84754268babee66cd0cf8e56cdb5ad435c229faa3184fea2886c539b3e50c",
+      "label_sha256": "56157a2b50e34ad7034e7d81e1bbc127755f931c7f35577731902ed010abf29f",
+      "size": 3655808,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 2
+    },
+    {
+      "path": "fruitsData/images/db0161b3-fruit_105.jpg",
+      "label": "fruitsData/labels/db0161b3-fruit_105.txt",
+      "sha256": "f0d0a31bbf544555af0e1998b1de61daf1dc99bbb3e13ae78319119b2fa88aaa",
+      "label_sha256": "f4b8888c649b5861fab2f6f0e46c343724840cf9bb0eee289c33140c529ca887",
+      "size": 5215534,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 4
+    },
+    {
+      "path": "fruitsData/images/7350f2cb-fruit_112.jpg",
+      "label": "fruitsData/labels/7350f2cb-fruit_112.txt",
+      "sha256": "959080d145800eec538d8079e2d3c35dafffc54545d5de65990a89891e96d847",
+      "label_sha256": "4143d8e08684bc18cf0fdcb15a4166a104f0cd332d390f77fcadb93a9afc1b92",
+      "size": 4198820,
+      "image_size": [
+        4096,
+        3072
+      ],
+      "status": "ok",
+      "boxes": 5
+    },
+    {
+      "path": "fruitsData/images/6d58e019-fruit_119.jpg",
+      "label": "fruitsData/labels/6d58e019-fruit_119.txt",
+      "sha256": "e4e24bb5d31ba4d023a2119782a4457c89af15b66cdc2ce10ae1a25ca44cbbc2",
+      "label_sha256": "497f8a75d141ce03719e483d9f96a93affbed1d092ac524f4b4a1d0d83c47026",
+      "size": 3385974,
+      "image_size": [
+        4096,
+        3072
+      ],
+      "status": "ok",
+      "boxes": 5
+    },
+    {
+      "path": "fruitsData/images/ebbfd2a7-fruit_125.jpg",
+      "label": "fruitsData/labels/ebbfd2a7-fruit_125.txt",
+      "sha256": "c1eec9e15893b46879eec24e33f90197c5eaa044536c1965b2e02ae571e0a358",
+      "label_sha256": "4501bd0d72cce791b17d76d86adb4f39323c59367525104cc49ec9b57b949827",
+      "size": 2795678,
+      "image_size": [
+        4096,
+        3072
+      ],
+      "status": "ok",
+      "boxes": 1
+    },
+    {
+      "path": "fruitsData/images/ddaae8d3-fruit_132.jpg",
+      "label": "fruitsData/labels/ddaae8d3-fruit_132.txt",
+      "sha256": "4cb7cea48269d276026d0d6c6c92aebd2ccfebfb3f0fc77c23088f056a9aad38",
+      "label_sha256": "21741ca1f70695dabbdb39ae54f140291f98af1b8eab41e2bae51328079b3cab",
+      "size": 3789838,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 4
+    },
+    {
+      "path": "fruitsData/images/dedf36e5-fruit_139.jpg",
+      "label": "fruitsData/labels/dedf36e5-fruit_139.txt",
+      "sha256": "df50f10e040fe514e9a8347b529a7c70311aaaab5141642749858d9a49d52da9",
+      "label_sha256": "2a6124d9098d11b2f32b7fe54a1a7f801ce6bb40b09ad1433f738c53b78826a5",
+      "size": 4436344,
+      "image_size": [
+        4096,
+        3072
+      ],
+      "status": "ok",
+      "boxes": 1
+    },
+    {
+      "path": "fruitsData/images/ee7da3d3-fruit_146.jpg",
+      "label": "fruitsData/labels/ee7da3d3-fruit_146.txt",
+      "sha256": "c65203432c813b8a93b17469c58b3d855d9cd3056c40cd4d4f8e22798b1955ef",
+      "label_sha256": "1c79b835ea27a6753af86f6db0313d40916e0e1bdc2b25513b42ea03d0e7d31a",
+      "size": 5380369,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 5
+    },
+    {
+      "path": "fruitsData/images/4e696902-fruit_153.jpg",
+      "label": "fruitsData/labels/4e696902-fruit_153.txt",
+      "sha256": "1821204c1fae04f5e303fbec5a3a60a9e48bb8d7121d6c86be44558f6e59de97",
+      "label_sha256": "9a867ead94d2086041ce7e4f27c065aa058231fddfe4f22ff3651cdc81fb564f",
+      "size": 2889604,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 3
+    },
+    {
+      "path": "fruitsData/images/c74a5fd2-fruit_160.jpg",
+      "label": "fruitsData/labels/c74a5fd2-fruit_160.txt",
+      "sha256": "e1a68f76efab8571bdc6a4079c7f630bca2d7090cfacae3079767f91c0e532d2",
+      "label_sha256": "e50cd9a64974f0d62c0e2ccd8b6ff63ef28f83716ae54df374c0b1e4267eedd3",
+      "size": 3736712,
+      "image_size": [
+        3072,
+        4096
+      ],
+      "status": "ok",
+      "boxes": 1
+    }
+  ],
+  "target_annotations": 69,
+  "source_limitations": "24 original source photos selected before inference by evenly spaced file sequence; 69 original YOLO boxes, visually checked on EXIF-oriented previews. Single photographer with potentially repeated physical produce and scenes, not 24 independent specimens. No segmentation masks; detector and tight bounding box of emitted registered polygon scored by box IoU >=.5, not mask IoU. No tuning to this source before the shown runs. Raw photos not included.",
+  "grid": {
+    "summary": {
+      "baseline": {
+        "detector": {
+          "targets": 69,
+          "predicted": 39,
+          "correct": 39,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 69,
+          "predicted": 24,
+          "correct": 24,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "median_ms": 446.6
+      },
+      "instance": {
+        "detector": {
+          "targets": 69,
+          "predicted": 49,
+          "correct": 47,
+          "unmatched": 2,
+          "wrong_class_overlap": 1
+        },
+        "registered_bbox": {
+          "targets": 69,
+          "predicted": 37,
+          "correct": 35,
+          "unmatched": 2,
+          "wrong_class_overlap": 1
+        },
+        "median_ms": 2239.55
+      }
+    },
+    "per_scene": [
+      {
+        "id": "1e7d063b-fruit_1",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 749.6999999880791
+      },
+      {
+        "id": "1e7d063b-fruit_1",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2966.5
+      },
+      {
+        "id": "986ffb6e-fruit_8",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 573.2999999970198
+      },
+      {
+        "id": "986ffb6e-fruit_8",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2527.7999999821186
+      },
+      {
+        "id": "2fe9eceb-fruit_15",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 423.1000000089407
+      },
+      {
+        "id": "2fe9eceb-fruit_15",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2202.300000011921
+      },
+      {
+        "id": "dec53465-fruit_22",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 426.30000001192093
+      },
+      {
+        "id": "dec53465-fruit_22",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 3,
+          "correct": 2,
+          "unmatched": 1,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 1,
+          "unmatched": 1,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2409.1000000089407
+      },
+      {
+        "id": "2a9510e7-fruit_29",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 527.2999999970198
+      },
+      {
+        "id": "2a9510e7-fruit_29",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2477.699999988079
+      },
+      {
+        "id": "fb175553-fruit_36",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 428.3999999910593
+      },
+      {
+        "id": "fb175553-fruit_36",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2066.0999999791384
+      },
+      {
+        "id": "1dd87274-fruit_42",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 405.90000000596046
+      },
+      {
+        "id": "1dd87274-fruit_42",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 4,
+          "correct": 4,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 4,
+          "correct": 4,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2086.0999999791384
+      },
+      {
+        "id": "b241d611-fruit_49",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 483.90000000596046
+      },
+      {
+        "id": "b241d611-fruit_49",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2246.800000011921
+      },
+      {
+        "id": "e67be32b-fruit_56",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 426.70000000298023
+      },
+      {
+        "id": "e67be32b-fruit_56",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2277.7000000178814
+      },
+      {
+        "id": "546c4636-fruit_63",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 455.1000000089407
+      },
+      {
+        "id": "546c4636-fruit_63",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2273.800000011921
+      },
+      {
+        "id": "60e119c8-fruit_70",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 467.40000000596046
+      },
+      {
+        "id": "60e119c8-fruit_70",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2207.4000000208616
+      },
+      {
+        "id": "5a659c4f-fruit_77",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 6,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 6,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 438.09999999403954
+      },
+      {
+        "id": "5a659c4f-fruit_77",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 6,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 6,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2772.2000000029802
+      },
+      {
+        "id": "7b15102d-fruit_84",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 429.1000000089407
+      },
+      {
+        "id": "7b15102d-fruit_84",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2106.1000000089407
+      },
+      {
+        "id": "e21cd51b-fruit_91",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 461.80000001192093
+      },
+      {
+        "id": "e21cd51b-fruit_91",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2219.9000000208616
+      },
+      {
+        "id": "f7a474fb-fruit_98",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 435.29999999701977
+      },
+      {
+        "id": "f7a474fb-fruit_98",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2122.9999999701977
+      },
+      {
+        "id": "db0161b3-fruit_105",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 4,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 424.29999999701977
+      },
+      {
+        "id": "db0161b3-fruit_105",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 4,
+          "predicted": 1,
+          "correct": 0,
+          "unmatched": 1,
+          "wrong_class_overlap": 1
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 1,
+          "correct": 0,
+          "unmatched": 1,
+          "wrong_class_overlap": 1
+        },
+        "ms": 2109.4000000059605
+      },
+      {
+        "id": "7350f2cb-fruit_112",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 414.5
+      },
+      {
+        "id": "7350f2cb-fruit_112",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 5,
+          "correct": 5,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 4,
+          "correct": 4,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2114.2999999970198
+      },
+      {
+        "id": "6d58e019-fruit_119",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 893.2000000029802
+      },
+      {
+        "id": "6d58e019-fruit_119",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 4,
+          "correct": 4,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 4,
+          "correct": 4,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2563.0999999791384
+      },
+      {
+        "id": "ebbfd2a7-fruit_125",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 841.0999999940395
+      },
+      {
+        "id": "ebbfd2a7-fruit_125",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2502.500000014901
+      },
+      {
+        "id": "ddaae8d3-fruit_132",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 422.90000000596046
+      },
+      {
+        "id": "ddaae8d3-fruit_132",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2232.300000011921
+      },
+      {
+        "id": "dedf36e5-fruit_139",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 521
+      },
+      {
+        "id": "dedf36e5-fruit_139",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2327.999999985099
+      },
+      {
+        "id": "ee7da3d3-fruit_146",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 521.9000000059605
+      },
+      {
+        "id": "ee7da3d3-fruit_146",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2225.3999999910593
+      },
+      {
+        "id": "4e696902-fruit_153",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 436.5
+      },
+      {
+        "id": "4e696902-fruit_153",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2182.5999999940395
+      },
+      {
+        "id": "c74a5fd2-fruit_160",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 863.4000000208616
+      },
+      {
+        "id": "c74a5fd2-fruit_160",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 2555.1000000089407
+      }
+    ],
+    "prediction_sha256": "07684cb181738ff17398416e575a447675c2db856835e97b0987c233fa79c0c8"
+  },
+  "own": {
+    "summary": {
+      "baseline": {
+        "detector": {
+          "targets": 69,
+          "predicted": 39,
+          "correct": 39,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 69,
+          "predicted": 24,
+          "correct": 24,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "median_ms": 446.6
+      },
+      "instance": {
+        "detector": {
+          "targets": 69,
+          "predicted": 48,
+          "correct": 42,
+          "unmatched": 6,
+          "wrong_class_overlap": 1
+        },
+        "registered_bbox": {
+          "targets": 69,
+          "predicted": 36,
+          "correct": 30,
+          "unmatched": 6,
+          "wrong_class_overlap": 1
+        },
+        "median_ms": 660.47
+      }
+    },
+    "per_scene": [
+      {
+        "id": "1e7d063b-fruit_1",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 749.6999999880791
+      },
+      {
+        "id": "1e7d063b-fruit_1",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 1,
+          "unmatched": 1,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 0,
+          "unmatched": 1,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1061.202068988079
+      },
+      {
+        "id": "986ffb6e-fruit_8",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 573.2999999970198
+      },
+      {
+        "id": "986ffb6e-fruit_8",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 781.5083669970197
+      },
+      {
+        "id": "2fe9eceb-fruit_15",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 423.1000000089407
+      },
+      {
+        "id": "2fe9eceb-fruit_15",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 2,
+          "correct": 0,
+          "unmatched": 2,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 2,
+          "correct": 0,
+          "unmatched": 2,
+          "wrong_class_overlap": 0
+        },
+        "ms": 642.1460750089409
+      },
+      {
+        "id": "dec53465-fruit_22",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 426.30000001192093
+      },
+      {
+        "id": "dec53465-fruit_22",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 3,
+          "correct": 1,
+          "unmatched": 2,
+          "wrong_class_overlap": 1
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 3,
+          "correct": 1,
+          "unmatched": 2,
+          "wrong_class_overlap": 1
+        },
+        "ms": 646.7235550119206
+      },
+      {
+        "id": "2a9510e7-fruit_29",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 527.2999999970198
+      },
+      {
+        "id": "2a9510e7-fruit_29",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 2,
+          "correct": 1,
+          "unmatched": 1,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 2,
+          "correct": 1,
+          "unmatched": 1,
+          "wrong_class_overlap": 0
+        },
+        "ms": 717.8480999970197
+      },
+      {
+        "id": "fb175553-fruit_36",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 428.3999999910593
+      },
+      {
+        "id": "fb175553-fruit_36",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 624.3333639910595
+      },
+      {
+        "id": "1dd87274-fruit_42",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 405.90000000596046
+      },
+      {
+        "id": "1dd87274-fruit_42",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 5,
+          "correct": 5,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 5,
+          "correct": 5,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 664.7979440059597
+      },
+      {
+        "id": "b241d611-fruit_49",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 483.90000000596046
+      },
+      {
+        "id": "b241d611-fruit_49",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 697.1014780059608
+      },
+      {
+        "id": "e67be32b-fruit_56",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 426.70000000298023
+      },
+      {
+        "id": "e67be32b-fruit_56",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 561.7877010029805
+      },
+      {
+        "id": "546c4636-fruit_63",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 455.1000000089407
+      },
+      {
+        "id": "546c4636-fruit_63",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 656.8563150089394
+      },
+      {
+        "id": "60e119c8-fruit_70",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 467.40000000596046
+      },
+      {
+        "id": "60e119c8-fruit_70",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 675.2902630059615
+      },
+      {
+        "id": "5a659c4f-fruit_77",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 6,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 6,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 438.09999999403954
+      },
+      {
+        "id": "5a659c4f-fruit_77",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 6,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 6,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 659.5688419940409
+      },
+      {
+        "id": "7b15102d-fruit_84",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 429.1000000089407
+      },
+      {
+        "id": "7b15102d-fruit_84",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 661.3740990089406
+      },
+      {
+        "id": "e21cd51b-fruit_91",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 461.80000001192093
+      },
+      {
+        "id": "e21cd51b-fruit_91",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 658.4824380119214
+      },
+      {
+        "id": "f7a474fb-fruit_98",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 435.29999999701977
+      },
+      {
+        "id": "f7a474fb-fruit_98",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 637.9042999970198
+      },
+      {
+        "id": "db0161b3-fruit_105",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 4,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 424.29999999701977
+      },
+      {
+        "id": "db0161b3-fruit_105",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 4,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 620.7693879970207
+      },
+      {
+        "id": "7350f2cb-fruit_112",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 414.5
+      },
+      {
+        "id": "7350f2cb-fruit_112",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 615.9418269999995
+      },
+      {
+        "id": "6d58e019-fruit_119",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 893.2000000029802
+      },
+      {
+        "id": "6d58e019-fruit_119",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1132.0076790029789
+      },
+      {
+        "id": "ebbfd2a7-fruit_125",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 841.0999999940395
+      },
+      {
+        "id": "ebbfd2a7-fruit_125",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1051.2914939940383
+      },
+      {
+        "id": "ddaae8d3-fruit_132",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 422.90000000596046
+      },
+      {
+        "id": "ddaae8d3-fruit_132",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 614.605366005961
+      },
+      {
+        "id": "dedf36e5-fruit_139",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 521
+      },
+      {
+        "id": "dedf36e5-fruit_139",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 726.3355189999997
+      },
+      {
+        "id": "ee7da3d3-fruit_146",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 521.9000000059605
+      },
+      {
+        "id": "ee7da3d3-fruit_146",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 725.6952070059599
+      },
+      {
+        "id": "4e696902-fruit_153",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 436.5
+      },
+      {
+        "id": "4e696902-fruit_153",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 653.612803999999
+      },
+      {
+        "id": "c74a5fd2-fruit_160",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 863.4000000208616
+      },
+      {
+        "id": "c74a5fd2-fruit_160",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1072.613793020862
+      }
+    ],
+    "prediction_sha256": "dd74817008bc90709461696197645f8c17c77d1bb2902ff1e06eb84515651f62"
+  },
+  "corroborated": {
+    "summary": {
+      "baseline": {
+        "detector": {
+          "targets": 69,
+          "predicted": 39,
+          "correct": 39,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 69,
+          "predicted": 24,
+          "correct": 24,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "median_ms": 446.6
+      },
+      "instance": {
+        "detector": {
+          "targets": 69,
+          "predicted": 39,
+          "correct": 38,
+          "unmatched": 1,
+          "wrong_class_overlap": 1
+        },
+        "registered_bbox": {
+          "targets": 69,
+          "predicted": 25,
+          "correct": 24,
+          "unmatched": 1,
+          "wrong_class_overlap": 1
+        },
+        "median_ms": 660.47
+      }
+    },
+    "per_scene": [
+      {
+        "id": "1e7d063b-fruit_1",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 749.6999999880791
+      },
+      {
+        "id": "1e7d063b-fruit_1",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1061.202068988079
+      },
+      {
+        "id": "986ffb6e-fruit_8",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 573.2999999970198
+      },
+      {
+        "id": "986ffb6e-fruit_8",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 781.5083669970197
+      },
+      {
+        "id": "2fe9eceb-fruit_15",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 423.1000000089407
+      },
+      {
+        "id": "2fe9eceb-fruit_15",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 642.1460750089409
+      },
+      {
+        "id": "dec53465-fruit_22",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 426.30000001192093
+      },
+      {
+        "id": "dec53465-fruit_22",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 1,
+          "unmatched": 1,
+          "wrong_class_overlap": 1
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 1,
+          "unmatched": 1,
+          "wrong_class_overlap": 1
+        },
+        "ms": 646.7235550119206
+      },
+      {
+        "id": "2a9510e7-fruit_29",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 527.2999999970198
+      },
+      {
+        "id": "2a9510e7-fruit_29",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 717.8480999970197
+      },
+      {
+        "id": "fb175553-fruit_36",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 428.3999999910593
+      },
+      {
+        "id": "fb175553-fruit_36",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 624.3333639910595
+      },
+      {
+        "id": "1dd87274-fruit_42",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 405.90000000596046
+      },
+      {
+        "id": "1dd87274-fruit_42",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 664.7979440059597
+      },
+      {
+        "id": "b241d611-fruit_49",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 483.90000000596046
+      },
+      {
+        "id": "b241d611-fruit_49",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 697.1014780059608
+      },
+      {
+        "id": "e67be32b-fruit_56",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 426.70000000298023
+      },
+      {
+        "id": "e67be32b-fruit_56",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 561.7877010029805
+      },
+      {
+        "id": "546c4636-fruit_63",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 455.1000000089407
+      },
+      {
+        "id": "546c4636-fruit_63",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 656.8563150089394
+      },
+      {
+        "id": "60e119c8-fruit_70",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 467.40000000596046
+      },
+      {
+        "id": "60e119c8-fruit_70",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 675.2902630059615
+      },
+      {
+        "id": "5a659c4f-fruit_77",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 6,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 6,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 438.09999999403954
+      },
+      {
+        "id": "5a659c4f-fruit_77",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 6,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 6,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 659.5688419940409
+      },
+      {
+        "id": "7b15102d-fruit_84",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 429.1000000089407
+      },
+      {
+        "id": "7b15102d-fruit_84",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 661.3740990089406
+      },
+      {
+        "id": "e21cd51b-fruit_91",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 461.80000001192093
+      },
+      {
+        "id": "e21cd51b-fruit_91",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 658.4824380119214
+      },
+      {
+        "id": "f7a474fb-fruit_98",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 435.29999999701977
+      },
+      {
+        "id": "f7a474fb-fruit_98",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 2,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 2,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 637.9042999970198
+      },
+      {
+        "id": "db0161b3-fruit_105",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 4,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 424.29999999701977
+      },
+      {
+        "id": "db0161b3-fruit_105",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 4,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 620.7693879970207
+      },
+      {
+        "id": "7350f2cb-fruit_112",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 414.5
+      },
+      {
+        "id": "7350f2cb-fruit_112",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 615.9418269999995
+      },
+      {
+        "id": "6d58e019-fruit_119",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 893.2000000029802
+      },
+      {
+        "id": "6d58e019-fruit_119",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 3,
+          "correct": 3,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1132.0076790029789
+      },
+      {
+        "id": "ebbfd2a7-fruit_125",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 841.0999999940395
+      },
+      {
+        "id": "ebbfd2a7-fruit_125",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1051.2914939940383
+      },
+      {
+        "id": "ddaae8d3-fruit_132",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 422.90000000596046
+      },
+      {
+        "id": "ddaae8d3-fruit_132",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 4,
+          "predicted": 2,
+          "correct": 2,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 614.605366005961
+      },
+      {
+        "id": "dedf36e5-fruit_139",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 521
+      },
+      {
+        "id": "dedf36e5-fruit_139",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 726.3355189999997
+      },
+      {
+        "id": "ee7da3d3-fruit_146",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 521.9000000059605
+      },
+      {
+        "id": "ee7da3d3-fruit_146",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 5,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 725.6952070059599
+      },
+      {
+        "id": "4e696902-fruit_153",
+        "mode": "multi",
+        "variant": "baseline",
+        "detector": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 436.5
+      },
+      {
+        "id": "4e696902-fruit_153",
+        "mode": "multi",
+        "variant": "instance",
+        "detector": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 3,
+          "predicted": 1,
+          "correct": 1,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 653.612803999999
+      },
+      {
+        "id": "c74a5fd2-fruit_160",
+        "mode": "single",
+        "variant": "baseline",
+        "detector": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 863.4000000208616
+      },
+      {
+        "id": "c74a5fd2-fruit_160",
+        "mode": "single",
+        "variant": "instance",
+        "detector": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "registered_bbox": {
+          "targets": 1,
+          "predicted": 0,
+          "correct": 0,
+          "unmatched": 0,
+          "wrong_class_overlap": 0
+        },
+        "ms": 1072.613793020862
+      }
+    ],
+    "prediction_sha256": "841e02a7ea952b9d4c8a1f4e70d0d3c196c6b7061c60953806463ad8cfcc73a2"
+  }
+}
