@@ -1,0 +1,11 @@
+✔ descriptor is deterministic, uses measured RGB and preserves crop aspect (7.077172ms)
+✔ stable scoring, out of scope or disabled rules never veto (0.444675ms)
+✔ malformed coefficients fail closed (0.254622ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 185.056329

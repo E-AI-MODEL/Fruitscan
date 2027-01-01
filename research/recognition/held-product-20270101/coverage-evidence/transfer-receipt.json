@@ -1,0 +1,25 @@
+{
+  "files": {
+    "verifier-host.json": "0ed9768e3e212dcafdcff7abc3b873f2d1fc4faa566ae14a7d7820dd075cff4d",
+    "verifier-host-summary.json": "d96d7f772abc329432ffdddab5a1c712305601c89ef7aed6962b2666b970c2d2",
+    "veto-diagnostic.json": "7ffc9472878cf29baf2a55c0f3cca81c180088f74da0573d9f6d690fc3fc501f",
+    "veto-unit.log": "48fbdd790f5049d572a372b7c07ddfc3ab190905d0a36349d141a7fd56f5c9c9",
+    "verifier-data/private-parameters.json": "c98490ff08193a5ed87eee0a8cda8c41f846d3e68d953a7415d4f3c0749c2ef9",
+    "verifier-data/fit-receipt.json": "f56fcc1a99503e728febd3f0096347f1033825287bdf4ee701bf19c2fabfa99d",
+    "verifier-data/crops.json": "3ff3c4464b7367908e2ac59f152f6f4fdc2a228ff510f647b832217d413b2182",
+    "verifier-data/features.f32": "d1ce4b34795b222b456010680efb54b8b9e5929c12ba8f8a1fa56f9cd33c821d",
+    "verifier-data/parity.json": "e7999814aa94e0d615744aded5299fb6066ef89c5fdcd9f97a8dd8d7492a695e",
+    "verifier-src/src/crop-evidence-inference.mjs": "584426f661559b43e611114786e165820fce4081a102eccf385d6d26aa6e57de",
+    "verifier-src/src/crop-evidence-features.mjs": "4e54b02bc9f20db5c4ae076b314674a426e1d7fd9c463dd4f018177ad10f4f0e",
+    "diagnose-veto.mjs": "6bc01cfb04d44c2ca156348b419b3855fcc31848c411cb52d9bfe825836e89c0",
+    "verifier-dist/assets/produce-worker-CvepiGtR.js": "29edc175c50082891b107df211996b257e5bc61fe517884e4a61ef0d37eebbeb",
+    "verifier-dist/assets/mirror-detector-worker-Fvh9GGsn.js": "71abfb3cc6e74ca0b986e503034856fb5fba2b75939f58a80e5cc4f3d1939c04",
+    "verifier-dist/assets/mirror-runtime-BJ0iKfw5.js": "fb297d1f9fa1b4c0e9f0f88f290c65a28cd1bbdd965656789628b8c47ef88d55",
+    "adaptive-dist/assets/produce-worker-CvepiGtR.js": "29edc175c50082891b107df211996b257e5bc61fe517884e4a61ef0d37eebbeb",
+    "adaptive-dist/assets/mirror-detector-worker-Fvh9GGsn.js": "71abfb3cc6e74ca0b986e503034856fb5fba2b75939f58a80e5cc4f3d1939c04",
+    "adaptive-dist/assets/mirror-runtime-BFEhd3DO.js": "3981e1b5716577b3cb793baf8800f9ad600e9488ecf81deafdea668db28ca1c1"
+  },
+  "browser": "local Chromium software GL, no physical camera",
+  "source": "pinned lab dataset and previous rights-qualified 20 photo panel",
+  "release": "no merge, no deployment, no production weights"
+}

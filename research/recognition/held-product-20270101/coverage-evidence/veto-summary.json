@@ -1,0 +1,459 @@
+{
+  "scope": "development only, 20 reused photos; repeated whole and hand crops at 0/4 seconds; detector workers evaluated separately, views are not independent; wrong on negative photos or different target bbox IoU>=.5; correct requires same-name box IoU>=.5, unmatched retained separately; carrot has no trained veto; eligible scores >=.58, internal crop-edge truncations excluded",
+  "raw_sha256": "7ffc9472878cf29baf2a55c0f3cca81c180088f74da0573d9f6d690fc3fc501f",
+  "params_sha256": "c98490ff08193a5ed87eee0a8cda8c41f846d3e68d953a7415d4f3c0749c2ef9",
+  "views": 84,
+  "photos": 20,
+  "browser_python_parity": {
+    "cases": 12,
+    "max_abs_score_difference": 7.216449660063518e-16
+  },
+  "summary": {
+    "shipped": {
+      "eligible": 43,
+      "counts": {
+        "correct": {
+          "kept": 21,
+          "vetoed": 10
+        },
+        "wrong": {
+          "kept": 6,
+          "vetoed": 4
+        },
+        "unmatched": {
+          "kept": 0,
+          "vetoed": 2
+        }
+      },
+      "by_class": {
+        "apple": {
+          "correct": {
+            "kept": 11,
+            "vetoed": 1
+          },
+          "wrong": {
+            "kept": 4,
+            "vetoed": 4
+          },
+          "unmatched": {
+            "kept": 0,
+            "vetoed": 0
+          }
+        },
+        "banana": {
+          "correct": {
+            "kept": 4,
+            "vetoed": 5
+          },
+          "wrong": {
+            "kept": 2,
+            "vetoed": 0
+          },
+          "unmatched": {
+            "kept": 0,
+            "vetoed": 2
+          }
+        },
+        "orange": {
+          "correct": {
+            "kept": 6,
+            "vetoed": 4
+          },
+          "wrong": {
+            "kept": 0,
+            "vetoed": 0
+          },
+          "unmatched": {
+            "kept": 0,
+            "vetoed": 0
+          }
+        }
+      },
+      "veto_by_case": [
+        {
+          "case": "b03",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Pomegranate",
+          "score": 0.9999998495424809,
+          "targetScore": 1.7699389315880613e-21
+        },
+        {
+          "case": "b03",
+          "predicted": "banana",
+          "truth": "unmatched",
+          "contradiction": "Pomegranate",
+          "score": 0.9999918116829469,
+          "targetScore": 1.024064156903455e-10
+        },
+        {
+          "case": "b03",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Pomegranate",
+          "score": 0.9999999744805601,
+          "targetScore": 3.0402007845632933e-18
+        },
+        {
+          "case": "b03",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Green Coconut",
+          "score": 0.9466672326703552,
+          "targetScore": 6.42099178560948e-09
+        },
+        {
+          "case": "b04",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Green Coconut",
+          "score": 0.6407465475331696,
+          "targetScore": 6.655388933196923e-05
+        },
+        {
+          "case": "b04",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Green Coconut",
+          "score": 0.640824199031587,
+          "targetScore": 5.458954251766341e-05
+        },
+        {
+          "case": "b04",
+          "predicted": "banana",
+          "truth": "unmatched",
+          "contradiction": "White Pear",
+          "score": 0.9995781438491302,
+          "targetScore": 3.4835797643972026e-07
+        },
+        {
+          "case": "a05",
+          "predicted": "apple",
+          "truth": "correct",
+          "contradiction": "Banana",
+          "score": 0.7016899089012751,
+          "targetScore": 0.02361968403877241
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.9500792013209458,
+          "targetScore": 0.00800050863763424
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.9511005979723908,
+          "targetScore": 0.01181286364139861
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.9421686581252108,
+          "targetScore": 0.01457034890469618
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.970580064862631,
+          "targetScore": 0.00835989806112517
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.9291635514990771,
+          "targetScore": 0.02071465521507567
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.9291635514990771,
+          "targetScore": 0.02071465521507567
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.8097919195780504,
+          "targetScore": 0.05048623775888671
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.8097919195780504,
+          "targetScore": 0.05048623775888671
+        }
+      ],
+      "calculation_ms_median": 0.29999999701976776,
+      "calculation_ms_p95": 0.9800000011920926,
+      "retrospective_apple_only_score_0_8": {
+        "correct": {
+          "kept": 12,
+          "vetoed": 0
+        },
+        "wrong": {
+          "kept": 4,
+          "vetoed": 4
+        },
+        "unmatched": {
+          "kept": 0,
+          "vetoed": 0
+        }
+      }
+    },
+    "other": {
+      "eligible": 55,
+      "counts": {
+        "correct": {
+          "kept": 31,
+          "vetoed": 12
+        },
+        "wrong": {
+          "kept": 4,
+          "vetoed": 8
+        },
+        "unmatched": {
+          "kept": 0,
+          "vetoed": 0
+        }
+      },
+      "by_class": {
+        "apple": {
+          "correct": {
+            "kept": 18,
+            "vetoed": 0
+          },
+          "wrong": {
+            "kept": 4,
+            "vetoed": 8
+          },
+          "unmatched": {
+            "kept": 0,
+            "vetoed": 0
+          }
+        },
+        "banana": {
+          "correct": {
+            "kept": 7,
+            "vetoed": 8
+          },
+          "wrong": {
+            "kept": 0,
+            "vetoed": 0
+          },
+          "unmatched": {
+            "kept": 0,
+            "vetoed": 0
+          }
+        },
+        "orange": {
+          "correct": {
+            "kept": 6,
+            "vetoed": 4
+          },
+          "wrong": {
+            "kept": 0,
+            "vetoed": 0
+          },
+          "unmatched": {
+            "kept": 0,
+            "vetoed": 0
+          }
+        }
+      },
+      "veto_by_case": [
+        {
+          "case": "b01",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Watermelon",
+          "score": 0.9659404791791931,
+          "targetScore": 1.9965715095010564e-08
+        },
+        {
+          "case": "b01",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Watermelon",
+          "score": 0.993359412665439,
+          "targetScore": 4.275809719818856e-09
+        },
+        {
+          "case": "b01",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Watermelon",
+          "score": 0.9570284715381114,
+          "targetScore": 2.0970545584023368e-08
+        },
+        {
+          "case": "b01",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Watermelon",
+          "score": 0.8240962118471883,
+          "targetScore": 1.2815934880456726e-07
+        },
+        {
+          "case": "b03",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Pomegranate",
+          "score": 0.9999996381515494,
+          "targetScore": 3.231641106676399e-19
+        },
+        {
+          "case": "b03",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Pomegranate",
+          "score": 0.9999999522099602,
+          "targetScore": 3.280972109855768e-19
+        },
+        {
+          "case": "b03",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Green Coconut",
+          "score": 0.9705886288411583,
+          "targetScore": 1.57042161598922e-08
+        },
+        {
+          "case": "b04",
+          "predicted": "banana",
+          "truth": "correct",
+          "contradiction": "Green Coconut",
+          "score": 0.6063397834720978,
+          "targetScore": 6.491830481798534e-05
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.83667439339545,
+          "targetScore": 0.021966803808036613
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.865199281010237,
+          "targetScore": 0.026122813599598737
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.9188976831203076,
+          "targetScore": 0.016204704920668958
+        },
+        {
+          "case": "o01",
+          "predicted": "orange",
+          "truth": "correct",
+          "contradiction": "Malta",
+          "score": 0.8934685950035952,
+          "targetScore": 0.019065623210269275
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.8618800680032235,
+          "targetScore": 0.021485221855446407
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.8618800680032235,
+          "targetScore": 0.021485221855446407
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.8825882959152774,
+          "targetScore": 0.018421801925401472
+        },
+        {
+          "case": "n01",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Burmese Grape",
+          "score": 0.8825882959152774,
+          "targetScore": 0.018421801925401472
+        },
+        {
+          "case": "n06",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Green Coconut",
+          "score": 0.607159253287393,
+          "targetScore": 0.0006012857387272813
+        },
+        {
+          "case": "n06",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Green Coconut",
+          "score": 0.7356384457730307,
+          "targetScore": 0.00015845453173195262
+        },
+        {
+          "case": "n06",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Green Coconut",
+          "score": 0.70735192524952,
+          "targetScore": 0.0003362760457489637
+        },
+        {
+          "case": "n06",
+          "predicted": "apple",
+          "truth": "wrong",
+          "contradiction": "Green Coconut",
+          "score": 0.6877120709797704,
+          "targetScore": 0.00018296659884578962
+        }
+      ],
+      "calculation_ms_median": 0.20000000298023224,
+      "calculation_ms_p95": 1.3599999979138369,
+      "retrospective_apple_only_score_0_8": {
+        "correct": {
+          "kept": 18,
+          "vetoed": 0
+        },
+        "wrong": {
+          "kept": 8,
+          "vetoed": 4
+        },
+        "unmatched": {
+          "kept": 0,
+          "vetoed": 0
+        }
+      }
+    }
+  }
+}
