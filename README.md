@@ -22,11 +22,20 @@ Explore the structure and composition of everyday products through a camera. Ali
 
 ![Measured changes and comparable-field counts](docs/lim-signal.svg)
 
-**Goal alignment:** not assessed. These changes do not establish that the project works better or worse.
+### Goal alignment (pilot criteria)
 
-[Measurement evidence](docs/lim-signal-summary.json) · [LIM 0.3.1 preview](https://github.com/E-AI-MODEL/lim/commit/a4e92c4586c39ce214acd36c474ab9db62ffd751)
+**2/4 required criteria met** · 2 unknown · 0 unmet.
 
-Checked commit `541977e5ba66` against baseline `5bf2027c33d1`. Historical revisions, not elapsed-time samples or scanner accuracy.
+- **Met:** Keep the three original reference products represented.
+- **Met:** Product engine validation is declared in the repository.
+- **Not yet evidenced:** Concurrent anatomy and product recognition regression test passes.
+- **Not yet evidenced:** Standalone recognition regression test passes.
+
+The two live recognition criteria require actual run evidence, not manifest declarations.
+
+[Measurement evidence](docs/lim-signal-summary.json) · [LIM 0.3.1 preview](https://github.com/E-AI-MODEL/lim/commit/f5270381852199be1d6fbca3422880d70ce35f5b)
+
+Checked commit `f5c1b5701b01`; latest measured revision `e4dd41840d20`, baseline `5bf2027c33d1`. Historical revisions, not elapsed-time samples or scanner accuracy.
 
 <!-- LIM-SIGNAL:END -->
 
