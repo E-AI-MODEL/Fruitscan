@@ -12,7 +12,15 @@ Explore the structure and composition of everyday products through a camera. Ali
 
 ## Repository drift · LIM
 
-Measurement pending. The pilot workflow will replace this section with the generated drift signal.
+**3/9 comparable fields changed** · 9/9 fields comparable · 13 measured Git revisions.
+
+![Measured repository changes, source distances and coverage](docs/lim-signal.svg)
+
+dependencies: persistent drift · reference-scope: persistent drift · validation-workflow: change detected.
+
+[Measurement evidence](docs/lim-signal-summary.json) · [LIM v0.3.0](https://github.com/E-AI-MODEL/lim/releases/tag/v0.3.0)
+
+Checked commit `9e5da8605f4b` against baseline `5bf2027c33d1`. Historical revisions, not elapsed-time samples or scanner accuracy.
 
 <!-- LIM-SIGNAL:END -->
 
