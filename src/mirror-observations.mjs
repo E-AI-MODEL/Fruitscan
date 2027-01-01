@@ -10,7 +10,7 @@ export function mirrorObservations(tracks, data, width, height, now) {
  .slice(0,12).flatMap(t=>{
   const [x,y,w,h]=t.surface?.box||t.bbox||[];
   if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)return [];
-  const a=t.surface?.registration?.valid?t.surface.registration.anchors.center:[.5,.5];
+  const measured=t.surface?.observedAnchor,a=Array.isArray(measured)&&measured.length===2&&measured.every(v=>Number.isFinite(v)&&v>=0&&v<=1)?measured:t.surface?.registration?.valid?t.surface.registration.anchors.center:[.5,.5];
   const anchor=[(x+a[0]*w)/width,(y+a[1]*h)/height];
   if(!anchor.every(v=>Number.isFinite(v)&&v>=0&&v<=1))return [];
   const meter=peelMeter(t.condition,t.class);

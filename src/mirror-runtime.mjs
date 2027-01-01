@@ -2,7 +2,7 @@ import {TRAINED,nameWorker,itemLook} from './product-engine.mjs';
 import {mirrorRegion,sourcePrediction} from './mirror-focus.mjs';
 import {MirrorTracker} from './mirror-tracker.mjs';
 import {mirrorObservations} from './mirror-observations.mjs';
-import {MirrorFrameClock,mirrorSurface} from './mirror-frame.mjs';
+import {MirrorFrameClock,mirrorLabelSurface} from './mirror-frame.mjs';
 import {validGTIN,lookupProduct} from './products.js';
 // The concurrent view does not run the standalone app's render/CT/molecule
 // loops. One reduced current picture, one worker request, no queued images.
@@ -21,13 +21,13 @@ export async function startMirrorScanner(session,video,data,base){
  addEventListener('pagehide',stop,{once:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();},{once:true});
  const countPicture=()=>{if(stopped)return;presented++;videoCallback=video.requestVideoFrameCallback(countPicture);};
  const read=(canvas,g,region,w,h,side)=>{const [x,y,rw,rh]=region,k=Math.min(1,side/Math.max(w*rw,h*rh)),cw=Math.max(1,Math.round(w*rw*k)),ch=Math.max(1,Math.round(h*rh*k));if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}g.drawImage(video,x*w,y*h,rw*w,rh*h,0,0,cw,ch);return g.getImageData(0,0,cw,ch);};
- // One 64-pixel crop at a time; the existing mask/registration gate still
+ // One 64-pixel crop at a time; the existing connected mask and measured interior anchor still
  // decides whether a visible surface can support the colour bar.
  function condition(t,w,h,now){
   const [x,y,bw,bh]=t.bbox,pad=t.class==='banana'?.13:0,l=Math.max(0,x-bw*pad),u=Math.max(0,y-bh*pad),r=Math.min(w,x+bw*(1+pad)),b=Math.min(h,y+bh*(1+pad));
   t.surface=null;t.condition=null;if(r-l<12||b-u<12)return;
   const side=64;if(crop.width!==side||crop.height!==side){crop.width=crop.height=side;}cg.drawImage(video,l,u,r-l,b-u,0,0,side,side);
-  const fit=mirrorSurface(cg.getImageData(0,0,side,side).data,side,t.class,[l,u,r-l,b-u],now);if(fit)Object.assign(t,fit);
+  const fit=mirrorLabelSurface(cg.getImageData(0,0,side,side).data,side,t.class,[l,u,r-l,b-u],now);if(fit)Object.assign(t,fit);
  }
  function loop(){if(!active()){stop();return;}const now=performance.now(),w=video.videoWidth,h=video.videoHeight;
   const count=video.getVideoPlaybackQuality?.()?.totalVideoFrames??null;

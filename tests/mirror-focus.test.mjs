@@ -54,3 +54,17 @@ test('information-only surface keeps an observed colour bar and anchored label w
  assert.equal(fit.condition.state,'observed');assert.ok(fit.condition.parts[1]>.95);
  assert.ok(fit.surface.registration.anchors.center.every(x=>x>=0&&x<=1));
 });
+import {mirrorLabelSurface} from '../src/mirror-frame.mjs';
+test('a strongly red apple information anchor needs no cutaway registration',()=>{
+ const side=64,p=new Uint8ClampedArray(side*side*4);
+ for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+  const on=((x-32)/25)**2+((y-32)/21)**2<1;
+  p.set(on?[180,40,25,255]:[110,110,110,255],(y*side+x)*4);
+ }
+ const fit=mirrorLabelSurface(p,side,'apple',[20,50,100,100],100);
+ assert.ok(fit?.surface?.observedAnchor?.every(x=>x>=0&&x<=1));
+ assert.equal(fit.surface.registration,undefined);assert.equal(fit.condition.state,'observed');assert.ok(fit.condition.parts[2]>.95);
+ assert.equal(mirrorLabelSurface(new Uint8ClampedArray(side*side*4),side,'apple',[20,50,100,100],100),null);
+ // Other products retain the existing compact validation; no widespread relaxation.
+ assert.deepEqual(mirrorLabelSurface(p,side,'orange',[20,50,100,100],100),mirrorSurface(p,side,'orange',[20,50,100,100],100));
+});
