@@ -45,3 +45,10 @@ test('a running media clock does not refresh a stalled presented camera frame',(
 test('a blank or unsupported surface cannot create geometry or a colour bar',()=>{
  const s=64,p=new Uint8ClampedArray(s*s*4).fill(128);assert.equal(mirrorSurface(p,s,'banana',[0,0,100,60],100),null);
 });
+test('two visible hands get a turn before the next whole frame when nothing is yet named',()=>{
+ const hands=[[.03,.22,.11,.24],[.84,.22,.11,.24]];
+ assert.deepEqual(mirrorRegion(0,hands),[0,0,1,1]);
+ assert.equal(mirrorRegion(1,hands)[0],0);assert.ok(mirrorRegion(2,hands)[0]>.4);
+ assert.deepEqual(mirrorRegion(3,hands),[0,0,1,1]);
+ assert.ok(mirrorRegion(4,hands)[0]>.4);assert.equal(mirrorRegion(5,hands)[0],0);
+});

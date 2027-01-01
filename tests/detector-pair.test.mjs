@@ -34,3 +34,28 @@ test('a second detector that is not there yet, broken or late never keeps the sh
  r=await w.names(f(),{live:true});assert.equal(r.second,'late','not asked again while it still works on the last one');
  r=await w.names(f());assert.deepEqual([r.predictions.length,r.second],[0,'ready'],'a photo gets the answer of both');
 });
+test('live waits only a bounded time after the first result and never reuses a late result on another picture',async()=>{
+ const messages=[],createWorker=kind=>{const listeners=new Map();return {addEventListener:(k,f)=>listeners.set(k,f),removeEventListener(){},terminate(){},postMessage({id,frame}){
+  const say=result=>listeners.get('message')?.({data:{id,result}});if(!frame)return queueMicrotask(()=>say({backend:'wasm'}));
+  const tag=frame.pixels[0];messages.push([kind,tag]);const predictions=[p(tag===1?'banana':'apple',.97)];
+  if(kind==='shipped')queueMicrotask(()=>say({ms:5,backend:'wasm',predictions}));else setTimeout(()=>say({ms:650,backend:'wasm',predictions}),650);
+ }};};
+ const w=nameWorker('http://x/',{engine:'combined',createWorker}),f=n=>({data:new Uint8ClampedArray(64).fill(n),width:4,height:4});
+ try{await w.ready();await new Promise(r=>setTimeout(r,5));const start=performance.now(),a=await w.names(f(1),{live:true});
+  assert.equal(a.predictions[0].class,'banana');assert.equal(a.second,'late');assert.ok(performance.now()-start<500);
+  const b=await w.names(f(2),{live:true});assert.equal(b.predictions[0].class,'apple');assert.equal(b.second,'late');
+  assert.deepEqual(messages,[['shipped',1],['other',1],['shipped',2]]);
+  await new Promise(r=>setTimeout(r,700));const c=await w.names(f(2));assert.equal(c.predictions[0].class,'apple');assert.equal(c.second,'ready');
+ }finally{w.dispose();}
+});
+test('a live crop deferred by a slow whole frame is tried on a new capture, not abandoned forever',async()=>{
+ const asked=[],createWorker=()=>{const l=new Map();return {addEventListener:(k,f)=>l.set(k,f),removeEventListener(){},terminate(){},postMessage({id,frame}){
+  const answer=result=>l.get('message')?.({data:{id,result}});if(!frame)return queueMicrotask(()=>answer({backend:'wasm'}));
+  asked.push([frame.width,frame.pixels[0]]);setTimeout(()=>answer({ms:frame.width===640?520:5,backend:'wasm',predictions:frame.width===640?[]:[p('banana',.8,[10,20,30,40])]}),frame.width===640?520:5);
+ }};};
+ const o=makeProductObserver('http://x/',{engine:'contour',createWorker}),f=n=>({pixels:new Uint8ClampedArray(640*480*4).fill(n),width:640,height:480}),m=n=>({pixels:new Uint8ClampedArray(320*240*4).fill(n),width:320,height:240,box:[200,150,640,480]}),opts={sourceWidth:1280,sourceHeight:960,live:true};
+ try{assert.deepEqual((await o.observe(f(1),{...opts,middle:m(1)})).instances,[]);
+  const r=await o.observe(f(2),{...opts,middle:m(2)});assert.equal(r.instances[0].class,'banana');assert.deepEqual(r.instances[0].bbox,[220,190,60,80]);
+  await o.observe(f(3),opts);assert.deepEqual(asked,[[640,1],[320,2],[640,3]]);
+ }finally{o.dispose();}
+});

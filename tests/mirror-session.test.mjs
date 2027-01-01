@@ -21,3 +21,9 @@ test('concurrent bridge accepts only version 2 and forwards derived observations
  const s=mirrorSession(w);assert.ok(s.concurrent);assert.equal(s.borrow(),'clone');s.present([{id:'1'}]);assert.equal(calls[1][1],w);assert.deepEqual(calls[1][2],[{id:'1'}]);
  w.location.href='https://eaimodel.nl/fruitscan/?mirror=1';assert.equal(mirrorSession(w),null);
 });
+test('hand snapshots remain optional and originate in the same authorized host',()=>{
+ const [w]=frame();w.location.href='https://eaimodel.nl/fruitscan/?mirror=2';const b=w.parent.eaiProductSession;b.version=2;b.present=()=>{};
+ assert.equal(mirrorSession(w).handFrame(),null);
+ const snapshot={at:100,regions:[[.1,.2,.3,.4]]};
+ b.handFrame=caller=>{assert.equal(caller,w);return snapshot;};assert.equal(mirrorSession(w).handFrame(),snapshot);
+});

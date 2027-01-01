@@ -16,6 +16,9 @@ export function mirrorRegion(turn,hands=[],tracks=[],aspect=1){
  if(turn%3===0)return [0,0,1,1];
  const near=hands.filter(finiteBox).slice(0,2).map(b=>handView(b,aspect));
  if(near.length&&turn%3===1)return near[Math.floor(turn/3)%near.length];
+ // With two valid hands and no recognised item yet, inspect the other hand now. The next
+ // turn still covers the full picture. A sweep of empty background should not delay the second hand.
+ if(near.length>1&&turn%3===2&&!tracks.length)return near[(Math.floor(turn/3)+1)%near.length];
  // Revisit a tracked object in addition to global discovery, not instead of it.
  if(tracks.length&&turn%3===2){const [x,y,w,h]=tracks[Math.floor(turn/3)%tracks.length];const W=Math.max(.5,w*1.8),H=Math.max(.6,h*1.8);return bounded([x+w/2-W/2,y+h/2-H/2,W,H]);}
  const n=Math.floor(turn/3)+(turn%3-1);return n%2?[.35,0,.65,1]:[0,0,.65,1];

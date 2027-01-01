@@ -1,0 +1,123 @@
+[
+  {
+    "id": "0f7350a1ca963b32",
+    "part": "train",
+    "by": "hyungbaek kim",
+    "landing": "https://www.flickr.com/photos/hyungbaek/221846546",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "boxes": [
+      {
+        "label": "Human hand",
+        "box": [
+          0.65625,
+          0.761111,
+          0.9625,
+          0.918056
+        ],
+        "occluded": 1,
+        "truncated": 0,
+        "group": 0,
+        "depiction": 0
+      },
+      {
+        "label": "Banana",
+        "box": [
+          0.277083,
+          0.291667,
+          0.547917,
+          0.777778
+        ],
+        "occluded": 0,
+        "truncated": 0,
+        "group": 0,
+        "depiction": 0,
+        "held": true
+      },
+      {
+        "label": "Human hand",
+        "box": [
+          0.127083,
+          0.301389,
+          0.452083,
+          0.669444
+        ],
+        "occluded": 1,
+        "truncated": 0,
+        "group": 0,
+        "depiction": 0
+      }
+    ]
+  },
+  {
+    "id": "358f229aa8895684",
+    "part": "train",
+    "by": "eperales",
+    "landing": "https://www.flickr.com/photos/eperales/33751967",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "boxes": [
+      {
+        "label": "Apple",
+        "box": [
+          0.392188,
+          0.45625,
+          0.64375,
+          0.785417
+        ],
+        "occluded": 0,
+        "truncated": 0,
+        "group": 0,
+        "depiction": 0,
+        "held": true
+      },
+      {
+        "label": "Human hand",
+        "box": [
+          0.15,
+          0.133333,
+          0.851562,
+          0.95
+        ],
+        "occluded": 1,
+        "truncated": 0,
+        "group": 0,
+        "depiction": 0
+      }
+    ]
+  },
+  {
+    "id": "34dca800dc66e775",
+    "part": "train",
+    "by": "Anthony Easton",
+    "landing": "https://www.flickr.com/photos/pinkmoose/2456497739",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "boxes": [
+      {
+        "label": "Orange",
+        "box": [
+          0.636875,
+          0.100091,
+          0.80125,
+          0.285714
+        ],
+        "occluded": 0,
+        "truncated": 0,
+        "group": 0,
+        "depiction": 0,
+        "held": true
+      },
+      {
+        "label": "Human hand",
+        "box": [
+          0.401875,
+          0.007279,
+          0.944375,
+          0.55414
+        ],
+        "occluded": 1,
+        "truncated": 0,
+        "group": 0,
+        "depiction": 0
+      }
+    ]
+  }
+]
