@@ -13,7 +13,7 @@ BASE = "5bf2027c33d150073ddf8c0bcb65d34e70095766"
 PATHS = ("package.json", ".github/workflows/validate.yml", "data/source-register.json")
 START = "<!-- LIM-SIGNAL:START -->"
 END = "<!-- LIM-SIGNAL:END -->"
-LIM_COMMIT = "a4e92c4586c39ce214acd36c474ab9db62ffd751"
+LIM_COMMIT = "f5270381852199be1d6fbca3422880d70ce35f5b"
 LIM_RELEASE = "v0.3.1 presentation preview"
 # Explicit public-field allowlist for this public, user-owned repository.
 PUBLIC_FIELDS = {
@@ -115,8 +115,8 @@ def main():
         out = str((temp / "report").relative_to(ROOT))
         for ref in refs:
             lim("capture", "--config", "lim.yaml", "--ledger", ledger, "--ref", ref)
-        lim("verify", "--config", "lim.yaml", "--ledger", ledger)
-        lim("report", "--config", "lim.yaml", "--ledger", ledger, "--out", out)
+        lim("verify", "--config", "lim.yaml", "--ledger", ledger, "--goals", "lim-goals.yaml")
+        lim("report", "--config", "lim.yaml", "--ledger", ledger, "--out", out, "--goals", "lim-goals.yaml")
         report = json.loads((ROOT / out / "report.json").read_text())
         if report["schema"] != "lim-project-report-v2" or report["axis"] != "git_revision_order" or report["batches"] != len(refs):
             raise SystemExit("Unexpected LIM report contract")
@@ -136,7 +136,9 @@ def main():
             "scope": "Retrospective Git revision order; selected declared fields, not camera performance or runtime proof."
         }
         summary["public_changes"] = public_changes(report)
-        summary["alignment"] = {"status":"not_assessed","reason":"No reviewed goal criteria are configured for this pilot."}
+        alignment=report["alignment"]
+        summary["alignment"]={k:alignment[k] for k in ("goal_id","goal_version","goal_title","goal_sha256","status","counts","required","freshness","latest_batch_sha256","observed_at","subject_revision","scope")}
+        summary["alignment"]["criteria"]=[{k:row[k] for k in ("id","label","state","reason","required","evidence_kind","evidence","transition")} for row in alignment["criteria"]]
         asset = ROOT / "docs" / "lim-signal.svg"
         shutil.copyfile(ROOT / out / "signal.svg", asset)
         summary["signal_sha256"] = hashlib.sha256(asset.read_bytes()).hexdigest()
@@ -144,14 +146,16 @@ def main():
         line = f"**{changed}/{known} comparable fields changed**" if known else "**No comparable fields**"
         coverage = f"{known}/{total} fields comparable"
         details = details_markdown(summary["public_changes"])
+        a=summary["alignment"];r=a["required"];required=sum(r.values());states={"met":"Met","not_met":"Unmet","unknown":"Not yet evidenced"}
+        goal_lines="\n".join(f"- **{states[c['state']]}:** {c['label']}" for c in sorted(a["criteria"],key=lambda row:({"not_met":0,"met":1,"unknown":2}[row["state"]],row["id"])))
         block = (
             f"{START}\n\n## Changes since baseline · LIM\n\n"
             f"{line} · {coverage} · {len(refs)} measured Git revisions.\n\n"
             f"**What changed?**\n\n{details}\n\n"
             "![Measured changes and comparable-field counts](docs/lim-signal.svg)\n\n"
-            "**Goal alignment:** not assessed. These changes do not establish that the project works better or worse.\n\n"
+            f"### Goal alignment (pilot criteria)\n\n**{r['met']}/{required} required criteria met** · {r['unknown']} unknown · {r['not_met']} unmet.\n\n{goal_lines}\n\nThe two live recognition criteria require actual run evidence, not manifest declarations.\n\n"
             f"[Measurement evidence](docs/lim-signal-summary.json) · [LIM 0.3.1 preview](https://github.com/E-AI-MODEL/lim/commit/{LIM_COMMIT})\n\n"
-            f"Checked commit `{target[:12]}` against baseline `{BASE[:12]}`. Historical revisions, not elapsed-time samples or scanner accuracy.\n\n{END}"
+            f"Checked commit `{target[:12]}`; latest measured revision `{refs[-1][:12]}`, baseline `{BASE[:12]}`. Historical revisions, not elapsed-time samples or scanner accuracy.\n\n{END}"
         )
         updated = original[:original.index(START)] + block + original[original.index(END)+len(END):]
         readme.write_text(updated, encoding="utf-8")

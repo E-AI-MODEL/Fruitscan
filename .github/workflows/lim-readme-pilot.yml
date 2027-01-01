@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
         with:
           repository: E-AI-MODEL/lim
-          ref: a4e92c4586c39ce214acd36c474ab9db62ffd751
+          ref: f5270381852199be1d6fbca3422880d70ce35f5b
           path: .lim/engine
           persist-credentials: false
       - name: Measure declared history and regenerate only the marked README section
@@ -35,7 +35,7 @@ jobs:
           TARGET_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          test "$(git -C .lim/engine rev-parse HEAD)" = a4e92c4586c39ce214acd36c474ab9db62ffd751
+          test "$(git -C .lim/engine rev-parse HEAD)" = f5270381852199be1d6fbca3422880d70ce35f5b
           python3 -m venv .lim/venv
           .lim/venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir 'PyYAML==6.0.3'
           .lim/venv/bin/python scripts/lim_readme_pilot.py "$TARGET_SHA"
