@@ -1,0 +1,21 @@
+{
+  "files": {
+    "v2-host-results.json": "e53b2ce2a9a1e4e144771d58ec6524cfad2352b0e594217f1ac2787d24e92c16",
+    "v2-replay-results.json": "5a11eebc7c62defc7a31d3382282759d072bca0d522314f61f3260805f17d34f",
+    "v2-nine-results.json": "d4383ac85be927a24bb8e15bf8b6fca1d76b9a57f2e6981709fb6027ced5ad47",
+    "v2-engine.log": "1cc3e90d489ac982f47f50674a09895710cce9157978bf715459738f28e85f1b",
+    "v2-concurrent.log": "458f8562ed005a90b3677047f17cadeccf29afb3b1771e3440a506ecdea2fda8",
+    "v2-distinct-rendering.json": "d0e663d5029cd996a1548a6ffd7aa1906d2aa38b2548bc3c05c8a42f2e685ab5",
+    "v2-parity.log": "e6c8060bfaa380838b14059f767a8c58df28d42c6756a96c1be3df238b910e17",
+    "secondary-summary.json": "5b41eaa51d431595c9cdc5bb073b45ed29ffaf7f971c473b3c54fa87fe211dd1",
+    "masks-broad.json": "2507a5b2a22c33e0ece5d8fae9c7411cd6d8588106ff80883b550d6b3ca36c57",
+    "masks-broad-repeat.json": "a5ac873e493443960d6b49b9d1ee6c93a26055d70802bc3acd2db17aa0e9a55e",
+    "masks-narrow.json": "9df07c2e198a5618cae907d2e4c862003b036a880a48f6a1989c0b327d26e548",
+    "v2-full-summary.json": "17c0ded2fc14a65742cdc1b71fb57449688289f935872aa1a8f696062798e7eb",
+    "v2-build-receipt.json": "0fe295718272cc6e915d030e3e85a9e59711d9991ee83b3bb399e931edeed945"
+  },
+  "source_code_head": "ed587451cc09757f13ed34851561c96122099d26",
+  "tested_base": "e4dd41840d20b94ef2d337e817e62d6d65e8e62b",
+  "changes_after_measurement": "rendering-contract test and documentation only",
+  "no_physical_phone_test": true
+}

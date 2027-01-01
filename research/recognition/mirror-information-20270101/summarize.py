@@ -1,6 +1,6 @@
 import json,statistics,hashlib,sys
 from pathlib import Path
-src=Path(sys.argv[1]);r=json.loads(src.read_text());plan={p['id']:p for p in json.load(open('/tmp/fruit-independent-jan1/plan.json'))};o={}
+src=Path(sys.argv[1]);r=json.loads(src.read_text());plan={p['id']:p for p in json.load(open(sys.argv[3]))};o={}
 for v in ['old','new']:
  x=[t for t in r if t['version']==v and t.get('ready')];held=[t for t in x if plan[t['id']]['held'] and t.get('correct') is not None];neg=[t for t in x if not plan[t['id']]['targets']]
  def avg(k,rows):return statistics.mean(t[k] for t in rows if t.get(k) is not None) if any(t.get(k) is not None for t in rows) else None
