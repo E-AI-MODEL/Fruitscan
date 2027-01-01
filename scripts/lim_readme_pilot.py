@@ -13,7 +13,77 @@ BASE = "5bf2027c33d150073ddf8c0bcb65d34e70095766"
 PATHS = ("package.json", ".github/workflows/validate.yml", "data/source-register.json")
 START = "<!-- LIM-SIGNAL:START -->"
 END = "<!-- LIM-SIGNAL:END -->"
-LIM_COMMIT = "adfb446ad5fae08c62c456c6923219bbf3b94e7a"
+LIM_COMMIT = "a4e92c4586c39ce214acd36c474ab9db62ffd751"
+LIM_RELEASE = "v0.3.1 presentation preview"
+# Explicit public-field allowlist for this public, user-owned repository.
+PUBLIC_FIELDS = {
+    ("dependencies", "declared/package-version"): "Package version",
+    ("dependencies", "declared/dependencies"): "Runtime dependencies",
+    ("dependencies", "declared/dev-dependencies"): "Development dependencies",
+    ("validation-workflow", "declared/events"): "Validation triggers",
+    ("validation-workflow", "declared/job-ids"): "Validation jobs",
+    ("validation-workflow", "declared/runner-labels"): "Runner labels",
+    ("validation-workflow", "declared/action-refs"): "Action references",
+    ("reference-scope", "declared/scope"): "Reference scope",
+    ("reference-scope", "declared/schema-version"): "Reference schema version",
+}
+SAFE = re.compile(r"[A-Za-z0-9@._/ +~^<>=*|:-]{1,80}\Z")
+
+def public_literal(value):
+    if type(value) is int:return str(value)
+    if isinstance(value,str) and SAFE.fullmatch(value) and "://" not in value:return value
+    return None
+
+def details_for(row):
+    old,new=row["baseline"],row["observed"]
+    if isinstance(old,dict) and isinstance(new,dict):
+        changes=[]
+        for k in sorted(set(old)|set(new)):
+            if old.get(k)==new.get(k) and k in old and k in new:continue
+            name=public_literal(k);before=public_literal(old[k]) if k in old else None;after=public_literal(new[k]) if k in new else None
+            if name is None or (k in old and before is None) or (k in new and after is None):return None
+            changes.append({"kind":"added" if k not in old else "removed" if k not in new else "updated","name":name,"before":before,"after":after})
+        return changes
+    if isinstance(old,list) and isinstance(new,list) and all(isinstance(v,str) for v in old+new):
+        out=[]
+        for kind,values in (("added",set(new)-set(old)),("removed",set(old)-set(new))):
+            for v in sorted(values):
+                val=public_literal(v)
+                if val is None:return None
+                out.append({"kind":kind,"name":val,"before":None,"after":None})
+        return out
+    before,after=public_literal(old),public_literal(new)
+    if before is None or after is None:return None
+    return [{"kind":"updated","name":None,"before":before,"after":after}]
+
+def public_changes(report):
+    from project_signal import changed_fields
+    results=[]
+    for row in changed_fields(report):
+        key=(row["source"],row["field"]);label=PUBLIC_FIELDS.get(key)
+        if label is None:continue
+        delta=details_for(row)
+        results.append({"field":label,"source":row["source"],"changes":delta[:8] if delta is not None else [],"additional":max(0,len(delta)-8) if delta is not None else 0,"detail_available":delta is not None})
+    return results
+
+def details_markdown(changes):
+    out=[]
+    for row in changes:
+        groups=[]
+        if not row["detail_available"]:
+            out.append(f"- **{row['field']}:** changed; value not included in public view.");continue
+        for kind in ("added","removed","updated"):
+            items=[]
+            for delta in row["changes"]:
+                if delta["kind"]!=kind:continue
+                n,b,a=delta["name"],delta["before"],delta["after"]
+                if kind=="added":items.append(f"`{n}`"+(f" ({a})" if a else ""))
+                elif kind=="removed":items.append(f"`{n}`"+(f" ({b})" if b else ""))
+                else:items.append((f"`{n}`: " if n else "")+f"`{b}` → `{a}`")
+            if items:groups.append(kind.capitalize()+" "+", ".join(items))
+        if row["additional"]:groups.append(f"+{row['additional']} further changes")
+        out.append(f"- **{row['field']}:** "+"; ".join(groups)+".")
+    return "\n".join(out) if out else "No changes in the approved public fields."
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True).strip()
@@ -58,26 +128,29 @@ def main():
         known = sum(s["timeline"][-1]["known"] for s in sources)
         total = sum(s["timeline"][-1]["total"] for s in sources)
         summary = {
-            "schema": "fruitscan-lim-signal-v1", "lim_release": "v0.3.0", "lim_commit": LIM_COMMIT,
+            "schema": "fruitscan-lim-signal-v1", "lim_release": LIM_RELEASE, "lim_commit": LIM_COMMIT,
             "checked_revision": target, "baseline_revision": BASE, "measured_revisions": refs,
             "observed_at": report["latest_at"], "config_sha256": report["config_sha256"],
             "latest_batch_sha256": report["latest_batch_sha256"],
             "changed": changed, "comparable": known, "selected": total, "sources": sources,
             "scope": "Retrospective Git revision order; selected declared fields, not camera performance or runtime proof."
         }
+        summary["public_changes"] = public_changes(report)
+        summary["alignment"] = {"status":"not_assessed","reason":"No reviewed goal criteria are configured for this pilot."}
         asset = ROOT / "docs" / "lim-signal.svg"
         shutil.copyfile(ROOT / out / "signal.svg", asset)
         summary["signal_sha256"] = hashlib.sha256(asset.read_bytes()).hexdigest()
         (ROOT / "docs" / "lim-signal-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True)+"\n", encoding="utf-8")
         line = f"**{changed}/{known} comparable fields changed**" if known else "**No comparable fields**"
         coverage = f"{known}/{total} fields comparable"
-        status = " · ".join(f"{s['id']}: {s['status'].replace('_', ' ')}" for s in sources)
+        details = details_markdown(summary["public_changes"])
         block = (
-            f"{START}\n\n## Repository drift · LIM\n\n"
+            f"{START}\n\n## Changes since baseline · LIM\n\n"
             f"{line} · {coverage} · {len(refs)} measured Git revisions.\n\n"
-            "![Measured repository changes, source distances and coverage](docs/lim-signal.svg)\n\n"
-            f"{status}.\n\n"
-            f"[Measurement evidence](docs/lim-signal-summary.json) · [LIM v0.3.0](https://github.com/E-AI-MODEL/lim/releases/tag/v0.3.0)\n\n"
+            f"**What changed?**\n\n{details}\n\n"
+            "![Measured changes and comparable-field counts](docs/lim-signal.svg)\n\n"
+            "**Goal alignment:** not assessed. These changes do not establish that the project works better or worse.\n\n"
+            f"[Measurement evidence](docs/lim-signal-summary.json) · [LIM 0.3.1 preview](https://github.com/E-AI-MODEL/lim/commit/{LIM_COMMIT})\n\n"
             f"Checked commit `{target[:12]}` against baseline `{BASE[:12]}`. Historical revisions, not elapsed-time samples or scanner accuracy.\n\n{END}"
         )
         updated = original[:original.index(START)] + block + original[original.index(END)+len(END):]
