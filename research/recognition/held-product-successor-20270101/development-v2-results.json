@@ -1,0 +1,1051 @@
+{
+  "base_fruitscan": "300cda942c72b8e574013f035b1ee94d039e3883",
+  "candidate_fruitscan": "be9a6fb5c47bf0b6bdb9890b773b800f5cb8ed37",
+  "base_website": "5af72a3d41b0e84c467c8bf3d22e4b09ea8b6bfb",
+  "candidate_website": "d7ce62bfced7bf97626556150c8f657b85bd4006",
+  "date": "2027-01-01",
+  "release_decision": "rejected; no promotion",
+  "acquisition": {
+    "primary_pre_registered": 15,
+    "supplemental_pre_registered": 6,
+    "downloaded_primary": 10,
+    "supplemental_http429": 6,
+    "admitted_before_inference": 8,
+    "source_group_overlap_exclusions": 3,
+    "inadequate_ground_truth_exclusions": 2,
+    "unavailable_primary": 2,
+    "local_reference_unique_files": 119,
+    "dedup_caveat": "perceptual hash against accessible local inputs only; no training-set independence claim",
+    "plan_sha256": "46878668d0519df01742e67c4e939aaaa9e21845b1d6df73a04c2641154dccf4",
+    "sources": [
+      {
+        "id": "b11",
+        "title": "Twin banana.jpg",
+        "author": "KEmel49",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Twin_banana.jpg",
+        "original_sha256": "e500c241f52a406db0f1b808b0e5e5a1eb84dc15c559b25bf1798475f1fd232d",
+        "derived_sha256": "6899255d80495c2f76edf0b308443c15fabd273c3a0d389f84296004d423f595",
+        "targets": [
+          {
+            "label": "Banana",
+            "box": [
+              0.25,
+              0.26,
+              0.7,
+              0.82
+            ]
+          }
+        ],
+        "hands": [
+          [
+            0,
+            0.15,
+            0.94,
+            0.79
+          ]
+        ],
+        "scenario": "held connected twin banana; treated as one physical item",
+        "background_allowed": []
+      },
+      {
+        "id": "a11",
+        "title": "Beautiful red apple 01.jpg",
+        "author": "\u0622\u0631\u0645\u06cc\u0646",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beautiful_red_apple_01.jpg",
+        "original_sha256": "0502d7733dcd78311894c18acddae31b4a47fc4d5d72f4559697f9be7f882036",
+        "derived_sha256": "cb29b16c9ba83c3891a4a43bc231590ca26212cf92120c2707c97c5b21550a4f",
+        "targets": [
+          {
+            "label": "Apple",
+            "box": [
+              0.3,
+              0.35,
+              0.89,
+              0.73
+            ]
+          }
+        ],
+        "hands": [
+          [
+            0,
+            0.35,
+            0.78,
+            0.95
+          ]
+        ],
+        "scenario": "held red apple, fingers partly cover",
+        "background_allowed": []
+      },
+      {
+        "id": "a13",
+        "title": "THE GREEN APPLE STORY (Unsplash).jpg",
+        "author": "Jony Ariadi joniastin",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:THE_GREEN_APPLE_STORY_(Unsplash).jpg",
+        "original_sha256": "16680d37873dd6499fd653cbcce600cc47da69ecc66e91efd9b448eaaf8edfe7",
+        "derived_sha256": "e0afe78666ca6d03a0450f6c52c78ed62a08367406dccc1cbcbcec3857e7b4d0",
+        "targets": [
+          {
+            "label": "Apple",
+            "box": [
+              0.25,
+              0.39,
+              0.69,
+              0.68
+            ]
+          }
+        ],
+        "hands": [
+          [
+            0.02,
+            0.12,
+            0.55,
+            0.88
+          ],
+          [
+            0.5,
+            0.24,
+            0.99,
+            0.86
+          ]
+        ],
+        "scenario": "held green apple in both hands",
+        "background_allowed": []
+      },
+      {
+        "id": "a14",
+        "title": "An apple a day.jpg",
+        "author": "Chatindosarai",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:An_apple_a_day.jpg",
+        "original_sha256": "2ae9c9100054a291d135eb444962a538ae51e061cb30da95ad37994959ba0268",
+        "derived_sha256": "0ae8d93534bb40b3664738c2082c8c1108d7c706c0da9e5e46654fbd5bed59f1",
+        "targets": [
+          {
+            "label": "Apple",
+            "box": [
+              0.4,
+              0.6,
+              0.63,
+              0.78
+            ]
+          }
+        ],
+        "hands": [
+          [
+            0.5,
+            0.6,
+            0.99,
+            0.99
+          ]
+        ],
+        "scenario": "held green apple near mouth",
+        "background_allowed": []
+      },
+      {
+        "id": "c11",
+        "title": "Fresh Carrot.jpg",
+        "author": "Devika0067",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fresh_Carrot.jpg",
+        "original_sha256": "6ddfdbda502222bfbf6b3713d97a3b1cc4e8f97c664b679d0f4a5f4684a37543",
+        "derived_sha256": "23b8e0ec1ab889e1bf4d2e7fad61f2c9b8b25522936f78c3daa0000e235f4483",
+        "targets": [
+          {
+            "label": "Carrot",
+            "box": [
+              0.36,
+              0.76,
+              0.56,
+              0.999
+            ]
+          },
+          {
+            "label": "Carrot",
+            "box": [
+              0.53,
+              0.79,
+              0.64,
+              0.999
+            ]
+          },
+          {
+            "label": "Carrot",
+            "box": [
+              0.61,
+              0.76,
+              0.76,
+              0.97
+            ]
+          }
+        ],
+        "hands": [
+          [
+            0.32,
+            0.42,
+            0.7,
+            0.84
+          ]
+        ],
+        "scenario": "held bunch, three prominent roots; others overlap",
+        "background_allowed": [
+          "Carrot"
+        ]
+      },
+      {
+        "id": "c12",
+        "title": "Carrot harvesting.jpg",
+        "author": "Sirjat",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Carrot_harvesting.jpg",
+        "original_sha256": "e9ec7f447cdda075853e08ace5b8cc095166edf9e623a1835fcdd0d24f173e81",
+        "derived_sha256": "3ba1083f7c9d2c11b285aa36d3df399889a2c36bb99b03e6e92179898b95552a",
+        "targets": [
+          {
+            "label": "Carrot",
+            "box": [
+              0.22,
+              0.25,
+              0.72,
+              0.69
+            ]
+          },
+          {
+            "label": "Carrot",
+            "box": [
+              0.39,
+              0.31,
+              0.76,
+              0.63
+            ]
+          },
+          {
+            "label": "Carrot",
+            "box": [
+              0.78,
+              0.3,
+              0.9,
+              0.56
+            ]
+          },
+          {
+            "label": "Carrot",
+            "box": [
+              0.72,
+              0.38,
+              0.8,
+              0.52
+            ]
+          }
+        ],
+        "hands": [
+          [
+            0.68,
+            0.56,
+            0.999,
+            0.83
+          ]
+        ],
+        "scenario": "held muddy carrots, four prominent roots; other roots occluded",
+        "background_allowed": [
+          "Carrot"
+        ]
+      },
+      {
+        "id": "n11",
+        "title": "Fazli Mango.jpg",
+        "author": "Fozli.com",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fazli_Mango.jpg",
+        "original_sha256": "d2238e1efd3bebc76f7cd37113fa7d5f837e981d329c3ba7d489cf019f3b33ce",
+        "derived_sha256": "c50e2a393ae0e9d2dd955039ef31baace9970773e57de9e07145652938b4d1a2",
+        "targets": [],
+        "hands": [
+          [
+            0.24,
+            0.49,
+            0.79,
+            0.999
+          ]
+        ],
+        "scenario": "negative: held mango",
+        "background_allowed": []
+      },
+      {
+        "id": "n12",
+        "title": "Quince harvest (e36ee52a-0a72-4471-81db-23f3b927865d).jpg",
+        "author": "NPS Photo",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Quince_harvest_(e36ee52a-0a72-4471-81db-23f3b927865d).jpg",
+        "original_sha256": "4c19cdd4003cceeaef3d60bc76bc26f306eaf74a07b73519bc3964a390e251f9",
+        "derived_sha256": "5388272c04e56a051b7f3c1aca096f7c108f45f345801c13a51ace549a7dadd2",
+        "targets": [],
+        "hands": [
+          [
+            0,
+            0.4,
+            0.83,
+            0.999
+          ]
+        ],
+        "scenario": "negative: held quince",
+        "background_allowed": []
+      }
+    ]
+  },
+  "isolated_mirror_new_panel": {
+    "scope": "new source-group photos, camera transform replay with annotated hand-box oracle in same-origin harness, not full anatomy host; orange class absent; no claim about model training overlap.",
+    "raw_result_sha256": "4025869f2275155aeffcf27806c0f2be3b493ca5f37b8b30672df9f2ad8ba8e0",
+    "summary": {
+      "old": {
+        "ready_images": 8,
+        "positive_images": 6,
+        "negative_images": 2,
+        "correct_time_mean": 0.6627477302329169,
+        "wrong_time_mean": 0.23121144082137002,
+        "wrong_image_count": 2,
+        "negative_wrong_time_mean": 0.9248457632854801,
+        "first_ms_among_hits": 859.6000000039736,
+        "hits": 6
+      },
+      "new": {
+        "ready_images": 8,
+        "positive_images": 6,
+        "negative_images": 2,
+        "correct_time_mean": 0.42220230728479935,
+        "wrong_time_mean": 0.23072172302599542,
+        "wrong_image_count": 2,
+        "negative_wrong_time_mean": 0.9228868921039817,
+        "first_ms_among_hits": 429.3800000011921,
+        "hits": 5
+      }
+    },
+    "rows": [
+      {
+        "id": "b11",
+        "version": "new",
+        "ready": true,
+        "correct": 0.5456283982247384,
+        "wrong": 0,
+        "condition": 0,
+        "first": 334.40000000596046,
+        "duration": 8000.5,
+        "samples": 100,
+        "hands": null,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "b11",
+        "version": "old",
+        "ready": true,
+        "correct": 0.7836084831974012,
+        "wrong": 0,
+        "condition": 0,
+        "first": 643,
+        "duration": 8001.70000000298,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "a11",
+        "version": "old",
+        "ready": true,
+        "correct": 0.6400679965993206,
+        "wrong": 0,
+        "condition": 0.6400679965993206,
+        "first": 551.2000000029802,
+        "duration": 8000.4000000059605,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "a11",
+        "version": "new",
+        "ready": true,
+        "correct": 0.4287892421492283,
+        "wrong": 0,
+        "condition": 0.4287892421492283,
+        "first": 336.90000000596046,
+        "duration": 8001.600000008941,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "a13",
+        "version": "old",
+        "ready": true,
+        "correct": 0.9094361780553791,
+        "wrong": 0,
+        "condition": 0.9094361780553791,
+        "first": 725,
+        "duration": 8004.29999999702,
+        "samples": 100,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "a13",
+        "version": "new",
+        "ready": true,
+        "correct": 0.9099520143964932,
+        "wrong": 0,
+        "condition": 0.9099520143964932,
+        "first": 409.29999999701977,
+        "duration": 8002.4000000059605,
+        "samples": 101,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "a14",
+        "version": "old",
+        "ready": true,
+        "correct": 0.747425257474531,
+        "wrong": 0,
+        "condition": 0.12789971002867226,
+        "first": 2020.9000000059605,
+        "duration": 8000.79999999702,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "a14",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 8000.4000000059605,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "c11",
+        "version": "old",
+        "ready": true,
+        "correct": 0.7766321306125223,
+        "wrong": 0,
+        "condition": 0.40388436879009787,
+        "first": 896.7000000029802,
+        "duration": 8001.29999999702,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Wortel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "c11",
+        "version": "new",
+        "ready": true,
+        "correct": 0.5293360331980699,
+        "wrong": 0,
+        "condition": 0.263345166074585,
+        "first": 650.5,
+        "duration": 8000.4000000059605,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Wortel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "c12",
+        "version": "new",
+        "ready": true,
+        "correct": 0.11950815574026623,
+        "wrong": 0,
+        "condition": 0.11950815574026623,
+        "first": 415.79999999701977,
+        "duration": 8000.5,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Wortel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "c12",
+        "version": "old",
+        "ready": true,
+        "correct": 0.1193163354583471,
+        "wrong": 0,
+        "condition": 0.1193163354583471,
+        "first": 320.80000001192093,
+        "duration": 8001,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Wortel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "n11",
+        "version": "new",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9099963758604277,
+        "condition": null,
+        "first": null,
+        "duration": 8001.9000000059605,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "n11",
+        "version": "old",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9398030098484348,
+        "condition": null,
+        "first": null,
+        "duration": 8000.4000000059605,
+        "samples": 101,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "n12",
+        "version": "old",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9098885167225252,
+        "condition": null,
+        "first": null,
+        "duration": 8001.20000000298,
+        "samples": 102,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      },
+      {
+        "id": "n12",
+        "version": "new",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9357774083475355,
+        "condition": null,
+        "first": null,
+        "duration": 8000.29999999702,
+        "samples": 101,
+        "hands": null,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": null,
+        "stopped": null,
+        "errors": []
+      }
+    ]
+  },
+  "full_mirror_development_panel": {
+    "scope": "actual full host assets and anatomy layers, software GL, repeated five developer photos; not independent hardware; both versions recognized no bananas in two examples; extreme contention.",
+    "raw_result_sha256": "9a96c24798e925e8ba08d6ed6acb905bfb33390727ab23f3f72e22a792949b57",
+    "summary": {
+      "old": {
+        "ready_images": 5,
+        "positive_images": 4,
+        "negative_images": 1,
+        "correct_time_mean": 0.23756226630724164,
+        "wrong_time_mean": 0.15316217094546808,
+        "wrong_image_count": 1,
+        "negative_wrong_time_mean": 0.7658108547273403,
+        "first_ms_among_hits": 402.80000001192093,
+        "hits": 1
+      },
+      "new": {
+        "ready_images": 5,
+        "positive_images": 4,
+        "negative_images": 1,
+        "correct_time_mean": 0.21083572674076223,
+        "wrong_time_mean": 0.17684881895639362,
+        "wrong_image_count": 1,
+        "negative_wrong_time_mean": 0.8842440947819681,
+        "first_ms_among_hits": 482.5,
+        "hits": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "b01",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 2261.8999999910593,
+        "samples": null,
+        "hands": 0,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "b01",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 3213.2999999970198,
+        "samples": null,
+        "hands": 0,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "b02",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1519.7999999970198,
+        "samples": null,
+        "hands": 0,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "b02",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 2181.9000000059605,
+        "samples": null,
+        "hands": 0,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "a03",
+        "version": "old",
+        "ready": true,
+        "correct": 0.9502490652289666,
+        "wrong": 0,
+        "condition": 0.9257897417433942,
+        "first": 402.80000001192093,
+        "duration": 8050.0999999940395,
+        "samples": null,
+        "hands": 0.8459522241965991,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "a03",
+        "version": "new",
+        "ready": true,
+        "correct": 0.8433429069630489,
+        "wrong": 0,
+        "condition": 0.8042235101025369,
+        "first": 482.5,
+        "duration": 7799.199999988079,
+        "samples": null,
+        "hands": 0.463278284953393,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "m01",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1758.8999999910593,
+        "samples": null,
+        "hands": 0,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "m01",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1724.8999999910593,
+        "samples": null,
+        "hands": 0,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "n01",
+        "version": "old",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.7658108547273403,
+        "condition": null,
+        "first": null,
+        "duration": 4615.5,
+        "samples": null,
+        "hands": 0.15970100747675023,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      {
+        "id": "n01",
+        "version": "new",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.8842440947819681,
+        "condition": null,
+        "first": null,
+        "duration": 8090.29999999702,
+        "samples": null,
+        "hands": 0.5550721234076158,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      }
+    ]
+  },
+  "ci_at_check": {
+    "source_run": 53113024598,
+    "source_shipped_check": "success",
+    "source_contour_product_engine": "failure, one late-contour case under 6x CPU slowdown",
+    "website_preview_run": 53113156259,
+    "website_preview": "success"
+  },
+  "late_contour_diagnosis": {
+    "source_ci_failure_case": "whole, then cut, twice, page slowed 6x: the late contour is refused",
+    "isolated_candidate_once": "passed",
+    "candidate_full_parallel": "10/13 passed",
+    "baseline_full_parallel": "10/13 passed",
+    "candidate_serial_slow_cases": "10/13 passed; serializing alone did not resolve",
+    "diagnostic_stack": "Failure occurs at initial assertion in late(): expected [[1,\"whole\"]] but instanceStats was []. This happens before the tested late contour is delivered; it is not evidence that a forbidden contour was displayed. Baseline also fails in the 6x environment. No weakening of assertions or tests committed. Actual user-facing load and timing issue remains to be studied."
+  },
+  "standalone_new_panel": {
+    "scope": "real shipped detector; simulated camera; cold startup included; overloaded software GL; sampled intervals capped at 500 ms, very low usable temporal coverage; diagnostic only; metric centers from existing localhost data attributes not actual contour anchor",
+    "raw_result_sha256": "df529f781b415ac029774e7cbdf142a0fa55b6e62333d6f0548851894595b8ee",
+    "summary": {
+      "old": {
+        "ready_images": 8,
+        "positive_images": 6,
+        "negative_images": 2,
+        "correct_time_mean": 0.050416948875056176,
+        "wrong_time_mean": 0.031099182004127153,
+        "wrong_images": 1,
+        "first_ms_among_hits": 8035.93333333234,
+        "hits": 3,
+        "median_valid_sampled_ms": 1522.8500000014901,
+        "median_samples": 8.0
+      },
+      "new": {
+        "ready_images": 8,
+        "positive_images": 6,
+        "negative_images": 2,
+        "correct_time_mean": 9.416328331229138e-05,
+        "wrong_time_mean": 0.06165001864082029,
+        "wrong_images": 2,
+        "first_ms_among_hits": 9277.400000000993,
+        "hits": 3,
+        "median_valid_sampled_ms": 1493.25,
+        "median_samples": 7.5
+      }
+    },
+    "rows": [
+      {
+        "id": "b11",
+        "version": "new",
+        "ready": true,
+        "correct": 4.836525151858377e-05,
+        "wrong": 0,
+        "condition": 0,
+        "first": 9219.20000000298,
+        "duration": 2067.5999999940395,
+        "samples": 11,
+        "errors": []
+      },
+      {
+        "id": "b11",
+        "version": "old",
+        "ready": true,
+        "correct": 0.23961477648737406,
+        "wrong": 0,
+        "condition": 0,
+        "first": 7779.29999999702,
+        "duration": 2087.1000000089407,
+        "samples": 10,
+        "errors": []
+      },
+      {
+        "id": "a11",
+        "version": "old",
+        "ready": true,
+        "correct": 0.06278026905430066,
+        "wrong": 0,
+        "condition": 0,
+        "first": 7934,
+        "duration": 1538.7000000029802,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "a11",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1688.3999999910593,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "a13",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1584.7000000178814,
+        "samples": 9,
+        "errors": []
+      },
+      {
+        "id": "a13",
+        "version": "new",
+        "ready": true,
+        "correct": 0.00013678019626578076,
+        "wrong": 0,
+        "condition": 0.00013678019626578076,
+        "first": 9851.29999999702,
+        "duration": 1462.2000000029802,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "a14",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1344.5000000149012,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "a14",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1500.1000000089407,
+        "samples": 6,
+        "errors": []
+      },
+      {
+        "id": "c11",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1507,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "c11",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1465.9000000059605,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "c12",
+        "version": "new",
+        "ready": true,
+        "correct": 0.0003798342520893838,
+        "wrong": 0,
+        "condition": 0.0003798342520893838,
+        "first": 8761.70000000298,
+        "duration": 1447.9999999850988,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "c12",
+        "version": "old",
+        "ready": true,
+        "correct": 0.0001066477086623427,
+        "wrong": 0,
+        "condition": 0.0001066477086623427,
+        "first": 8394.5,
+        "duration": 1406.5000000149012,
+        "samples": 6,
+        "errors": []
+      },
+      {
+        "id": "n11",
+        "version": "new",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.3304579532119932,
+        "condition": null,
+        "first": null,
+        "duration": 2214.2000000029802,
+        "samples": 9,
+        "errors": []
+      },
+      {
+        "id": "n11",
+        "version": "old",
+        "ready": true,
+        "correct": null,
+        "wrong": 0,
+        "condition": null,
+        "first": null,
+        "duration": 1321.2999999970198,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "n12",
+        "version": "old",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.24879345603301722,
+        "condition": null,
+        "first": null,
+        "duration": 2444.999999985099,
+        "samples": 12,
+        "errors": []
+      },
+      {
+        "id": "n12",
+        "version": "new",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.1627421959145691,
+        "condition": null,
+        "first": null,
+        "duration": 1486.3999999910593,
+        "samples": 8,
+        "errors": []
+      }
+    ]
+  }
+}

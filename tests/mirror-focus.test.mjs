@@ -68,3 +68,16 @@ test('a strongly red apple information anchor needs no cutaway registration',()=
  // Other products retain the existing compact validation; no widespread relaxation.
  assert.deepEqual(mirrorLabelSurface(p,side,'orange',[20,50,100,100],100),mirrorSurface(p,side,'orange',[20,50,100,100],100));
 });
+
+test('hand discovery retains the full view and covers both hands before background',()=>{
+ const hands=[[.03,.22,.11,.24],[.84,.22,.11,.24]];
+ for(const a of [.75,1,1.8]){
+  assert.deepEqual(mirrorRegion(0,hands,[],a),[0,0,1,1]);
+  const l=mirrorRegion(1,hands,[],a),r=mirrorRegion(2,hands,[],a);
+  assert.ok(l[0]<=hands[0][0]&&l[0]+l[2]>=hands[0][0]+hands[0][2]);
+  assert.ok(r[0]<=hands[1][0]&&r[0]+r[2]>=hands[1][0]+hands[1][2]);
+  assert.ok(l[1]<=hands[0][1]&&l[1]+l[3]>=hands[0][1]+hands[0][3]);
+  assert.deepEqual(mirrorRegion(3,hands,[],a),[0,0,1,1]);
+  for(const v of [l,r])assert.ok(v[0]+v[2]<=1.00001&&v[1]+v[3]<=1.00001);
+ }
+});

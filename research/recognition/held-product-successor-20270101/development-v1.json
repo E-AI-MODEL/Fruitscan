@@ -1,0 +1,329 @@
+{
+  "scope": "development only: previously inspected licensed panel, simulated camera with annotated hand-box hints, not full anatomy host; build/test work overlapped some runs, therefore timing only diagnostic",
+  "base": "300cda942c72b8e574013f035b1ee94d039e3883",
+  "candidate": "v1 before covered-miss evidence and standalone quick-layer fix; rejected",
+  "source_manifest": [
+    {
+      "id": "b01",
+      "source": "https://commons.wikimedia.org/wiki/File:Banana_in_hand.jpg",
+      "license": "CC0-1.0",
+      "derived_sha256": "7fcfab04d98e74a0335a2b41e02354ab377b2c94a2507e0a630d26340c36779b"
+    },
+    {
+      "id": "b02",
+      "source": "https://commons.wikimedia.org/wiki/File:Palm_size_Banana.jpg",
+      "license": "CC-BY-SA-4.0",
+      "derived_sha256": "ee9f3c2fc23d919b3e55187e8263aea7eefc6b93c3f2cb22f6b29adced9eed54"
+    },
+    {
+      "id": "b03",
+      "source": "https://commons.wikimedia.org/wiki/File:Banana_in_hand_peeled.jpg",
+      "license": "CC-BY-SA-3.0",
+      "derived_sha256": "3227127f7793d5ff11f3c0ecc75a22696b3d7c67c8ab0f9b985b95ddd832039f"
+    },
+    {
+      "id": "a03",
+      "source": "https://commons.wikimedia.org/wiki/File:Holding_SugarBee_apple.jpg",
+      "license": "CC-BY-SA-4.0",
+      "derived_sha256": "cdeba041daa1e63e9e8f3213ec4db71d9b4f14d04e5823b3a3ad966842c90271"
+    },
+    {
+      "id": "m01",
+      "source": "https://commons.wikimedia.org/wiki/File:Person_holding_oranges_and_apples_in_a_kitchen.jpg",
+      "license": "CC-BY-2.0",
+      "derived_sha256": "072af42e7492500da10ef8d3805d5ffa53d48254b51053da9dc7a5ba15dad576"
+    },
+    {
+      "id": "n01",
+      "source": "https://commons.wikimedia.org/wiki/File:Hand_holding_pear_in_the_shape_of_a_heart.jpg",
+      "license": "CC0-1.0",
+      "derived_sha256": "653a1b8bc9db48a2c313fc5e5f0560626f1bfaf4858085c68934a54bee647ec7"
+    },
+    {
+      "id": "n02",
+      "source": "https://commons.wikimedia.org/wiki/File:This_is_a_mango.jpg",
+      "license": "CC-BY-SA-4.0",
+      "derived_sha256": "1d4b897823f08b4f54dfb9fdfe7f1bdd5aeeb872c4717c767a17290e0d382a1b"
+    },
+    {
+      "id": "n03",
+      "source": "https://commons.wikimedia.org/wiki/File:Quince_-_Albania%2C_2022-11-24.jpg",
+      "license": "CC-BY-2.0",
+      "derived_sha256": "aee1d2da903e350b82ad556ea784df383939c936ba9e7a77b55179d6f0b736ef"
+    },
+    {
+      "id": "n04",
+      "source": "https://commons.wikimedia.org/wiki/File:Passion_fruit%2Ckerala.jpg",
+      "license": "CC-BY-SA-4.0",
+      "derived_sha256": "1e0bf4b73fb3bfa41d278dafc296e8dfbfff4411297279be8144c360f886391d"
+    }
+  ],
+  "result_sha256": "69ba0fbecbfb6d7b9b86754c87278dd01d63e80ee692c66b8c663af96b96bf4d",
+  "summary": {
+    "old": {
+      "image_count": 9,
+      "positive_images": 5,
+      "negative_images": 4,
+      "correct_time_mean": 0.7249166380131458,
+      "wrong_time_mean": 0.1830182390766584,
+      "wrong_image_count": 2,
+      "negative_wrong_time_mean": 0.4117910379224814,
+      "first_ms_among_hits": 490.44999999925494
+    },
+    "new": {
+      "image_count": 9,
+      "positive_images": 5,
+      "negative_images": 4,
+      "correct_time_mean": 0.7617629228095116,
+      "wrong_time_mean": 0.23399157277330493,
+      "wrong_image_count": 4,
+      "negative_wrong_time_mean": 0.5188224296005678,
+      "first_ms_among_hits": 328.625
+    }
+  },
+  "rows": [
+    {
+      "id": "b01",
+      "version": "old",
+      "ready": true,
+      "correct": 0.9058894050658624,
+      "wrong": 0,
+      "condition": 0.8004270942610484,
+      "first": 774,
+      "duration": 8007.5999999940395,
+      "shownNames": [
+        "Banaan"
+      ],
+      "errors": []
+    },
+    {
+      "id": "b01",
+      "version": "new",
+      "ready": true,
+      "correct": 0.9596790320975203,
+      "wrong": 0,
+      "condition": 0.47060293970471473,
+      "first": 326.79999999701977,
+      "duration": 8000.79999999702,
+      "shownNames": [
+        "Banaan"
+      ],
+      "errors": []
+    },
+    {
+      "id": "b02",
+      "version": "new",
+      "ready": true,
+      "correct": 0.929219578042542,
+      "wrong": 0.030634436557473253,
+      "condition": 0.929219578042542,
+      "first": 325.79999999701977,
+      "duration": 8000.79999999702,
+      "shownNames": [
+        "Banaan",
+        "Appel"
+      ],
+      "errors": []
+    },
+    {
+      "id": "b02",
+      "version": "old",
+      "ready": true,
+      "correct": 0.9472047750462423,
+      "wrong": 0,
+      "condition": 0.8970817776552718,
+      "first": 448.59999999403954,
+      "duration": 8008.29999999702,
+      "shownNames": [
+        "Banaan"
+      ],
+      "errors": []
+    },
+    {
+      "id": "b03",
+      "version": "new",
+      "ready": true,
+      "correct": 0.959939503024804,
+      "wrong": 0,
+      "condition": 0,
+      "first": 332.30000001192093,
+      "duration": 8000.399999991059,
+      "shownNames": [
+        "Banaan"
+      ],
+      "errors": []
+    },
+    {
+      "id": "b03",
+      "version": "old",
+      "ready": true,
+      "correct": 0.8220869630427805,
+      "wrong": 0,
+      "condition": 0,
+      "first": 329.79999999701977,
+      "duration": 8001.100000008941,
+      "shownNames": [
+        "Banaan"
+      ],
+      "errors": []
+    },
+    {
+      "id": "a03",
+      "version": "old",
+      "ready": true,
+      "correct": 0.9494020469108435,
+      "wrong": 0,
+      "condition": 0.9494020469108435,
+      "first": 409.40000000596046,
+      "duration": 8002.300000011921,
+      "shownNames": [
+        "Appel"
+      ],
+      "errors": []
+    },
+    {
+      "id": "a03",
+      "version": "new",
+      "ready": true,
+      "correct": 0.9599765008826922,
+      "wrong": 0,
+      "condition": 0.9599765008826922,
+      "first": 329.59999999403954,
+      "duration": 8000.29999999702,
+      "shownNames": [
+        "Appel"
+      ],
+      "errors": []
+    },
+    {
+      "id": "m01",
+      "version": "new",
+      "ready": true,
+      "correct": 0,
+      "wrong": 0,
+      "condition": 0,
+      "first": null,
+      "duration": 8000.5,
+      "shownNames": [],
+      "errors": []
+    },
+    {
+      "id": "m01",
+      "version": "old",
+      "ready": true,
+      "correct": 0,
+      "wrong": 0,
+      "condition": 0,
+      "first": null,
+      "duration": 8000.5999999940395,
+      "shownNames": [],
+      "errors": []
+    },
+    {
+      "id": "n01",
+      "version": "new",
+      "ready": true,
+      "correct": null,
+      "wrong": 0.9328058794844526,
+      "condition": null,
+      "first": null,
+      "duration": 8000.70000000298,
+      "shownNames": [
+        "Appel"
+      ],
+      "errors": []
+    },
+    {
+      "id": "n01",
+      "version": "old",
+      "ready": true,
+      "correct": null,
+      "wrong": 0.9099010148470614,
+      "condition": null,
+      "first": null,
+      "duration": 8001.20000000298,
+      "shownNames": [
+        "Appel"
+      ],
+      "errors": []
+    },
+    {
+      "id": "n02",
+      "version": "new",
+      "ready": true,
+      "correct": null,
+      "wrong": 0,
+      "condition": null,
+      "first": null,
+      "duration": 8000.0999999940395,
+      "shownNames": [],
+      "errors": []
+    },
+    {
+      "id": "n02",
+      "version": "old",
+      "ready": true,
+      "correct": null,
+      "wrong": 0,
+      "condition": null,
+      "first": null,
+      "duration": 8025.79999999702,
+      "shownNames": [],
+      "errors": []
+    },
+    {
+      "id": "n03",
+      "version": "old",
+      "ready": true,
+      "correct": null,
+      "wrong": 0.7372631368428643,
+      "condition": null,
+      "first": null,
+      "duration": 8000.399999991059,
+      "shownNames": [
+        "Banaan"
+      ],
+      "errors": []
+    },
+    {
+      "id": "n03",
+      "version": "new",
+      "ready": true,
+      "correct": null,
+      "wrong": 0.8540054747949127,
+      "condition": null,
+      "first": null,
+      "duration": 8000.300000011921,
+      "shownNames": [
+        "Banaan"
+      ],
+      "errors": []
+    },
+    {
+      "id": "n04",
+      "version": "new",
+      "ready": true,
+      "correct": null,
+      "wrong": 0.28847836412290573,
+      "condition": null,
+      "first": null,
+      "duration": 8000.5999999940395,
+      "shownNames": [
+        "Appel"
+      ],
+      "errors": []
+    },
+    {
+      "id": "n04",
+      "version": "old",
+      "ready": true,
+      "correct": null,
+      "wrong": 0,
+      "condition": null,
+      "first": null,
+      "duration": 8006.9000000059605,
+      "shownNames": [],
+      "errors": []
+    }
+  ]
+}

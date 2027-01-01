@@ -13,3 +13,22 @@ export function pairNames(shipped,other,width,height,rule=PAIR){
  for(const p of strongest(rest))if(p.score>=rule.doubtful&&free(p))out.push({...p,score:Math.min(under,p.score),by:'none'});
  return out;
 }
+
+// Experimental live-only policy: absence of corroboration is not evidence that
+// the existing detector was wrong. Preserve baseline admissions, allow new
+// detections only with support or for genuinely small objects at the previously
+// established .72 whole-view threshold. Never replace a large object with an
+// uncorroborated second-only prediction.
+export function conservativeNames(shipped,other,width,height,rule=PAIR){
+ const target=p=>['apple','banana','orange','carrot'].includes(p.class);
+ const out=shipped.filter(p=>target(p)&&p.score>=rule.admit).map(p=>({...p,by:'shipped'}));
+ for(const p of pairNames(shipped,other,width,height,rule)){
+  if(!target(p)||p.score<rule.admit)continue;
+  const same=out.find(q=>q.class===p.class&&iou(q.bbox,p.bbox)>=rule.place);
+  if(same){if(p.by==='both')same.by='both';continue;}
+  if(out.some(q=>iou(q.bbox,p.bbox)>=rule.place))continue;
+  const small=p.bbox[2]*p.bbox[3]<rule.small*width*height;
+  if(p.by==='both'||p.by==='other'&&small&&p.score>=.72)out.push(p);
+ }
+ return out;
+}
