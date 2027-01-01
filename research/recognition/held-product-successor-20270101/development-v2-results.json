@@ -823,5 +823,229 @@
     "baseline_full_parallel": "10/13 passed",
     "candidate_serial_slow_cases": "10/13 passed; serializing alone did not resolve",
     "diagnostic_stack": "Failure occurs at initial assertion in late(): expected [[1,\"whole\"]] but instanceStats was []. This happens before the tested late contour is delivered; it is not evidence that a forbidden contour was displayed. Baseline also fails in the 6x environment. No weakening of assertions or tests committed. Actual user-facing load and timing issue remains to be studied."
+  },
+  "standalone_new_panel": {
+    "scope": "real shipped detector; simulated camera; cold startup included; overloaded software GL; sampled intervals capped at 500 ms, very low usable temporal coverage; diagnostic only; metric centers from existing localhost data attributes not actual contour anchor",
+    "raw_result_sha256": "df529f781b415ac029774e7cbdf142a0fa55b6e62333d6f0548851894595b8ee",
+    "summary": {
+      "old": {
+        "ready_images": 8,
+        "positive_images": 6,
+        "negative_images": 2,
+        "correct_time_mean": 0.050416948875056176,
+        "wrong_time_mean": 0.031099182004127153,
+        "wrong_images": 1,
+        "first_ms_among_hits": 8035.93333333234,
+        "hits": 3,
+        "median_valid_sampled_ms": 1522.8500000014901,
+        "median_samples": 8.0
+      },
+      "new": {
+        "ready_images": 8,
+        "positive_images": 6,
+        "negative_images": 2,
+        "correct_time_mean": 9.416328331229138e-05,
+        "wrong_time_mean": 0.06165001864082029,
+        "wrong_images": 2,
+        "first_ms_among_hits": 9277.400000000993,
+        "hits": 3,
+        "median_valid_sampled_ms": 1493.25,
+        "median_samples": 7.5
+      }
+    },
+    "rows": [
+      {
+        "id": "b11",
+        "version": "new",
+        "ready": true,
+        "correct": 4.836525151858377e-05,
+        "wrong": 0,
+        "condition": 0,
+        "first": 9219.20000000298,
+        "duration": 2067.5999999940395,
+        "samples": 11,
+        "errors": []
+      },
+      {
+        "id": "b11",
+        "version": "old",
+        "ready": true,
+        "correct": 0.23961477648737406,
+        "wrong": 0,
+        "condition": 0,
+        "first": 7779.29999999702,
+        "duration": 2087.1000000089407,
+        "samples": 10,
+        "errors": []
+      },
+      {
+        "id": "a11",
+        "version": "old",
+        "ready": true,
+        "correct": 0.06278026905430066,
+        "wrong": 0,
+        "condition": 0,
+        "first": 7934,
+        "duration": 1538.7000000029802,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "a11",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1688.3999999910593,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "a13",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1584.7000000178814,
+        "samples": 9,
+        "errors": []
+      },
+      {
+        "id": "a13",
+        "version": "new",
+        "ready": true,
+        "correct": 0.00013678019626578076,
+        "wrong": 0,
+        "condition": 0.00013678019626578076,
+        "first": 9851.29999999702,
+        "duration": 1462.2000000029802,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "a14",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1344.5000000149012,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "a14",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1500.1000000089407,
+        "samples": 6,
+        "errors": []
+      },
+      {
+        "id": "c11",
+        "version": "old",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1507,
+        "samples": 8,
+        "errors": []
+      },
+      {
+        "id": "c11",
+        "version": "new",
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "condition": 0,
+        "first": null,
+        "duration": 1465.9000000059605,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "c12",
+        "version": "new",
+        "ready": true,
+        "correct": 0.0003798342520893838,
+        "wrong": 0,
+        "condition": 0.0003798342520893838,
+        "first": 8761.70000000298,
+        "duration": 1447.9999999850988,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "c12",
+        "version": "old",
+        "ready": true,
+        "correct": 0.0001066477086623427,
+        "wrong": 0,
+        "condition": 0.0001066477086623427,
+        "first": 8394.5,
+        "duration": 1406.5000000149012,
+        "samples": 6,
+        "errors": []
+      },
+      {
+        "id": "n11",
+        "version": "new",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.3304579532119932,
+        "condition": null,
+        "first": null,
+        "duration": 2214.2000000029802,
+        "samples": 9,
+        "errors": []
+      },
+      {
+        "id": "n11",
+        "version": "old",
+        "ready": true,
+        "correct": null,
+        "wrong": 0,
+        "condition": null,
+        "first": null,
+        "duration": 1321.2999999970198,
+        "samples": 7,
+        "errors": []
+      },
+      {
+        "id": "n12",
+        "version": "old",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.24879345603301722,
+        "condition": null,
+        "first": null,
+        "duration": 2444.999999985099,
+        "samples": 12,
+        "errors": []
+      },
+      {
+        "id": "n12",
+        "version": "new",
+        "ready": true,
+        "correct": null,
+        "wrong": 0.1627421959145691,
+        "condition": null,
+        "first": null,
+        "duration": 1486.3999999910593,
+        "samples": 8,
+        "errors": []
+      }
+    ]
   }
 }
