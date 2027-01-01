@@ -3,19 +3,20 @@ import {movedBox} from './item-follow.mjs';
 import {mirrorRegion,sourcePrediction} from './mirror-focus.mjs';
 import {MirrorTracker} from './mirror-tracker.mjs';
 import {HandMotion} from './hand-motion.mjs';
+import {LiveNameBudget} from './live-name-budget.mjs';
 import {mirrorObservations} from './mirror-observations.mjs';
 import {MirrorFrameClock,mirrorSurface} from './mirror-frame.mjs';
 import {validGTIN,lookupProduct} from './products.js';
 // The concurrent view does not run the standalone app's render/CT/molecule
 // loops. One reduced current picture, one worker request, no queued images.
 export async function startMirrorScanner(session,video,data,base){
- const engine=nameWorker(base),contours=TRAINED?contourWorker(base):null;
+ const engine=nameWorker(base,{deferSecond:true}),contours=TRAINED?contourWorker(base):null;
  // Names go on without contours: an item then has no colours and no section. After MISSES failures in a row they are left out.
  let measuring=false,missed=0;
  const make=()=>{const canvas=document.createElement('canvas');return [canvas,canvas.getContext('2d',{willReadFrequently:true})];};
  const [small,sg]=make(),[large,lg]=make(),[crop,cg]=make(),[look,vg]=make();look.width=look.height=32;
  const tracker=new MirrorTracker(),handMotion=new HandMotion();let stopped=false,timer=0,stream=null,ready=false,busy=false,turn=0,last=-Infinity,lastCondition=-Infinity,conditionTurn=0,lastPicture=-Infinity,startedAt=0,presented=video.requestVideoFrameCallback?0:null,videoCallback=0,lastBarcode=-Infinity,lastLookup=null,barcodeItem=null,rest=260;
- const clock=new MirrorFrameClock();
+ const clock=new MirrorFrameClock(),nameBudget=new LiveNameBudget();
  const active=()=>!stopped&&stream?.active&&!document.hidden;
  const report=(state,items=[])=>{if(!stopped)session.present(items,state);};
  const stop=()=>{if(stopped)return;stopped=true;clearTimeout(timer);if(videoCallback)video.cancelVideoFrameCallback?.(videoCallback);engine.dispose();contours?.dispose();tracker.reset();handMotion.reset();stream?.getTracks().forEach(t=>t.stop());video.srcObject=null;};
@@ -43,7 +44,7 @@ export async function startMirrorScanner(session,video,data,base){
  }
  function loop(){if(!active()){stop();return;}const now=performance.now(),w=video.videoWidth,h=video.videoHeight;
   const count=video.getVideoPlaybackQuality?.()?.totalVideoFrames??null;
-  if(w&&h&&video.readyState>=2&&clock.next({presented,count,mediaTime:video.currentTime})){lastPicture=now;const f=read(small,sg,[0,0,1,1],w,h,256);const hints=handMotion.observe(session.handFrame?.(),tracker.current(now),performance.timeOrigin+now,w,h);tracker.see(f,now,[w/f.width,h/f.height],hints);
+  if(w&&h&&video.readyState>=2&&clock.next({presented,count,mediaTime:video.currentTime})){lastPicture=now;nameBudget.frame(now);const f=read(small,sg,[0,0,1,1],w,h,256);const hints=handMotion.observe(session.handFrame?.(),tracker.current(now),performance.timeOrigin+now,w,h);tracker.see(f,now,[w/f.width,h/f.height],hints);
    const tracks=tracker.current(now);if(contours){if(tracks.length&&!measuring&&missed<MISSES&&now-lastCondition>=120){lastCondition=now;outline(tracks,w,h,now);}}else if(tracks.length&&now-lastCondition>=160){lastCondition=now;condition(tracks[conditionTurn++%Math.min(tracks.length,4)],w,h,now);}
    if(ready&&!busy&&now-last>=rest){
     const barcode=now-lastBarcode>2500&&turn>0&&turn%4===0,region=barcode?[0,0,1,1]:mirrorRegion(turn,session.regions?.()??[],tracks.map(t=>t.bbox.map((n,i)=>n/(i%2?h:w))),w/h);
@@ -51,7 +52,7 @@ export async function startMirrorScanner(session,video,data,base){
     // Barcode runs in a separate turn, not concurrently with the detector.
     if(barcode)turn++;
     const frame=read(large,lg,region,w,h,640),captured=tracker.pin();busy=true;let started=performance.now();
-    (barcode?engine.barcode(frame):engine.names(frame,{live:true})).then(result=>{if(result.second)video.dataset.productSecond=result.second;
+    (barcode?engine.barcode(frame):engine.names(frame,{live:true,policy:nameBudget.mode(turn-1)})).then(result=>{if(result.second)video.dataset.productSecond=result.second;
      if(!active()||w!==video.videoWidth||h!==video.videoHeight)return;
      const done=performance.now();rest=Math.max(160,Math.min(800,(done-started)*.28));
      if(barcode){const r=result.barcode,code=validGTIN(r?.text);if(code&&r.bbox&&done-captured<1000){const {x,y,width,height}=r.bbox,anchor=[(x+width/2)/frame.width,(y+height/2)/frame.height];if(anchor.every(v=>Number.isFinite(v)&&v>=0&&v<=1)){

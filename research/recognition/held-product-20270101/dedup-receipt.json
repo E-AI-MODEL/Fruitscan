@@ -1,0 +1,286 @@
+{
+  "unique_reference_files": 82,
+  "scope": "accessible prior fruit project image files, excluding node_modules and this new set; not all training images or Claude private images",
+  "rows": [
+    {
+      "id": "a01",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 25,
+          "sha256": "3b0cacecf540f2382cf6d10ee8982660eab31cfde5ac28d63d6db97ddf004166"
+        },
+        {
+          "distance": 26,
+          "sha256": "7c120f92caa9c5e8c1f25e72a383aa8eaf7c9028873c18bfadcb2594a0c80171"
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 16,
+          "sha256": "c22c9e09e78ac2efef919daa33c97e2fee76ac71e38d9973c846d45c951eb3f8"
+        },
+        {
+          "distance": 17,
+          "sha256": "c6e0effafc9ca9b5e020e0faa7d51fc9b7ac2cbdc6796a11b9cb3c0cd126e253"
+        }
+      ]
+    },
+    {
+      "id": "a03",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 15,
+          "sha256": "5669dd66dd7fc156fb372dd1f959babca33bdc9b34c820d294c0b6ffe163a184"
+        },
+        {
+          "distance": 16,
+          "sha256": "5fd1717799ee341f34980d4cb126001cba67ef40e72ad1e896b126faab68426b"
+        }
+      ]
+    },
+    {
+      "id": "a04",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 16,
+          "sha256": "a66cc1552e45fee65cdc4f011597879af1128dc17b6458df572150654f82714a"
+        },
+        {
+          "distance": 18,
+          "sha256": "9efca0da6f16b8e3e9fe05c25fd76e920d3b05369dfee511e1e7cfc8c0d6a32d"
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 26,
+          "sha256": "81ebcf68af8ce1fa1fcc91b344b598c461cd68680c366f3ef7f5fb2fbca2548c"
+        },
+        {
+          "distance": 26,
+          "sha256": "a66cc1552e45fee65cdc4f011597879af1128dc17b6458df572150654f82714a"
+        }
+      ]
+    },
+    {
+      "id": "b01",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 18,
+          "sha256": "b76df7e0d93c395e109b50b1be700da7a245b4041396cd6fb6c03d5ceec69fb0"
+        },
+        {
+          "distance": 19,
+          "sha256": "7ff698e8922247c8948984fc9da149d959de077dc3a4206ff0c7ff1d585bdc6f"
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 18,
+          "sha256": "749058fe6161e1da558b8e67c7f3a930728199c6d6482d094019bdf99038ac7d"
+        },
+        {
+          "distance": 20,
+          "sha256": "b76df7e0d93c395e109b50b1be700da7a245b4041396cd6fb6c03d5ceec69fb0"
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 25,
+          "sha256": "d860f088c9a91e48629138048e29fd47bf7c246ac6a9e9b7f3e6d82140fd2227"
+        },
+        {
+          "distance": 26,
+          "sha256": "199c9610dbbaee4e0f5e4d1f508555d4787d186a5e0eb04c1b66cf71548e328c"
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 22,
+          "sha256": "b76df7e0d93c395e109b50b1be700da7a245b4041396cd6fb6c03d5ceec69fb0"
+        },
+        {
+          "distance": 23,
+          "sha256": "4ef89fc19d2cd24bfa046307263124da1386d379b1965f9157dfc67339cb227a"
+        }
+      ]
+    },
+    {
+      "id": "c01",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 25,
+          "sha256": "5b3ee5c877f1c5e749e0ef5e2e92041f239a9462f65e9ec809f2a1bcbe5d1225"
+        },
+        {
+          "distance": 25,
+          "sha256": "43a2b6794baae828ac6c05f93e72d4074f0dc923fda4b0e426090daa2c16596e"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 22,
+          "sha256": "ed6b4e43bdf4e48707047dda3b0ea0c0913dce30c6826138d3cbd1582b948c57"
+        },
+        {
+          "distance": 25,
+          "sha256": "b8ad1bfd3533afcb848e188a75801c0d400637dadf9b9d8f97b13a504071522d"
+        }
+      ]
+    },
+    {
+      "id": "m01",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 17,
+          "sha256": "749058fe6161e1da558b8e67c7f3a930728199c6d6482d094019bdf99038ac7d"
+        },
+        {
+          "distance": 17,
+          "sha256": "f654d7200be1245216fda2b0c7f44a6b6e18c498f1b7490143d5647cabca0272"
+        }
+      ]
+    },
+    {
+      "id": "n01",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 22,
+          "sha256": "21bedfcce2b8d26f120389a05800505e415bfe6c619f26417d12a5dea4357bce"
+        },
+        {
+          "distance": 23,
+          "sha256": "4ccd0751d6b5b53e29ed5e23dc5d5cc7431927fa860a2b9ae0c6d4f6a3156d39"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 23,
+          "sha256": "072cce71cffd56ddee866b30c6455dafd7fac987f24e9e3312ad768c1bc2e4e3"
+        },
+        {
+          "distance": 25,
+          "sha256": "1c1e54ef380d6884e8314550f5b03be2d4d5fbbc9598bc693de94514b849f623"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 20,
+          "sha256": "1c1e54ef380d6884e8314550f5b03be2d4d5fbbc9598bc693de94514b849f623"
+        },
+        {
+          "distance": 21,
+          "sha256": "5be297ace8184b036b514201a9f53074a08f5739e294ce41fb81598b6c030f0a"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 23,
+          "sha256": "4ef89fc19d2cd24bfa046307263124da1386d379b1965f9157dfc67339cb227a"
+        },
+        {
+          "distance": 24,
+          "sha256": "ef1954a253eac7db8a71f87a659e60ca8cf18cb899b85a30deb9fd1811b4378e"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 18,
+          "sha256": "8b4a989e6c920c9d8fb5d465f470a9b72a332edda15b6e976dfe849b40c6d3d8"
+        },
+        {
+          "distance": 19,
+          "sha256": "2ae777406b504fef68068fec4669df4ff9cde312e81c2b4e7593e7458a91b71b"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 21,
+          "sha256": "d686c872b016a4569af6854faabd769f6940ac6f22cb1fa72c829dec1f8a5f63"
+        },
+        {
+          "distance": 21,
+          "sha256": "e52f837e346e9d82904d631cab00516fb924b9da53da81479beb54deef0898cc"
+        }
+      ]
+    },
+    {
+      "id": "o01",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 24,
+          "sha256": "7ad91b960e96a23b16a8887da5b0b92dd734bb4a833b78b453a4877f4f263296"
+        },
+        {
+          "distance": 26,
+          "sha256": "b6fdf710316d42fa73c8d85ab98e58323174130aa0b7734f2cef5630310575be"
+        }
+      ]
+    },
+    {
+      "id": "o02",
+      "exact": 0,
+      "nearest": [
+        {
+          "distance": 24,
+          "sha256": "b7e67265dd10e2edb86787a62d895d9a2b651321f1dfb1233efabb13c5928369"
+        },
+        {
+          "distance": 25,
+          "sha256": "6d73a42a800abc1ba2f39a1457cd29457b335cbe8d275066899078dad21fb941"
+        }
+      ]
+    }
+  ]
+}

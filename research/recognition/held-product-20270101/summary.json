@@ -1,0 +1,2188 @@
+{
+  "results.json": {
+    "rows": 40,
+    "expected_pairs": 20,
+    "complete_eligible_pairs": 20,
+    "groups": {
+      "all": {
+        "old": {
+          "n": 20,
+          "correct_mean": 0.8536133212631866,
+          "wrong_mean": 0.08150273638550186,
+          "wrong_images": 3,
+          "unmatched_mean": 0.11302451627428675,
+          "condition_mean": 0.5277300971465066,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 359.79230769265155,
+          "first_n": 13,
+          "load_mean_ms": 828.175
+        },
+        "new": {
+          "n": 20,
+          "correct_mean": 0.8625277959024007,
+          "wrong_mean": 0.14251172481750346,
+          "wrong_images": 4,
+          "unmatched_mean": 0.16800295025621764,
+          "condition_mean": 0.5336292418437081,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 475.9071428562914,
+          "first_n": 14,
+          "load_mean_ms": 725.774999999255
+        }
+      },
+      "held": {
+        "old": {
+          "n": 13,
+          "correct_mean": 0.845433384208984,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.04849504598274598,
+          "condition_mean": 0.5683247200039302,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 362.17500000012416,
+          "first_n": 12,
+          "load_mean_ms": 906.4769230765792
+        },
+        "new": {
+          "n": 13,
+          "correct_mean": 0.8542644338621962,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.039217269905714135,
+          "condition_mean": 0.5608264145471122,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 491.16153846050685,
+          "first_n": 13,
+          "load_mean_ms": 727.9999999988538
+        }
+      },
+      "target": {
+        "old": {
+          "n": 14,
+          "correct_mean": 0.8536133212631866,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.04503111412683556,
+          "condition_mean": 0.5277300971465066,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 359.79230769265155,
+          "first_n": 13,
+          "load_mean_ms": 886.0785714281457
+        },
+        "new": {
+          "n": 14,
+          "correct_mean": 0.8625277959024007,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.036416036341020266,
+          "condition_mean": 0.5336292418437081,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 475.9071428562914,
+          "first_n": 14,
+          "load_mean_ms": 728.4642857132213
+        }
+      },
+      "negative": {
+        "old": {
+          "n": 6,
+          "correct_mean": null,
+          "wrong_mean": 0.27167578795167285,
+          "wrong_images": 3,
+          "unmatched_mean": 0.27167578795167285,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 693.0666666676601
+        },
+        "new": {
+          "n": 6,
+          "correct_mean": null,
+          "wrong_mean": 0.4750390827250115,
+          "wrong_images": 4,
+          "unmatched_mean": 0.4750390827250115,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 719.5
+        }
+      }
+    },
+    "by_label": {
+      "Apple": {
+        "old": {
+          "n": 5,
+          "correct_mean": 0.9519179295972118,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.7059256542742316,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 396.1000000014901,
+          "first_n": 5,
+          "load_mean_ms": 770.4999999985099
+        },
+        "new": {
+          "n": 5,
+          "correct_mean": 0.9378860049246978,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.7077974080158194,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 514.3,
+          "first_n": 5,
+          "load_mean_ms": 717.7599999994039
+        }
+      },
+      "Apple+Orange": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 643.6000000089407
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.4200217491851208,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.39002287414292375,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 1056.0999999940395,
+          "first_n": 1,
+          "load_mean_ms": 607.7000000029802
+        }
+      },
+      "Banana": {
+        "old": {
+          "n": 4,
+          "correct_mean": 0.9493984813761753,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.15760889944392445,
+          "condition_mean": 0.2671885839118187,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 425.6499999985099,
+          "first_n": 4,
+          "load_mean_ms": 1263.1500000003725
+        },
+        "new": {
+          "n": 4,
+          "correct_mean": 0.9318389501773444,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.12745612719357094,
+          "condition_mean": 0.21249303172154718,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 381.37499999813735,
+          "first_n": 4,
+          "load_mean_ms": 753.3000000007451
+        }
+      },
+      "Carrot": {
+        "old": {
+          "n": 2,
+          "correct_mean": 0.7272684896943379,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.4949887475401933,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 244.65000000596046,
+          "first_n": 2,
+          "load_mean_ms": 681.8999999985099
+        },
+        "new": {
+          "n": 2,
+          "correct_mean": 0.6699627523811849,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.49206123604258595,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 333.5,
+          "first_n": 2,
+          "load_mean_ms": 662.6999999955297
+        }
+      },
+      "Fig": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 663.2000000029802
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 812.7000000029802
+        }
+      },
+      "Mango": {
+        "old": {
+          "n": 2,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 621.5499999970198
+        },
+        "new": {
+          "n": 2,
+          "correct_mean": null,
+          "wrong_mean": 0.33574785630372017,
+          "wrong_images": 1,
+          "unmatched_mean": 0.33574785630372017,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 693.3500000014901
+        }
+      },
+      "Orange": {
+        "old": {
+          "n": 2,
+          "correct_mean": 0.9694329724025876,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8999306289761364,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 252.44999999552965,
+          "first_n": 2,
+          "load_mean_ms": 746.2999999970198
+        },
+        "new": {
+          "n": 2,
+          "correct_mean": 0.9493280316766266,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8538524363092661,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 421.30000000074506,
+          "first_n": 2,
+          "load_mean_ms": 831.6999999955297
+        }
+      },
+      "Passion fruit": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.17013884549601377,
+          "wrong_images": 1,
+          "unmatched_mean": 0.17013884549601377,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 727.5
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.3300084995751479,
+          "wrong_images": 1,
+          "unmatched_mean": 0.3300084995751479,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 774.0999999940395
+        }
+      },
+      "Pear": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9699276313330146,
+          "wrong_images": 1,
+          "unmatched_mean": 0.9699276313330146,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 848.7000000029802
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9399030048483122,
+          "wrong_images": 1,
+          "unmatched_mean": 0.9399030048483122,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 624.5
+        }
+      },
+      "Quince": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.48998825088100884,
+          "wrong_images": 1,
+          "unmatched_mean": 0.48998825088100884,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 675.9000000059605
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9088272793191686,
+          "wrong_images": 1,
+          "unmatched_mean": 0.9088272793191686,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 719
+        }
+      }
+    },
+    "by_photographer": {
+      "AriaAbbott": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9698765061746857,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8998550072501776,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 251.80000000447035,
+          "first_n": 1,
+          "load_mean_ms": 713.0999999940395
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.9399647513221756,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8590427858960352,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 503.69999999552965,
+          "first_n": 1,
+          "load_mean_ms": 649.5
+        }
+      },
+      "Daniel Sancho": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 598.5999999940395
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.6714957126074403,
+          "wrong_images": 1,
+          "unmatched_mean": 0.6714957126074403,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 662
+        }
+      },
+      "Derreus": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9699140043012414,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8999425028747444,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 251.29999999701977,
+          "first_n": 1,
+          "load_mean_ms": 672.8999999910593
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.9396545259108843,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8290253231017576,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 500.5,
+          "first_n": 1,
+          "load_mean_ms": 821.2999999970198
+        }
+      },
+      "Garcia.arnel": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9599525029678194,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 331.20000000298023,
+          "first_n": 1,
+          "load_mean_ms": 620.8999999985099
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.9699515024250595,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.1800659966994535,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 277.6000000014901,
+          "first_n": 1,
+          "load_mean_ms": 734.5
+        }
+      },
+      "HaJunkiyada": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9699835115422986,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 266.5,
+          "first_n": 1,
+          "load_mean_ms": 518.2999999970198
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.9599805148576148,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 345.8999999985099,
+          "first_n": 1,
+          "load_mean_ms": 694.8999999985099
+        }
+      },
+      "Indurema": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.17013884549601377,
+          "wrong_images": 1,
+          "unmatched_mean": 0.17013884549601377,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 727.5
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.3300084995751479,
+          "wrong_images": 1,
+          "unmatched_mean": 0.3300084995751479,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 774.0999999940395
+        }
+      },
+      "Jemimah Knight": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9699393787888257,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8999437535154053,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 240.70000000298023,
+          "first_n": 1,
+          "load_mean_ms": 673.7999999970198
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.969938627301521,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8799670012361424,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 243.79999999701977,
+          "first_n": 1,
+          "load_mean_ms": 536.5999999940395
+        }
+      },
+      "Lewis Ronald": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9689519405039337,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8999187550775284,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 253.59999999403954,
+          "first_n": 1,
+          "load_mean_ms": 819.7000000029802
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.9590015374423688,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8786795495167746,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 342.1000000014901,
+          "first_n": 1,
+          "load_mean_ms": 842.0999999940395
+        }
+      },
+      "Niegggga": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9499493870205733,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8792411802200478,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 416.1000000014901,
+          "first_n": 1,
+          "load_mean_ms": 2513.10000000149
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.9479907505779026,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.82996062746097,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 440,
+          "first_n": 1,
+          "load_mean_ms": 715.2000000029802
+        }
+      },
+      "OboeBlanket": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9699276313330146,
+          "wrong_images": 1,
+          "unmatched_mean": 0.9699276313330146,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 848.7000000029802
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9399030048483122,
+          "wrong_images": 1,
+          "unmatched_mean": 0.9399030048483122,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 624.5
+        }
+      },
+      "ProjectManhattan": {
+        "old": {
+          "n": 3,
+          "correct_mean": 0.7874195425138932,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.21014519925856592,
+          "condition_mean": 0.09318229899740275,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 422.8666666671634,
+          "first_n": 3,
+          "load_mean_ms": 903.7333333343267
+        },
+        "new": {
+          "n": 3,
+          "correct_mean": 0.7297904709115697,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0.16994150292476126,
+          "condition_mean": 0.04138899009141609,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 387.59999999900657,
+          "first_n": 3,
+          "load_mean_ms": 797.2999999995033
+        }
+      },
+      "Rhodadara": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 644.5
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 724.7000000029802
+        }
+      },
+      "Sharon Hahn Darlin": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.48998825088100884,
+          "wrong_images": 1,
+          "unmatched_mean": 0.48998825088100884,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 675.9000000059605
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9088272793191686,
+          "wrong_images": 1,
+          "unmatched_mean": 0.9088272793191686,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 719
+        }
+      },
+      "Shixart1985": {
+        "old": {
+          "n": 2,
+          "correct_mean": 0.46497137714672054,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.4299740019498668,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 581.7999999970198,
+          "first_n": 1,
+          "load_mean_ms": 859.7500000037253
+        },
+        "new": {
+          "n": 2,
+          "correct_mean": 0.6699936252391541,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.5950026873994442,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 849.3499999977648,
+          "first_n": 2,
+          "load_mean_ms": 670.6500000022352
+        }
+      },
+      "Tn.kuvat": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9298535073242482,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8699440027998357,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 565.6000000014901,
+          "first_n": 1,
+          "load_mean_ms": 592.3999999985099
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.8899471296261987,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8099416301072502,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 893.6000000014901,
+          "first_n": 1,
+          "load_mean_ms": 813.1999999955297
+        }
+      },
+      "Yosarian": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 663.2000000029802
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": null,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 812.7000000029802
+        }
+      },
+      "Youssef KH": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9699643772258646,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8998812574214111,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 250.10000000149012,
+          "first_n": 1,
+          "load_mean_ms": 850.2000000029802
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.9696011399568678,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": 0,
+          "condition_mean": 0.8899541267203932,
+          "hand_time_mean": null,
+          "first_mean_ms_among_hits": 254,
+          "first_n": 1,
+          "load_mean_ms": 658
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "b01",
+        "title": "Banana in hand.jpg",
+        "label": "Banana",
+        "author": "ProjectManhattan",
+        "license": "CC0-1.0",
+        "scenario": "held, long banana",
+        "held": true,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9098465153488041,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0,
+          "first": 739.1999999955297,
+          "load": 1177.1000000014901,
+          "ids": 1,
+          "duration": 8000.79999999702,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9596400224987801,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0,
+          "first": 335.8999999985099,
+          "load": 771.3999999985099,
+          "ids": 1,
+          "duration": 8000.5,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "b02",
+        "title": "Palm size Banana.jpg",
+        "label": "Banana",
+        "author": "Niegggga",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "held, small banana",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9479907505779026,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.82996062746097,
+          "first": 440,
+          "load": 715.2000000029802,
+          "ids": 1,
+          "duration": 8000.5,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9499493870205733,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8792411802200478,
+          "first": 416.1000000014901,
+          "load": 2513.10000000149,
+          "ids": 1,
+          "duration": 8001.89999999851,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "b03",
+        "title": "Banana in hand peeled.jpg",
+        "label": "Banana",
+        "author": "ProjectManhattan",
+        "license": "CC-BY-SA-3.0",
+        "scenario": "peeled, hand occlusion",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.8597445127750801,
+          "wrong": 0,
+          "unmatched": 0.5098245087742838,
+          "condition": 0.02001149942521873,
+          "first": 403.69999999552965,
+          "load": 831.7000000029802,
+          "ids": 2,
+          "duration": 8000.39999999851,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9678145115930255,
+          "wrong": 0,
+          "unmatched": 0.6304355977756978,
+          "condition": 0.189513155427227,
+          "first": 280.79999999701977,
+          "load": 844.1000000014901,
+          "ids": 6,
+          "duration": 8000.5,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "b04",
+        "title": "Liat Portal for Foodie Disorder - Peeled Banana.jpg",
+        "label": "Banana",
+        "author": "HaJunkiyada",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "peeled, hand occlusion",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9599805148576148,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0,
+          "first": 345.8999999985099,
+          "load": 694.8999999985099,
+          "ids": 1,
+          "duration": 8006.10000000149,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9699835115422986,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0,
+          "first": 266.5,
+          "load": 518.2999999970198,
+          "ids": 1,
+          "duration": 8005.60000000149,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "a01",
+        "title": "Apple and hand.jpg",
+        "label": "Apple",
+        "author": "Garcia.arnel",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "reaching, not held",
+        "held": false,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9699515024250595,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.1800659966994535,
+          "first": 277.6000000014901,
+          "load": 734.5,
+          "ids": 1,
+          "duration": 8000.39999999851,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9599525029678194,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0,
+          "first": 331.20000000298023,
+          "load": 620.8999999985099,
+          "ids": 1,
+          "duration": 8000.5,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "a02",
+        "title": "Heal thy life.jpg",
+        "label": "Apple",
+        "author": "Tn.kuvat",
+        "license": "CC0-1.0",
+        "scenario": "held, fingers over fruit",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.8899471296261987,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8099416301072502,
+          "first": 893.6000000014901,
+          "load": 813.1999999955297,
+          "ids": 1,
+          "duration": 8000.70000000298,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9298535073242482,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8699440027998357,
+          "first": 565.6000000014901,
+          "load": 592.3999999985099,
+          "ids": 1,
+          "duration": 8000.39999999851,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "a03",
+        "title": "Holding SugarBee apple.jpg",
+        "label": "Apple",
+        "author": "AriaAbbott",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "held, two hands",
+        "held": true,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9698765061746857,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8998550072501776,
+          "first": 251.80000000447035,
+          "load": 713.0999999940395,
+          "ids": 1,
+          "duration": 8000.39999999851,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9399647513221756,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8590427858960352,
+          "first": 503.69999999552965,
+          "load": 649.5,
+          "ids": 1,
+          "duration": 8000.29999999702,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "a04",
+        "title": "A red yellow Apple.jpg",
+        "label": "Apple",
+        "author": "Youssef KH",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "held, dark",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9696011399568678,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8899541267203932,
+          "first": 254,
+          "load": 658,
+          "ids": 1,
+          "duration": 8000.29999999702,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9699643772258646,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8998812574214111,
+          "first": 250.10000000149012,
+          "load": 850.2000000029802,
+          "ids": 1,
+          "duration": 8000.5,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "a05",
+        "title": "Hand holding a red and green apple by its stem indoors in a kitchen.jpg",
+        "label": "Apple",
+        "author": "Shixart1985",
+        "license": "CC-BY-2.0",
+        "scenario": "held by stem",
+        "held": true,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9299427542934411,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8599480038997336,
+          "first": 581.7999999970198,
+          "load": 1075.8999999985099,
+          "ids": 1,
+          "duration": 8000.60000000149,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9199655012931874,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.7999825006559647,
+          "first": 642.6000000014901,
+          "load": 733.6000000014901,
+          "ids": 1,
+          "duration": 8000.30000000447,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "o01",
+        "title": "Orange held in hand.jpg",
+        "label": "Orange",
+        "author": "Lewis Ronald",
+        "license": "CC-BY-SA-3.0",
+        "scenario": "held, fingers overlap",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9590015374423688,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8786795495167746,
+          "first": 342.1000000014901,
+          "load": 842.0999999940395,
+          "ids": 1,
+          "duration": 8000.30000000447,
+          "shownNames": [
+            "Sinaasappel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9689519405039337,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8999187550775284,
+          "first": 253.59999999403954,
+          "load": 819.7000000029802,
+          "ids": 1,
+          "duration": 8000.500000007451,
+          "shownNames": [
+            "Sinaasappel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "o02",
+        "title": "Orange in Hand 6.jpg",
+        "label": "Orange",
+        "author": "Derreus",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "held, dark",
+        "held": true,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9699140043012414,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8999425028747444,
+          "first": 251.29999999701977,
+          "load": 672.8999999910593,
+          "ids": 1,
+          "duration": 8000.399999991059,
+          "shownNames": [
+            "Sinaasappel"
+          ],
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9396545259108843,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8290253231017576,
+          "first": 500.5,
+          "load": 821.2999999970198,
+          "ids": 1,
+          "duration": 8000.5999999940395,
+          "shownNames": [
+            "Sinaasappel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "c01",
+        "title": "Carrots in hand.jpg",
+        "label": "Carrot",
+        "author": "ProjectManhattan",
+        "license": "CC-BY-SA-3.0",
+        "scenario": "held, overlapping carrots",
+        "held": true,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.48459760059985,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.09003374156498128,
+          "first": 248.6000000089407,
+          "load": 690,
+          "ids": 1,
+          "duration": 8002,
+          "shownNames": [
+            "Wortel"
+          ],
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.36998687746084863,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.10415547084902954,
+          "first": 423.20000000298023,
+          "load": 788.7999999970198,
+          "ids": 3,
+          "duration": 8001.5,
+          "shownNames": [
+            "Wortel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "c02",
+        "title": "Foot carrot.jpg",
+        "label": "Carrot",
+        "author": "Jemimah Knight",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "held carrot, other carrots in background",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.969938627301521,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8799670012361424,
+          "first": 243.79999999701977,
+          "load": 536.5999999940395,
+          "ids": 1,
+          "duration": 8000.300000011921,
+          "shownNames": [
+            "Wortel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9699393787888257,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.8999437535154053,
+          "first": 240.70000000298023,
+          "load": 673.7999999970198,
+          "ids": 1,
+          "duration": 8000.5,
+          "shownNames": [
+            "Wortel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "m01",
+        "title": "Person holding oranges and apples in a kitchen.jpg",
+        "label": "Apple+Orange",
+        "author": "Shixart1985",
+        "license": "CC-BY-2.0",
+        "scenario": "held two fruits; torso only",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.4200217491851208,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0.39002287414292375,
+          "first": 1056.0999999940395,
+          "load": 607.7000000029802,
+          "ids": 1,
+          "duration": 8000.29999999702,
+          "shownNames": [
+            "Sinaasappel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": 0,
+          "first": null,
+          "load": 643.6000000089407,
+          "ids": 0,
+          "duration": 8000.5,
+          "shownNames": [],
+          "errors": []
+        }
+      },
+      {
+        "id": "n01",
+        "title": "Hand holding pear in the shape of a heart.jpg",
+        "label": "Pear",
+        "author": "OboeBlanket",
+        "license": "CC0-1.0",
+        "scenario": "negative: pear",
+        "held": false,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.9399030048483122,
+          "unmatched": 0.9399030048483122,
+          "condition": null,
+          "first": null,
+          "load": 624.5,
+          "ids": 0,
+          "duration": 8000.4000000059605,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.9699276313330146,
+          "unmatched": 0.9699276313330146,
+          "condition": null,
+          "first": null,
+          "load": 848.7000000029802,
+          "ids": 0,
+          "duration": 8000.70000000298,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "n02",
+        "title": "This is a mango.jpg",
+        "label": "Mango",
+        "author": "Rhodadara",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "negative: mango",
+        "held": false,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": null,
+          "first": null,
+          "load": 724.7000000029802,
+          "ids": 0,
+          "duration": 8000.5999999940395,
+          "shownNames": [],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": null,
+          "first": null,
+          "load": 644.5,
+          "ids": 0,
+          "duration": 8000.399999991059,
+          "shownNames": [],
+          "errors": []
+        }
+      },
+      {
+        "id": "n03",
+        "title": "Quince - Albania, 2022-11-24.jpg",
+        "label": "Quince",
+        "author": "Sharon Hahn Darlin",
+        "license": "CC-BY-2.0",
+        "scenario": "negative: quince",
+        "held": false,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.48998825088100884,
+          "unmatched": 0.48998825088100884,
+          "condition": null,
+          "first": null,
+          "load": 675.9000000059605,
+          "ids": 0,
+          "duration": 8000.600000008941,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.9088272793191686,
+          "unmatched": 0.9088272793191686,
+          "condition": null,
+          "first": null,
+          "load": 719,
+          "ids": 0,
+          "duration": 8000.20000000298,
+          "shownNames": [
+            "Banaan"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "n04",
+        "title": "Passion fruit,kerala.jpg",
+        "label": "Passion fruit",
+        "author": "Indurema",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "negative: passion fruit",
+        "held": false,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.3300084995751479,
+          "unmatched": 0.3300084995751479,
+          "condition": null,
+          "first": null,
+          "load": 774.0999999940395,
+          "ids": 0,
+          "duration": 8000.4000000059605,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.17013884549601377,
+          "unmatched": 0.17013884549601377,
+          "condition": null,
+          "first": null,
+          "load": 727.5,
+          "ids": 0,
+          "duration": 8001.70000000298,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        }
+      },
+      {
+        "id": "n05",
+        "title": "Open Fig.jpg",
+        "label": "Fig",
+        "author": "Yosarian",
+        "license": "CC-BY-SA-3.0",
+        "scenario": "negative: fig",
+        "held": false,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": null,
+          "first": null,
+          "load": 812.7000000029802,
+          "ids": 0,
+          "duration": 8000.20000000298,
+          "shownNames": [],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": null,
+          "first": null,
+          "load": 663.2000000029802,
+          "ids": 0,
+          "duration": 8000.399999991059,
+          "shownNames": [],
+          "errors": []
+        }
+      },
+      {
+        "id": "n06",
+        "title": "Mango de 1,7Kg.jpg",
+        "label": "Mango",
+        "author": "Daniel Sancho",
+        "license": "CC-BY-2.0",
+        "scenario": "negative: mango",
+        "held": false,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.6714957126074403,
+          "unmatched": 0.6714957126074403,
+          "condition": null,
+          "first": null,
+          "load": 662,
+          "ids": 0,
+          "duration": 8000.199999988079,
+          "shownNames": [
+            "Appel"
+          ],
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0,
+          "unmatched": 0,
+          "condition": null,
+          "first": null,
+          "load": 598.5999999940395,
+          "ids": 0,
+          "duration": 8000.4000000059605,
+          "shownNames": [],
+          "errors": []
+        }
+      }
+    ],
+    "limited_gate_pass": false
+  },
+  "host-results.json": {
+    "rows": 10,
+    "expected_pairs": 5,
+    "complete_eligible_pairs": 5,
+    "groups": {
+      "all": {
+        "old": {
+          "n": 5,
+          "correct_mean": 0.3277781981101586,
+          "wrong_mean": 0.18837982726090788,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.25320238069979417,
+          "first_mean_ms_among_hits": 2452.9666666636863,
+          "first_n": 3,
+          "load_mean_ms": 2538.8199999928474
+        },
+        "new": {
+          "n": 5,
+          "correct_mean": 0.23560740451929252,
+          "wrong_mean": 0.11526884594176859,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.18771157285726395,
+          "first_mean_ms_among_hits": 2300.4333333323398,
+          "first_n": 3,
+          "load_mean_ms": 3266.8
+        }
+      },
+      "held": {
+        "old": {
+          "n": 4,
+          "correct_mean": 0.3277781981101586,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.2233610370278484,
+          "first_mean_ms_among_hits": 2452.9666666636863,
+          "first_n": 3,
+          "load_mean_ms": 2842.9249999932945
+        },
+        "new": {
+          "n": 4,
+          "correct_mean": 0.23560740451929252,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.17772163153887358,
+          "first_mean_ms_among_hits": 2300.4333333323398,
+          "first_n": 3,
+          "load_mean_ms": 3767.60000000149
+        }
+      },
+      "target": {
+        "old": {
+          "n": 4,
+          "correct_mean": 0.3277781981101586,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.2233610370278484,
+          "first_mean_ms_among_hits": 2452.9666666636863,
+          "first_n": 3,
+          "load_mean_ms": 2842.9249999932945
+        },
+        "new": {
+          "n": 4,
+          "correct_mean": 0.23560740451929252,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.17772163153887358,
+          "first_mean_ms_among_hits": 2300.4333333323398,
+          "first_n": 3,
+          "load_mean_ms": 3767.60000000149
+        }
+      },
+      "negative": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9418991363045394,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.3725677553875772,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 1322.3999999910593
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.5763442297088429,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.2276713381308255,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 1263.5999999940395
+        }
+      }
+    },
+    "by_label": {
+      "Apple": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9354462568993412,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.8934441481113936,
+          "first_mean_ms_among_hits": 336.5,
+          "first_n": 1,
+          "load_mean_ms": 2001.5999999940395
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.8147299345039932,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.7108865261554943,
+          "first_mean_ms_among_hits": 1280.0999999940395,
+          "first_n": 1,
+          "load_mean_ms": 2350
+        }
+      },
+      "Apple+Orange": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 3164.5999999940395
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 3534.5
+        }
+      },
+      "Banana": {
+        "old": {
+          "n": 2,
+          "correct_mean": 0.18783326777064663,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": 3511.1999999955297,
+          "first_n": 2,
+          "load_mean_ms": 3102.7499999925494
+        },
+        "new": {
+          "n": 2,
+          "correct_mean": 0.06384984178658844,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": 2810.60000000149,
+          "first_n": 2,
+          "load_mean_ms": 4592.95000000298
+        }
+      },
+      "Pear": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9418991363045394,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.3725677553875772,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 1322.3999999910593
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.5763442297088429,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.2276713381308255,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 1263.5999999940395
+        }
+      }
+    },
+    "by_photographer": {
+      "AriaAbbott": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.9354462568993412,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.8934441481113936,
+          "first_mean_ms_among_hits": 336.5,
+          "first_n": 1,
+          "load_mean_ms": 2001.5999999940395
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.8147299345039932,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.7108865261554943,
+          "first_mean_ms_among_hits": 1280.0999999940395,
+          "first_n": 1,
+          "load_mean_ms": 2350
+        }
+      },
+      "Niegggga": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.15213264972442914,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": 5551.399999991059,
+          "first_n": 1,
+          "load_mean_ms": 3684.7999999970198
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.10769968357381232,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": 2910.800000011921,
+          "first_n": 1,
+          "load_mean_ms": 5682.5999999940395
+        }
+      },
+      "OboeBlanket": {
+        "old": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.9418991363045394,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.3725677553875772,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 1322.3999999910593
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": null,
+          "wrong_mean": 0.5763442297088429,
+          "wrong_images": 1,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0.2276713381308255,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 1263.5999999940395
+        }
+      },
+      "ProjectManhattan": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0.22353388581686415,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": 1471,
+          "first_n": 1,
+          "load_mean_ms": 2520.699999988079
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0.019999999999364557,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": 2710.3999999910593,
+          "first_n": 1,
+          "load_mean_ms": 3503.300000011921
+        }
+      },
+      "Shixart1985": {
+        "old": {
+          "n": 1,
+          "correct_mean": 0,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 3164.5999999940395
+        },
+        "new": {
+          "n": 1,
+          "correct_mean": 0,
+          "wrong_mean": 0,
+          "wrong_images": 0,
+          "unmatched_mean": null,
+          "condition_mean": null,
+          "hand_time_mean": 0,
+          "first_mean_ms_among_hits": null,
+          "first_n": 0,
+          "load_mean_ms": 3534.5
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "b01",
+        "title": "Banana in hand.jpg",
+        "label": "Banana",
+        "author": "ProjectManhattan",
+        "license": "CC0-1.0",
+        "scenario": "held, long banana",
+        "held": true,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.22353388581686415,
+          "wrong": 0,
+          "hands": 0,
+          "first": 1471,
+          "load": 2520.699999988079,
+          "duration": 6310.9000000059605,
+          "shownNames": [
+            "Banaan"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.019999999999364557,
+          "wrong": 0,
+          "hands": 0,
+          "first": 2710.3999999910593,
+          "load": 3503.300000011921,
+          "duration": 4690,
+          "shownNames": [
+            "Banaan"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "poseAllocations": "1",
+          "errors": []
+        }
+      },
+      {
+        "id": "b02",
+        "title": "Palm size Banana.jpg",
+        "label": "Banana",
+        "author": "Niegggga",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "held, small banana",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.10769968357381232,
+          "wrong": 0,
+          "hands": 0,
+          "first": 2910.800000011921,
+          "load": 5682.5999999940395,
+          "duration": 5214.499999985099,
+          "shownNames": [
+            "Banaan"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "poseAllocations": "1",
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.15213264972442914,
+          "wrong": 0,
+          "hands": 0,
+          "first": 5551.399999991059,
+          "load": 3684.7999999970198,
+          "duration": 4583.5,
+          "shownNames": [
+            "Banaan"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "errors": []
+        }
+      },
+      {
+        "id": "a03",
+        "title": "Holding SugarBee apple.jpg",
+        "label": "Apple",
+        "author": "AriaAbbott",
+        "license": "CC-BY-SA-4.0",
+        "scenario": "held, two hands",
+        "held": true,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.9354462568993412,
+          "wrong": 0,
+          "hands": 0.8934441481113936,
+          "first": 336.5,
+          "load": 2001.5999999940395,
+          "duration": 8061.5,
+          "shownNames": [
+            "Appel"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0.8147299345039932,
+          "wrong": 0,
+          "hands": 0.7108865261554943,
+          "first": 1280.0999999940395,
+          "load": 2350,
+          "duration": 7985.0999999940395,
+          "shownNames": [
+            "Appel"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "poseAllocations": "1",
+          "errors": []
+        }
+      },
+      {
+        "id": "m01",
+        "title": "Person holding oranges and apples in a kitchen.jpg",
+        "label": "Apple+Orange",
+        "author": "Shixart1985",
+        "license": "CC-BY-2.0",
+        "scenario": "held two fruits; torso only",
+        "held": true,
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0,
+          "wrong": 0,
+          "hands": 0,
+          "first": null,
+          "load": 3534.5,
+          "duration": 5375.5999999940395,
+          "shownNames": [],
+          "requests": 1,
+          "stopped": true,
+          "poseAllocations": "1",
+          "errors": []
+        },
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": 0,
+          "wrong": 0,
+          "hands": 0,
+          "first": null,
+          "load": 3164.5999999940395,
+          "duration": 4588.9000000059605,
+          "shownNames": [],
+          "requests": 1,
+          "stopped": true,
+          "errors": []
+        }
+      },
+      {
+        "id": "n01",
+        "title": "Hand holding pear in the shape of a heart.jpg",
+        "label": "Pear",
+        "author": "OboeBlanket",
+        "license": "CC0-1.0",
+        "scenario": "negative: pear",
+        "held": false,
+        "old": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.9418991363045394,
+          "hands": 0.3725677553875772,
+          "first": null,
+          "load": 1322.3999999910593,
+          "duration": 8058.399999991059,
+          "shownNames": [
+            "Appel"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "errors": []
+        },
+        "new": {
+          "ready": true,
+          "state": "ready",
+          "correct": null,
+          "wrong": 0.5763442297088429,
+          "hands": 0.2276713381308255,
+          "first": null,
+          "load": 1263.5999999940395,
+          "duration": 5986.699999988079,
+          "shownNames": [
+            "Appel"
+          ],
+          "requests": 1,
+          "stopped": true,
+          "poseAllocations": "1",
+          "errors": []
+        }
+      }
+    ],
+    "limited_gate_pass": false
+  }
+}

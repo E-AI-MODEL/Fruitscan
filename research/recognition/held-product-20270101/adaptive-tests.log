@@ -1,0 +1,19 @@
+✔ what the shipped detector names stays, unless the other sees nothing of it there (1.781204ms)
+✔ the other detector alone names small fruit, or what it is very sure of; two doubts at one place are a name (0.472122ms)
+✔ what is not admitted never reaches the threshold (0.234835ms)
+✔ the shipped detector alone where only the contour model is in the build; both on the same picture otherwise (6.420571ms)
+✔ the middle of the picture is only looked at when the whole gives no name, and lands in its own place (10.932285ms)
+✔ a second detector that is not there yet, broken or late never keeps the shipped one from naming; a photo waits for it (3414.427507ms)
+✔ live waits only a bounded time after the first result and never reuses a late result on another picture (1541.557504ms)
+✔ a live crop deferred by a slow whole frame is tried on a new capture, not abandoned forever (1071.106228ms)
+✔ camera cadence selects recovery/discovery and pauses the second detector under sustained congestion (0.918905ms)
+✔ no absent-model veto or extra large uncorroborated label; small confident detections still possible (1.167781ms)
+✔ recover/off do not launch the second worker on a named view, while a photo still uses both (2.107216ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45188.002825

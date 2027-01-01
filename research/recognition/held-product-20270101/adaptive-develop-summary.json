@@ -1,0 +1,470 @@
+{
+  "scope": "development only, cases selected from outcomes of frozen test",
+  "rows": [
+    {
+      "id": "b01",
+      "scenario": "held, long banana",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0.9098465153488041,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0,
+        "first": 739.1999999955297,
+        "load": 1177.1000000014901,
+        "ids": 1,
+        "duration": 8000.79999999702,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.9596400224987801,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0,
+        "first": 335.8999999985099,
+        "load": 771.3999999985099,
+        "ids": 1,
+        "duration": 8000.5,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.9199780008264293,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0,
+        "first": 648.1999999880791,
+        "load": 683.7000000029802,
+        "ids": 1,
+        "duration": 8000.29999999702,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "b02",
+      "scenario": "held, small banana",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0.9499493870205733,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0.8792411802200478,
+        "first": 416.1000000014901,
+        "load": 2513.10000000149,
+        "ids": 1,
+        "duration": 8001.89999999851,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.9479907505779026,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0.82996062746097,
+        "first": 440,
+        "load": 715.2000000029802,
+        "ids": 1,
+        "duration": 8000.5,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.9212769680762,
+        "wrong": 0.04867378315428542,
+        "unmatched": 0.04867378315428542,
+        "condition": 0.8072173195674551,
+        "first": 255.59999999403954,
+        "load": 553.2000000029802,
+        "ids": 2,
+        "duration": 8000.20000000298,
+        "shownNames": [
+          "Banaan",
+          "Appel"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "b03",
+      "scenario": "peeled, hand occlusion",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0.9678145115930255,
+        "wrong": 0,
+        "unmatched": 0.6304355977756978,
+        "condition": 0.189513155427227,
+        "first": 280.79999999701977,
+        "load": 844.1000000014901,
+        "ids": 6,
+        "duration": 8000.5,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.8597445127750801,
+        "wrong": 0,
+        "unmatched": 0.5098245087742838,
+        "condition": 0.02001149942521873,
+        "first": 403.69999999552965,
+        "load": 831.7000000029802,
+        "ids": 2,
+        "duration": 8000.39999999851,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.8999912503288204,
+        "wrong": 0,
+        "unmatched": 0.5597290101623275,
+        "condition": 0.13004512330866944,
+        "first": 253.30000001192093,
+        "load": 2450.2999999970198,
+        "ids": 2,
+        "duration": 8000.29999999702,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "a03",
+      "scenario": "held, two hands",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0.9698765061746857,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0.8998550072501776,
+        "first": 251.80000000447035,
+        "load": 713.0999999940395,
+        "ids": 1,
+        "duration": 8000.39999999851,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.9399647513221756,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0.8590427858960352,
+        "first": 503.69999999552965,
+        "load": 649.5,
+        "ids": 1,
+        "duration": 8000.29999999702,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.9699776269572798,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0.8399765020546397,
+        "first": 281.8999999910593,
+        "load": 592.4000000059605,
+        "ids": 1,
+        "duration": 8000.70000000298,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "m01",
+      "scenario": "held two fruits; torso only",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0,
+        "first": null,
+        "load": 643.6000000089407,
+        "ids": 0,
+        "duration": 8000.5,
+        "shownNames": [],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.4200217491851208,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0.39002287414292375,
+        "first": 1056.0999999940395,
+        "load": 607.7000000029802,
+        "ids": 1,
+        "duration": 8000.29999999702,
+        "shownNames": [
+          "Sinaasappel"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.43977100858696927,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": 0.3949789382894025,
+        "first": 575,
+        "load": 501.09999999403954,
+        "ids": 1,
+        "duration": 8000.29999999702,
+        "shownNames": [
+          "Sinaasappel"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "n01",
+      "scenario": "negative: pear",
+      "held": false,
+      "live": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9699276313330146,
+        "unmatched": 0.9699276313330146,
+        "condition": null,
+        "first": null,
+        "load": 848.7000000029802,
+        "ids": 0,
+        "duration": 8000.70000000298,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9399030048483122,
+        "unmatched": 0.9399030048483122,
+        "condition": null,
+        "first": null,
+        "load": 624.5,
+        "ids": 0,
+        "duration": 8000.4000000059605,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9599885002882528,
+        "unmatched": 0.9599885002882528,
+        "condition": null,
+        "first": null,
+        "load": 747,
+        "ids": 0,
+        "duration": 8000.20000000298,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "n03",
+      "scenario": "negative: quince",
+      "held": false,
+      "live": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.48998825088100884,
+        "unmatched": 0.48998825088100884,
+        "condition": null,
+        "first": null,
+        "load": 675.9000000059605,
+        "ids": 0,
+        "duration": 8000.600000008941,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9088272793191686,
+        "unmatched": 0.9088272793191686,
+        "condition": null,
+        "first": null,
+        "load": 719,
+        "ids": 0,
+        "duration": 8000.20000000298,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9198885013930771,
+        "unmatched": 0.9198885013930771,
+        "condition": null,
+        "first": null,
+        "load": 576.1000000089407,
+        "ids": 0,
+        "duration": 8000.100000008941,
+        "shownNames": [
+          "Banaan"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "n04",
+      "scenario": "negative: passion fruit",
+      "held": false,
+      "live": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.17013884549601377,
+        "unmatched": 0.17013884549601377,
+        "condition": null,
+        "first": null,
+        "load": 727.5,
+        "ids": 0,
+        "duration": 8001.70000000298,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.3300084995751479,
+        "unmatched": 0.3300084995751479,
+        "condition": null,
+        "first": null,
+        "load": 774.0999999940395,
+        "ids": 0,
+        "duration": 8000.4000000059605,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.5477988050296702,
+        "unmatched": 0.5477988050296702,
+        "condition": null,
+        "first": null,
+        "load": 1043,
+        "ids": 0,
+        "duration": 8000.20000000298,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "id": "n06",
+      "scenario": "negative: mango",
+      "held": false,
+      "live": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": null,
+        "first": null,
+        "load": 598.5999999940395,
+        "ids": 0,
+        "duration": 8000.4000000059605,
+        "shownNames": [],
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.6714957126074403,
+        "unmatched": 0.6714957126074403,
+        "condition": null,
+        "first": null,
+        "load": 662,
+        "ids": 0,
+        "duration": 8000.199999988079,
+        "shownNames": [
+          "Appel"
+        ],
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0,
+        "unmatched": 0,
+        "condition": null,
+        "first": null,
+        "load": 815,
+        "ids": 0,
+        "duration": 8000.20000000298,
+        "shownNames": [],
+        "errors": []
+      }
+    }
+  ],
+  "aggregates": {
+    "live": {
+      "available": 9,
+      "held_correct_mean": 0.7594973840274177,
+      "wrong_mean": 0.18111719196778192,
+      "wrong_cases": 3
+    },
+    "combined": {
+      "available": 9,
+      "held_correct_mean": 0.8254723572718119,
+      "wrong_mean": 0.31669272181667435,
+      "wrong_cases": 4
+    },
+    "adaptive": {
+      "available": 9,
+      "held_correct_mean": 0.8301989709551397,
+      "wrong_mean": 0.27514995442947615,
+      "wrong_cases": 4
+    }
+  }
+}

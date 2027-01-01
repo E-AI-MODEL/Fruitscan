@@ -1,0 +1,454 @@
+[
+  {
+    "id": "b01",
+    "title": "Banana in hand.jpg",
+    "label": "Banana",
+    "author": "ProjectManhattan",
+    "license": "CC0-1.0",
+    "date": "2013-11-05",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_in_hand.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Banana_in_hand.jpg",
+    "status": "downloaded",
+    "original_sha256": "6cdddb0a0e79bbc4963edc364fcf94385d6e37fdb9691cf37b5a9f2beebc5527",
+    "original_size": 1412250,
+    "dimensions": [
+      3920,
+      2204
+    ],
+    "derived_sha256": "7fcfab04d98e74a0335a2b41e02354ab377b2c94a2507e0a630d26340c36779b",
+    "derived_dimensions": [
+      900,
+      506
+    ]
+  },
+  {
+    "id": "b02",
+    "title": "Palm size Banana.jpg",
+    "label": "Banana",
+    "author": "Niegggga",
+    "license": "CC-BY-SA-4.0",
+    "date": "2019-02-26",
+    "source": "https://commons.wikimedia.org/wiki/File:Palm_size_Banana.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Palm_size_Banana.jpg",
+    "status": "downloaded",
+    "original_sha256": "1c3221a018bf110852cb934979db93cbecc494f6c499dc5adc3d5c6fadcca61e",
+    "original_size": 854271,
+    "dimensions": [
+      1440,
+      2560
+    ],
+    "derived_sha256": "ee9f3c2fc23d919b3e55187e8263aea7eefc6b93c3f2cb22f6b29adced9eed54",
+    "derived_dimensions": [
+      506,
+      900
+    ]
+  },
+  {
+    "id": "b03",
+    "title": "Banana in hand peeled.jpg",
+    "label": "Banana",
+    "author": "ProjectManhattan",
+    "license": "CC-BY-SA-3.0",
+    "date": "2014-01-10",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_in_hand_peeled.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Banana_in_hand_peeled.jpg",
+    "status": "downloaded",
+    "original_sha256": "3ed5a6afdd3bc7f535591d0348e026cec6a5d52ca43e6bd9bc2e9dc47f8b0e53",
+    "original_size": 2850758,
+    "dimensions": [
+      2940,
+      3920
+    ],
+    "derived_sha256": "3227127f7793d5ff11f3c0ecc75a22696b3d7c67c8ab0f9b985b95ddd832039f",
+    "derived_dimensions": [
+      675,
+      900
+    ]
+  },
+  {
+    "id": "b04",
+    "title": "Liat Portal for Foodie Disorder - Peeled Banana.jpg",
+    "label": "Banana",
+    "author": "HaJunkiyada",
+    "license": "CC-BY-SA-4.0",
+    "date": "2023-04-13",
+    "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Peeled_Banana.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Liat_Portal_for_Foodie_Disorder_-_Peeled_Banana.jpg",
+    "status": "downloaded",
+    "original_sha256": "5d1466bd818fdefec6f966e193339278b7dec195e3a5131a67dfead55a39eabd",
+    "original_size": 1852199,
+    "dimensions": [
+      3024,
+      4032
+    ],
+    "derived_sha256": "9d081e3f8d6ee1dd1573cb49250c77b2262df21aeaef99944dc8087b3c1e85f4",
+    "derived_dimensions": [
+      675,
+      900
+    ]
+  },
+  {
+    "id": "a01",
+    "title": "Apple and hand.jpg",
+    "label": "Apple",
+    "author": "Garcia.arnel",
+    "license": "CC-BY-SA-4.0",
+    "date": "2021-04-19",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_and_hand.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Apple_and_hand.jpg",
+    "status": "downloaded",
+    "original_sha256": "0aad10dae56910545e6ff3f3d3cce3d5cdd747302853fcae6e0d4649289cf6e0",
+    "original_size": 3759859,
+    "dimensions": [
+      3472,
+      4624
+    ],
+    "derived_sha256": "12301734d2c7227623b23d32680c073fb8244778b048eff37fb0c60f94cb2720",
+    "derived_dimensions": [
+      676,
+      900
+    ]
+  },
+  {
+    "id": "a02",
+    "title": "Heal thy life.jpg",
+    "label": "Apple",
+    "author": "Tn.kuvat",
+    "license": "CC0-1.0",
+    "date": "2025-02-16",
+    "source": "https://commons.wikimedia.org/wiki/File:Heal_thy_life.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Heal_thy_life.jpg",
+    "status": "downloaded",
+    "original_sha256": "f96831dbe16c5640a52e1e2b96cf48c97997155871fdfe2db235ba4012eb96e4",
+    "original_size": 1211331,
+    "dimensions": [
+      2944,
+      2208
+    ],
+    "derived_sha256": "678834badaa7cb5a566fc707eaa7d3772eb29688f12660edf93674ad63bfe70c",
+    "derived_dimensions": [
+      900,
+      675
+    ]
+  },
+  {
+    "id": "a03",
+    "title": "Holding SugarBee apple.jpg",
+    "label": "Apple",
+    "author": "AriaAbbott",
+    "license": "CC-BY-SA-4.0",
+    "date": "2018-11-30",
+    "source": "https://commons.wikimedia.org/wiki/File:Holding_SugarBee_apple.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Holding_SugarBee_apple.jpg",
+    "status": "downloaded",
+    "original_sha256": "ad52c1f09873e465d7ca33cc424a4ac248516ce56423d89be622cb589d559a4f",
+    "original_size": 3616063,
+    "dimensions": [
+      3936,
+      2624
+    ],
+    "derived_sha256": "cdeba041daa1e63e9e8f3213ec4db71d9b4f14d04e5823b3a3ad966842c90271",
+    "derived_dimensions": [
+      900,
+      600
+    ]
+  },
+  {
+    "id": "a04",
+    "title": "A red yellow Apple.jpg",
+    "label": "Apple",
+    "author": "Youssef KH",
+    "license": "CC-BY-SA-4.0",
+    "date": "2014-10-17",
+    "source": "https://commons.wikimedia.org/wiki/File:A_red_yellow_Apple.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/A_red_yellow_Apple.jpg",
+    "status": "downloaded",
+    "original_sha256": "86dbbe568b5c989d47251a9cbf4e6fe4cdff97438c811e327113484b930a89f4",
+    "original_size": 622594,
+    "dimensions": [
+      2962,
+      1726
+    ],
+    "derived_sha256": "d111ad18c04806d70065dc6c775053931b71f7f51fb6e72056cbee7b5484f180",
+    "derived_dimensions": [
+      900,
+      524
+    ]
+  },
+  {
+    "id": "a05",
+    "title": "Hand holding a red and green apple by its stem indoors in a kitchen.jpg",
+    "label": "Apple",
+    "author": "Shixart1985",
+    "license": "CC-BY-2.0",
+    "date": "2020-10-02",
+    "source": "https://commons.wikimedia.org/wiki/File:Hand_holding_a_red_and_green_apple_by_its_stem_indoors_in_a_kitchen.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hand_holding_a_red_and_green_apple_by_its_stem_indoors_in_a_kitchen.jpg",
+    "status": "downloaded",
+    "original_sha256": "e276dd3925aaf6dfb2806578dfa2aa1af7d661364f0a23942acdd32a4606a832",
+    "original_size": 9594003,
+    "dimensions": [
+      4913,
+      3280
+    ],
+    "derived_sha256": "de33877b9d40597bf73e17f2c2ccf55d88f7ffd15415d91538f35d1e7736cfe1",
+    "derived_dimensions": [
+      900,
+      601
+    ]
+  },
+  {
+    "id": "o01",
+    "title": "Orange held in hand.jpg",
+    "label": "Orange",
+    "author": "Lewis Ronald",
+    "license": "CC-BY-SA-3.0",
+    "date": "2012-06-25",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange_held_in_hand.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Orange_held_in_hand.jpg",
+    "status": "downloaded",
+    "original_sha256": "8a5bcffa00d931d9e45a7135bf9f855fe8d2ec5bb13460bf872fb41273eaee6e",
+    "original_size": 2900378,
+    "dimensions": [
+      2171,
+      3256
+    ],
+    "derived_sha256": "e9f401f5f3156133a7adf55f1ebe4c4efc01010cdfd5981134eb212570015b4b",
+    "derived_dimensions": [
+      600,
+      900
+    ]
+  },
+  {
+    "id": "o02",
+    "title": "Orange in Hand 6.jpg",
+    "label": "Orange",
+    "author": "Derreus",
+    "license": "CC-BY-SA-4.0",
+    "date": "2022-02-13",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange_in_Hand_6.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Orange_in_Hand_6.jpg",
+    "status": "downloaded",
+    "original_sha256": "0969ebaa7a9e20075d8cdfa4d93a4b79f27e8623e8d62445f3d88599ccad0e7c",
+    "original_size": 841992,
+    "dimensions": [
+      1984,
+      1984
+    ],
+    "derived_sha256": "52d949143b384399efe4ba0fd00d8c397d6a3f2e3816b3135d25870abe0a0228",
+    "derived_dimensions": [
+      900,
+      900
+    ]
+  },
+  {
+    "id": "c01",
+    "title": "Carrots in hand.jpg",
+    "label": "Carrot",
+    "author": "ProjectManhattan",
+    "license": "CC-BY-SA-3.0",
+    "date": "2014-05-12",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrots_in_hand.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Carrots_in_hand.jpg",
+    "status": "downloaded",
+    "original_sha256": "3272a63634ca984106646927ecf2f9ef355b140c9b9907cf733ef68859331b5f",
+    "original_size": 1541558,
+    "dimensions": [
+      2204,
+      3920
+    ],
+    "derived_sha256": "f80f259fec41e020c582ab945c9c122e00ce4db897251739b13b5f73795148ca",
+    "derived_dimensions": [
+      506,
+      900
+    ]
+  },
+  {
+    "id": "c02",
+    "title": "Foot carrot.jpg",
+    "label": "Carrot",
+    "author": "Jemimah Knight",
+    "license": "CC-BY-SA-4.0",
+    "date": "2016-02-25",
+    "source": "https://commons.wikimedia.org/wiki/File:Foot_carrot.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Foot_carrot.jpg",
+    "status": "downloaded",
+    "original_sha256": "ebc47523c879794d27d1b7cb8baadb31380044f3a7e057a8ba6ace4c53007455",
+    "original_size": 80768,
+    "dimensions": [
+      1080,
+      1080
+    ],
+    "derived_sha256": "f8b753f04b8c0f54d5635591d1be88e2e298ddd0118a98a26f51463445371f75",
+    "derived_dimensions": [
+      900,
+      900
+    ]
+  },
+  {
+    "id": "m01",
+    "title": "Person holding oranges and apples in a kitchen.jpg",
+    "label": "Apple+Orange",
+    "author": "Shixart1985",
+    "license": "CC-BY-2.0",
+    "date": "2026-01-11",
+    "source": "https://commons.wikimedia.org/wiki/File:Person_holding_oranges_and_apples_in_a_kitchen.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Person_holding_oranges_and_apples_in_a_kitchen.jpg",
+    "status": "downloaded",
+    "original_sha256": "f5556f84176180951b0ce195303d47ba9190cd5298de5cc64129477919d3b876",
+    "original_size": 7229110,
+    "dimensions": [
+      6048,
+      4024
+    ],
+    "derived_sha256": "072af42e7492500da10ef8d3805d5ffa53d48254b51053da9dc7a5ba15dad576",
+    "derived_dimensions": [
+      900,
+      599
+    ]
+  },
+  {
+    "id": "n01",
+    "title": "Hand holding pear in the shape of a heart.jpg",
+    "label": "Pear",
+    "author": "OboeBlanket",
+    "license": "CC0-1.0",
+    "date": "2022-07-29",
+    "source": "https://commons.wikimedia.org/wiki/File:Hand_holding_pear_in_the_shape_of_a_heart.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Hand_holding_pear_in_the_shape_of_a_heart.jpg",
+    "status": "downloaded",
+    "original_sha256": "64cd78b1b61b6905c2512f8420a0bf4e2ae6f2f9a6e3fe1f683d86282102c39d",
+    "original_size": 55067,
+    "dimensions": [
+      720,
+      1520
+    ],
+    "derived_sha256": "653a1b8bc9db48a2c313fc5e5f0560626f1bfaf4858085c68934a54bee647ec7",
+    "derived_dimensions": [
+      426,
+      900
+    ]
+  },
+  {
+    "id": "n02",
+    "title": "This is a mango.jpg",
+    "label": "Mango",
+    "author": "Rhodadara",
+    "license": "CC-BY-SA-4.0",
+    "date": "2021-03-27",
+    "source": "https://commons.wikimedia.org/wiki/File:This_is_a_mango.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/This_is_a_mango.jpg",
+    "status": "downloaded",
+    "original_sha256": "dbc1bd08c1ccfb4251f33e3be140fe23a7545a0750b3f964b7bcebbea6981103",
+    "original_size": 120704,
+    "dimensions": [
+      1080,
+      810
+    ],
+    "derived_sha256": "1d4b897823f08b4f54dfb9fdfe7f1bdd5aeeb872c4717c767a17290e0d382a1b",
+    "derived_dimensions": [
+      900,
+      675
+    ]
+  },
+  {
+    "id": "n03",
+    "title": "Quince - Albania, 2022-11-24.jpg",
+    "label": "Quince",
+    "author": "Sharon Hahn Darlin",
+    "license": "CC-BY-2.0",
+    "date": "2022-11-24",
+    "source": "https://commons.wikimedia.org/wiki/File:Quince_-_Albania%2C_2022-11-24.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Quince_-_Albania%2C_2022-11-24.jpg",
+    "status": "downloaded",
+    "original_sha256": "64be0b93dc96e4a5cb1c990e3b5e36d482f4b41c94d2d6d3a6ac465c24ad586b",
+    "original_size": 690371,
+    "dimensions": [
+      2117,
+      2836
+    ],
+    "derived_sha256": "aee1d2da903e350b82ad556ea784df383939c936ba9e7a77b55179d6f0b736ef",
+    "derived_dimensions": [
+      672,
+      900
+    ]
+  },
+  {
+    "id": "n04",
+    "title": "Passion fruit,kerala.jpg",
+    "label": "Passion fruit",
+    "author": "Indurema",
+    "license": "CC-BY-SA-4.0",
+    "date": "2022-02-12",
+    "source": "https://commons.wikimedia.org/wiki/File:Passion_fruit%2Ckerala.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Passion_fruit%2Ckerala.jpg",
+    "status": "downloaded",
+    "original_sha256": "108fbe383c0ac258a2733f256a6adb3562357a6d126836bfba4dd3e824c21c62",
+    "original_size": 5901615,
+    "dimensions": [
+      2604,
+      4624
+    ],
+    "derived_sha256": "1e0bf4b73fb3bfa41d278dafc296e8dfbfff4411297279be8144c360f886391d",
+    "derived_dimensions": [
+      507,
+      900
+    ]
+  },
+  {
+    "id": "n05",
+    "title": "Open Fig.jpg",
+    "label": "Fig",
+    "author": "Yosarian",
+    "license": "CC-BY-SA-3.0",
+    "date": "2008-09-03",
+    "source": "https://commons.wikimedia.org/wiki/File:Open_Fig.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Open_Fig.jpg",
+    "status": "downloaded",
+    "original_sha256": "cce19d089f81a765f43e37bf79818988f10bdfcc1e8d75d989b3ae9629644072",
+    "original_size": 177560,
+    "dimensions": [
+      1600,
+      1067
+    ],
+    "derived_sha256": "6b7d8416e7e1da994aebe8b5ab8b2e3359872a402ab45e6adccac6fa23f07fe0",
+    "derived_dimensions": [
+      900,
+      600
+    ]
+  },
+  {
+    "id": "n06",
+    "title": "Mango de 1,7Kg.jpg",
+    "label": "Mango",
+    "author": "Daniel Sancho",
+    "license": "CC-BY-2.0",
+    "date": "2012-11-02",
+    "source": "https://commons.wikimedia.org/wiki/File:Mango_de_1%2C7Kg.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Mango_de_1%2C7Kg.jpg",
+    "status": "downloaded",
+    "original_sha256": "a5f88c8767300ce2f17c0c5131b1fd3de6edac932fa7b8d0ff740a75d36d0636",
+    "original_size": 750336,
+    "dimensions": [
+      1537,
+      2048
+    ],
+    "derived_sha256": "58dae8e50e379afe85e9771c8fbe68dd86473f8b3531e714f2ab87225a7479b2",
+    "derived_dimensions": [
+      675,
+      900
+    ]
+  },
+  {
+    "id": "n07",
+    "title": "Ripe tomatoes.jpg",
+    "label": "Tomato",
+    "author": "Geems04",
+    "license": "CC-BY-SA-4.0",
+    "date": "2022-10-13",
+    "source": "https://commons.wikimedia.org/wiki/File:Ripe_tomatoes.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Ripe_tomatoes.jpg",
+    "status": "unavailable",
+    "error": 22
+  }
+]

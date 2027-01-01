@@ -12,7 +12,7 @@ import {itemColour} from './instance-input.mjs';
 import {MARGIN} from './outline.mjs';
 import {surfaceBox} from './instance-surface.mjs';
 import {surfaceMask} from './engine.js';
-import {pairNames} from './detector-pair.mjs';
+import {pairNames,conservativeNames} from './detector-pair.mjs';
 import {appearanceSignature} from './identity-tracking.mjs';
 export const ENGINE=typeof __PRODUCT_ENGINE__!=='undefined'?__PRODUCT_ENGINE__:'shipped',TRAINED=ENGINE!=='shipped';
 export const FRAME=640,ADMIT=.58,LATE=900;
@@ -44,7 +44,7 @@ export function itemLook(g,picture,{class:kind,bbox}){
  if(!KNOWN.includes(kind)||!bbox?.every(Number.isFinite)||bbox[2]<10||bbox[3]<10)return null;
  try{g.clearRect(0,0,32,32);g.drawImage(picture,...bbox,0,0,32,32);const pixels=g.getImageData(0,0,32,32).data;return appearanceSignature(pixels,32,32,surfaceMask(pixels,32,32,kind));}catch{return null;}
 }
-export function nameWorker(base,{engine=ENGINE,createWorker=null}={}){
+export function nameWorker(base,{engine=ENGINE,createWorker=null,deferSecond=false}={}){
  const open=(kind,file,make)=>{const url=new URL(file,base).href,call=workerCall(createWorker?()=>createWorker(kind):make,{timeout:12000});return {call,url,ready:()=>call({url},[],45000)};};
  const shipped=open('shipped','model/model.json',()=>new Worker(new URL('./mirror-detector-worker.js',import.meta.url),{type:'module'})),other=engine==='combined'?open('other','produce-model/',()=>new Worker(new URL('./produce-worker.js',import.meta.url),{type:'module'})):null,all=[shipped,...other?[other]:[]];
  const ask=({call,url},{data,pixels=data,width,height},barcode)=>call({url,frame:{pixels,width,height},barcode},[pixels.buffer]);
@@ -54,24 +54,40 @@ export function nameWorker(base,{engine=ENGINE,createWorker=null}={}){
  // device its answer to a moving picture takes over LATE ms, the shipped detector answers alone, by its own threshold: `second` says which.
  let opened=null,second='none',joining=null,busy=null,epoch=0;
  const join=()=>{if(joining)return joining;const e=epoch;return joining=other.ready().then(()=>{if(e===epoch)second='ready';},()=>{if(e===epoch)second='failed';});};
- const ready=()=>{if(other)join();if(opened)return opened;const e=epoch;return opened=shipped.ready().catch(error=>{if(e===epoch)opened=null;throw error;});};
- async function names(f,{live=false,deadline=performance.now()+LATE}={}){
-  const e=epoch;await ready();if(other&&!live){await join();await busy;}
+ const ready=()=>{if(other&&!deferSecond)join();if(opened)return opened;const e=epoch;return opened=shipped.ready().catch(error=>{if(e===epoch)opened=null;throw error;});};
+ async function names(f,{live=false,deadline=performance.now()+LATE,policy='paired'}={}){
+  const e=epoch,adaptive=live&&['recover','discover','off'].includes(policy);
+  await ready();
+  if(other&&!live){await join();await busy;}
+  if(other&&adaptive&&policy!=='off'&&policy==='discover')join();
   if(e!==epoch)throw Error('Detector restarted');
-  if(second!=='ready'||busy)return {...await ask(shipped,f,false),second:busy?'late':second};
-  const {width,height}=f,copy=(f.data??f.pixels).slice();let timer;
-  const first=ask(shipped,f,false);
-  // Keep the result of the second model tied to this exact captured frame. Late answers must never delay
-  // a fresh name from the shipped model or be combined with a different capture.
-  let asked;asked=ask(other,{pixels:copy,width,height},false).catch(()=>{if(e===epoch)second='failed';return null;}).finally(()=>{if(e===epoch&&busy===asked)busy=null;});busy=asked;
-  const a=await first;if(e!==epoch)throw Error('Detector restarted');
-  const remaining=Math.max(0,Math.min(JOIN_GRACE,deadline-performance.now()));
+  if(!other||policy==='off'&&adaptive)return {...await ask(shipped,f,false),second:other?'budget':'none'};
+  const {width,height}=f;
+  const beginOther=copy=>{let asked;asked=ask(other,{pixels:copy,width,height},false).catch(()=>{if(e===epoch)second='failed';return null;}).finally(()=>{if(e===epoch&&busy===asked)busy=null;});busy=asked;return asked;};
+  let a,asked=null,timer;
+  if(adaptive&&policy==='recover'){
+   // The existing detector gets the processor to itself first; never spend a
+   // second inference on an already named view. An empty view may renew the
+   // stronger detector on this capture only if there is measured time left.
+   const copy=(f.data??f.pixels).slice();a=await ask(shipped,f,false);
+   if(e!==epoch)throw Error('Detector restarted');
+   if(a.predictions?.some(p=>KNOWN.includes(p.class)&&p.score>=ADMIT))return {...a,second:'budget'};
+   if(performance.now()+JOIN_GRACE>=deadline)return {...a,second:'budget'};
+   if(second==='none')join();
+   if(second==='ready'&&!busy)asked=beginOther(copy);
+  }else if(second==='ready'&&!busy){
+   const copy=(f.data??f.pixels).slice(),first=ask(shipped,f,false);asked=beginOther(copy);a=await first;
+  }else a=await ask(shipped,f,false);
+  if(e!==epoch)throw Error('Detector restarted');
+  if(!asked)return {...a,second:busy?'late':second};
+  const remaining=Math.max(0,Math.min(adaptive&&policy==='recover'?300:JOIN_GRACE,deadline-performance.now()));
   const limit=live?new Promise(ok=>{timer=setTimeout(ok,remaining,null);}):new Promise(()=>{});
   const b=await Promise.race([asked,limit]);clearTimeout(timer);
   if(e!==epoch)throw Error('Detector restarted');
   if(!b)return {...a,second:busy?'late':second};
-  return {...a,ms:Math.max(a.ms,b.ms),each:[a.ms,b.ms],second,predictions:pairNames(a.predictions,b.predictions,width,height)};
+  return {...a,ms:Math.max(a.ms,b.ms),each:[a.ms,b.ms],second,predictions:(adaptive?conservativeNames:pairNames)(a.predictions,b.predictions,width,height)};
  }
+
  return {ready,names,barcode:f=>ask(shipped,f,true),restart(){epoch++;opened=joining=null;second='none';busy=null;for(const w of all)w.call.restart();},dispose(){epoch++;for(const w of all)w.call.dispose();}};
 }
 export function contourWorker(base,options={}){

@@ -1,0 +1,285 @@
+{
+  "scope": "development only, fixed five full-host cases repeated after the adaptive experimental change",
+  "rows": [
+    {
+      "id": "b01",
+      "scenario": "held, long banana",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0.22353388581686415,
+        "wrong": 0,
+        "hands": 0,
+        "first": 1471,
+        "load": 2520.699999988079,
+        "duration": 6310.9000000059605,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.019999999999364557,
+        "wrong": 0,
+        "hands": 0,
+        "first": 2710.3999999910593,
+        "load": 3503.300000011921,
+        "duration": 4690,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.34972379044696095,
+        "wrong": 0,
+        "hands": 0,
+        "first": 4488.699999988079,
+        "load": 3064.7000000029802,
+        "duration": 4941.9000000059605,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      }
+    },
+    {
+      "id": "b02",
+      "scenario": "held, small banana",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0.15213264972442914,
+        "wrong": 0,
+        "hands": 0,
+        "first": 5551.399999991059,
+        "load": 3684.7999999970198,
+        "duration": 4583.5,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.10769968357381232,
+        "wrong": 0,
+        "hands": 0,
+        "first": 2910.800000011921,
+        "load": 5682.5999999940395,
+        "duration": 5214.499999985099,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.11541696707754084,
+        "wrong": 0,
+        "hands": 0,
+        "first": 2628.2999999970198,
+        "load": 4364.70000000298,
+        "duration": 4993.20000000298,
+        "shownNames": [
+          "Banaan"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      }
+    },
+    {
+      "id": "a03",
+      "scenario": "held, two hands",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0.9354462568993412,
+        "wrong": 0,
+        "hands": 0.8934441481113936,
+        "first": 336.5,
+        "load": 2001.5999999940395,
+        "duration": 8061.5,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0.8147299345039932,
+        "wrong": 0,
+        "hands": 0.7108865261554943,
+        "first": 1280.0999999940395,
+        "load": 2350,
+        "duration": 7985.0999999940395,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0.6878984686875558,
+        "wrong": 0,
+        "hands": 0.4548352499547878,
+        "first": 1760.5,
+        "load": 1713.7000000029802,
+        "duration": 6713.199999988079,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      }
+    },
+    {
+      "id": "m01",
+      "scenario": "held two fruits; torso only",
+      "held": true,
+      "live": {
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "hands": 0,
+        "first": null,
+        "load": 3164.5999999940395,
+        "duration": 4588.9000000059605,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "hands": 0,
+        "first": null,
+        "load": 3534.5,
+        "duration": 5375.5999999940395,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": 0,
+        "wrong": 0,
+        "hands": 0,
+        "first": null,
+        "load": 3213.2999999970198,
+        "duration": 5607.000000014901,
+        "shownNames": [],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      }
+    },
+    {
+      "id": "n01",
+      "scenario": "negative: pear",
+      "held": false,
+      "live": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.9418991363045394,
+        "hands": 0.3725677553875772,
+        "first": null,
+        "load": 1322.3999999910593,
+        "duration": 8058.399999991059,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "errors": []
+      },
+      "combined": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.5763442297088429,
+        "hands": 0.2276713381308255,
+        "first": null,
+        "load": 1263.5999999940395,
+        "duration": 5986.699999988079,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      },
+      "adaptive": {
+        "ready": true,
+        "correct": null,
+        "wrong": 0.8762023277934124,
+        "hands": 0.46774028255603406,
+        "first": null,
+        "load": 1154.6000000089407,
+        "duration": 6830.500000014901,
+        "shownNames": [
+          "Appel"
+        ],
+        "requests": 1,
+        "stopped": true,
+        "poseAllocations": "1",
+        "errors": []
+      }
+    }
+  ],
+  "aggregates": {
+    "live": {
+      "available": 5,
+      "held_correct_mean": 0.3277781981101586,
+      "wrong_mean": 0.18837982726090788,
+      "wrong_cases": 1,
+      "held_load_mean_ms": 2842.9249999932945,
+      "all_stopped": true
+    },
+    "combined": {
+      "available": 5,
+      "held_correct_mean": 0.23560740451929252,
+      "wrong_mean": 0.11526884594176859,
+      "wrong_cases": 1,
+      "held_load_mean_ms": 3767.60000000149,
+      "all_stopped": true
+    },
+    "adaptive": {
+      "available": 5,
+      "held_correct_mean": 0.2882598065530144,
+      "wrong_mean": 0.1752404655586825,
+      "wrong_cases": 1,
+      "held_load_mean_ms": 3089.10000000149,
+      "all_stopped": true
+    }
+  }
+}
