@@ -10,17 +10,23 @@ Explore the structure and composition of everyday products through a camera. Ali
 
 <!-- LIM-SIGNAL:START -->
 
-## Repository drift · LIM
+## Changes since baseline · LIM
 
 **3/9 comparable fields changed** · 9/9 fields comparable · 13 measured Git revisions.
 
-![Measured repository changes, source distances and coverage](docs/lim-signal.svg)
+**What changed?**
 
-dependencies: persistent drift · reference-scope: persistent drift · validation-workflow: change detected.
+- **Runtime dependencies:** Added `@tensorflow/tfjs-backend-wasm` (4.22.0), `@zxing/browser` (0.1.5), `three` (0.180.0).
+- **Reference scope:** Added `avocado`, `barcoded products`, `lemon`, `pear`.
+- **Validation jobs:** Added `product-engine`.
 
-[Measurement evidence](docs/lim-signal-summary.json) · [LIM v0.3.0](https://github.com/E-AI-MODEL/lim/releases/tag/v0.3.0)
+![Measured changes and comparable-field counts](docs/lim-signal.svg)
 
-Checked commit `9e5da8605f4b` against baseline `5bf2027c33d1`. Historical revisions, not elapsed-time samples or scanner accuracy.
+**Goal alignment:** not assessed. These changes do not establish that the project works better or worse.
+
+[Measurement evidence](docs/lim-signal-summary.json) · [LIM 0.3.1 preview](https://github.com/E-AI-MODEL/lim/commit/a4e92c4586c39ce214acd36c474ab9db62ffd751)
+
+Checked commit `541977e5ba66` against baseline `5bf2027c33d1`. Historical revisions, not elapsed-time samples or scanner accuracy.
 
 <!-- LIM-SIGNAL:END -->
 
