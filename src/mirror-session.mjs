@@ -9,7 +9,7 @@ export function mirrorSession(win=window){
   const concurrent=new URL(win.location.href).searchParams.get('mirror')==='2';
   if(concurrent){
    if(bridge?.version!==2||typeof bridge.borrow!=='function'||typeof bridge.present!=='function')return null;
-   return {concurrent:true,borrow:()=>bridge.borrow(win),present:(items,state)=>bridge.present(win,items,state),regions:()=>typeof bridge.regions==='function'?bridge.regions(win):[]};
+   return {concurrent:true,borrow:()=>bridge.borrow(win),present:(items,state)=>bridge.present(win,items,state),regions:()=>typeof bridge.regions==='function'?bridge.regions(win):[],handFrame:()=>typeof bridge.handFrame==='function'?bridge.handFrame(win):null};
   }
   if(bridge?.version!==1||typeof bridge.borrow!=='function'||typeof bridge.back!=='function'||typeof bridge.stop!=='function')return null;
   return {borrow:()=>bridge.borrow(win),back:()=>bridge.back(win),stop:()=>bridge.stop(win)};

@@ -1,0 +1,9 @@
+# Held-product successor experiment
+
+This work is based on the shipped Fruitscan main (300cda9), not the older PR #21 head. It preserves the information-only mirror path introduced in #22. It does not redistribute new model weights. The combined detector policy is exercised with mocked worker scheduling in unit tests; those tests do not establish effectiveness of the combined model.
+
+The first candidate used hand-aware search and tracking and a workload budget. In the repeated nine-image developer panel, mean correct anchored label time on the five target images increased from 72.49% to 76.18%. Wrong-label images increased from two to four, mean wrong-label time rose from 18.30% to 23.40%. The first candidate is rejected, not a release. The paired trials were a replay of previously inspected real photos with synthetic camera movement and provided hand coordinates; they were not independent hardware testing, and other build/test work overlapped some trials. See `development-v1.json` for per-image outcomes and sources. No camera photographs are added here.
+
+The successor retains the measurement budget and adds scope-aware lost-name evidence, independent image following and a guard against a crop-only contradictory name replacing a visible previously recognized item; a full-frame observation can still reassess identity. Barcode turns no longer displace full-frame discovery. The standalone shipped rescue crop forwards its observation to the immediate overview. The fresh hand-coordinate timestamp is optional at the scanner boundary; a matching website change is needed for measured velocity hints on the full host.
+
+Release is blocked until a newly acquired independent paired panel and both user-facing entry points pass the acceptance criteria in [`docs/recognition-roadmap.md`](../../../docs/recognition-roadmap.md). Synthetic and diagnostic successes do not replace that check.

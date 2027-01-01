@@ -102,9 +102,9 @@ export class ItemFollower{
  constructor(rule={}){this.rule={...FOLLOW_RULE,...rule};this.grid=places(this.rule.grid);this.buffer=new Float32Array(this.grid.length/2*3);this.reset();}
  reset(){this.frames=[];this.items=new Map();this.asleep=new Map();this.pinned=null;}
  // Every new camera frame. frame: {data,width,height} RGBA; k = source pixels per frame pixel.
- see(frame,at,[kx,ky]){
+ see(frame,at,[kx,ky],hints=null){
   const last=this.frames.at(-1);if(last&&(last.frame.width!==frame.width||last.frame.height!==frame.height||last.k[0]!==kx||last.k[1]!==ky||at<last.at))this.reset();
-  if(this.frames.at(-1)?.at===at)return;const f={frame,at,k:[kx,ky]},n=this.frames.length;
+  if(this.frames.at(-1)?.at===at)return;const f={frame,at,k:[kx,ky],hints},n=this.frames.length;
   // Older frames only serve to catch up with a finished analysis: a few per second is enough.
   if(n>1&&this.frames[n-1].at-this.frames[n-2].at<this.rule.stepMs&&this.frames[n-1]!==this.pinned?.f)this.frames.pop();
   this.frames.push(f);while(this.frames[0].at<at-this.rule.historyMs)this.frames.shift();
@@ -183,15 +183,23 @@ export class ItemFollower{
  // since it was last found, nearest first. A second place that fits as well is no answer.
  #move(t,f){
   const gone=Math.max(1,f.at-t.found),size=Math.sqrt(t.w*t.h)*t.s,others=[...this.items.values()].filter(o=>o!==t&&!o.lost&&o.at===f.at),mid=a=>a.sort((p,q)=>p-q)[a.length>>1],{regain,keep,reach,most}=this.rule;
-  let r=this.#climb(t,f,t.cx+t.vx*gone,t.cy+t.vy*gone,t.s),twin=false;
+  let r=this.#climb(t,f,t.cx+t.vx*gone,t.cy+t.vy*gone,t.s),twin=false,handSeed=null;
+  const hint=f.hints?.get(t.id);if(hint?.length===2&&hint.every(Number.isFinite)){const [dx,dy]=hint.map((v,i)=>v/f.k[i]);if(Math.hypot(dx,dy)<=size*1.8)handSeed=[t.cx+dx,t.cy+dy];}
   if(r.score<regain){
-   const limit=Math.min(most,.35+reach*gone/1000),starts=[[t.cx,t.cy]];if(others.length)starts.push([t.cx+mid(others.map(o=>o.vx))*gone,t.cy+mid(others.map(o=>o.vy))*gone]);
+   const limit=Math.min(most,.35+reach*gone/1000),starts=[[t.cx,t.cy]];if(handSeed)starts.push(handSeed);
+   if(others.length)starts.push([t.cx+mid(others.map(o=>o.vx))*gone,t.cy+mid(others.map(o=>o.vy))*gone]);
    for(let d=.35;d<=limit+1e-9;d+=.35){const n=Math.round(8*d/.35);for(let a=0;a<n;a++)starts.push([t.cx+Math.cos(a*2*Math.PI/n)*size*d,t.cy+Math.sin(a*2*Math.PI/n)*size*d]);}
    const found=starts.map(([x,y])=>({x,y,v:this.#fit(t,f,x,y,t.s)})).sort((a,b)=>b.v-a.v).slice(0,5).map(p=>this.#climb(t,f,p.x,p.y,t.s)).sort((a,b)=>b.score-a.score);
    if(found[0].score>r.score+.01)r=found[0];twin=found.some(q=>q.score>=r.score-.03&&Math.hypot(q.x-r.x,q.y-r.y)>size*.4);
+  }else if(handSeed&&Math.hypot(handSeed[0]-r.x,handSeed[1]-r.y)>size*.4){
+   // A good fit at the original place and an equally good fit near the hand are not evidence of which is which.
+   const q=this.#climb(t,f,handSeed[0],handSeed[1],t.s);twin=q.score>=r.score-.03&&Math.hypot(q.x-r.x,q.y-r.y)>size*.4;
   }
   this.#fit(t,f,r.x,r.y,r.s);const inner=markings(this.grid,t.patch.v,this.buffer,this.rule.plain),shift=Math.max(...this.mean.map((m,c)=>Math.abs(m-t.patch.mean[c]))),far=Math.hypot(r.x-t.cx,r.y-t.cy);
-  const good=!twin&&r.score>=(t.lost||far>size*.7?regain:keep)&&shift<=this.rule.colour&&tintShift(this.mean,t.patch.mean)<=this.rule.tint&&(inner===null||inner>=this.rule.inner)&&far<=size*Math.min(most,.35+reach*gone/1000)+1;
+  // A unique recent hand motion may widen the search for an already named item, not the admission rule:
+  // beyond normal reach, demand a near-exact patch fit close to that hint and actual distinctive markings.
+  const handFit=handSeed&&r.score>=.92&&inner!==null&&inner>=.8&&Math.hypot(r.x-handSeed[0],r.y-handSeed[1])<=size*.25&&far<=size*1.8+1;
+  const good=!twin&&r.score>=(t.lost||far>size*.7?regain:keep)&&shift<=this.rule.colour&&tintShift(this.mean,t.patch.mean)<=this.rule.tint&&(inner===null||inner>=this.rule.inner)&&(far<=size*Math.min(most,.35+reach*gone/1000)+1||handFit);
   t.score=r.score;t.lost=!good;if(good){const a=Math.min(1,gone/80);t.vx+=a*((r.x-t.cx)/gone-t.vx);t.vy+=a*((r.y-t.cy)/gone-t.vy);t.cx=r.x;t.cy=r.y;t.s=r.s;t.found=f.at;}else if(gone>250)t.vx=t.vy=0;
   t.at=f.at;
  }
