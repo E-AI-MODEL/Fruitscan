@@ -1,0 +1,389 @@
+{
+  "scope": "development only: repeated nine diagnostic photos; not independent",
+  "old": "adaptive",
+  "new": "coverage-aware evidence plus contention fallback",
+  "replay_file_sha256": "bc861313f53c15c9448b718c379b4ae1fcb96684c124c3f65ef76270337360bf",
+  "summary": {
+    "old": {
+      "held": 0.71786861100062,
+      "wrong_all": 0.2571591670052908,
+      "wrong_neg": 0.546425359900035,
+      "wrong_cases": 4,
+      "condition": 0.3242711561272718,
+      "first_ms": 1135.0600000023842,
+      "load_ms": 1213.4222222235467,
+      "failed": 0,
+      "held_n": 5
+    },
+    "new": {
+      "held": 0.7366567943288266,
+      "wrong_all": 0.19074883079656907,
+      "wrong_neg": 0.4291848692922804,
+      "wrong_cases": 3,
+      "condition": 0.33161028713662444,
+      "first_ms": 1065.780000001192,
+      "load_ms": 1436.5,
+      "failed": 0,
+      "held_n": 5
+    }
+  },
+  "cases": [
+    {
+      "id": "b01",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1206.9000000059605,
+      "samples": 102,
+      "presents": 75,
+      "first": 882.5999999940395,
+      "correct": 0.8898166318762636,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0,
+      "ids": 1,
+      "shownNames": [
+        "Banaan"
+      ],
+      "duration": 8000.29999999702,
+      "errors": []
+    },
+    {
+      "id": "b01",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 3556.800000011921,
+      "samples": 102,
+      "presents": 77,
+      "first": 729.0999999940395,
+      "correct": 0.8599445027749656,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0,
+      "ids": 2,
+      "shownNames": [
+        "Banaan"
+      ],
+      "duration": 8000.4000000059605,
+      "errors": []
+    },
+    {
+      "id": "b02",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 1618.5999999940395,
+      "samples": 102,
+      "presents": 72,
+      "first": 415.1000000089407,
+      "correct": 0.8801524333100543,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0.7365777472359568,
+      "ids": 2,
+      "shownNames": [
+        "Banaan"
+      ],
+      "duration": 8003.5,
+      "errors": []
+    },
+    {
+      "id": "b02",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1246.199999988079,
+      "samples": 101,
+      "presents": 77,
+      "first": 437.6000000089407,
+      "correct": 0.8196340182973568,
+      "wrong": 0.12873106344747678,
+      "unmatched": 0.12873106344747678,
+      "condition": 0.5910454477264283,
+      "ids": 2,
+      "shownNames": [
+        "Banaan",
+        "Appel"
+      ],
+      "duration": 8000.4000000059605,
+      "errors": []
+    },
+    {
+      "id": "b03",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 1361.2999999970198,
+      "samples": 102,
+      "presents": 76,
+      "first": 973.5,
+      "correct": 0.8087147711387356,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0.032880271837282406,
+      "ids": 2,
+      "shownNames": [
+        "Banaan"
+      ],
+      "duration": 8004.79999999702,
+      "errors": []
+    },
+    {
+      "id": "b03",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1312,
+      "samples": 102,
+      "presents": 78,
+      "first": 893,
+      "correct": 0.6699332516689614,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0.06913577160506784,
+      "ids": 3,
+      "shownNames": [
+        "Banaan"
+      ],
+      "duration": 8000.199999988079,
+      "errors": []
+    },
+    {
+      "id": "a03",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1209.8999999910593,
+      "samples": 102,
+      "presents": 79,
+      "first": 416.6000000089407,
+      "correct": 0.9499018786799034,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0.7699836256154439,
+      "ids": 1,
+      "shownNames": [
+        "Appel"
+      ],
+      "duration": 8000.29999999702,
+      "errors": []
+    },
+    {
+      "id": "a03",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 1369,
+      "samples": 100,
+      "presents": 78,
+      "first": 401,
+      "correct": 0.9499018786799034,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0.7494843943347466,
+      "ids": 1,
+      "shownNames": [
+        "Appel"
+      ],
+      "duration": 8000.29999999702,
+      "errors": []
+    },
+    {
+      "id": "m01",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 1086.5,
+      "samples": 101,
+      "presents": 80,
+      "first": 2810.2000000029802,
+      "correct": 0.184570385740474,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0.13910902227513636,
+      "ids": 3,
+      "shownNames": [
+        "Sinaasappel"
+      ],
+      "duration": 8000.20000000298,
+      "errors": []
+    },
+    {
+      "id": "m01",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1415.300000011921,
+      "samples": 101,
+      "presents": 79,
+      "first": 3045.5,
+      "correct": 0.260057274480615,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": 0.19119093568941906,
+      "ids": 2,
+      "shownNames": [
+        "Sinaasappel"
+      ],
+      "duration": 8031.5,
+      "errors": []
+    },
+    {
+      "id": "n01",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 1301.2999999970198,
+      "samples": 102,
+      "presents": 78,
+      "first": null,
+      "correct": null,
+      "wrong": 0.9296096786687581,
+      "unmatched": 0.9296096786687581,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [
+        "Appel"
+      ],
+      "duration": 8001.0999999940395,
+      "errors": []
+    },
+    {
+      "id": "n01",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1348.4000000059605,
+      "samples": 102,
+      "presents": 77,
+      "first": null,
+      "correct": null,
+      "wrong": 0.9359290044379677,
+      "unmatched": 0.9359290044379677,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [
+        "Appel"
+      ],
+      "duration": 8000.5,
+      "errors": []
+    },
+    {
+      "id": "n03",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1407.6000000089407,
+      "samples": 101,
+      "presents": 79,
+      "first": null,
+      "correct": null,
+      "wrong": 0.8986818783230925,
+      "unmatched": 0.8986818783230925,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [
+        "Banaan"
+      ],
+      "duration": 8011.4000000059605,
+      "errors": []
+    },
+    {
+      "id": "n03",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 688.0999999940395,
+      "samples": 102,
+      "presents": 89,
+      "first": null,
+      "correct": null,
+      "wrong": 0.5690825240907923,
+      "unmatched": 0.5690825240907923,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [
+        "Banaan"
+      ],
+      "duration": 8001.29999999702,
+      "errors": []
+    },
+    {
+      "id": "n04",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 595.2000000029802,
+      "samples": 102,
+      "presents": 89,
+      "first": null,
+      "correct": null,
+      "wrong": 0.21804727440957125,
+      "unmatched": 0.21804727440957125,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [
+        "Appel"
+      ],
+      "duration": 8000.100000008941,
+      "errors": []
+    },
+    {
+      "id": "n04",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 758,
+      "samples": 101,
+      "presents": 77,
+      "first": null,
+      "correct": null,
+      "wrong": 0.35109055683907997,
+      "unmatched": 0.35109055683907997,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [
+        "Appel"
+      ],
+      "duration": 8000.5,
+      "errors": []
+    },
+    {
+      "id": "n06",
+      "version": "new",
+      "state": "ready",
+      "ready": true,
+      "load": 1351.7000000029802,
+      "samples": 102,
+      "presents": 81,
+      "first": null,
+      "correct": null,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [],
+      "duration": 8000.20000000298,
+      "errors": []
+    },
+    {
+      "id": "n06",
+      "version": "old",
+      "state": "ready",
+      "ready": true,
+      "load": 1016.5,
+      "samples": 102,
+      "presents": 85,
+      "first": null,
+      "correct": null,
+      "wrong": 0,
+      "unmatched": 0,
+      "condition": null,
+      "ids": 0,
+      "shownNames": [],
+      "duration": 8021,
+      "errors": []
+    }
+  ]
+}

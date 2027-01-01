@@ -52,3 +52,17 @@ test('two visible hands get a turn before the next whole frame when nothing is y
  assert.deepEqual(mirrorRegion(3,hands),[0,0,1,1]);
  assert.ok(mirrorRegion(4,hands)[0]>.4);assert.equal(mirrorRegion(5,hands)[0],0);
 });
+test('coverage-aware mirror keeps an uncovered item but never renews its name',()=>{
+ const t=new MirrorTracker();t.see(picture(60),100,[1,1]);t.pin();t.accept([p(60)],100,100,[0,0,W,H]);const id=t.current(100)[0].id;
+ t.see(picture(62),180,[1,1]);t.pin();t.accept([],180,180,[120,0,80,H]);assert.deepEqual(t.current(180).map(q=>[q.id,q.seen]),[[id,100]]);
+ t.see(picture(64),260,[1,1]);t.pin();t.accept([],260,260,[0,0,W,H]);assert.equal(t.current(260).length,0);
+});
+test('a firm mirror name may survive one covered miss, not two',()=>{
+ const t=new MirrorTracker();for(const at of [100,180]){t.see(picture(60),at,[1,1]);t.pin();t.accept([p(60)],at,at,[0,0,W,H]);}
+ t.see(picture(60),260,[1,1]);t.pin();t.accept([],260,260,[0,0,W,H]);assert.equal(t.current(260).length,1);
+ t.see(picture(60),340,[1,1]);t.pin();t.accept([],340,340,[0,0,W,H]);assert.equal(t.current(340).length,0);
+});
+test('high-confidence contradictory object drops an unrenewed name',()=>{
+ const t=new MirrorTracker();for(const at of [100,180]){t.see(picture(60),at,[1,1]);t.pin();t.accept([p(60)],at,at,[0,0,W,H]);}
+ t.see(picture(60),260,[1,1]);t.pin();t.accept([],260,260,[0,0,W,H],[{class:'bird',score:.95,bbox:p(60).bbox}]);assert.equal(t.current(260).length,0);
+});

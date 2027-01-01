@@ -85,7 +85,7 @@ export function nameWorker(base,{engine=ENGINE,createWorker=null,deferSecond=fal
   const b=await Promise.race([asked,limit]);clearTimeout(timer);
   if(e!==epoch)throw Error('Detector restarted');
   if(!b)return {...a,second:busy?'late':second};
-  return {...a,ms:Math.max(a.ms,b.ms),each:[a.ms,b.ms],second,predictions:(adaptive?conservativeNames:pairNames)(a.predictions,b.predictions,width,height)};
+  return {...a,rawShipped:a.predictions,ms:Math.max(a.ms,b.ms),each:[a.ms,b.ms],second,predictions:(adaptive?conservativeNames:pairNames)(a.predictions,b.predictions,width,height)};
  }
 
  return {ready,names,barcode:f=>ask(shipped,f,true),restart(){epoch++;opened=joining=null;second='none';busy=null;for(const w of all)w.call.restart();},dispose(){epoch++;for(const w of all)w.call.dispose();}};

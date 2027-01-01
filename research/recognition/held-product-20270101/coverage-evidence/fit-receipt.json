@@ -1,0 +1,243 @@
+{
+  "source": "FruitSeg30 lab photos, previous research source; grouped dev partition, not independent",
+  "features": 125,
+  "classes": [
+    "Apple",
+    "Avocado",
+    "Banana",
+    "Berry",
+    "Burmese Grape",
+    "Carambola",
+    "Date Palm",
+    "Dragon",
+    "Elephant Apple",
+    "Grape",
+    "Green Coconut",
+    "Guava",
+    "Hog Plum",
+    "Kiwi",
+    "Lichi",
+    "Malta",
+    "Mango",
+    "Olive",
+    "Orange",
+    "Palm",
+    "Persimmon",
+    "Pineapple",
+    "Pomegranate",
+    "Watermelon",
+    "White Pear"
+  ],
+  "rows": {
+    "train": 4047,
+    "validation": 248,
+    "test": 320
+  },
+  "groups": {
+    "train": 1000,
+    "validation": 239,
+    "test": 275
+  },
+  "accuracy": {
+    "validation": 0.9274193548387096,
+    "test": 0.915625
+  },
+  "veto": {
+    "Apple": {
+      "enabled": true,
+      "threshold": [
+        0.6,
+        0.1
+      ],
+      "validation": {
+        "correct_target": 20,
+        "other": 228,
+        "false_veto": 0,
+        "other_veto": 207,
+        "veto_by_actual": {
+          "Banana": 8,
+          "Berry": 9,
+          "Burmese Grape": 9,
+          "Carambola": 9,
+          "Date Palm": 27,
+          "Dragon": 20,
+          "Elephant Apple": 13,
+          "Grape": 12,
+          "Green Coconut": 5,
+          "Hog Plum": 10,
+          "Lichi": 2,
+          "Malta": 2,
+          "Mango": 24,
+          "Olive": 5,
+          "Orange": 16,
+          "Palm": 4,
+          "Persimmon": 4,
+          "Pineapple": 11,
+          "Pomegranate": 4,
+          "Watermelon": 7,
+          "White Pear": 6
+        }
+      },
+      "test": {
+        "correct_target": 18,
+        "other": 302,
+        "false_veto": 0,
+        "other_veto": 272,
+        "veto_by_actual": {
+          "Malta": 30,
+          "Pomegranate": 16,
+          "White Pear": 5,
+          "Banana": 18,
+          "Berry": 8,
+          "Burmese Grape": 8,
+          "Carambola": 16,
+          "Mango": 32,
+          "Date Palm": 33,
+          "Dragon": 13,
+          "Elephant Apple": 16,
+          "Grape": 12,
+          "Green Coconut": 6,
+          "Guava": 1,
+          "Hog Plum": 12,
+          "Lichi": 15,
+          "Olive": 5,
+          "Orange": 9,
+          "Palm": 4,
+          "Pineapple": 8,
+          "Watermelon": 5
+        }
+      }
+    },
+    "Banana": {
+      "enabled": true,
+      "threshold": [
+        0.6,
+        0.1
+      ],
+      "validation": {
+        "correct_target": 10,
+        "other": 238,
+        "false_veto": 0,
+        "other_veto": 222,
+        "veto_by_actual": {
+          "Apple": 20,
+          "Berry": 9,
+          "Burmese Grape": 8,
+          "Carambola": 9,
+          "Date Palm": 27,
+          "Dragon": 21,
+          "Elephant Apple": 13,
+          "Grape": 12,
+          "Green Coconut": 5,
+          "Hog Plum": 10,
+          "Lichi": 2,
+          "Malta": 2,
+          "Mango": 24,
+          "Olive": 5,
+          "Orange": 17,
+          "Palm": 4,
+          "Persimmon": 4,
+          "Pineapple": 11,
+          "Pomegranate": 5,
+          "Watermelon": 7,
+          "White Pear": 7
+        }
+      },
+      "test": {
+        "correct_target": 21,
+        "other": 299,
+        "false_veto": 0,
+        "other_veto": 275,
+        "veto_by_actual": {
+          "Apple": 16,
+          "Malta": 30,
+          "Pomegranate": 19,
+          "White Pear": 6,
+          "Berry": 8,
+          "Burmese Grape": 7,
+          "Carambola": 16,
+          "Mango": 32,
+          "Date Palm": 33,
+          "Dragon": 13,
+          "Elephant Apple": 16,
+          "Grape": 12,
+          "Green Coconut": 6,
+          "Guava": 1,
+          "Hog Plum": 12,
+          "Lichi": 15,
+          "Olive": 5,
+          "Orange": 11,
+          "Palm": 4,
+          "Pineapple": 8,
+          "Watermelon": 5
+        }
+      }
+    },
+    "Orange": {
+      "enabled": true,
+      "threshold": [
+        0.6,
+        0.1
+      ],
+      "validation": {
+        "correct_target": 18,
+        "other": 230,
+        "false_veto": 0,
+        "other_veto": 215,
+        "veto_by_actual": {
+          "Apple": 20,
+          "Banana": 8,
+          "Berry": 9,
+          "Burmese Grape": 10,
+          "Carambola": 9,
+          "Date Palm": 27,
+          "Dragon": 21,
+          "Elephant Apple": 13,
+          "Grape": 12,
+          "Green Coconut": 5,
+          "Hog Plum": 10,
+          "Lichi": 2,
+          "Malta": 2,
+          "Mango": 24,
+          "Olive": 5,
+          "Palm": 4,
+          "Persimmon": 4,
+          "Pineapple": 11,
+          "Pomegranate": 5,
+          "Watermelon": 7,
+          "White Pear": 7
+        }
+      },
+      "test": {
+        "correct_target": 14,
+        "other": 306,
+        "false_veto": 1,
+        "other_veto": 278,
+        "veto_by_actual": {
+          "Apple": 16,
+          "Malta": 24,
+          "Pomegranate": 19,
+          "White Pear": 6,
+          "Banana": 19,
+          "Berry": 8,
+          "Burmese Grape": 8,
+          "Carambola": 16,
+          "Mango": 32,
+          "Date Palm": 33,
+          "Dragon": 13,
+          "Elephant Apple": 16,
+          "Grape": 12,
+          "Green Coconut": 6,
+          "Guava": 1,
+          "Hog Plum": 12,
+          "Lichi": 15,
+          "Olive": 5,
+          "Palm": 4,
+          "Pineapple": 8,
+          "Watermelon": 5
+        }
+      }
+    }
+  },
+  "carrot": "unsupported by source: no veto"
+}

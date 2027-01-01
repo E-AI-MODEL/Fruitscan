@@ -1,6 +1,7 @@
 import {TRAINED,MISSES,nameWorker,contourWorker,contourView,contourJob,steadyContour,itemLook} from './product-engine.mjs';
 import {movedBox} from './item-follow.mjs';
 import {mirrorRegion,sourcePrediction} from './mirror-focus.mjs';
+import {contradictingBoxes} from './mirror-evidence.mjs';
 import {MirrorTracker} from './mirror-tracker.mjs';
 import {HandMotion} from './hand-motion.mjs';
 import {LiveNameBudget} from './live-name-budget.mjs';
@@ -45,7 +46,7 @@ export async function startMirrorScanner(session,video,data,base){
  function loop(){if(!active()){stop();return;}const now=performance.now(),w=video.videoWidth,h=video.videoHeight;
   const count=video.getVideoPlaybackQuality?.()?.totalVideoFrames??null;
   if(w&&h&&video.readyState>=2&&clock.next({presented,count,mediaTime:video.currentTime})){lastPicture=now;nameBudget.frame(now);const f=read(small,sg,[0,0,1,1],w,h,256);const hints=handMotion.observe(session.handFrame?.(),tracker.current(now),performance.timeOrigin+now,w,h);tracker.see(f,now,[w/f.width,h/f.height],hints);
-   const tracks=tracker.current(now);if(contours){if(tracks.length&&!measuring&&missed<MISSES&&now-lastCondition>=120){lastCondition=now;outline(tracks,w,h,now);}}else if(tracks.length&&now-lastCondition>=160){lastCondition=now;condition(tracks[conditionTurn++%Math.min(tracks.length,4)],w,h,now);}
+   const tracks=tracker.current(now);if(contours&&nameBudget.mode(turn)!=='off'){if(tracks.length&&!measuring&&missed<MISSES&&now-lastCondition>=120){lastCondition=now;outline(tracks,w,h,now);}}else if(tracks.length&&now-lastCondition>=160){lastCondition=now;condition(tracks[conditionTurn++%Math.min(tracks.length,4)],w,h,now);}
    if(ready&&!busy&&now-last>=rest){
     const barcode=now-lastBarcode>2500&&turn>0&&turn%4===0,region=barcode?[0,0,1,1]:mirrorRegion(turn,session.regions?.()??[],tracks.map(t=>t.bbox.map((n,i)=>n/(i%2?h:w))),w/h);
     if(barcode)lastBarcode=now;else turn++;
@@ -57,7 +58,7 @@ export async function startMirrorScanner(session,video,data,base){
      const done=performance.now();rest=Math.max(160,Math.min(800,(done-started)*.28));
      if(barcode){const r=result.barcode,code=validGTIN(r?.text);if(code&&r.bbox&&done-captured<1000){const {x,y,width,height}=r.bbox,anchor=[(x+width/2)/frame.width,(y+height/2)/frame.height];if(anchor.every(v=>Number.isFinite(v)&&v>=0&&v<=1)){
        if(lastLookup?.code!==code){lastLookup={code,promise:lookupProduct(code).catch(()=>null)};}lastLookup.promise.then(p=>{if(p&&active()&&lastLookup?.code===code&&performance.now()-captured<950&&performance.now()-lastPicture<250)barcodeItem={at:captured,id:'barcode',name:p.name,anchor,properties:p.ingredientNames.slice(0,3).map(name=>({name,detail:'Ingrediënt'})),condition:{label:'',parts:[],colours:[]}};});
-     }}}else{const predictions=(result.predictions??[]).map(p=>TRAINED?{...p,signature:itemLook(vg,large,p)}:p).map(p=>sourcePrediction(p,region,w,h,frame.width,frame.height)).filter(Boolean);tracker.accept(predictions,captured,done);}
+     }}}else{const predictions=(result.predictions??[]).map(p=>TRAINED?{...p,signature:itemLook(vg,large,p)}:p).map(p=>sourcePrediction(p,region,w,h,frame.width,frame.height)).filter(Boolean);const other=contradictingBoxes(result.rawShipped??result.predictions).map(p=>sourcePrediction(p,region,w,h,frame.width,frame.height)).filter(Boolean);tracker.accept(predictions,captured,done,[region[0]*w,region[1]*h,region[2]*w,region[3]*h],other);}
     }).catch(()=>{report('failed');stop();}).finally(()=>{last=performance.now();busy=false;});
    }
   }

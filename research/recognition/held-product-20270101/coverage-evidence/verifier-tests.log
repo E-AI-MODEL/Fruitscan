@@ -1,0 +1,21 @@
+✔ crop must actually observe entire product; truncated view is not a miss (2.612837ms)
+✔ strong incompatible same-location detection is contradictory not a class assignment (1.327542ms)
+✔ hand coordinates aim at both margins without losing whole-frame discovery (6.638887ms)
+✔ crop projection preserves source coordinates and does not invent edge detections (0.226311ms)
+✔ recognition holds through a missed detector turn only with current pixel evidence; never names a blank frame (55.934437ms)
+✔ an item that stayed in view keeps its number when the detector names it again after more than a second (105.73735ms)
+✔ old inference and weak detections cannot display a product (9.605132ms)
+✔ a running media clock does not refresh a stalled presented camera frame (0.25199ms)
+✔ a blank or unsupported surface cannot create geometry or a colour bar (0.984951ms)
+✔ two visible hands get a turn before the next whole frame when nothing is yet named (0.211704ms)
+✔ coverage-aware mirror keeps an uncovered item but never renews its name (15.043547ms)
+✔ a firm mirror name may survive one covered miss, not two (18.85239ms)
+✔ high-confidence contradictory object drops an unrenewed name (12.890514ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 470.741912
