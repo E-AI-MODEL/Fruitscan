@@ -1,0 +1,34 @@
+schema: lim-project-v2
+project: Fruitscan
+frequency: manual
+sources:
+  - id: dependencies
+    source: {adapter: git-manifest, path: package.json, format: npm}
+    registry:
+      schema: lim-field-registry-v1
+      version: fruitscan-package-v1
+      adapter: git-manifest
+      fields:
+        - {id: package-version, path: [package-version], type: string, layer: declared}
+        - {id: dependencies, path: [dependencies], type: string_map, layer: declared}
+        - {id: dev-dependencies, path: [dev-dependencies], type: string_map, layer: declared}
+  - id: validation-workflow
+    source: {adapter: git-manifest, path: .github/workflows/validate.yml, format: workflow}
+    registry:
+      schema: lim-field-registry-v1
+      version: fruitscan-workflow-v1
+      adapter: git-manifest
+      fields:
+        - {id: events, path: [events], type: string_set, layer: declared}
+        - {id: job-ids, path: [job-ids], type: string_set, layer: declared}
+        - {id: runner-labels, path: [runner-labels], type: string_set, layer: declared}
+        - {id: action-refs, path: [action-refs], type: string_set, layer: declared}
+  - id: reference-scope
+    source: {adapter: git, path: data/source-register.json}
+    registry:
+      schema: lim-field-registry-v1
+      version: fruitscan-reference-scope-v1
+      adapter: git
+      fields:
+        - {id: scope, path: [scope], type: string_set, layer: declared}
+        - {id: schema-version, path: [schemaVersion], type: integer, layer: declared}

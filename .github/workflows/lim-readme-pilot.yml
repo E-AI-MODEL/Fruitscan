@@ -1,0 +1,58 @@
+name: LIM README pilot
+on:
+  push:
+    branches: [pilot/lim-readme]
+permissions:
+  contents: read
+concurrency:
+  group: fruitscan-lim-readme-pilot
+  cancel-in-progress: false
+jobs:
+  measure:
+    if: github.repository == 'E-AI-MODEL/Fruitscan' && github.ref == 'refs/heads/pilot/lim-readme'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the exact trial revision
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - name: Checkout pinned LIM engine
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          repository: E-AI-MODEL/lim
+          ref: adfb446ad5fae08c62c456c6923219bbf3b94e7a
+          path: .lim/engine
+          persist-credentials: false
+      - name: Measure declared history and regenerate only the marked README section
+        shell: bash
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.lim/engine
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C .lim/engine rev-parse HEAD)" = adfb446ad5fae08c62c456c6923219bbf3b94e7a
+          python3 -m venv .lim/venv
+          .lim/venv/bin/python -m pip install --disable-pip-version-check --no-cache-dir 'PyYAML==6.0.3'
+          .lim/venv/bin/python scripts/lim_readme_pilot.py "$TARGET_SHA"
+          test -s docs/lim-signal.svg
+          test -s docs/lim-signal-summary.json
+      - name: Update the trial branch, never the default branch
+        shell: bash
+        env:
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/pilot/lim-readme
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          git add -- README.md docs/lim-signal.svg docs/lim-signal-summary.json
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --name-only | python3 -c 'import sys; p=set(sys.stdin.read().splitlines()); assert p<= {"README.md","docs/lim-signal.svg","docs/lim-signal-summary.json"} and p'
+          git config user.name "lim-pilot[bot]"
+          git config user.email "lim-pilot[bot]@users.noreply.github.com"
+          git commit -m "Update LIM measured README signal"
+          git push origin HEAD:refs/heads/pilot/lim-readme

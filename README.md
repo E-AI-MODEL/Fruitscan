@@ -8,6 +8,14 @@ Explore the structure and composition of everyday products through a camera. Ali
 
 *Development preview, 28 December 2026. The repository retains its original name, Fruitscan.*
 
+<!-- LIM-SIGNAL:START -->
+
+## Repository drift · LIM
+
+Measurement pending. The pilot workflow will replace this section with the generated drift signal.
+
+<!-- LIM-SIGNAL:END -->
+
 ## 1. What the application does
 
 Use the rear camera, upload a photograph, or open the example. The detector proposes a name and outlines the observed surface. Visible colour and reference amounts appear immediately. Tap a fruit or its marker to open a reference in one step. Use Wijzig if the proposed species needs correction. An outline alone cannot establish identity. The built-in banana example already has a known species. Packaged products can be identified by barcode and linked to their actual product records. One compact rail brings together the source, layers, display controls and pause function. Camera and reference opacity are independently adjustable.

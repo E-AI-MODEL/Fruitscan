@@ -12,3 +12,6 @@ research-local-assets/
 public/research-weights/
 tests/.measure-*
 public/produce-model/
+
+# LIM local evidence and temporary execution
+.lim/
