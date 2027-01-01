@@ -43,3 +43,14 @@ test('a running media clock does not refresh a stalled presented camera frame',(
 test('a blank or unsupported surface cannot create geometry or a colour bar',()=>{
  const s=64,p=new Uint8ClampedArray(s*s*4).fill(128);assert.equal(mirrorSurface(p,s,'banana',[0,0,100,60],100),null);
 });
+test('information-only surface keeps an observed colour bar and anchored label without a trained worker',()=>{
+ const side=64,p=new Uint8ClampedArray(side*side*4);
+ for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+  const on=((x-32)/25)**2+((y-32)/21)**2<1;
+  p.set(on?[220,185,40,255]:[110,110,110,255],(y*side+x)*4);
+ }
+ const fit=mirrorSurface(p,side,'banana',[20,50,180,60],100);
+ assert.ok(fit?.surface?.registration?.valid);
+ assert.equal(fit.condition.state,'observed');assert.ok(fit.condition.parts[1]>.95);
+ assert.ok(fit.surface.registration.anchors.center.every(x=>x>=0&&x<=1));
+});

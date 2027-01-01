@@ -24,6 +24,8 @@ try{
  const beats0=await p.evaluate(()=>beats);await p.waitForFunction(()=>latest.some(o=>o.name==='Banaan'&&o.properties.length&&o.anchor.every(x=>x>=0&&x<=1)),null,{timeout:65000});
  assert.ok(await p.evaluate(()=>document.querySelector('#anatomy').srcObject.active&&clones.every(t=>t.readyState==='live')&&cameraCalls===0));
  assert.ok(workers.some(x=>x.includes('mirror-detector-worker')),'recognition uses real worker');
+ // The information-only mirror must never start the trained contour or standalone renderer workers.
+ assert.ok(!workers.some(x=>/(?:surface|produce)-worker/.test(x)),'mirror uses only the released naming worker');
  assert.equal(await p.frameLocator('#product-frame').locator('#camera').getAttribute('data-product-backend'),'wasm','the combined scan does not compete for the anatomy GPU');
  assert.ok(await p.evaluate(b=>beats>b+3&&states.includes('loading')&&states.includes('ready')&&!states.includes('failed'),beats0));
  await p.evaluate(()=>blank=true);await p.waitForFunction(()=>latest.length===0,null,{timeout:3500});
@@ -32,5 +34,6 @@ try{
  const before=await p.evaluate(()=>reports);await p.waitForTimeout(500);
  assert.ok(await p.evaluate(()=>document.querySelector('#anatomy').srcObject.active&&clones.every(t=>t.readyState==='ended')&&latest.length===0));
  assert.equal(await p.evaluate(()=>reports),before);
+ assert.ok(!workers.some(x=>/(?:surface|produce)-worker/.test(x)),'no contour worker starts later');
  console.log('PASS real worker reports banana, clears a blank picture, host timer continues, one camera, no reports after disabling');
 }finally{await browser?.close();server.kill();fs.rmSync(root,{recursive:true,force:true});}

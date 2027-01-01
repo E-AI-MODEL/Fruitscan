@@ -1,5 +1,4 @@
-import {TRAINED,MISSES,nameWorker,contourWorker,contourView,contourJob,steadyContour,itemLook} from './product-engine.mjs';
-import {movedBox} from './item-follow.mjs';
+import {TRAINED,nameWorker,itemLook} from './product-engine.mjs';
 import {mirrorRegion,sourcePrediction} from './mirror-focus.mjs';
 import {MirrorTracker} from './mirror-tracker.mjs';
 import {mirrorObservations} from './mirror-observations.mjs';
@@ -8,42 +7,32 @@ import {validGTIN,lookupProduct} from './products.js';
 // The concurrent view does not run the standalone app's render/CT/molecule
 // loops. One reduced current picture, one worker request, no queued images.
 export async function startMirrorScanner(session,video,data,base){
- const engine=nameWorker(base),contours=TRAINED?contourWorker(base):null;
- // Names go on without contours: an item then has no colours and no section. After MISSES failures in a row they are left out.
- let measuring=false,missed=0;
+ // Product mode here displays anchored facts, never a reconstructed section.
+ // Keep the released detector, its current-frame follower and a small visible-
+ // colour measurement. Do not initialize a second contour inference worker.
+ const engine=nameWorker(base);
  const make=()=>{const canvas=document.createElement('canvas');return [canvas,canvas.getContext('2d',{willReadFrequently:true})];};
  const [small,sg]=make(),[large,lg]=make(),[crop,cg]=make(),[look,vg]=make();look.width=look.height=32;
  const tracker=new MirrorTracker();let stopped=false,timer=0,stream=null,ready=false,busy=false,turn=0,last=-Infinity,lastCondition=-Infinity,conditionTurn=0,lastPicture=-Infinity,startedAt=0,presented=video.requestVideoFrameCallback?0:null,videoCallback=0,lastBarcode=-Infinity,lastLookup=null,barcodeItem=null,rest=260;
  const clock=new MirrorFrameClock();
  const active=()=>!stopped&&stream?.active&&!document.hidden;
  const report=(state,items=[])=>{if(!stopped)session.present(items,state);};
- const stop=()=>{if(stopped)return;stopped=true;clearTimeout(timer);if(videoCallback)video.cancelVideoFrameCallback?.(videoCallback);engine.dispose();contours?.dispose();tracker.reset();stream?.getTracks().forEach(t=>t.stop());video.srcObject=null;};
+ const stop=()=>{if(stopped)return;stopped=true;clearTimeout(timer);if(videoCallback)video.cancelVideoFrameCallback?.(videoCallback);engine.dispose();tracker.reset();stream?.getTracks().forEach(t=>t.stop());video.srcObject=null;};
  addEventListener('pagehide',stop,{once:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();},{once:true});
  const countPicture=()=>{if(stopped)return;presented++;videoCallback=video.requestVideoFrameCallback(countPicture);};
  const read=(canvas,g,region,w,h,side)=>{const [x,y,rw,rh]=region,k=Math.min(1,side/Math.max(w*rw,h*rh)),cw=Math.max(1,Math.round(w*rw*k)),ch=Math.max(1,Math.round(h*rh*k));if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}g.drawImage(video,x*w,y*h,rw*w,rh*h,0,0,cw,ch);return g.getImageData(0,0,cw,ch);};
+ // One 64-pixel crop at a time; the existing mask/registration gate still
+ // decides whether a visible surface can support the colour bar.
  function condition(t,w,h,now){
   const [x,y,bw,bh]=t.bbox,pad=t.class==='banana'?.13:0,l=Math.max(0,x-bw*pad),u=Math.max(0,y-bh*pad),r=Math.min(w,x+bw*(1+pad)),b=Math.min(h,y+bh*(1+pad));
   t.surface=null;t.condition=null;if(r-l<12||b-u<12)return;
-  const side=64;crop.width=crop.height=side;cg.drawImage(video,l,u,r-l,b-u,0,0,side,side);
+  const side=64;if(crop.width!==side||crop.height!==side){crop.width=crop.height=side;}cg.drawImage(video,l,u,r-l,b-u,0,0,side,side);
   const fit=mirrorSurface(cg.getImageData(0,0,side,side).data,side,t.class,[l,u,r-l,b-u],now);if(fit)Object.assign(t,fit);
- }
- // The same contour as on the page of its own, put to the same worker in the same way (contourView, contourJob). It belongs to
- // the picture it was cut from and moves with the item to where that is when the answer comes; an item lost meanwhile gets none.
- async function outline(tracks,w,h,now){
-  const asked=tracks.slice(0,4).map(t=>{const view=contourView(t,{width:w,height:h});if(!view)return null;const {side,box}=view;crop.width=crop.height=side;cg.drawImage(video,...box,0,0,side,side);
-   return {t,prev:t.surface,seen:t.seen,bbox:t.bbox,job:{...contourJob(view,t,{fitTime:now,observedFrame:now}),crops:[{box,pixels:cg.getImageData(0,0,side,side).data}]}};}).filter(Boolean);
-  if(!asked.length)return;measuring=true;
-  try{const {fits}=await contours({jobs:asked.map(q=>q.job)},asked.map(q=>q.job.crops[0].pixels.buffer));if(!active()||w!==video.videoWidth||h!==video.videoHeight)return;
-   asked.forEach(({t:{id,class:kind},prev,bbox},i)=>{const t=tracker.tracks.find(q=>q.id===id&&q.class===kind),{surface,condition}=fits[i];if(!t||t.unseen)return;
-    // Something else is there now: neither name nor surface until the next analysis, as on the page of its own.
-    if(surface.lost){t.identityLostAt=t.seen;t.surface=null;t.condition=null;return;}
-    surface.box=movedBox(surface.box,bbox,t.bbox);t.surface=steadyContour(prev,surface,t.bbox);t.condition=condition;});
-   missed=0;}catch{missed++;for(const t of tracker.tracks){t.surface=null;t.condition=null;}}finally{measuring=false;}
  }
  function loop(){if(!active()){stop();return;}const now=performance.now(),w=video.videoWidth,h=video.videoHeight;
   const count=video.getVideoPlaybackQuality?.()?.totalVideoFrames??null;
   if(w&&h&&video.readyState>=2&&clock.next({presented,count,mediaTime:video.currentTime})){lastPicture=now;const f=read(small,sg,[0,0,1,1],w,h,256);tracker.see(f,now,[w/f.width,h/f.height]);
-   const tracks=tracker.current(now);if(contours){if(tracks.length&&!measuring&&missed<MISSES&&now-lastCondition>=120){lastCondition=now;outline(tracks,w,h,now);}}else if(tracks.length&&now-lastCondition>=160){lastCondition=now;condition(tracks[conditionTurn++%Math.min(tracks.length,4)],w,h,now);}
+   const tracks=tracker.current(now);if(tracks.length&&now-lastCondition>=160){lastCondition=now;condition(tracks[conditionTurn++%Math.min(tracks.length,4)],w,h,now);}
    if(ready&&!busy&&now-last>=rest){
     const barcode=now-lastBarcode>2500&&turn>0&&turn%4===0,region=barcode?[0,0,1,1]:mirrorRegion(turn,session.regions?.()??[],tracks.map(t=>t.bbox.map((n,i)=>n/(i%2?h:w))));
     if(barcode)lastBarcode=now;else turn++;
