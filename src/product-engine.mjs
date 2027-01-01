@@ -15,7 +15,8 @@ import {surfaceMask} from './engine.js';
 import {pairNames} from './detector-pair.mjs';
 import {appearanceSignature} from './identity-tracking.mjs';
 export const ENGINE=typeof __PRODUCT_ENGINE__!=='undefined'?__PRODUCT_ENGINE__:'shipped',TRAINED=ENGINE!=='shipped';
-export const FRAME=640,ADMIT=.58;
+export const FRAME=640,ADMIT=.58,LATE=900;
+export const JOIN_GRACE=180,MIDDLE_BUDGET=500;
 const KNOWN=['apple','banana','orange','carrot'];
 // A name needs ADMIT every time. A lower score that kept a name that was there already left wrong names on the screen longer.
 // How far around its box an item is looked at.
@@ -49,12 +50,29 @@ export function nameWorker(base,{engine=ENGINE,createWorker=null}={}){
  const ask=({call,url},{data,pixels=data,width,height},barcode)=>call({url,frame:{pixels,width,height},barcode},[pixels.buffer]);
  // Both at the same time, on the same picture; the answer is as late as the slower one.
  // A worker that is new, also after restart(), gets the time to open its model before it is asked anything.
- let opened=null;const ready=()=>opened??=Promise.all(all.map(w=>w.ready())).then(r=>r[0],e=>{opened=null;throw e;});
- async function names(f){
-  await ready();  if(!other)return ask(shipped,f,false);const {width,height}=f,copy=(f.data??f.pixels).slice(),[a,b]=await Promise.all([ask(shipped,f,false),ask(other,{pixels:copy,width,height},false)]);
-  return {...a,ms:Math.max(a.ms,b.ms),each:[a.ms,b.ms],predictions:pairNames(a.predictions,b.predictions,width,height)};
+ // The second one is a gain, never a condition. While it is still being fetched, when it cannot be opened or stops, and when on a slow
+ // device its answer to a moving picture takes over LATE ms, the shipped detector answers alone, by its own threshold: `second` says which.
+ let opened=null,second='none',joining=null,busy=null,epoch=0;
+ const join=()=>{if(joining)return joining;const e=epoch;return joining=other.ready().then(()=>{if(e===epoch)second='ready';},()=>{if(e===epoch)second='failed';});};
+ const ready=()=>{if(other)join();if(opened)return opened;const e=epoch;return opened=shipped.ready().catch(error=>{if(e===epoch)opened=null;throw error;});};
+ async function names(f,{live=false,deadline=performance.now()+LATE}={}){
+  const e=epoch;await ready();if(other&&!live){await join();await busy;}
+  if(e!==epoch)throw Error('Detector restarted');
+  if(second!=='ready'||busy)return {...await ask(shipped,f,false),second:busy?'late':second};
+  const {width,height}=f,copy=(f.data??f.pixels).slice();let timer;
+  const first=ask(shipped,f,false);
+  // Keep the result of the second model tied to this exact captured frame. Late answers must never delay
+  // a fresh name from the shipped model or be combined with a different capture.
+  let asked;asked=ask(other,{pixels:copy,width,height},false).catch(()=>{if(e===epoch)second='failed';return null;}).finally(()=>{if(e===epoch&&busy===asked)busy=null;});busy=asked;
+  const a=await first;if(e!==epoch)throw Error('Detector restarted');
+  const remaining=Math.max(0,Math.min(JOIN_GRACE,deadline-performance.now()));
+  const limit=live?new Promise(ok=>{timer=setTimeout(ok,remaining,null);}):new Promise(()=>{});
+  const b=await Promise.race([asked,limit]);clearTimeout(timer);
+  if(e!==epoch)throw Error('Detector restarted');
+  if(!b)return {...a,second:busy?'late':second};
+  return {...a,ms:Math.max(a.ms,b.ms),each:[a.ms,b.ms],second,predictions:pairNames(a.predictions,b.predictions,width,height)};
  }
- return {ready,names,barcode:f=>ask(shipped,f,true),restart(){opened=null;for(const w of all)w.call.restart();},dispose(){for(const w of all)w.call.dispose();}};
+ return {ready,names,barcode:f=>ask(shipped,f,true),restart(){epoch++;opened=joining=null;second='none';busy=null;for(const w of all)w.call.restart();},dispose(){epoch++;for(const w of all)w.call.dispose();}};
 }
 export function contourWorker(base,options={}){
  const trained=options.trained??TRAINED,outline=trained?new URL('produce-model/',base).href:undefined,call=workerCall(options.createWorker??(()=>new Worker(new URL('./surface-worker.js',import.meta.url),{type:'module'})),{timeout:options.timeout??2500});
@@ -64,12 +82,19 @@ export function contourWorker(base,options={}){
 }
 // The same engine in the form the page's follower and tracker take (makeInstanceObserver in instance-client.mjs).
 export function makeProductObserver(base,options){
- const worker=nameWorker(base,options);
- return {side:FRAME,ready:worker.ready,async observe({pixels,width,height},{sourceWidth,sourceHeight,middle=null}){
+ const worker=nameWorker(base,options);let deferredMiddle=false;
+ return {side:FRAME,ready:worker.ready,async observe({pixels,width,height},{sourceWidth,sourceHeight,middle=null,live=false}){
   const map=(p,[x,y,w,h],fw,fh)=>({...p,bbox:[x+p.bbox[0]*w/fw,y+p.bbox[1]*h/fh,p.bbox[2]*w/fw,p.bbox[3]*h/fh]}),whole=[0,0,sourceWidth,sourceHeight],form=(p,seen,fw,fh)=>({class:p.class,score:p.score,confidence:p.score,detectorScore:p.score,form:'whole',reason:null,bbox:p.bbox,colour:itemColour(seen,fw,fh,p.bbox)});
-  let seen=pixels.slice(),r=await worker.names({pixels,width,height}),ms=r.ms,all=r.predictions.filter(p=>KNOWN.includes(p.class)).map(p=>map(form(p,seen,width,height),whole,width,height));
-  // As the page always did: when the whole picture gives nothing, its middle is looked at larger, where the caller gives one.
-  if(middle&&!all.some(p=>p.score>=ADMIT)){const m=middle;seen=m.pixels.slice();const q=await worker.names(m);ms+=q.ms;const near=q.predictions.filter(p=>KNOWN.includes(p.class)).map(p=>map(form(p,seen,m.width,m.height),m.box,m.width,m.height));if(near.some(p=>p.score>=ADMIT))all=near;}
+  const started=performance.now(),deadline=started+LATE,preferMiddle=live&&middle&&deferredMiddle;
+  // A slow full-frame inference can use up this capture's budget before the rescue crop. Retry the
+  // rescue on a NEW frame, then return to full-frame discovery; never run two late analyses in a row.
+  const input=preferMiddle?middle:{pixels,width,height},box=preferMiddle?middle.box:whole,seen=input.pixels.slice();
+  let r=await worker.names(input,{live,deadline}),ms=r.ms,all=r.predictions.filter(p=>KNOWN.includes(p.class)).map(p=>map(form(p,seen,input.width,input.height),box,input.width,input.height));
+  if(preferMiddle||all.some(p=>p.score>=ADMIT)||!live)deferredMiddle=false;
+  if(middle&&!preferMiddle&&!all.some(p=>p.score>=ADMIT)){
+   if(!live||performance.now()-started<MIDDLE_BUDGET){const m=middle,crop=m.pixels.slice(),q=await worker.names(m,{live,deadline});ms+=q.ms;const near=q.predictions.filter(p=>KNOWN.includes(p.class)).map(p=>map(form(p,crop,m.width,m.height),m.box,m.width,m.height));if(near.some(p=>p.score>=ADMIT))all=near;deferredMiddle=false;}
+   else deferredMiddle=true;
+  }
   return {ms,backend:r.backend,verified:0,instances:all.filter(p=>p.score>=ADMIT),withheld:all.filter(p=>p.score<ADMIT).map(p=>({...p,reason:'not sure enough'})),located:all};
- },restart:worker.restart,dispose:worker.dispose};
+ },restart(){deferredMiddle=false;worker.restart();},dispose(){deferredMiddle=false;worker.dispose();}};
 }

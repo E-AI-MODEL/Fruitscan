@@ -32,16 +32,20 @@ answers before anything is drawn; measurements are in [RESULTS](../research/reco
 build stops. A missing, changed, cut off, longer or unknown file is never a silent return to another engine, and `build:contour` and `build:combined` stop at any
 engine but their own.
 
-**Which one to release.** H0. The second detector finds more in full scenes but gave more wrong names than its rule allowed, and alone it loses fruit that fills
-the picture: [RESULTS](../research/recognition/detector-pair/RESULTS.md). H1 is in the code as an experiment only.
+**Which one to release.** H1, in both entrances and on every picture: the owner's decision of 31 December 2026. In the earlier test it named more fruit in full scenes, with
+144 wrong names against 140, just over the rule of that test: [RESULTS](../research/recognition/detector-pair/RESULTS.md). The view of the hand was made closer at the same time:
+[RESULTS](../research/recognition/mirror-hand/RESULTS.md). Alone, the second detector loses fruit that fills the picture, so the shipped one always goes along.
+
+**The second detector is a gain, never a condition.** While its file is still coming in, when it cannot be opened, or when its answer to a moving picture takes more than `LATE`,
+the shipped detector answers alone by its own threshold. A photo waits for both.
 
 Every build prints which engine it carries and writes it, with the hashes, to `product-engine.json`; H0 and H1 also get
-`product-engine-licenses.txt`. A release of H0 or H1 is made with its own command, never with `build`. The folder is ignored by Git.
-`npm run build:contour` fills it: the outline model comes from `models/` in this repository, the runtime from its npm package (`scripts/fetch_product_model.py`).
+`product-engine-licenses.txt` and `product-engine-attribution.csv`, the makers of the photos the outline model was trained on. A release of H0 or H1 is made with its own command, never with `build`. The folder is ignored by Git.
+Both commands fill it: the models come from `models/` in this repository, the runtime from its npm package (`scripts/fetch_product_model.py`).
 In the browser the files are checked against the same hashes before use. `python scripts/build_produce_model.py` makes the detector file from its
 official source byte for byte; `outline.onnx` is this project's own training result.
 
-**Rights.** Shipped detector: unchanged, as in the published scanner. Second detector (H1 only): D-FINE-N, checkpoint trained on COCO 2017 only, code and weights published under Apache-2.0; the checkpoints that saw
+**Rights.** Shipped detector: unchanged, as in the published scanner. Second detector (H1): D-FINE-N, checkpoint trained on COCO 2017 only, code and weights published under Apache-2.0; the checkpoints that saw
 Objects365 are not used, as their own README warns against assuming commercial use. Its backbone started from the publisher's own
 classification weights, about which the repository says nothing separately. Outline model: trained here from nothing on Open Images V7
 masks (CC BY 4.0) and photos (CC BY 2.0). Runtime: onnxruntime-web, MIT. Apache-2.0 and MIT ask that their notices go along with the files.

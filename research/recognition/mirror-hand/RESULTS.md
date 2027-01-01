@@ -93,6 +93,36 @@ rest of the difference has no proven cause; that it now keeps the number of an i
 
 These clips were chosen because the detector is wrong on them, so the seconds say nothing about how often it is wrong in general.
 
+## Both detectors on every picture, and a closer view of the hand
+
+H1 against H0 as published on 31 December. The rule that joins the two and its numbers are as they were. New is the view of the hand: a square of twice the
+hand as MediaPipe finds it, where it used to be at least 60% by 75% of the picture. Twice (against three times) was chosen on the 545 development photos.
+
+**855 test photos, once.** Every view the entrance takes, still pictures (`hand_view.mjs`, `hand_view_score.mjs`). Intervals of 95% over photographers.
+
+| | mirror, H0 | mirror, H1 | page, H0 | page, H1 |
+|---|---|---|---|---|
+| held items named right, of 41 | 17 | **27** (+10 [6, 19]) | 10 | **15** (+5 [1, 12]) |
+| all items named right | 40 | **77** (+37 [26, 62]) | 26 | **52** (+26 [16, 45]) |
+| photos with a wrong name | 27 | 31 (+4 [-1, 16]) | 15 | 15 (0 [-5, 8]) |
+
+Fixed beforehand: more held items right, and not more photos with a wrong name. **The page meets that. The mirror does not:** 31 is more than 27.
+The photos had been used before in this project; the numbers of the joining rule came from development photos of an earlier round.
+
+**Moving clips, development only.** 37 held items, and 22 look-alikes that were chosen because the shipped detector is wrong on them, which favours H1.
+
+| | H0 | H1 |
+|---|---|---|
+| mirror, held: right name / with a name at all | 45% / 22 | 53% / 28 |
+| mirror, look-alikes: wrong names | 115 s | 74 s |
+| page, held, one browser at a time: right name / with a name | 28% / 20 | 37% / 27 |
+| page, look-alikes: wrong names | 46 s | 32 s |
+| page, first right name, same clip, one browser | | +0.36 s |
+
+**On a machine that is too busy the page gets worse.** With three browsers on four cores the right name was there 24% of the time with H0 and 18% with H1, and came
+2.8 s later at the median. A slow phone may do the same. In the real mirror page with the anatomy on, two development photos: a banana was named as before; an apple
+in the hand that H0 did not name in 40 s was there after 4 s. The page answered as quickly as before (median 0.17 s late, both).
+
 ## Limits
 
 - Four kinds only. Lemon, tomato, plum, pumpkin and the like can be called orange or apple with a high score.
