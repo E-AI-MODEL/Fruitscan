@@ -1,0 +1,276 @@
+{
+  "scope": "development only, previously inspected photos, simulated camera",
+  "input_sha256": "e53b2ce2a9a1e4e144771d58ec6524cfad2352b0e594217f1ac2787d24e92c16",
+  "summary": {
+    "old": {
+      "ready": 5,
+      "held_n": 4,
+      "correct": 0.2983509933760703,
+      "condition": 0.20128236974476807,
+      "wrong_all": 0.18813147864915325,
+      "wrong_negative": 0.9406573932457662,
+      "wrong_cases": 1,
+      "first_ms_among_hits": 1654.6333333353202,
+      "start_ms": 2487.120000001788,
+      "sampled_ms": 6631.519999992847,
+      "stopped": 5,
+      "surface_worker_sessions": 4
+    },
+    "new": {
+      "ready": 5,
+      "held_n": 4,
+      "correct": 0.3444164400957752,
+      "condition": 0.3055585013769865,
+      "wrong_all": 0.11705829261491885,
+      "wrong_negative": 0.5852914630745942,
+      "wrong_cases": 1,
+      "first_ms_among_hits": 1524.93333333234,
+      "start_ms": 2232.6000000029803,
+      "sampled_ms": 6030.00000000298,
+      "stopped": 5,
+      "surface_worker_sessions": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "b01",
+      "version": "old",
+      "ready": true,
+      "state": "ready",
+      "load": 2579.4000000059605,
+      "correct": 0.12422383342441534,
+      "condition": 0,
+      "wrong": 0,
+      "hands": 0,
+      "first": 2130.5,
+      "duration": 5378.999999985099,
+      "requests": 1,
+      "shownNames": [
+        "Banaan"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker",
+        "surface-worker"
+      ],
+      "samples": 18
+    },
+    {
+      "id": "b01",
+      "version": "new",
+      "ready": true,
+      "state": "ready",
+      "load": 2917.5,
+      "correct": 0.3110492107706592,
+      "condition": 0.1556174558955043,
+      "wrong": 0,
+      "hands": 0,
+      "first": 1497.9000000059605,
+      "duration": 5923.5,
+      "requests": 1,
+      "shownNames": [
+        "Banaan"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker"
+      ],
+      "samples": 31
+    },
+    {
+      "id": "b02",
+      "version": "new",
+      "ready": true,
+      "state": "ready",
+      "load": 3548.5,
+      "correct": 0.14148339216412067,
+      "condition": 0.14148339216412067,
+      "wrong": 0,
+      "hands": 0,
+      "first": 2474.8999999910593,
+      "duration": 4419.600000023842,
+      "requests": 1,
+      "shownNames": [
+        "Banaan"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker"
+      ],
+      "samples": 16
+    },
+    {
+      "id": "b02",
+      "version": "old",
+      "ready": true,
+      "state": "ready",
+      "load": 3848.800000011921,
+      "correct": 0.12236277685599216,
+      "condition": 0,
+      "wrong": 0,
+      "hands": 0,
+      "first": 2592,
+      "duration": 4569.199999988079,
+      "requests": 1,
+      "shownNames": [
+        "Banaan"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker",
+        "surface-worker"
+      ],
+      "samples": 15
+    },
+    {
+      "id": "a03",
+      "version": "old",
+      "ready": true,
+      "state": "ready",
+      "load": 1460.699999988079,
+      "correct": 0.9468173632238738,
+      "condition": 0.8051294789790723,
+      "wrong": 0,
+      "hands": 0.7281376141102827,
+      "first": 241.40000000596046,
+      "duration": 8051.5,
+      "requests": 1,
+      "shownNames": [
+        "Appel"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker",
+        "surface-worker"
+      ],
+      "samples": 63
+    },
+    {
+      "id": "a03",
+      "version": "new",
+      "ready": true,
+      "state": "ready",
+      "load": 731.2000000029802,
+      "correct": 0.925133157448321,
+      "condition": 0.925133157448321,
+      "wrong": 0,
+      "hands": 0.7137861516248443,
+      "first": 602,
+      "duration": 8035.600000008941,
+      "requests": 1,
+      "shownNames": [
+        "Appel"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker"
+      ],
+      "samples": 58
+    },
+    {
+      "id": "m01",
+      "version": "new",
+      "ready": true,
+      "state": "ready",
+      "load": 2946.7000000029802,
+      "correct": 0,
+      "condition": 0,
+      "wrong": 0,
+      "hands": 0,
+      "first": null,
+      "duration": 5345.0999999940395,
+      "requests": 1,
+      "shownNames": [],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker"
+      ],
+      "samples": 24
+    },
+    {
+      "id": "m01",
+      "version": "old",
+      "ready": true,
+      "state": "ready",
+      "load": 3185.7000000029802,
+      "correct": 0,
+      "condition": 0,
+      "wrong": 0,
+      "hands": 0,
+      "first": null,
+      "duration": 6919.299999982119,
+      "requests": 1,
+      "shownNames": [],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker"
+      ],
+      "samples": 49
+    },
+    {
+      "id": "n01",
+      "version": "old",
+      "ready": true,
+      "state": "ready",
+      "load": 1361,
+      "correct": null,
+      "condition": null,
+      "wrong": 0.9406573932457662,
+      "hands": 0.34901560944674326,
+      "first": null,
+      "duration": 8238.60000000894,
+      "requests": 1,
+      "shownNames": [
+        "Appel"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker",
+        "surface-worker"
+      ],
+      "samples": 55
+    },
+    {
+      "id": "n01",
+      "version": "new",
+      "ready": true,
+      "state": "ready",
+      "load": 1019.1000000089407,
+      "correct": null,
+      "condition": null,
+      "wrong": 0.5852914630745942,
+      "hands": 0,
+      "first": null,
+      "duration": 6426.199999988079,
+      "requests": 1,
+      "shownNames": [
+        "Appel"
+      ],
+      "stopped": true,
+      "errors": [],
+      "worker_types": [
+        "host-worker",
+        "mirror-detector-worker"
+      ],
+      "samples": 26
+    }
+  ]
+}

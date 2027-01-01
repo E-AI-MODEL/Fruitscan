@@ -1,0 +1,613 @@
+{
+  "scope": "prior source-shift laboratory photo crop panel, not used to develop this threshold; single source group, two repeated crops of each photo, not camera/hand or independent model evaluation",
+  "license": "CC BY 4.0, Sultana, Jahan, Uddin 2022, doi 10.17632/bdd69gyhv8.1",
+  "source_revision": "65d4488931fef98c76bf996180064397fbe7da34",
+  "rows": [
+    {
+      "id": "agml-raw:1",
+      "kind": "apple",
+      "padding": 0,
+      "raw_sha256": "7c120f92caa9c5e8c1f25e72a383aa8eaf7c9028873c18bfadcb2594a0c80171",
+      "box": [
+        270.3157894736842,
+        135.08670520231215,
+        2135.4947368421053,
+        2026.300578034682
+      ],
+      "crop_sha256": "29ca4202824bbcff0efd6378675b42135c606ec235ed243f972ff5e65278adc3",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8808187520633872,
+          0.11918124793661275,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8808187520633872,
+          0.11918124793661275,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.4765625,
+        0.5234375
+      ]
+    },
+    {
+      "id": "agml-raw:1",
+      "kind": "apple",
+      "padding": 0.08,
+      "raw_sha256": "7c120f92caa9c5e8c1f25e72a383aa8eaf7c9028873c18bfadcb2594a0c80171",
+      "box": [
+        121.10147368421053,
+        0,
+        2284.709052631579,
+        2177.597687861272
+      ],
+      "crop_sha256": "398632cfa7f91b627d3e1c4aca5a8780d80e62aeb12ae720b808f83eaa8aa0e0",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8786507610037022,
+          0.12134923899629782,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8786507610037022,
+          0.12134923899629782,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.4609375,
+        0.5078125
+      ]
+    },
+    {
+      "id": "agml-raw:4",
+      "kind": "apple",
+      "padding": 0,
+      "raw_sha256": "151fa318b22a9a97db0d8aebb99a9b2ed25ed26e82b83d3e7bc6a0329adf157d",
+      "box": [
+        192.8684210526316,
+        193.2,
+        2044.4052631578948,
+        2035.04
+      ],
+      "crop_sha256": "bcee4ead1d64e1c8e42091475fc22b25d1950c0c0f145b9e6dc9883e54194935",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.08776508972267537,
+          0.9109298531810767,
+          0.0013050570962479609,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.08776508972267537,
+          0.9109298531810767,
+          0.0013050570962479609,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5078125,
+        0.4921875
+      ]
+    },
+    {
+      "id": "agml-raw:4",
+      "kind": "apple",
+      "padding": 0.08,
+      "raw_sha256": "151fa318b22a9a97db0d8aebb99a9b2ed25ed26e82b83d3e7bc6a0329adf157d",
+      "box": [
+        44.74547368421054,
+        45.8528,
+        2192.528210526316,
+        2182.3872
+      ],
+      "crop_sha256": "7e5de1ec49d6ded094236261c10b02423c8e884875dd8846c6e681ccfba07eb1",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.09260042283298098,
+          0.906553911205074,
+          0.0008456659619450317,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.09260042283298098,
+          0.906553911205074,
+          0.0008456659619450317,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5078125,
+        0.4921875
+      ]
+    },
+    {
+      "id": "agml-raw:9",
+      "kind": "apple",
+      "padding": 0,
+      "raw_sha256": "b8ad1bfd3533afcb848e188a75801c0d400637dadf9b9d8f97b13a504071522d",
+      "box": [
+        233.03225806451613,
+        199.84864864864866,
+        1753.2903225806451,
+        1765.3297297297297
+      ],
+      "crop_sha256": "96255eee34eb8285decc74e7540fdbec699dde453e4e8f9a990610ccbcc7a486",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.9333526514053897,
+          0.0634598667053028,
+          0.003187481889307447,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.9333526514053897,
+          0.0634598667053028,
+          0.003187481889307447,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.4921875,
+        0.4921875
+      ]
+    },
+    {
+      "id": "agml-raw:9",
+      "kind": "apple",
+      "padding": 0.08,
+      "raw_sha256": "b8ad1bfd3533afcb848e188a75801c0d400637dadf9b9d8f97b13a504071522d",
+      "box": [
+        111.4116129032258,
+        74.61016216216217,
+        1874.9109677419356,
+        1890.5682162162161
+      ],
+      "crop_sha256": "dbe7a3d4684a430c201de3e60b1b738829a5fd54eac5a422f6b70f7dc05a220e",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.930737422467264,
+          0.06616126809097174,
+          0.0031013094417643005,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.930737422467264,
+          0.06616126809097174,
+          0.0031013094417643005,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5234375,
+        0.5078125
+      ]
+    },
+    {
+      "id": "agml-raw:50",
+      "kind": "apple",
+      "padding": 0,
+      "raw_sha256": "d860f088c9a91e48629138048e29fd47bf7c246ac6a9e9b7f3e6d82140fd2227",
+      "box": [
+        224.0110497237569,
+        223.7891891891892,
+        1909.988950276243,
+        1896.3189189189188
+      ],
+      "crop_sha256": "68972bd96f0bd3853ba48a080293866a22abe6ce7dc08a504c8c56abcedb55b6",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.20442536327608982,
+          0.7922721268163805,
+          0.0033025099075297227,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.20442536327608982,
+          0.7922721268163805,
+          0.0033025099075297227,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5078125,
+        0.5078125
+      ]
+    },
+    {
+      "id": "agml-raw:50",
+      "kind": "apple",
+      "padding": 0.08,
+      "raw_sha256": "d860f088c9a91e48629138048e29fd47bf7c246ac6a9e9b7f3e6d82140fd2227",
+      "box": [
+        89.13281767955803,
+        89.9868108108108,
+        2044.867182320442,
+        2030.1212972972971
+      ],
+      "crop_sha256": "6b4ba81425242cc5ef19b91273e864fce44d0908331e7b0027865bb78b72fc0a",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.19845360824742267,
+          0.7989690721649485,
+          0.002577319587628866,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.19845360824742267,
+          0.7989690721649485,
+          0.002577319587628866,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5078125,
+        0.5234375
+      ]
+    },
+    {
+      "id": "agml-raw:1020",
+      "kind": "orange",
+      "padding": 0,
+      "raw_sha256": "6e9eb61dfd8483a89194ea6ff56b8722ba18cd510fd241b4f89a2a692f714c03",
+      "box": [
+        517.9856115107914,
+        735.1351351351351,
+        2741.0071942446043,
+        2962.162162162162
+      ],
+      "crop_sha256": "4bf9075aa6022cbeb29cb39311f9f7cd4019f55fee68f014f524bfab36d2c8e2",
+      "old": null,
+      "light": null,
+      "anchor": null
+    },
+    {
+      "id": "agml-raw:1020",
+      "kind": "orange",
+      "padding": 0.08,
+      "raw_sha256": "6e9eb61dfd8483a89194ea6ff56b8722ba18cd510fd241b4f89a2a692f714c03",
+      "box": [
+        340.14388489208636,
+        556.9729729729729,
+        2918.848920863309,
+        3140.324324324324
+      ],
+      "crop_sha256": "e0ca6d10a917dbd304baff86a0234cc7c026432e2b68d11e2ae947d252569055",
+      "old": null,
+      "light": null,
+      "anchor": null
+    },
+    {
+      "id": "agml-raw:1050",
+      "kind": "orange",
+      "padding": 0,
+      "raw_sha256": "7ad91b960e96a23b16a8887da5b0b92dd734bb4a833b78b453a4877f4f263296",
+      "box": [
+        736.6631578947369,
+        675.8908045977012,
+        2586.157894736842,
+        2467.787356321839
+      ],
+      "crop_sha256": "84a5560cff53f344be249e2e378753bdfa7ec1c0d4cc185ae0321eb84dab9dee",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8785107772697583,
+          0,
+          0.12148922273024167,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8785107772697583,
+          0,
+          0.12148922273024167,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5546875,
+        0.6328125
+      ]
+    },
+    {
+      "id": "agml-raw:1050",
+      "kind": "orange",
+      "padding": 0.08,
+      "raw_sha256": "7ad91b960e96a23b16a8887da5b0b92dd734bb4a833b78b453a4877f4f263296",
+      "box": [
+        588.7035789473684,
+        532.5390804597702,
+        2734.1174736842104,
+        2611.13908045977
+      ],
+      "crop_sha256": "5ebef0a6ded42d38889b980a22092657494f98f581fca7619c7670f7279db2e1",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8690426854537919,
+          0.0074595938665561546,
+          0.12349772067965188,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.8690426854537919,
+          0.0074595938665561546,
+          0.12349772067965188,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.4921875,
+        0.6640625
+      ]
+    },
+    {
+      "id": "agml-raw:1140",
+      "kind": "orange",
+      "padding": 0,
+      "raw_sha256": "33787f93de2ca0387ae24724f397549a8352a190e0c25e6cbf01a32a5002602b",
+      "box": [
+        382.89473684210526,
+        268.375,
+        1914.4736842105262,
+        1712.4880952380952
+      ],
+      "crop_sha256": "0c38b986d97b803893acc648188ea540f4aedcb4cc823e50a4fbb9b8a94463e4",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.9924575738529227,
+          0.00754242614707731,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.9924575738529227,
+          0.00754242614707731,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.4921875,
+        0.4921875
+      ]
+    },
+    {
+      "id": "agml-raw:1140",
+      "kind": "orange",
+      "padding": 0.08,
+      "raw_sha256": "33787f93de2ca0387ae24724f397549a8352a190e0c25e6cbf01a32a5002602b",
+      "box": [
+        260.36842105263156,
+        152.84595238095238,
+        2037,
+        1828.0171428571427
+      ],
+      "crop_sha256": "ca641d6825d9a6036e9a83d1850d121fd88d0a703e973aec857e0274fb8aa4a3",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.9886051080550098,
+          0.011394891944990177,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.9886051080550098,
+          0.011394891944990177,
+          0,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.4921875,
+        0.4609375
+      ]
+    },
+    {
+      "id": "agml-raw:2680",
+      "kind": "orange",
+      "padding": 0,
+      "raw_sha256": "199c9610dbbaee4e0f5e4d1f508555d4787d186a5e0eb04c1b66cf71548e328c",
+      "box": [
+        407.50282485875704,
+        232.4756756756757,
+        2052.0677966101694,
+        2106.810810810811
+      ],
+      "crop_sha256": "77661767f44cb049b78fe72cc61067a4f5428957cd278c82fd899e8b4ec4d273",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.6524644945697577,
+          0.34461152882205515,
+          0.0029239766081871343,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.6524644945697577,
+          0.34461152882205515,
+          0.0029239766081871343,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5859375,
+        0.3671875
+      ]
+    },
+    {
+      "id": "agml-raw:2680",
+      "kind": "orange",
+      "padding": 0.08,
+      "raw_sha256": "199c9610dbbaee4e0f5e4d1f508555d4787d186a5e0eb04c1b66cf71548e328c",
+      "box": [
+        275.93762711864406,
+        82.52886486486486,
+        2183.6329943502824,
+        2256.7576216216216
+      ],
+      "crop_sha256": "db3a0e953537c22e4e68d2bb752ddfebdc5f0a0513b4f99f6c5f4291f93d1df6",
+      "old": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.6551181102362205,
+          0.3380577427821522,
+          0.0068241469816272965,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "light": {
+        "state": "observed",
+        "label": "Kleurbeeld",
+        "parts": [
+          0,
+          0.6551181102362205,
+          0.3380577427821522,
+          0.0068241469816272965,
+          0
+        ],
+        "reason": "Zichtbare kleurverdeling; geen meting van versheid."
+      },
+      "anchor": [
+        0.5546875,
+        0.3828125
+      ]
+    }
+  ]
+}
